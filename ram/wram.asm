@@ -2289,6 +2289,12 @@ wFuchsiaGymCurScript:: db
 wSaffronGymCurScript:: db
 	ds 1
 wCinnabarGymCurScript:: db
+wMikanGymCurScript:: db
+wDannyGymCurScript:: db
+wRudyGymCurScript:: db
+wLuanaGymCurScript:: db
+wRocketWarehouseCurScript:: db
+wPummeloStadiumCurScript:: db
 wGameCornerCurScript:: db
 wRoute16Gate1FCurScript:: db
 wBillsHouseCurScript:: db
@@ -2530,7 +2536,7 @@ wBGPPalsBuffer:: ds NUM_ACTIVE_PALS * PAL_SIZE
 SECTION "Stack", WRAM0
 
 ; the stack grows downward
-	ds $ea - 1
+	ds $e4 - 1
 wStack:: db
 
 ENDSECTION

@@ -12,7 +12,7 @@ MapHeaderPointers::
 	dw CinnabarIsland_h
 	dw IndigoPlateau_h
 	dw SaffronCity_h
-	dw SaffronCity_h ; UNUSED_MAP_0B
+	dw OrangeArchipelago_h
 	dw Route1_h
 	dw Route2_h
 	dw Route3_h
@@ -106,17 +106,17 @@ MapHeaderPointers::
 	dw SSAnne1FRooms_h
 	dw SSAnne2FRooms_h
 	dw SSAnneB1FRooms_h
-	dw LancesRoom_h ; UNUSED_MAP_69
-	dw LancesRoom_h ; UNUSED_MAP_6A
-	dw LancesRoom_h ; UNUSED_MAP_6B
-	dw VictoryRoad1F_h
-	dw LancesRoom_h ; UNUSED_MAP_6D
-	dw LancesRoom_h ; UNUSED_MAP_6E
+	dw NavelGym_h
+	dw MikanGym_h
+	dw TrovitaGym_h
+	dw KumquatGym_h
+	dw RocketWarehouse_h
+	dw PummeloStadium_h
 	dw LancesRoom_h ; UNUSED_MAP_6F
-	dw LancesRoom_h ; UNUSED_MAP_70
-	dw LancesRoom_h
-	dw LancesRoom_h ; UNUSED_MAP_72
-	dw LancesRoom_h ; UNUSED_MAP_73
+	dw ValenciaLab_h
+	dw FarawayIslandInterior_h
+	dw OrangeNorthSea_h
+	dw OrangeEastSea_h
 	dw LancesRoom_h ; UNUSED_MAP_74
 	dw LancesRoom_h ; UNUSED_MAP_75
 	dw HallOfFame_h
@@ -203,7 +203,7 @@ MapHeaderPointers::
 	dw RocketHideoutB1F_h
 	dw RocketHideoutB2F_h
 	dw RocketHideoutB3F_h
-	dw RocketHideoutB4F_h
+	dw FarawayIslandExterior_h
 	dw RocketHideoutElevator_h
 	dw RocketHideoutElevator_h ; UNUSED_MAP_CC
 	dw RocketHideoutElevator_h ; UNUSED_MAP_CD

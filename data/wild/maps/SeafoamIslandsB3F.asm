@@ -6,9 +6,9 @@ SeafoamIslandsB3FWildMons:
 	db 27, ZUBAT
 	db 30, KINGLER
 	db 26, SEEL
-	db 31, JYNX
+	db 31, SEEL
 	db 30, SEEL
-	db 33, JYNX
+	db 33, SEEL
 	db 32, DEWGONG
 	end_grass_wildmons
 

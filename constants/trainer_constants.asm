@@ -65,4 +65,9 @@ ENDM
 	trainer_const BLUE           ; $30
 	trainer_const GREEN          ; $31
 	trainer_const RED            ; $32
+	trainer_const CISSY          ; $33
+	trainer_const DANNY          ; $34
+	trainer_const RUDY           ; $35
+	trainer_const LUANA          ; $36
+	trainer_const DRAKE          ; $37
 DEF NUM_TRAINERS EQU const_value - 1

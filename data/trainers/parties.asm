@@ -50,6 +50,11 @@ TrainerDataPointers:
 	dw BlueData
 	dw GreenData
 	dw RedData
+	dw CissyData
+	dw DannyData
+	dw RudyData
+	dw LuanaData
+	dw DrakeData
 	assert_table_length NUM_TRAINERS
 
 ; if first byte != $FF, then
@@ -760,3 +765,14 @@ GreenData:
 	db 50, BLASTOISE, 0
 RedData:
 	db 50, CHARIZARD, 0
+
+CissyData:
+	db $FF, 58, SEADRA, 59, GOLDUCK, 60, VAPOREON, 62, BLASTOISE, 0
+DannyData:
+	db $FF, 60, NIDOQUEEN, 61, MACHAMP, 61, SCYTHER, 62, ELECTRODE, 63, GOLEM, 0
+RudyData:
+	db $FF, 62, ELECTABUZZ, 62, EXEGGUTOR, 63, STARMIE, 64, ALAKAZAM, 0
+LuanaData:
+	db $FF, 63, ALAKAZAM, 63, MAROWAK, 64, CLEFABLE, 64, KANGASKHAN, 65, RAPIDASH, 0
+DrakeData:
+	db $FF, 65, DITTO, 65, ONIX, 66, GENGAR, 66, VENUSAUR, 67, ELECTABUZZ, 70, DRAGONITE, 0

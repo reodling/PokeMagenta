@@ -176,6 +176,41 @@ VermilionCityGambler1Text:
 
 VermilionCitySailor1Text:
 	text_asm
+	ld a, [wNumHoFTeams]
+	and a
+	jr nz, .seagallop_ferry
+.seagallop_ferry
+	ld hl, .SeagallopPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .seagallop_decline
+	ld hl, .SeagallopSetSailText
+	call PrintText
+	ld a, ORANGE_ARCHIPELAGO
+	ld [wDestinationMap], a
+	ld hl, wStatusFlags6
+	set BIT_FLY_OR_DUNGEON_WARP, [hl]
+	set BIT_NO_MENU_BUTTON_SOUND, [hl]
+	ld a, SFX_GO_OUTSIDE
+	call PlaySound
+	call WaitForSoundToFinish
+	jp TextScriptEnd
+.seagallop_decline
+	ld hl, .SeagallopDeclineText
+	call PrintText
+	jp TextScriptEnd
+
+.SeagallopPromptText:
+	text_far _VermilionCitySeagallopPromptText
+	text_end
+.SeagallopSetSailText:
+	text_far _VermilionCitySeagallopSetSailText
+	text_end
+.SeagallopDeclineText:
+	text_far _VermilionCitySeagallopDeclineText
+	text_end
 	CheckEvent EVENT_SS_ANNE_LEFT
 	jr nz, .ship_departed
 	ld a, [wSpritePlayerStateData1FacingDirection]

@@ -265,3 +265,19 @@ INCLUDE "data/pokemon/dex_text.asm"
 SECTION "Move Names", ROMX
 
 INCLUDE "data/moves/names.asm"
+
+
+SECTION "Orange Archipelago Text", ROMX
+INCLUDE "text/OrangeArchipelago.asm"
+INCLUDE "text/MikanPokecenter.asm"
+INCLUDE "text/MikanGym.asm"
+INCLUDE "text/NavelGym.asm"
+INCLUDE "text/TrovitaGym.asm"
+INCLUDE "text/KumquatGym.asm"
+INCLUDE "text/RocketWarehouse.asm"
+INCLUDE "text/PummeloStadium.asm"
+INCLUDE "text/ValenciaLab.asm"
+INCLUDE "text/FarawayIslandInterior.asm"
+INCLUDE "text/OrangeNorthSea.asm"
+INCLUDE "text/OrangeEastSea.asm"
+INCLUDE "text/FarawayIslandExterior.asm"

@@ -1,0 +1,20 @@
+OrangeNorthSea_Script:
+	jp EnableAutoTextBoxDrawing
+OrangeNorthSea_TextPointers:
+	def_text_pointers
+	dw_const OrangeNorthSeaNavelGirlText,      TEXT_ORANGENORTHSEA_NAVEL_GIRL
+	dw_const OrangeNorthSeaKumquatOldManText,  TEXT_ORANGENORTHSEA_KUMQUAT_OLD_MAN
+	dw_const OrangeNorthSeaNavelSignText,      TEXT_ORANGENORTHSEA_NAVEL_SIGN
+	dw_const OrangeNorthSeaKumquatSignText,    TEXT_ORANGENORTHSEA_KUMQUAT_SIGN
+OrangeNorthSeaNavelGirlText:
+	text_far _OrangeNorthSeaNavelGirlText
+	text_end
+OrangeNorthSeaKumquatOldManText:
+	text_far _OrangeNorthSeaKumquatOldManText
+	text_end
+OrangeNorthSeaNavelSignText:
+	text_far _OrangeNorthSeaNavelSignText
+	text_end
+OrangeNorthSeaKumquatSignText:
+	text_far _OrangeNorthSeaKumquatSignText
+	text_end

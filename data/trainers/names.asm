@@ -26,7 +26,7 @@ TrainerNames::
 	li "BLACKBELT"
 	li "RIVAL1"
 	li "PROF.OAK"
-	li "CHIEF"
+	li "EXECUTIVE"
 	li "SCIENTIST"
 	li "GIOVANNI"
 	li "ROCKET"
@@ -50,4 +50,9 @@ TrainerNames::
 	li "BLUE"
 	li "GREEN"
 	li "RED"
+	li "CISSY"
+	li "DANNY"
+	li "RUDY"
+	li "LUANA"
+	li "DRAKE"
 	assert_list_length NUM_TRAINERS

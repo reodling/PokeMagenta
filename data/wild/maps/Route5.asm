@@ -3,9 +3,9 @@ Route5WildMons:
 	db 15, PIDGEY
 	db 14, RATTATA
 	db  7, ABRA
-	db 15, MEOWTH
+	db 15, MANKEY
 	db 16, RATTATA
-	db 16, MEOWTH
+	db 16, MANKEY
 	db 17, PIDGEOTTO
 	db  3, JIGGLYPUFF
 	db  5, JIGGLYPUFF

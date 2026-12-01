@@ -13,7 +13,7 @@ HiddenEventMaps:
 	hidden_event_map SAFARI_ZONE_WEST
 	hidden_event_map CERULEAN_CAVE_2F
 	hidden_event_map CERULEAN_CAVE_B1F
-	hidden_event_map UNUSED_MAP_6F
+	hidden_event_map ROCKET_WAREHOUSE
 	hidden_event_map SEAFOAM_ISLANDS_B2F
 	hidden_event_map SEAFOAM_ISLANDS_B3F
 	hidden_event_map SEAFOAM_ISLANDS_B4F
@@ -154,7 +154,7 @@ DEF ANY_FACING EQU $d0
 	hidden_event  8, 14, HiddenItems, PP_UP
 	db -1 ; end
 
-	hidden_events_for UNUSED_MAP_6F
+	hidden_events_for ROCKET_WAREHOUSE
 	hidden_event 14, 11, HiddenItems, MAX_ELIXER
 	db -1 ; end
 

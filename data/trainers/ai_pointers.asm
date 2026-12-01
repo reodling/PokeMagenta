@@ -54,4 +54,9 @@ TrainerAIPointers:
 	dbw 1, Rival3AI ; BLUE
 	dbw 1, Rival3AI ; GREEN
 	dbw 1, Rival3AI ; RED
+	dbw 1, LoreleiAI ; CISSY
+	dbw 1, BrunoAI ; DANNY
+	dbw 1, SabrinaAI ; RUDY
+	dbw 1, ErikaAI ; LUANA
+	dbw 1, LanceAI ; DRAKE
 	assert_table_length NUM_TRAINERS

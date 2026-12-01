@@ -1255,3 +1255,74 @@ INCLUDE "scripts/BillsHouse_2.asm"
 INCLUDE "scripts/ViridianForest_2.asm"
 INCLUDE "scripts/SSAnne2FRooms_2.asm"
 INCLUDE "scripts/SilphCo11F_2.asm"
+
+SECTION "Orange Archipelago Maps", ROMX
+
+INCLUDE "data/maps/headers/OrangeArchipelago.asm"
+INCLUDE "scripts/OrangeArchipelago.asm"
+OrangeArchipelago_Blocks: INCBIN "maps/OrangeArchipelago.blk"
+INCLUDE "data/maps/objects/OrangeArchipelago.asm"
+
+INCLUDE "data/maps/headers/MikanPokecenter.asm"
+INCLUDE "scripts/MikanPokecenter.asm"
+MikanPokecenter_Blocks: INCBIN "maps/MikanPokecenter.blk"
+INCLUDE "data/maps/objects/MikanPokecenter.asm"
+
+INCLUDE "data/maps/headers/MikanGym.asm"
+INCLUDE "scripts/MikanGym.asm"
+MikanGym_Blocks: INCBIN "maps/MikanGym.blk"
+INCLUDE "data/maps/objects/MikanGym.asm"
+
+SECTION "Orange Archipelago Maps 2", ROMX
+
+INCLUDE "data/maps/headers/NavelGym.asm"
+INCLUDE "scripts/NavelGym.asm"
+NavelGym_Blocks: INCBIN "maps/NavelGym.blk"
+INCLUDE "data/maps/objects/NavelGym.asm"
+
+INCLUDE "data/maps/headers/TrovitaGym.asm"
+INCLUDE "scripts/TrovitaGym.asm"
+TrovitaGym_Blocks: INCBIN "maps/TrovitaGym.blk"
+INCLUDE "data/maps/objects/TrovitaGym.asm"
+
+INCLUDE "data/maps/headers/KumquatGym.asm"
+INCLUDE "scripts/KumquatGym.asm"
+KumquatGym_Blocks: INCBIN "maps/KumquatGym.blk"
+INCLUDE "data/maps/objects/KumquatGym.asm"
+
+INCLUDE "data/maps/headers/RocketWarehouse.asm"
+INCLUDE "scripts/RocketWarehouse.asm"
+RocketWarehouse_Blocks: INCBIN "maps/RocketWarehouse.blk"
+INCLUDE "data/maps/objects/RocketWarehouse.asm"
+
+INCLUDE "data/maps/headers/PummeloStadium.asm"
+INCLUDE "scripts/PummeloStadium.asm"
+PummeloStadium_Blocks: INCBIN "maps/PummeloStadium.blk"
+INCLUDE "data/maps/objects/PummeloStadium.asm"
+
+INCLUDE "data/maps/headers/ValenciaLab.asm"
+INCLUDE "scripts/ValenciaLab.asm"
+ValenciaLab_Blocks: INCBIN "maps/ValenciaLab.blk"
+INCLUDE "data/maps/objects/ValenciaLab.asm"
+
+INCLUDE "data/maps/headers/FarawayIslandInterior.asm"
+INCLUDE "scripts/FarawayIslandInterior.asm"
+FarawayIslandInterior_Blocks: INCBIN "maps/FarawayIslandInterior.blk"
+INCLUDE "data/maps/objects/FarawayIslandInterior.asm"
+
+SECTION "Orange Archipelago Maps 3", ROMX
+
+INCLUDE "data/maps/headers/OrangeNorthSea.asm"
+INCLUDE "scripts/OrangeNorthSea.asm"
+OrangeNorthSea_Blocks: INCBIN "maps/OrangeNorthSea.blk"
+INCLUDE "data/maps/objects/OrangeNorthSea.asm"
+
+INCLUDE "data/maps/headers/OrangeEastSea.asm"
+INCLUDE "scripts/OrangeEastSea.asm"
+OrangeEastSea_Blocks: INCBIN "maps/OrangeEastSea.blk"
+INCLUDE "data/maps/objects/OrangeEastSea.asm"
+
+INCLUDE "data/maps/headers/FarawayIslandExterior.asm"
+INCLUDE "scripts/FarawayIslandExterior.asm"
+FarawayIslandExterior_Blocks: INCBIN "maps/FarawayIslandExterior.blk"
+INCLUDE "data/maps/objects/FarawayIslandExterior.asm"
