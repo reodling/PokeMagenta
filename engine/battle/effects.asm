@@ -23,6 +23,13 @@ _JumpMoveEffect:
 
 INCLUDE "data/moves/effects_pointers.asm"
 
+
+SleepSideEffect:
+	call BattleRandom
+	cp 10 percent ; chance of sleep
+	ret nc
+	jr SleepEffect
+
 SleepEffect:
 	ld de, wEnemyMonStatus
 	ld bc, wEnemyBattleStatus2

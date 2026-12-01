@@ -238,21 +238,7 @@ NidoranMEvosMoves:
 	db 22, DIG
 	db 0
 
-PikachuEvosMoves:
-; Evolutions
-	db EVOLVE_ITEM, THUNDER_STONE, 1, RAICHU
-	db 0
-; Learnset
-	db 6, TAIL_WHIP
-	db 8, THUNDER_WAVE
-	db 11, QUICK_ATTACK
-	db 15, DOUBLE_TEAM
-	db 20, SLAM
-	db 26, THUNDERBOLT
-	db 33, AGILITY
-	db 41, THUNDER
-	db 50, LIGHT_SCREEN
-	db 0
+
 
 
 SpearowEvosMoves:
@@ -400,18 +386,36 @@ NidoqueenEvosMoves:
 
 CuboneEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 28, MAROWAK
+	db EVOLVE_ITEM, MOON_STONE, 1, MAROWAK
 	db 0
 ; Learnset
-	db 10, BONE_CLUB
-	db 13, TAIL_WHIP
-	db 18, HEADBUTT
-	db 25, LEER
-	db 31, FOCUS_ENERGY
-	db 38, THRASH
-	db 43, BONEMERANG
-	db 46, RAGE
+	db 6, LEER	
+	db 8, GLARE
+	db 11, BONE_CLUB
+	db 15, FOCUS_ENERGY
+	db 20, HEADBUTT
+	db 26, THRASH
+	db 33, RAGE
+	db 41, BONEMERANG
+	db 50, DETECT
 	db 0
+
+
+;ClefairyEvosMoves:
+; Evolutions
+;	db EVOLVE_ITEM, MOON_STONE, 1, CLEFABLE
+;	db 0
+; Learnset
+;	db 6, DEFENSE_CURL
+;	db 8, SING
+;	db 11, COMET_PUNCH
+;	db 15, MINIMIZE
+;	db 20, DOUBLESLAP
+;	db 26, ICE_BEAM
+;	db 33, METRONOME
+;	db 41, BLIZZARD
+;	db 50, REFLECT
+;	db 0
 
 RhyhornEvosMoves:
 ; Evolutions
@@ -1139,22 +1143,23 @@ NinetalesEvosMoves:
 	db 38, ICE_BEAM
 	db 0
 
-ClefairyEvosMoves:
+
+PikachuEvosMoves:
 ; Evolutions
-	db EVOLVE_ITEM, MOON_STONE, 1, CLEFABLE
+	db EVOLVE_ITEM, THUNDER_STONE, 1, RAICHU
 	db 0
 ; Learnset
-	db 6, DEFENSE_CURL
-	db 8, SING
-	db 11, COMET_PUNCH
-	db 15, MINIMIZE
-	db 20, DOUBLESLAP
-	db 26, ICE_BEAM
-	db 33, METRONOME
-	db 41, BLIZZARD
-	db 50, REFLECT
+	db 6, TAIL_WHIP
+	db 8, THUNDER_WAVE
+	db 11, QUICK_ATTACK
+	db 15, DOUBLE_TEAM
+	db 20, SLAM
+	db 26, THUNDERBOLT
+	db 33, AGILITY
+	db 41, THUNDER
+	db 50, LIGHT_SCREEN
 	db 0
-
+	
 RaichuEvosMoves:
 ; Evolutions
 	db 0
@@ -1760,6 +1765,22 @@ ElectrodeEvosMoves:
 	db 34, THUNDERBOLT
 	db 0
 
+ClefairyEvosMoves:
+; Evolutions
+	db EVOLVE_ITEM, MOON_STONE, 1, CLEFABLE
+	db 0
+; Learnset
+	db 6, DEFENSE_CURL
+	db 8, SING
+	db 11, COMET_PUNCH
+	db 15, MINIMIZE
+	db 20, DOUBLESLAP
+	db 26, ICE_BEAM
+	db 33, METRONOME
+	db 41, BLIZZARD
+	db 50, REFLECT
+	db 0
+
 ClefableEvosMoves:
 ; Evolutions
 	db 0
@@ -1793,15 +1814,6 @@ MarowakEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 10, BONE_CLUB
-	db 13, TAIL_WHIP
-	db 18, HEADBUTT
-	db 25, LEER
-	db 33, FOCUS_ENERGY
-	db 41, THRASH
-	db 48, BONEMERANG
-	db 55, RAGE
-	db 28, NIGHT_SHADE
 	db 0
 
 MissingNo92EvosMoves:

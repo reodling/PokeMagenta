@@ -1,11 +1,11 @@
 	db DEX_CUBONE ; pokedex id
 
-	db  50,  50,  95,  35,  40
+	db  50,  50,  85,  35,  40
 	;   hp  atk  def  spd  spc
 
 	db GROUND, GROUND ; type
 	db 190 ; catch rate
-	db 87 ; base exp
+	db 82 ; base exp
 
 	INCBIN "gfx/pokemon/front/cubone.pic", 0, 1 ; sprite dimensions
 	dw CubonePicFront, CubonePicBack
