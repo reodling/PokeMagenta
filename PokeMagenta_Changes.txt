@@ -1,0 +1,630 @@
+--- /tmp/pokeyellow/data/moves/moves.asm	2026-11-29 20:13:06.378984833 +0000
++++ data/moves/moves.asm	2026-11-28 20:48:29.343396400 +0000
+@@ -12,37 +12,37 @@
+ ; Characteristics of each move.
+ 	table_width MOVE_LENGTH
+ 	move POUND,        NO_ADDITIONAL_EFFECT,        40, NORMAL,       100, 35
+-	move KARATE_CHOP,  NO_ADDITIONAL_EFFECT,        50, NORMAL,       100, 25
++	move KARATE_CHOP,  NO_ADDITIONAL_EFFECT,        50, FIGHTING,      100, 25
+ 	move DOUBLESLAP,   TWO_TO_FIVE_ATTACKS_EFFECT,  15, NORMAL,        85, 10
+-	move COMET_PUNCH,  TWO_TO_FIVE_ATTACKS_EFFECT,  18, NORMAL,        85, 15
+-	move MEGA_PUNCH,   NO_ADDITIONAL_EFFECT,        80, NORMAL,        85, 20
+-	move PAY_DAY,      PAY_DAY_EFFECT,              40, NORMAL,       100, 20
++	move COMET_PUNCH,  TWO_TO_FIVE_ATTACKS_EFFECT,  18, ICE,           85, 15
++	move MEGA_PUNCH,   NO_ADDITIONAL_EFFECT,        80, FIGHTING,      85, 20
++	move PAY_DAY,      PAY_DAY_EFFECT,              40, GHOST,       100, 20
+ 	move FIRE_PUNCH,   BURN_SIDE_EFFECT1,           75, FIRE,         100, 15
+ 	move ICE_PUNCH,    FREEZE_SIDE_EFFECT1,         75, ICE,          100, 15
+ 	move THUNDERPUNCH, PARALYZE_SIDE_EFFECT1,       75, ELECTRIC,     100, 15
+-	move SCRATCH,      NO_ADDITIONAL_EFFECT,        40, NORMAL,       100, 35
+-	move VICEGRIP,     NO_ADDITIONAL_EFFECT,        55, NORMAL,       100, 30
+-	move GUILLOTINE,   OHKO_EFFECT,                  1, NORMAL,        30,  5
+-	move RAZOR_WIND,   CHARGE_EFFECT,               80, NORMAL,        75, 10
+-	move SWORDS_DANCE, ATTACK_UP2_EFFECT,            0, NORMAL,       100, 30
+-	move CUT,          NO_ADDITIONAL_EFFECT,        50, NORMAL,        95, 30
+-	move GUST,         NO_ADDITIONAL_EFFECT,        40, NORMAL,       100, 35
++	move SCRATCH,      NO_ADDITIONAL_EFFECT,        40, GROUND,       100, 35
++	move VICEGRIP,     NO_ADDITIONAL_EFFECT,        55, BUG,          100, 30
++	move GUILLOTINE,   OHKO_EFFECT,                  1, BUG,           30,  5
++	move RAZOR_WIND,   CHARGE_EFFECT,               80, FLYING,        75, 10
++	move SWORDS_DANCE, ATTACK_UP2_EFFECT,            0, FIGHTING,       100, 30
++	move CUT,          NO_ADDITIONAL_EFFECT,        50, BUG,          95, 30
++	move GUST,         NO_ADDITIONAL_EFFECT,        40, FLYING,       100, 35
+ 	move WING_ATTACK,  NO_ADDITIONAL_EFFECT,        35, FLYING,       100, 35
+-	move WHIRLWIND,    SWITCH_AND_TELEPORT_EFFECT,   0, NORMAL,        85, 20
++	move WHIRLWIND,    SWITCH_AND_TELEPORT_EFFECT,   0, FLYING,        85, 20
+ 	move FLY,          FLY_EFFECT,                  70, FLYING,        95, 15
+-	move BIND,         TRAPPING_EFFECT,             15, NORMAL,        75, 20
++	move BIND,         TRAPPING_EFFECT,             15, ROCK,          75, 20
+ 	move SLAM,         NO_ADDITIONAL_EFFECT,        80, NORMAL,        75, 20
+ 	move VINE_WHIP,    NO_ADDITIONAL_EFFECT,        35, GRASS,        100, 10
+ 	move STOMP,        FLINCH_SIDE_EFFECT2,         65, NORMAL,       100, 20
+ 	move DOUBLE_KICK,  ATTACK_TWICE_EFFECT,         30, FIGHTING,     100, 30
+-	move MEGA_KICK,    NO_ADDITIONAL_EFFECT,       120, NORMAL,        75,  5
++	move MEGA_KICK,    NO_ADDITIONAL_EFFECT,       120, FIGHTING,        75,  5
+ 	move JUMP_KICK,    JUMP_KICK_EFFECT,            70, FIGHTING,      95, 25
+ 	move ROLLING_KICK, FLINCH_SIDE_EFFECT2,         60, FIGHTING,      85, 15
+-	move SAND_ATTACK,  ACCURACY_DOWN1_EFFECT,        0, NORMAL,       100, 15
++	move SAND_ATTACK,  ACCURACY_DOWN1_EFFECT,        0, GROUND,       100, 15
+ 	move HEADBUTT,     FLINCH_SIDE_EFFECT2,         70, NORMAL,       100, 15
+-	move HORN_ATTACK,  NO_ADDITIONAL_EFFECT,        65, NORMAL,       100, 25
+-	move FURY_ATTACK,  TWO_TO_FIVE_ATTACKS_EFFECT,  15, NORMAL,        85, 20
+-	move HORN_DRILL,   OHKO_EFFECT,                  1, NORMAL,        30,  5
++	move HORN_ATTACK,  NO_ADDITIONAL_EFFECT,        65, POISON,       100, 25
++	move FURY_ATTACK,  TWO_TO_FIVE_ATTACKS_EFFECT,  15, DRAGON,        85, 20
++	move HORN_DRILL,   OHKO_EFFECT,                  1, POISON,        30,  5
+ 	move TACKLE,       NO_ADDITIONAL_EFFECT,        35, NORMAL,        95, 35
+ 	move BODY_SLAM,    PARALYZE_SIDE_EFFECT2,       85, NORMAL,       100, 15
+ 	move WRAP,         TRAPPING_EFFECT,             15, NORMAL,        85, 20
+@@ -54,13 +54,13 @@
+ 	move TWINEEDLE,    TWINEEDLE_EFFECT,            25, BUG,          100, 20
+ 	move PIN_MISSILE,  TWO_TO_FIVE_ATTACKS_EFFECT,  14, BUG,           85, 20
+ 	move LEER,         DEFENSE_DOWN1_EFFECT,         0, NORMAL,       100, 30
+-	move BITE,         FLINCH_SIDE_EFFECT1,         60, NORMAL,       100, 25
+-	move GROWL,        ATTACK_DOWN1_EFFECT,          0, NORMAL,       100, 40
+-	move ROAR,         SWITCH_AND_TELEPORT_EFFECT,   0, NORMAL,       100, 20
+-	move SING,         SLEEP_EFFECT,                 0, NORMAL,        55, 15
+-	move SUPERSONIC,   CONFUSION_EFFECT,             0, NORMAL,        55, 20
+-	move SONICBOOM,    SPECIAL_DAMAGE_EFFECT,        1, NORMAL,        90, 20
+-	move DISABLE,      DISABLE_EFFECT,               0, NORMAL,        55, 20
++	move BITE,         FLINCH_SIDE_EFFECT1,         60, BUG,          100, 25
++	move GROWL,        ATTACK_DOWN1_EFFECT,          0, DRAGON,       100, 40
++	move ROAR,         SWITCH_AND_TELEPORT_EFFECT,   0, DRAGON,       100, 20
++	move SING,         SLEEP_EFFECT,                 0, PSYCHIC_TYPE, 55, 15
++	move SUPERSONIC,   CONFUSION_EFFECT,             0, FLYING,        55, 20
++	move SONICBOOM,    SPECIAL_DAMAGE_EFFECT,        1, FLYING,        90, 20
++	move DISABLE,      DISABLE_EFFECT,               0, PSYCHIC_TYPE,  55, 20
+ 	move ACID,         DEFENSE_DOWN_SIDE_EFFECT,    40, POISON,       100, 30
+ 	move EMBER,        BURN_SIDE_EFFECT1,           40, FIRE,         100, 25
+ 	move FLAMETHROWER, BURN_SIDE_EFFECT1,           95, FIRE,         100, 15
+@@ -73,18 +73,18 @@
+ 	move PSYBEAM,      CONFUSION_SIDE_EFFECT,       65, PSYCHIC_TYPE, 100, 20
+ 	move BUBBLEBEAM,   SPEED_DOWN_SIDE_EFFECT,      65, WATER,        100, 20
+ 	move AURORA_BEAM,  ATTACK_DOWN_SIDE_EFFECT,     65, ICE,          100, 20
+-	move HYPER_BEAM,   HYPER_BEAM_EFFECT,          150, NORMAL,        90,  5
++	move HYPER_BEAM,   HYPER_BEAM_EFFECT,          150, DRAGON,        90,  5
+ 	move PECK,         NO_ADDITIONAL_EFFECT,        35, FLYING,       100, 35
+ 	move DRILL_PECK,   NO_ADDITIONAL_EFFECT,        80, FLYING,       100, 20
+ 	move SUBMISSION,   RECOIL_EFFECT,               80, FIGHTING,      80, 25
+ 	move LOW_KICK,     FLINCH_SIDE_EFFECT2,         50, FIGHTING,      90, 20
+ 	move COUNTER,      NO_ADDITIONAL_EFFECT,         1, FIGHTING,     100, 20
+ 	move SEISMIC_TOSS, SPECIAL_DAMAGE_EFFECT,        1, FIGHTING,     100, 20
+-	move STRENGTH,     NO_ADDITIONAL_EFFECT,        80, NORMAL,       100, 15
++	move STRENGTH,     NO_ADDITIONAL_EFFECT,        80, FIGHTING,       100, 15
+ 	move ABSORB,       DRAIN_HP_EFFECT,             20, GRASS,        100, 20
+ 	move MEGA_DRAIN,   DRAIN_HP_EFFECT,             40, GRASS,        100, 10
+ 	move LEECH_SEED,   LEECH_SEED_EFFECT,            0, GRASS,         90, 10
+-	move GROWTH,       SPECIAL_UP1_EFFECT,           0, NORMAL,       100, 40
++	move GROWTH,       SPECIAL_UP1_EFFECT,           0, GRASS,       100, 40
+ 	move RAZOR_LEAF,   NO_ADDITIONAL_EFFECT,        55, GRASS,         95, 25
+ 	move SOLARBEAM,    CHARGE_EFFECT,              120, GRASS,        100, 10
+ 	move POISONPOWDER, POISON_EFFECT,                0, POISON,        75, 35
+@@ -105,20 +105,20 @@
+ 	move TOXIC,        POISON_EFFECT,                0, POISON,        85, 10
+ 	move CONFUSION,    CONFUSION_SIDE_EFFECT,       50, PSYCHIC_TYPE, 100, 25
+ 	move PSYCHIC_M,    SPECIAL_DOWN_SIDE_EFFECT,    90, PSYCHIC_TYPE, 100, 10
+-	move HYPNOSIS,     SLEEP_EFFECT,                 0, PSYCHIC_TYPE,  60, 20
++	move HYPNOSIS,     SLEEP_EFFECT,                 0, GHOST,        60, 20
+ 	move MEDITATE,     ATTACK_UP1_EFFECT,            0, PSYCHIC_TYPE, 100, 40
+ 	move AGILITY,      SPEED_UP2_EFFECT,             0, PSYCHIC_TYPE, 100, 30
+ 	move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, NORMAL,       100, 30
+-	move RAGE,         RAGE_EFFECT,                 20, NORMAL,       100, 20
++	move RAGE,         RAGE_EFFECT,                 20, DRAGON,       100, 20
+ 	move TELEPORT,     SWITCH_AND_TELEPORT_EFFECT,   0, PSYCHIC_TYPE, 100, 20
+ 	move NIGHT_SHADE,  SPECIAL_DAMAGE_EFFECT,        0, GHOST,        100, 15
+-	move MIMIC,        MIMIC_EFFECT,                 0, NORMAL,       100, 10
++	move MIMIC,        MIMIC_EFFECT,                 0, BUG,       100, 10
+ 	move SCREECH,      DEFENSE_DOWN2_EFFECT,         0, NORMAL,        85, 40
+ 	move DOUBLE_TEAM,  EVASION_UP1_EFFECT,           0, NORMAL,       100, 15
+ 	move RECOVER,      HEAL_EFFECT,                  0, NORMAL,       100, 20
+-	move HARDEN,       DEFENSE_UP1_EFFECT,           0, NORMAL,       100, 30
+-	move MINIMIZE,     EVASION_UP1_EFFECT,           0, NORMAL,       100, 20
+-	move SMOKESCREEN,  ACCURACY_DOWN1_EFFECT,        0, NORMAL,       100, 20
++	move HARDEN,       DEFENSE_UP1_EFFECT,           0, ROCK,       100, 30
++	move MINIMIZE,     EVASION_UP1_EFFECT,           0, BUG,       100, 20
++	move SMOKESCREEN,  ACCURACY_DOWN1_EFFECT,        0, FIRE,       100, 20
+ 	move CONFUSE_RAY,  CONFUSION_EFFECT,             0, GHOST,        100, 10
+ 	move WITHDRAW,     DEFENSE_UP1_EFFECT,           0, WATER,        100, 40
+ 	move DEFENSE_CURL, DEFENSE_UP1_EFFECT,           0, NORMAL,       100, 40
+@@ -126,12 +126,12 @@
+ 	move LIGHT_SCREEN, LIGHT_SCREEN_EFFECT,          0, PSYCHIC_TYPE, 100, 30
+ 	move HAZE,         HAZE_EFFECT,                  0, ICE,          100, 30
+ 	move REFLECT,      REFLECT_EFFECT,               0, PSYCHIC_TYPE, 100, 20
+-	move FOCUS_ENERGY, FOCUS_ENERGY_EFFECT,          0, NORMAL,       100, 30
+-	move BIDE,         BIDE_EFFECT,                  0, NORMAL,       100, 10
++	move FOCUS_ENERGY, FOCUS_ENERGY_EFFECT,          0, FIGHTING,       100, 30
++	move BIDE,         BIDE_EFFECT,                  0, ROCK,       100, 10
+ 	move METRONOME,    METRONOME_EFFECT,             0, NORMAL,       100, 10
+ 	move MIRROR_MOVE,  MIRROR_MOVE_EFFECT,           0, FLYING,       100, 20
+-	move SELFDESTRUCT, EXPLODE_EFFECT,             130, NORMAL,       100,  5
+-	move EGG_BOMB,     NO_ADDITIONAL_EFFECT,       100, NORMAL,        75, 10
++	move SELFDESTRUCT, EXPLODE_EFFECT,             130, DRAGON,       100,  5
++	move EGG_BOMB,     NO_ADDITIONAL_EFFECT,       100, DRAGON,      75, 10
+ 	move LICK,         PARALYZE_SIDE_EFFECT2,       20, GHOST,        100, 30
+ 	move SMOG,         POISON_SIDE_EFFECT2,         20, POISON,        70, 20
+ 	move SLUDGE,       POISON_SIDE_EFFECT2,         65, POISON,       100, 20
+@@ -140,40 +140,40 @@
+ 	move WATERFALL,    NO_ADDITIONAL_EFFECT,        80, WATER,        100, 15
+ 	move CLAMP,        TRAPPING_EFFECT,             35, WATER,         75, 10
+ 	move SWIFT,        SWIFT_EFFECT,                60, NORMAL,       100, 20
+-	move SKULL_BASH,   CHARGE_EFFECT,              100, NORMAL,       100, 15
+-	move SPIKE_CANNON, TWO_TO_FIVE_ATTACKS_EFFECT,  20, NORMAL,       100, 15
++	move SKULL_BASH,   CHARGE_EFFECT,              100, ROCK,         100, 15
++	move SPIKE_CANNON, TWO_TO_FIVE_ATTACKS_EFFECT,  20, ROCK,         100, 15
+ 	move CONSTRICT,    SPEED_DOWN_SIDE_EFFECT,      10, NORMAL,       100, 35
+ 	move AMNESIA,      SPECIAL_UP2_EFFECT,           0, PSYCHIC_TYPE, 100, 20
+ 	move KINESIS,      ACCURACY_DOWN1_EFFECT,        0, PSYCHIC_TYPE,  80, 15
+-	move SOFTBOILED,   HEAL_EFFECT,                  0, NORMAL,       100, 10
++	move SOFTBOILED,   HEAL_EFFECT,                  0, FIRE,       100, 10
+ 	move HI_JUMP_KICK, JUMP_KICK_EFFECT,            85, FIGHTING,      90, 20
+-	move GLARE,        PARALYZE_EFFECT,              0, NORMAL,        75, 30
+-	move DREAM_EATER,  DREAM_EATER_EFFECT,         100, PSYCHIC_TYPE, 100, 15
++	move GLARE,        PARALYZE_EFFECT,              0, DRAGON,        75, 30
++	move DREAM_EATER,  DREAM_EATER_EFFECT,         100, GHOST,         100, 15
+ 	move POISON_GAS,   POISON_EFFECT,                0, POISON,        55, 40
+-	move BARRAGE,      TWO_TO_FIVE_ATTACKS_EFFECT,  15, NORMAL,        85, 20
+-	move LEECH_LIFE,   DRAIN_HP_EFFECT,             20, BUG,          100, 15
+-	move LOVELY_KISS,  SLEEP_EFFECT,                 0, NORMAL,        75, 10
++	move BARRAGE,      TWO_TO_FIVE_ATTACKS_EFFECT,  15, GRASS,        85, 20
++	move LEECH_LIFE,   DRAIN_HP_EFFECT,             20, GHOST,          100, 15
++	move LOVELY_KISS,  SLEEP_EFFECT,                 0, GHOST,        75, 10
+ 	move SKY_ATTACK,   CHARGE_EFFECT,              140, FLYING,        90,  5
+ 	move TRANSFORM,    TRANSFORM_EFFECT,             0, NORMAL,       100, 10
+ 	move BUBBLE,       SPEED_DOWN_SIDE_EFFECT,      20, WATER,        100, 30
+-	move DIZZY_PUNCH,  NO_ADDITIONAL_EFFECT,        70, NORMAL,       100, 10
++	move DIZZY_PUNCH,  NO_ADDITIONAL_EFFECT,        70, FIGHTING,       100, 10
+ 	move SPORE,        SLEEP_EFFECT,                 0, GRASS,        100, 15
+-	move FLASH,        ACCURACY_DOWN1_EFFECT,        0, NORMAL,        70, 20
++	move FLASH,        ACCURACY_DOWN1_EFFECT,        0, ELECTRIC,        70, 20
+ 	move PSYWAVE,      SPECIAL_DAMAGE_EFFECT,        1, PSYCHIC_TYPE,  80, 15
+-	move SPLASH,       SPLASH_EFFECT,                0, NORMAL,       100, 40
++	move SPLASH,       SPLASH_EFFECT,                0, DRAGON,       100, 40
+ 	move ACID_ARMOR,   DEFENSE_UP2_EFFECT,           0, POISON,       100, 40
+-	move CRABHAMMER,   NO_ADDITIONAL_EFFECT,        90, WATER,         85, 10
+-	move EXPLOSION,    EXPLODE_EFFECT,             170, NORMAL,       100,  5
+-	move FURY_SWIPES,  TWO_TO_FIVE_ATTACKS_EFFECT,  18, NORMAL,        80, 15
++	move CRABHAMMER,   NO_ADDITIONAL_EFFECT,        90, BUG,         85, 10
++	move EXPLOSION,    EXPLODE_EFFECT,             170, FIRE,       100,  5
++	move FURY_SWIPES,  TWO_TO_FIVE_ATTACKS_EFFECT,  18, DRAGON,        80, 15
+ 	move BONEMERANG,   ATTACK_TWICE_EFFECT,         50, GROUND,        90, 10
+ 	move REST,         HEAL_EFFECT,                  0, PSYCHIC_TYPE, 100, 10
+ 	move ROCK_SLIDE,   NO_ADDITIONAL_EFFECT,        75, ROCK,          90, 10
+ 	move HYPER_FANG,   FLINCH_SIDE_EFFECT1,         80, NORMAL,        90, 15
+-	move SHARPEN,      ATTACK_UP1_EFFECT,            0, NORMAL,       100, 30
++	move SHARPEN,      ATTACK_UP1_EFFECT,            0, BUG,           100, 30
+ 	move CONVERSION,   CONVERSION_EFFECT,            0, NORMAL,       100, 30
+-	move TRI_ATTACK,   NO_ADDITIONAL_EFFECT,        80, NORMAL,       100, 10
++	move TRI_ATTACK,   NO_ADDITIONAL_EFFECT,        80, DRAGON,       100, 10
+ 	move SUPER_FANG,   SUPER_FANG_EFFECT,            1, NORMAL,        90, 10
+-	move SLASH,        NO_ADDITIONAL_EFFECT,        70, NORMAL,       100, 20
++	move SLASH,        NO_ADDITIONAL_EFFECT,        70, GROUND,       100, 20
+ 	move SUBSTITUTE,   SUBSTITUTE_EFFECT,            0, NORMAL,       100, 10
+ 	move STRUGGLE,     RECOIL_EFFECT,               50, NORMAL,       100, 10
+ 	assert_table_length NUM_ATTACKS
+--- /tmp/pokeyellow/data/pokemon/evos_moves.asm	2026-11-29 20:13:06.379196556 +0000
++++ data/pokemon/evos_moves.asm	2026-11-28 20:49:54.107831200 +0000
+@@ -2,7 +2,6 @@
+ ; - Evolution methods:
+ ;    * db EVOLVE_LEVEL, level, species
+ ;    * db EVOLVE_ITEM, used item, min level (1), species
+-;    * db EVOLVE_TRADE, min level (1), species
+ ; - db 0 ; no more evolutions
+ ; - Learnset (in increasing level order):
+ ;    * db level, move
+@@ -40,7 +39,7 @@
+ 	dw BlastoiseEvosMoves
+ 	dw PinsirEvosMoves
+ 	dw TangelaEvosMoves
+-	dw MissingNo1FEvosMoves
++	dw ChampeonEvosMoves
+ 	dw MissingNo20EvosMoves
+ 	dw GrowlitheEvosMoves
+ 	dw OnixEvosMoves
+@@ -93,7 +92,7 @@
+ 	dw MissingNo51EvosMoves
+ 	dw VulpixEvosMoves
+ 	dw NinetalesEvosMoves
+-	dw PikachuEvosMoves
++	dw ClefairyEvosMoves
+ 	dw RaichuEvosMoves
+ 	dw MissingNo56EvosMoves
+ 	dw MissingNo57EvosMoves
+@@ -238,19 +237,22 @@
+ 	db 38, HORN_DRILL
+ 	db 0
+ 
+-ClefairyEvosMoves:
++PikachuEvosMoves:
+ ; Evolutions
+ 	db EVOLVE_ITEM, MOON_STONE, 1, CLEFABLE
+ 	db 0
+ ; Learnset
+-	db 13, SING
+-	db 18, DOUBLESLAP
+-	db 24, MINIMIZE
+-	db 31, METRONOME
+-	db 39, DEFENSE_CURL
+-	db 48, LIGHT_SCREEN
++	db 6, DEFENSE_CURL; TAIL_WHIP
++	db 8, SING ; THUNDER_WAVE
++	db 11, COMET_PUNCH ; QUICK_ATTACK
++	db 15, MINIMIZE ; DOUBLE_TEAM
++	db 26, ICE_BEAM ;THUNDERBOLT
++	db 33, METRONOME ; AGILITY
++	db 41, BLIZZARD ;THUNDER
++	db 50, REFLECT ;LIGHT_SCREEN
+ 	db 0
+ 
++
+ SpearowEvosMoves:
+ ; Evolutions
+ 	db EVOLVE_LEVEL, 20, FEAROW
+@@ -554,10 +556,18 @@
+ 	db 48, GROWTH
+ 	db 0
+ 
+-MissingNo1FEvosMoves:
++ChampeonEvosMoves:
+ ; Evolutions
+ 	db 0
+ ; Learnset
++	db 8, COUNTER
++	db 16, DOUBLE_KICK
++	db 23, ROLLING_KICK
++	db 30, DOUBLE_EDGE
++	db 36, SKULL_BASH
++	db 42, GLARE
++	db 47, HI_JUMP_KICK
++	db 52, JUMP_KICK
+ 	db 0
+ 
+ MissingNo20EvosMoves:
+@@ -628,7 +638,7 @@
+ 
+ KadabraEvosMoves:
+ ; Evolutions
+-	db EVOLVE_TRADE, 1, ALAKAZAM
++	db EVOLVE_ITEM, LINK_CABLE,1, ALAKAZAM
+ 	db 0
+ ; Learnset
+ 	db 16, CONFUSION
+@@ -641,7 +651,7 @@
+ 
+ GravelerEvosMoves:
+ ; Evolutions
+-	db EVOLVE_TRADE, 1, GOLEM
++	db EVOLVE_ITEM, LINK_CABLE,1, GOLEM
+ 	db 0
+ ; Learnset
+ 	db 11, DEFENSE_CURL
+@@ -667,7 +677,7 @@
+ 
+ MachokeEvosMoves:
+ ; Evolutions
+-	db EVOLVE_TRADE, 1, MACHAMP
++	db EVOLVE_ITEM, LINK_CABLE,1, MACHAMP
+ 	db 0
+ ; Learnset
+ 	db 20, LOW_KICK
+@@ -1087,7 +1097,7 @@
+ ; Learnset
+ 	db 0
+ 
+-PikachuEvosMoves:
++ClefairyEvosMoves:
+ ; Evolutions
+ 	db EVOLVE_ITEM, THUNDER_STONE, 1, RAICHU
+ 	db 0
+@@ -1270,6 +1280,7 @@
+ 	db EVOLVE_ITEM, FIRE_STONE, 1, FLAREON
+ 	db EVOLVE_ITEM, THUNDER_STONE, 1, JOLTEON
+ 	db EVOLVE_ITEM, WATER_STONE, 1, VAPOREON
++	db EVOLVE_ITEM, CHAMPION_CUP, 1, CHAMPEON
+ 	db 0
+ ; Learnset
+ 	db 8, SAND_ATTACK
+@@ -1720,7 +1731,7 @@
+ 
+ HaunterEvosMoves:
+ ; Evolutions
+-	db EVOLVE_TRADE, 1, GENGAR
++	db EVOLVE_ITEM, LINK_CABLE,1, GENGAR
+ 	db 0
+ ; Learnset
+ 	db 29, HYPNOSIS
+--- /tmp/pokeyellow/data/trainers/parties.asm	2026-11-29 20:13:06.380880754 +0000
++++ data/trainers/parties.asm	2026-11-29 19:44:30.283397200 +0000
+@@ -12,7 +12,7 @@
+ 	dw BikerData
+ 	dw BurglarData
+ 	dw EngineerData
+-	dw UnusedJugglerData
++	dw OfficerData
+ 	dw FisherData
+ 	dw SwimmerData
+ 	dw CueBallData
+@@ -47,6 +47,9 @@
+ 	dw ChannelerData
+ 	dw AgathaData
+ 	dw LanceData
++	dw BlueData
++	dw GreenData
++	dw RedData
+ 	assert_table_length NUM_TRAINERS
+ 
+ ; if first byte != $FF, then
+@@ -153,7 +156,7 @@
+ 
+ JrTrainerMData:
+ ; Pewter Gym
+-	db 9, DIGLETT, SANDSHREW, 0
++	db 9, KRABBY, STARMIE, 0
+ ; Route 24/Route 25
+ 	db 14, RATTATA, EKANS, 0
+ ; Route 24
+@@ -314,8 +317,9 @@
+ 	db 21, MAGNEMITE, 0
+ 	db 18, MAGNEMITE, MAGNEMITE, MAGNETON, 0
+ 
+-UnusedJugglerData:
+-; none
++OfficerData:
++;   Cerulean gym
++	db 16, HORSEA, SHELLDER, 0
+ 
+ FisherData:
+ ; SS Anne 2F Rooms
+@@ -336,7 +340,7 @@
+ 	db 24, MAGIKARP, MAGIKARP, 0
+ 
+ SwimmerData:
+-; Cerulean Gym
++; Formerly Cerulean Gym, now unused
+ 	db 16, HORSEA, SHELLDER, 0
+ ; Route 19
+ 	db 30, TENTACOOL, SHELLDER, 0
+@@ -494,13 +498,13 @@
+ ; Route 22
+ 	db $FF, 9, SPEAROW, 8, EEVEE, 0
+ ; Cerulean City
+-	db $FF, 18, SPEAROW, 15, SANDSHREW, 15, RATTATA, 17, EEVEE, 0
++	db $FF, 18, SPEAROW, 15, SANDSHREW, 15, PIKACHU, 17, EEVEE, 0
+ 
+ ProfOakData:
+ ; Unused
+-	db $FF, 66, TAUROS, 67, EXEGGUTOR, 68, ARCANINE, 69, BLASTOISE, 70, GYARADOS, 0
+-	db $FF, 66, TAUROS, 67, EXEGGUTOR, 68, ARCANINE, 69, VENUSAUR, 70, GYARADOS, 0
+-	db $FF, 66, TAUROS, 67, EXEGGUTOR, 68, ARCANINE, 69, CHARIZARD, 70, GYARADOS, 0
++	db $FF, 66, TAUROS, 67, VENUSAUR, 68, GYARADOS, 69, BLASTOISE, 70, CHARIZARD, 0
++	db $FF, 66, TAUROS, 67, VENUSAUR, 68, GYARADOS, 69, BLASTOISE, 70, CHARIZARD, 0
++	db $FF, 66, TAUROS, 67, VENUSAUR, 68, GYARADOS, 69, BLASTOISE, 70, CHARIZARD, 0
+ 
+ ChiefData:
+ ; none
+@@ -649,28 +653,29 @@
+ 	db 43, PERSIAN, NINETALES, RAICHU, 0
+ 
+ BrunoData:
+-	db $FF, 53, ONIX, 55, HITMONCHAN, 55, HITMONLEE, 56, ONIX, 58, MACHAMP, 0
++	db $FF, 53, SANDSLASH, 55, HITMONCHAN, 55, HITMONLEE, 56, KANGASKHAN, 58, MACHAMP, 0
+ 
+ BrockData:
+ 	db $FF, 10, GEODUDE, 12, ONIX, 0
+ 
+ MistyData:
+-	db $FF, 18, STARYU, 21, STARMIE, 0
++	db $FF, 54, SEADRA, 53, OMASTAR, 54, POLIWRATH, 56, GOLDUCK, 56, BLASTOISE, 0
++
+ 
+ LtSurgeData:
+-	db $FF, 28, RAICHU, 0
++	db $FF, 21, VOLTORB, 22, ELECTABUZZ, 24, RAICHU, 0
+ 
+ ErikaData:
+ 	db $FF, 30, TANGELA, 32, WEEPINBELL, 32, GLOOM, 0
+ 
+ KogaData:
+-	db $FF, 44, VENONAT, 46, VENONAT, 48, VENONAT, 50, VENOMOTH, 0
++	db $FF, 44, GOLBAT, 46, LICKITUNG, 48, MAGMAR, 50, VENOMOTH, 0
+ 
+ BlaineData:
+-	db $FF, 48, NINETALES, 50, RAPIDASH, 54, ARCANINE, 0
++	db $FF, 46, ELECTRODE, 48, NINETALES, 50, RAPIDASH, 54, ARCANINE, 0
+ 
+ SabrinaData:
+-	db $FF, 50, ABRA, 50, KADABRA, 50, ALAKAZAM, 0
++	db $FF, 48, MR_MIME, 50, STARMIE, 50, HYPNO, 50, ALAKAZAM, 0
+ 
+ GentlemanData:
+ ; SS Anne 1F Rooms
+@@ -685,28 +690,28 @@
+ 
+ Rival2Data:
+ ; SS Anne 2F
+-	db $FF, 19, SPEAROW, 16, RATTATA, 18, SANDSHREW, 20, EEVEE, 0
++	db $FF, 19, SPEAROW, 16, PIKACHU, 18, SANDSHREW, 20, EEVEE, 0
+ ; Pokémon Tower 2F
+-	db $FF, 25, FEAROW, 23, SHELLDER, 22, VULPIX, 20, SANDSHREW, 25, EEVEE, 0
+-	db $FF, 25, FEAROW, 23, MAGNEMITE, 22, SHELLDER, 20, SANDSHREW, 25, EEVEE, 0
+-	db $FF, 25, FEAROW, 23, VULPIX, 22, MAGNEMITE, 20, SANDSHREW, 25, EEVEE, 0
++	db $FF, 25, FEAROW, 23, GASTLY, 22, VULPIX, 20, SANDSHREW, 25, EEVEE, 0
++	db $FF, 25, FEAROW, 23, GASTLY, 22, VULPIX, 20, SANDSHREW, 25, EEVEE, 0
++	db $FF, 25, FEAROW, 23, GASTLY, 22, VULPIX, 20, SANDSHREW, 25, EEVEE, 0
+ ; Silph Co. 7F
+-	db $FF, 38, SANDSLASH, 35, NINETALES, 37, CLOYSTER, 35, KADABRA, 40, JOLTEON, 0
+-	db $FF, 38, SANDSLASH, 35, CLOYSTER, 37, MAGNETON, 35, KADABRA, 40, FLAREON, 0
+-	db $FF, 38, SANDSLASH, 35, MAGNETON, 37, NINETALES, 35, KADABRA, 40, VAPOREON, 0
++	db $FF, 38, SANDSLASH, 35, NINETALES, 37, FEAROW, 35, HAUNTER, 40, CHAMPEON, 0
++	db $FF, 38, SANDSLASH, 35, NINETALES, 37, FEAROW, 35, HAUNTER, 40, CHAMPEON, 0
++	db $FF, 38, SANDSLASH, 35, NINETALES, 37, FEAROW, 35, HAUNTER, 40, CHAMPEON, 0
+ ; Route 22
+-	db $FF, 47, SANDSLASH, 45, EXEGGCUTE, 45, NINETALES, 47, CLOYSTER, 50, KADABRA, 53, JOLTEON, 0
+-	db $FF, 47, SANDSLASH, 45, EXEGGCUTE, 45, CLOYSTER, 47, MAGNETON, 50, KADABRA, 53, FLAREON, 0
+-	db $FF, 47, SANDSLASH, 45, EXEGGCUTE, 45, MAGNETON, 47, NINETALES, 50, KADABRA, 53, VAPOREON, 0
++	db $FF, 47, SANDSLASH, 45, RAICHU, 45, NINETALES, 47, FEAROW, 50, HAUNTER, 53, CHAMPEON, 0
++	db $FF, 47, SANDSLASH, 45, RAICHU, 45, NINETALES, 47, FEAROW, 50, HAUNTER, 53, CHAMPEON, 0
++	db $FF, 47, SANDSLASH, 45, RAICHU, 45, NINETALES, 47, FEAROW, 50, HAUNTER, 53, CHAMPEON, 0
+ 
+ Rival3Data:
+ ; Champion's Room
+-	db $FF, 61, SANDSLASH, 59, ALAKAZAM, 61, EXEGGUTOR, 61, CLOYSTER, 63, NINETALES, 65, JOLTEON, 0
+-	db $FF, 61, SANDSLASH, 59, ALAKAZAM, 61, EXEGGUTOR, 61, MAGNETON, 63, CLOYSTER, 65, FLAREON, 0
+-	db $FF, 61, SANDSLASH, 59, ALAKAZAM, 61, EXEGGUTOR, 61, NINETALES, 63, MAGNETON, 65, VAPOREON, 0
++	db $FF, 61, SANDSLASH, 59, GENGAR, 61, RAICHU, 61, FEAROW, 63, NINETALES, 65, CHAMPEON, 0
++	db $FF, 61, SANDSLASH, 59, GENGAR, 61, RAICHU, 61, FEAROW, 63, NINETALES, 65, CHAMPEON, 0
++	db $FF, 61, SANDSLASH, 59, GENGAR, 61, RAICHU, 61, FEAROW, 63, NINETALES, 65, CHAMPEON, 0
+ 
+ LoreleiData:
+-	db $FF, 54, DEWGONG, 53, CLOYSTER, 54, SLOWBRO, 56, JYNX, 56, LAPRAS, 0
++	db $FF, 18, SEEL, 21, LAPRAS, 0
+ 
+ ChannelerData:
+ ; Unused
+@@ -716,39 +721,46 @@
+ 	db 24, GASTLY, 0
+ ; Pokémon Tower 3F
+ 	db 23, GASTLY, 0
+-	db 24, GASTLY, 0
++	db 24, PARASECT, 0
+ ; Unused
+ 	db 24, HAUNTER, 0
+ ; Pokémon Tower 3F
+-	db 22, GASTLY, 0
++	db 22, ODDISH, 0
+ ; Pokémon Tower 4F
+-	db 24, GASTLY, 0
+-	db 23, GASTLY, GASTLY, 0
++	db 24, GLOOM, 0
++	db 23, PSYDUCK, GOLDUCK, 0
+ ; Unused
+ 	db 24, GASTLY, 0
+ ; Pokémon Tower 4F
+-	db 22, GASTLY, 0
++	db 22, KOFFING, 0
+ ; Unused
+ 	db 24, GASTLY, 0
+ ; Pokémon Tower 5F
+-	db 23, HAUNTER, 0
++	db 23, WEEZING, 0
+ ; Unused
+ 	db 24, GASTLY, 0
+ ; Pokémon Tower 5F
+ 	db 22, GASTLY, 0
+-	db 24, GASTLY, 0
++	db 24, GLOOM, 0
+ 	db 22, HAUNTER, 0
+ ; Pokémon Tower 6F
+-	db 22, GASTLY, GASTLY, GASTLY, 0
+-	db 24, GASTLY, 0
+-	db 24, GASTLY, 0
++	db 22, SHELLDER, CLOYSTER, 0
++	db 24, HYPNO, 0
++	db 24, JYNX, 0
+ ; Saffron Gym
+-	db 34, GASTLY, HAUNTER, 0
+-	db 38, HAUNTER, 0
+-	db 33, GASTLY, GASTLY, HAUNTER, 0
++	db 34, DROWZEE, HYPNO, 0
++	db 38, HYPNO, 0
++	db 33, DROWZEE, KADABRA, HYPNO, 0
+ 
+ AgathaData:
+-	db $FF, 56, GENGAR, 56, GOLBAT, 55, HAUNTER, 58, ARBOK, 60, GENGAR, 0
++	db $FF, 56, PARASECT, 56, VILEPLUME, 55, WEEZING, 58, MAROWAK, 60, GENGAR, 0
+ 
+ LanceData:
+-	db $FF, 58, GYARADOS, 56, DRAGONAIR, 56, DRAGONAIR, 60, AERODACTYL, 62, DRAGONITE, 0
++	db $FF, 56, RHYDON, 58, GYARADOS, 56, CHARIZARD, 56, PORYGON, 60, AERODACTYL, 62, DRAGONITE, 0
++
++BlueData:
++	db 50, PIDGEOT, 0
++GreenData:
++	db 50, BLASTOISE, 0
++RedData:
++	db 50, CHARIZARD, 0
+=== 1. POKEMON BASE STATS & TYPE CHANGES ===
+MOD | AERODACTYL | OLD: db ROCK, FLYING ; type (db  80, 105,  65, 130,  60) | NEW: db ROCK, DRAGON ; type (db  80, 105,  65, 130,  60) | LV1: INCBIN "gfx/pokemon/front/aerodactyl.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/aerodactyl.pic", 0, 1 ; sprite dimensions
+MOD | ARBOK | OLD: db POISON, POISON ; type (db  60,  85,  69,  80,  65) | NEW: db ELECTRIC, GROUND ; type (db  60,  85,  69,  80,  65) | LV1: INCBIN "gfx/pokemon/front/arbok.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/arbok.pic", 0, 1 ; sprite dimensions
+MOD | ARCANINE | OLD: db FIRE, FIRE ; type (db  90, 110,  80,  95,  80) | NEW: db FIRE, PSYCHIC_TYPE ; type (db  90, 110,  80,  95,  80) | LV1: INCBIN "gfx/pokemon/front/arcanine.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/arcanine.pic", 0, 1 ; sprite dimensions
+MOD | BEEDRILL | OLD: db BUG, POISON ; type (db  65,  80,  40,  75,  45) | NEW: db BUG, NORMAL ; type (db  65,  80,  40,  75,  45) | LV1: INCBIN "gfx/pokemon/front/beedrill.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/beedrill.pic", 0, 1 ; sprite dimensions
+MOD | BLASTOISE | OLD: db WATER, WATER ; type (db  79,  83, 100,  78,  85) | NEW: db WATER, ROCK ; type (db  79,  83, 100,  78,  85) | LV1: INCBIN "gfx/pokemon/front/blastoise.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/blastoise.pic", 0, 1 ; sprite dimensions
+MOD | BULBASAUR | OLD: db GRASS, POISON ; type (db  45,  49,  49,  45,  65) | NEW: db GRASS, ELECTRIC ; type (db  45,  49,  49,  45,  65) | LV1: INCBIN "gfx/pokemon/front/bulbasaur.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/bulbasaur.pic", 0, 1 ; sprite dimensions
+MOD | BUTTERFREE | OLD: db BUG, FLYING ; type (db  60,  45,  50,  70,  80) | NEW: db BUG, PSYCHIC_TYPE ; type (db  60,  45,  50,  70,  80) | LV1: INCBIN "gfx/pokemon/front/butterfree.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/butterfree.pic", 0, 1 ; sprite dimensions
+NEW | CHAMPEON | db FIGHTING, FIGHTING ; type | db  130,  110,  60, 60, 65 | INCBIN "gfx/pokemon/front/champeon.pic", 0, 1 ; sprite dimensions
+MOD | CHARIZARD | OLD: db FIRE, FLYING ; type (db  78,  84,  78, 100,  85) | NEW: db FIRE, DRAGON ; type (db  78,  84,  78, 100,  85) | LV1: INCBIN "gfx/pokemon/front/charizard.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/charizard.pic", 0, 1 ; sprite dimensions
+MOD | CLEFABLE | OLD: db NORMAL, NORMAL ; type (db  95,  70,  73,  60,  85) | NEW: db ICE, ICE ; type (db  100,  75,  75,  60,  85) | LV1: INCBIN "gfx/pokemon/front/clefable.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/clefable.pic", 0, 1 ; sprite dimensions
+MOD | CLEFAIRY | OLD: db NORMAL, NORMAL ; type (db  70,  45,  48,  35,  60) | NEW: db ICE, ICE ; type (db  70,  45,  50,  35,  60) | LV1: INCBIN "gfx/pokemon/front/clefairy.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/clefairy.pic", 0, 1 ; sprite dimensions
+MOD | CLOYSTER | OLD: db WATER, ICE ; type (db  50,  95, 180,  70,  85) | NEW: db ROCK, GHOST ; type (db  50,  95, 180,  70,  85) | LV1: INCBIN "gfx/pokemon/front/cloyster.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/cloyster.pic", 0, 1 ; sprite dimensions
+MOD | DEWGONG | OLD: db WATER, ICE ; type (db  90,  70,  80,  70,  95) | NEW: db ICE, NORMAL ; type (db  90,  70,  80,  70,  95) | LV1: INCBIN "gfx/pokemon/front/dewgong.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/dewgong.pic", 0, 1 ; sprite dimensions
+MOD | DODRIO | OLD: db NORMAL, FLYING ; type (db  60, 110,  70, 100,  60) | NEW: db FIGHTING, FLYING ; type (db  60, 110,  70, 100,  60) | LV1: INCBIN "gfx/pokemon/front/dodrio.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/dodrio.pic", 0, 1 ; sprite dimensions
+MOD | DRAGONITE | OLD: db DRAGON, FLYING ; type (db  91, 134,  95,  80, 100) | NEW: db DRAGON, ICE ; type (db  91, 134,  95,  80, 100) | LV1: INCBIN "gfx/pokemon/front/dragonite.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/dragonite.pic", 0, 1 ; sprite dimensions
+MOD | EKANS | OLD: db POISON, POISON ; type (db  35,  60,  44,  55,  40) | NEW: db ELECTRIC, GROUND ; type (db  35,  60,  44,  55,  40) | LV1: INCBIN "gfx/pokemon/front/ekans.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/ekans.pic", 0, 1 ; sprite dimensions
+MOD | ELECTABUZZ | OLD: db ELECTRIC, ELECTRIC ; type (db  65,  83,  57, 105,  85) | NEW: db ELECTRIC, BUG ; type (db  65,  83,  57, 105,  85) | LV1: INCBIN "gfx/pokemon/front/electabuzz.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/electabuzz.pic", 0, 1 ; sprite dimensions
+MOD | ELECTRODE | OLD: db ELECTRIC, ELECTRIC ; type (db  60,  50,  70, 140,  80) | NEW: db ELECTRIC, FIRE ; type (db  60,  50,  70, 140,  80) | LV1: INCBIN "gfx/pokemon/front/electrode.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/electrode.pic", 0, 1 ; sprite dimensions
+MOD | FARFETCHD | OLD: db NORMAL, FLYING ; type (db  52,  65,  55,  60,  58) | NEW: db GROUND, FLYING ; type (db  52,  65,  55,  60,  58) | LV1: INCBIN "gfx/pokemon/front/farfetchd.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/farfetchd.pic", 0, 1 ; sprite dimensions
+MOD | FEAROW | OLD: db NORMAL, FLYING ; type (db  65,  90,  65, 100,  61) | NEW: db FLYING, FLYING ; type (db  65,  90,  65, 100,  61) | LV1: INCBIN "gfx/pokemon/front/fearow.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/fearow.pic", 0, 1 ; sprite dimensions
+MOD | GASTLY | OLD: db GHOST, POISON ; type (db  30,  35,  30,  80, 100) | NEW: db GHOST, GHOST ; type (db  30,  35,  30,  80, 100) | LV1: INCBIN "gfx/pokemon/front/gastly.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/gastly.pic", 0, 1 ; sprite dimensions
+MOD | GENGAR | OLD: db GHOST, POISON ; type (db  60,  65,  60, 110, 130) | NEW: db GHOST, GHOST ; type (db  60,  65,  60, 110, 130) | LV1: INCBIN "gfx/pokemon/front/gengar.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/gengar.pic", 0, 1 ; sprite dimensions
+MOD | GEODUDE | OLD: db ROCK, GROUND ; type (db  40,  80, 100,  20,  30) | NEW: db ROCK, ROCK ; type (db  40,  80, 100,  20,  30) | LV1: INCBIN "gfx/pokemon/front/geodude.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/geodude.pic", 0, 1 ; sprite dimensions
+MOD | GLOOM | OLD: db GRASS, POISON ; type (db  60,  65,  70,  40,  85) | NEW: db GRASS, GHOST ; type (db  60,  65,  70,  40,  85) | LV1: INCBIN "gfx/pokemon/front/gloom.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/gloom.pic", 0, 1 ; sprite dimensions
+MOD | GOLDUCK | OLD: db WATER, WATER ; type (db  80,  82,  78,  85,  80) | NEW: db WATER, GHOST ; type (db  80,  82,  78,  85,  80) | LV1: INCBIN "gfx/pokemon/front/golduck.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/golduck.pic", 0, 1 ; sprite dimensions
+MOD | GOLEM | OLD: db ROCK, GROUND ; type (db  80, 110, 130,  45,  55) | NEW: db ROCK, FIGHTING ; type (db  80, 110, 130,  45,  55) | LV1: INCBIN "gfx/pokemon/front/golem.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/golem.pic", 0, 1 ; sprite dimensions
+MOD | GRAVELER | OLD: db ROCK, GROUND ; type (db  55,  95, 115,  35,  45) | NEW: db ROCK, ROCK ; type (db  55,  95, 115,  35,  45) | LV1: INCBIN "gfx/pokemon/front/graveler.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/graveler.pic", 0, 1 ; sprite dimensions
+MOD | GYARADOS | OLD: db WATER, FLYING ; type (db  95, 125,  79,  81, 100) | NEW: db ELECTRIC, DRAGON ; type (db  95, 125,  79,  81, 100) | LV1: INCBIN "gfx/pokemon/front/gyarados.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/gyarados.pic", 0, 1 ; sprite dimensions
+MOD | HAUNTER | OLD: db GHOST, POISON ; type (db  45,  50,  45,  95, 115) | NEW: db GHOST, GHOST ; type (db  45,  50,  45,  95, 115) | LV1: INCBIN "gfx/pokemon/front/haunter.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/haunter.pic", 0, 1 ; sprite dimensions
+MOD | HORSEA | OLD: db WATER, WATER ; type (db  30,  40,  70,  60,  70) | NEW: db WATER, DRAGON ; type (db  30,  40,  70,  60,  70) | LV1: INCBIN "gfx/pokemon/front/horsea.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/horsea.pic", 0, 1 ; sprite dimensions
+MOD | HYPNO | OLD: db PSYCHIC_TYPE, PSYCHIC_TYPE ; type (db  85,  73,  70,  67, 115) | NEW: db PSYCHIC_TYPE, GHOST ; type (db  85,  73,  70,  67, 115) | LV1: INCBIN "gfx/pokemon/front/hypno.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/hypno.pic", 0, 1 ; sprite dimensions
+MOD | IVYSAUR | OLD: db GRASS, POISON ; type (db  60,  62,  63,  60,  80) | NEW: db GRASS, ELECTRIC ; type (db  60,  62,  63,  60,  80) | LV1: INCBIN "gfx/pokemon/front/ivysaur.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/ivysaur.pic", 0, 1 ; sprite dimensions
+MOD | JYNX | OLD: db ICE, PSYCHIC_TYPE ; type (db  65,  50,  35,  95,  95) | NEW: db ICE, GHOST ; type (db  65,  50,  35,  95,  95) | LV1: INCBIN "gfx/pokemon/front/jynx.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/jynx.pic", 0, 1 ; sprite dimensions
+MOD | KABUTO | OLD: db ROCK, WATER ; type (db  30,  80,  90,  55,  45) | NEW: db ROCK, BUG ; type (db  30,  80,  90,  55,  45) | LV1: INCBIN "gfx/pokemon/front/kabuto.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/kabuto.pic", 0, 1 ; sprite dimensions
+MOD | KABUTOPS | OLD: db ROCK, WATER ; type (db  60, 115, 105,  80,  70) | NEW: db ROCK, BUG ; type (db  60, 115, 105,  80,  70) | LV1: INCBIN "gfx/pokemon/front/kabutops.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/kabutops.pic", 0, 1 ; sprite dimensions
+MOD | KAKUNA | OLD: db BUG, POISON ; type (db  45,  25,  50,  35,  25) | NEW: db BUG, NORMAL ; type (db  45,  25,  50,  35,  25) | LV1: INCBIN "gfx/pokemon/front/kakuna.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/kakuna.pic", 0, 1 ; sprite dimensions
+MOD | KANGASKHAN | OLD: db NORMAL, NORMAL ; type (db 105,  95,  80,  90,  40) | NEW: db NORMAL, FIGHTING ; type (db 105,  95,  80,  90,  40) | LV1: INCBIN "gfx/pokemon/front/kangaskhan.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/kangaskhan.pic", 0, 1 ; sprite dimensions
+MOD | KINGLER | OLD: db WATER, WATER ; type (db  55, 130, 115,  75,  50) | NEW: db ROCK, ROCK ; type (db  55, 130, 115,  75,  50) | LV1: INCBIN "gfx/pokemon/front/kingler.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/kingler.pic", 0, 1 ; sprite dimensions
+MOD | KRABBY | OLD: db WATER, WATER ; type (db  30, 105,  90,  50,  25) | NEW: db ROCK, ROCK ; type (db  30, 105,  90,  50,  25) | LV1: INCBIN "gfx/pokemon/front/krabby.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/krabby.pic", 0, 1 ; sprite dimensions
+MOD | LICKITUNG | OLD: db NORMAL, NORMAL ; type (db  90,  55,  75,  30,  60) | NEW: db NORMAL, POISON ; type (db  90,  55,  75,  30,  60) | LV1: INCBIN "gfx/pokemon/front/lickitung.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/lickitung.pic", 0, 1 ; sprite dimensions
+MOD | MAGIKARP | OLD: db WATER, WATER ; type (db  20,  10,  55,  80,  20) | NEW: db NORMAL, DRAGON ; type (db  20,  10,  55,  80,  20) | LV1: INCBIN "gfx/pokemon/front/magikarp.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/magikarp.pic", 0, 1 ; sprite dimensions
+MOD | MAGMAR | OLD: db FIRE, FIRE ; type (db  65,  95,  57,  93,  85) | NEW: db FIRE, POISON ; type (db  65,  95,  57,  93,  85) | LV1: INCBIN "gfx/pokemon/front/magmar.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/magmar.pic", 0, 1 ; sprite dimensions
+MOD | MAGNEMITE | OLD: db ELECTRIC, ELECTRIC ; type (db  25,  35,  70,  45,  95) | NEW: db ELECTRIC, FLYING ; type (db  25,  35,  70,  45,  95) | LV1: INCBIN "gfx/pokemon/front/magnemite.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/magnemite.pic", 0, 1 ; sprite dimensions
+MOD | MAGNETON | OLD: db ELECTRIC, ELECTRIC ; type (db  50,  60,  95,  70, 120) | NEW: db ELECTRIC, FLYING ; type (db  50,  60,  95,  70, 120) | LV1: INCBIN "gfx/pokemon/front/magneton.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/magneton.pic", 0, 1 ; sprite dimensions
+MOD | MAROWAK | OLD: db GROUND, GROUND ; type (db  60,  80, 110,  45,  50) | NEW: db GROUND, GHOST ; type (db  60,  80, 110,  45,  50) | LV1: INCBIN "gfx/pokemon/front/marowak.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/marowak.pic", 0, 1 ; sprite dimensions
+MOD | MEOWTH | OLD: db NORMAL, NORMAL ; type (db  40,  45,  35,  90,  40) | NEW: db NORMAL, GROUND ; type (db  40,  45,  35,  90,  40) | LV1: INCBIN "gfx/pokemon/front/meowth.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/meowth.pic", 0, 1 ; sprite dimensions
+MOD | MRMIME | OLD: db PSYCHIC_TYPE, PSYCHIC_TYPE ; type (db  40,  45,  65,  90, 100) | NEW: db PSYCHIC_TYPE, NORMAL ; type (db  40,  45,  65,  90, 100) | LV1: INCBIN "gfx/pokemon/front/mr.mime.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/mr.mime.pic", 0, 1 ; sprite dimensions
+MOD | NIDORANF | OLD: db POISON, POISON ; type (db  55,  47,  52,  41,  40) | NEW: db POISON, GROUND ; type (db  55,  47,  52,  41,  40) | LV1: INCBIN "gfx/pokemon/front/nidoranf.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/nidoranf.pic", 0, 1 ; sprite dimensions
+MOD | NIDORANM | OLD: db POISON, POISON ; type (db  46,  57,  40,  50,  40) | NEW: db POISON, GROUND ; type (db  46,  57,  40,  50,  40) | LV1: INCBIN "gfx/pokemon/front/nidoranm.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/nidoranm.pic", 0, 1 ; sprite dimensions
+MOD | NIDORINA | OLD: db POISON, POISON ; type (db  70,  62,  67,  56,  55) | NEW: db POISON, GROUND ; type (db  70,  62,  67,  56,  55) | LV1: INCBIN "gfx/pokemon/front/nidorina.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/nidorina.pic", 0, 1 ; sprite dimensions
+MOD | NIDORINO | OLD: db POISON, POISON ; type (db  61,  72,  57,  65,  55) | NEW: db POISON, GROUND ; type (db  61,  72,  57,  65,  55) | LV1: INCBIN "gfx/pokemon/front/nidorino.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/nidorino.pic", 0, 1 ; sprite dimensions
+MOD | NINETALES | OLD: db FIRE, FIRE ; type (db  73,  76,  75, 100, 100) | NEW: db FIRE, ICE ; type (db  73,  76,  75, 100, 100) | LV1: INCBIN "gfx/pokemon/front/ninetales.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/ninetales.pic", 0, 1 ; sprite dimensions
+MOD | ODDISH | OLD: db GRASS, POISON ; type (db  45,  50,  55,  30,  75) | NEW: db GRASS, GRASS ; type (db  45,  50,  55,  30,  75) | LV1: INCBIN "gfx/pokemon/front/oddish.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/oddish.pic", 0, 1 ; sprite dimensions
+MOD | PARASECT | OLD: db BUG, GRASS ; type (db  60,  95,  80,  30,  80) | NEW: db BUG, GHOST ; type (db  60,  95,  80,  30,  80) | LV1: INCBIN "gfx/pokemon/front/parasect.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/parasect.pic", 0, 1 ; sprite dimensions
+MOD | PERSIAN | OLD: db NORMAL, NORMAL ; type (db  65,  70,  60, 115,  65) | NEW: db NORMAL, GROUND ; type (db  65,  70,  60, 115,  65) | LV1: INCBIN "gfx/pokemon/front/persian.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/persian.pic", 0, 1 ; sprite dimensions
+MOD | PINSIR | OLD: db BUG, BUG ; type (db  65, 125, 100,  85,  55) | NEW: db BUG, FIGHTING ; type (db  65, 125, 100,  85,  55) | LV1: INCBIN "gfx/pokemon/front/pinsir.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/pinsir.pic", 0, 1 ; sprite dimensions
+MOD | PORYGON | OLD: db NORMAL, NORMAL ; type (db  65,  60,  70,  40,  75) | NEW: db DRAGON, NORMAL ; type (db  65,  60,  70,  40,  75) | LV1: INCBIN "gfx/pokemon/front/porygon.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/porygon.pic", 0, 1 ; sprite dimensions
+MOD | PRIMEAPE | OLD: db FIGHTING, FIGHTING ; type (db  65, 105,  60,  95,  60) | NEW: db FIGHTING, GHOST ; type (db  65, 105,  60,  95,  60) | LV1: INCBIN "gfx/pokemon/front/primeape.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/primeape.pic", 0, 1 ; sprite dimensions
+MOD | PSYDUCK | OLD: db WATER, WATER ; type (db  50,  52,  48,  55,  50) | NEW: db WATER, PSYCHIC_TYPE ; type (db  50,  52,  48,  55,  50) | LV1: INCBIN "gfx/pokemon/front/psyduck.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/psyduck.pic", 0, 1 ; sprite dimensions
+MOD | RHYDON | OLD: db GROUND, ROCK ; type (db 105, 130, 120,  40,  45) | NEW: db GROUND, DRAGON ; type (db 105, 130, 120,  40,  45) | LV1: INCBIN "gfx/pokemon/front/rhydon.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/rhydon.pic", 0, 1 ; sprite dimensions
+MOD | RHYHORN | OLD: db GROUND, ROCK ; type (db  80,  85,  95,  25,  30) | NEW: db GROUND, GROUND ; type (db  80,  85,  95,  25,  30) | LV1: INCBIN "gfx/pokemon/front/rhyhorn.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/rhyhorn.pic", 0, 1 ; sprite dimensions
+MOD | SANDSLASH | OLD: db GROUND, GROUND ; type (db  75, 100, 110,  65,  55) | NEW: db GROUND, FIGHTING ; type (db  75, 100, 110,  65,  55) | LV1: INCBIN "gfx/pokemon/front/sandslash.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/sandslash.pic", 0, 1 ; sprite dimensions
+MOD | SEADRA | OLD: db WATER, WATER ; type (db  55,  65,  95,  85,  95) | NEW: db WATER, DRAGON ; type (db  55,  65,  95,  85,  95) | LV1: INCBIN "gfx/pokemon/front/seadra.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/seadra.pic", 0, 1 ; sprite dimensions
+MOD | SEAKING | OLD: db WATER, WATER ; type (db  80,  92,  65,  68,  80) | NEW: db WATER, FLYING ; type (db  80,  92,  65,  68,  80) | LV1: INCBIN "gfx/pokemon/front/seaking.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/seaking.pic", 0, 1 ; sprite dimensions
+MOD | SEEL | OLD: db WATER, WATER ; type (db  65,  45,  55,  45,  70) | NEW: db ICE, NORMAL ; type (db  65,  45,  55,  45,  70) | LV1: INCBIN "gfx/pokemon/front/seel.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/seel.pic", 0, 1 ; sprite dimensions
+MOD | SLOWBRO | OLD: db WATER, PSYCHIC_TYPE ; type (db  95,  75, 110,  30,  80) | NEW: db ICE, PSYCHIC_TYPE ; type (db  95,  75, 110,  30,  80) | LV1: INCBIN "gfx/pokemon/front/slowbro.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/slowbro.pic", 0, 1 ; sprite dimensions
+MOD | SLOWPOKE | OLD: db WATER, PSYCHIC_TYPE ; type (db  90,  65,  65,  15,  40) | NEW: db ICE, PSYCHIC_TYPE ; type (db  90,  65,  65,  15,  40) | LV1: INCBIN "gfx/pokemon/front/slowpoke.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/slowpoke.pic", 0, 1 ; sprite dimensions
+MOD | SPEAROW | OLD: db NORMAL, FLYING ; type (db  40,  60,  30,  70,  31) | NEW: db FLYING, FLYING ; type (db  40,  60,  30,  70,  31) | LV1: INCBIN "gfx/pokemon/front/spearow.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/spearow.pic", 0, 1 ; sprite dimensions
+MOD | STARMIE | OLD: db WATER, PSYCHIC_TYPE ; type (db  60,  75,  85, 115, 100) | NEW: db ROCK, ROCK ; type (db  60,  75,  85, 115, 100) | LV1: INCBIN "gfx/pokemon/front/starmie.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/starmie.pic", 0, 1 ; sprite dimensions
+MOD | STARYU | OLD: db WATER, WATER ; type (db  30,  45,  55,  85,  70) | NEW: db ROCK, PSYCHIC_TYPE ; type (db  30,  45,  55,  85,  70) | LV1: INCBIN "gfx/pokemon/front/staryu.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/staryu.pic", 0, 1 ; sprite dimensions
+MOD | TANGELA | OLD: db GRASS, GRASS ; type (db  65,  55, 115,  60, 100) | NEW: db GRASS, FIGHTING ; type (db  65,  55, 115,  60, 100) | LV1: INCBIN "gfx/pokemon/front/tangela.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/tangela.pic", 0, 1 ; sprite dimensions
+MOD | TAUROS | OLD: db NORMAL, NORMAL ; type (db  75, 100,  95, 110,  70) | NEW: db FIGHTING, NORMAL ; type (db  75, 100,  95, 110,  70) | LV1: INCBIN "gfx/pokemon/front/tauros.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/tauros.pic", 0, 1 ; sprite dimensions
+MOD | VENUSAUR | OLD: db GRASS, POISON ; type (db  80,  82,  83,  80, 100) | NEW: db GRASS, ELECTRIC ; type (db  80,  82,  83,  80, 100) | LV1: INCBIN "gfx/pokemon/front/venusaur.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/venusaur.pic", 0, 1 ; sprite dimensions
+MOD | VILEPLUME | OLD: db GRASS, POISON ; type (db  75,  80,  85,  50, 100) | NEW: db GRASS, GHOST ; type (db  75,  80,  85,  50, 100) | LV1: INCBIN "gfx/pokemon/front/vileplume.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/vileplume.pic", 0, 1 ; sprite dimensions
+MOD | VOLTORB | OLD: db ELECTRIC, ELECTRIC ; type (db  40,  30,  50, 100,  55) | NEW: db ELECTRIC, FIRE ; type (db  40,  30,  50, 100,  55) | LV1: INCBIN "gfx/pokemon/front/voltorb.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/voltorb.pic", 0, 1 ; sprite dimensions
+MOD | VULPIX | OLD: db FIRE, FIRE ; type (db  38,  41,  40,  65,  65) | NEW: db FIRE, ICE ; type (db  38,  41,  40,  65,  65) | LV1: INCBIN "gfx/pokemon/front/vulpix.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/vulpix.pic", 0, 1 ; sprite dimensions
+MOD | WARTORTLE | OLD: db WATER, WATER ; type (db  59,  63,  80,  58,  65) | NEW: db WATER, ROCK ; type (db  59,  63,  80,  58,  65) | LV1: INCBIN "gfx/pokemon/front/wartortle.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/wartortle.pic", 0, 1 ; sprite dimensions
+MOD | WEEDLE | OLD: db BUG, POISON ; type (db  40,  35,  30,  50,  20) | NEW: db BUG, NORMAL ; type (db  40,  35,  30,  50,  20) | LV1: INCBIN "gfx/pokemon/front/weedle.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/weedle.pic", 0, 1 ; sprite dimensions
+MOD | WEEZING | OLD: db POISON, POISON ; type (db  65,  90, 120,  60,  85) | NEW: db POISON, GHOST ; type (db  65,  90, 120,  60,  85) | LV1: INCBIN "gfx/pokemon/front/weezing.pic", 0, 1 ; sprite dimensions -> INCBIN "gfx/pokemon/front/weezing.pic", 0, 1 ; sprite dimensions
+
+=== 2. MOVES CHANGES ===
+
+=== 3. EVOLUTIONS & LEARNSETS CHANGES ===
+
+=== 4. TRAINER PARTIES CHANGES ===

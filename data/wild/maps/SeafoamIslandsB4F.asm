@@ -1,0 +1,26 @@
+SeafoamIslandsB4FWildMons:
+	def_grass_wildmons 10 ; encounter rate
+	db 36, GOLBAT
+	db 36, ZUBAT
+	db 30, KRABBY
+	db 32, KINGLER
+	db 28, SEEL
+	db 32, SEEL
+	db 30, SEEL
+	db 45, ZUBAT
+	db 30, SHELLDER
+	db 34, DEWGONG
+	end_grass_wildmons
+
+	def_water_wildmons 5 ; encounter rate
+	db 25, TENTACOOL
+	db 30, SHELLDER
+	db 20, HORSEA
+	db 30, STARYU
+	db 35, TENTACOOL
+	db 30, SHELLDER
+	db 40, TENTACOOL
+	db 30, HORSEA
+	db 30, STARYU
+	db 30, SEADRA
+	end_water_wildmons

@@ -1,0 +1,2 @@
+	map_header RockTunnelPokecenter, ROCK_TUNNEL_POKECENTER, POKECENTER_NETCAFE
+	end_map_header

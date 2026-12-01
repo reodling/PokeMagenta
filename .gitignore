@@ -1,0 +1,9 @@
+*.o
+*.gb
+*.gbc
+*.sym
+*.map
+*.patch
+*.sav
+*.exe
+bgb/

@@ -1,0 +1,2 @@
+	map_header VermilionPokecenter, VERMILION_POKECENTER, POKECENTER_NETCAFE
+	end_map_header
