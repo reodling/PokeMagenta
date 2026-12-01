@@ -48,7 +48,7 @@ CeruleanGymReceiveTM11:
 	ldh [hTextID], a
 	call DisplayTextID
 	SetEvent EVENT_BEAT_LORELEI
-	lb bc, TM_BUBBLEBEAM, 1
+	lb bc, TM_AURORA_BEAM, 1
 	call GiveItem
 	jr nc, .BagFull
 	ld a, TEXT_CERULEANGym_Lorelei_RECEIVED_TM11

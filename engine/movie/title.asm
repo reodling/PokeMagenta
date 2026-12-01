@@ -143,7 +143,7 @@ DisplayTitleScreen:
 	ld a, SCREEN_HEIGHT_PX
 	ldh [hWY], a
 	call Delay3
-	ldpikacry e, PikachuCry1
+	ldpikacry e, PikachuCry2
 	call TitleScreen_PlayClefairyPCM
 	call WaitForSoundToFinish
 	call StopAllMusic

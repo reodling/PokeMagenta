@@ -621,7 +621,7 @@ DEF ANY_FACING EQU $d0
 	hidden_event  9,  7, PrintCinnabarQuiz, (TRUE  << 4) | 3
 	hidden_event  9, 13, PrintCinnabarQuiz, (TRUE  << 4) | 4
 	hidden_event  1, 13, PrintCinnabarQuiz, (FALSE << 4) | 5
-	hidden_event  1,  7, PrintCinnabarQuiz, (TRUE  << 4) | 6
+	hidden_event  1,  7, PrintCinnabarQuiz, (FALSE << 4) | 6
 	db -1 ; end
 
 	hidden_events_for CINNABAR_LAB_FOSSIL_ROOM

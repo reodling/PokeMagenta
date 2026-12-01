@@ -397,7 +397,7 @@ CuboneEvosMoves:
 	db 26, BONEMERANG
 	db 33, RAGE
 	db 41, TOMBSTONER
-	db 50, DETECT
+	db 50, COUNTER
 	db 0
 
 
@@ -1149,6 +1149,15 @@ RaichuEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 6, TAIL_WHIP
+	db 9, THUNDER_WAVE
+	db 13, QUICK_ATTACK
+	db 19, DOUBLE_TEAM
+	db 25, SLAM
+	db 32, THUNDERBOLT
+	db 40, AGILITY
+	db 49, THUNDER
+	db 60, LIGHT_SCREEN
 	db 0
 
 MissingNo56EvosMoves:
@@ -1770,6 +1779,15 @@ ClefableEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 6, DEFENSE_CURL
+	db 9, SING
+	db 13, COMET_PUNCH
+	db 19, MINIMIZE
+	db 25, DOUBLESLAP
+	db 32, ICE_BEAM
+	db 40, METRONOME
+	db 49, BLIZZARD
+	db 60, REFLECT
 	db 0
 
 WeezingEvosMoves:
@@ -1797,7 +1815,6 @@ PersianEvosMoves:
 
 MarowakEvosMoves:
 ; Learnset
-	 Learnset
 	db 6, LEER	
 	db 9, GLARE
 	db 13, BONE_CLUB
@@ -1806,7 +1823,7 @@ MarowakEvosMoves:
 	db 32, BONEMERANG
 	db 40, RAGE
 	db 49, TOMBSTONER
-	db 60, DETECT
+	db 60, COUNTER
 	db 0
 
 MissingNo92EvosMoves:

@@ -28,7 +28,16 @@ SleepSideEffect:
 	call BattleRandom
 	cp 10 percent ; chance of sleep
 	ret nc
-	jr SleepEffect
+	ld de, wEnemyMonStatus
+	ldh a, [hWhoseTurn]
+	and a
+	jr z, .checkStatus
+	ld de, wBattleMonStatus
+.checkStatus
+	ld a, [de]
+	and a
+	ret nz ; don't overwrite or print fail message if already statused
+	jr SleepEffect.setSleepCounter
 
 SleepEffect:
 	ld de, wEnemyMonStatus
