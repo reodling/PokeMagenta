@@ -394,28 +394,13 @@ CuboneEvosMoves:
 	db 11, BONE_CLUB
 	db 15, FOCUS_ENERGY
 	db 20, HEADBUTT
-	db 26, THRASH
+	db 26, BONEMERANG
 	db 33, RAGE
-	db 41, BONEMERANG
+	db 41, TOMBSTONER
 	db 50, DETECT
 	db 0
 
 
-;ClefairyEvosMoves:
-; Evolutions
-;	db EVOLVE_ITEM, MOON_STONE, 1, CLEFABLE
-;	db 0
-; Learnset
-;	db 6, DEFENSE_CURL
-;	db 8, SING
-;	db 11, COMET_PUNCH
-;	db 15, MINIMIZE
-;	db 20, DOUBLESLAP
-;	db 26, ICE_BEAM
-;	db 33, METRONOME
-;	db 41, BLIZZARD
-;	db 50, REFLECT
-;	db 0
 
 RhyhornEvosMoves:
 ; Evolutions
@@ -1811,9 +1796,17 @@ PersianEvosMoves:
 	db 0
 
 MarowakEvosMoves:
-; Evolutions
-	db 0
 ; Learnset
+	 Learnset
+	db 6, LEER	
+	db 9, GLARE
+	db 13, BONE_CLUB
+	db 19, FOCUS_ENERGY
+	db 25, HEADBUTT
+	db 32, BONEMERANG
+	db 40, RAGE
+	db 49, TOMBSTONER
+	db 60, DETECT
 	db 0
 
 MissingNo92EvosMoves:
