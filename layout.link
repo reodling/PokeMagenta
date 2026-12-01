@@ -254,7 +254,7 @@ WRAM0
 	"Main Data"
 	"Current Box Data"
 	"CGB Palette Data"
-	org $df1c
+	org $df22
 	"Stack"
 VRAM $0
 	"VRAM"

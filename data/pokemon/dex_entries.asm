@@ -190,6 +190,27 @@ PokedexEntryPointers:
 	dw BellsproutDexEntry
 	dw WeepinbellDexEntry
 	dw VictreebelDexEntry
+	dw HonogumaDexEntry
+	dw VolbearDexEntry
+	dw DynabearDexEntry
+	dw CruiseDexEntry
+	dw AquaDexEntry
+	dw AquariaDexEntry
+	dw KotoraDexEntry
+	dw RaitoraDexEntry
+	dw NorowaraDexEntry
+	dw KyonpanDexEntry
+	dw WolfmanDexEntry
+	dw WarwolfDexEntry
+	dw BombseekerDexEntry
+	dw MadameDexEntry
+	dw PlucksDexEntry
+	dw AnimonDexEntry
+	dw TsubomittoDexEntry
+	dw IkariDexEntry
+	dw GrotesqueDexEntry
+	dw TurbanDexEntry
+	dw TwinzDexEntry
 	assert_table_length NUM_POKEMON_INDEXES
 
 ; string: species name
@@ -1268,3 +1289,150 @@ MissingNoDexEntry:
 	db 10 ; 1.0 m
 	dw 100 ; 10.0 kg
 	db "コメント　さくせいちゅう@" ; コメント作成中 (Comment to be written)
+
+HonogumaDexEntry:
+	db "FLAME CUB@"
+	db 2,4
+	dw 430
+	text_far _HonogumaDexEntry
+	text_end
+
+VolbearDexEntry:
+	db "MAGMA BEAR@"
+	db 3,11
+	dw 880
+	text_far _VolbearDexEntry
+	text_end
+
+DynabearDexEntry:
+	db "INFERNO@"
+	db 5,7
+	dw 1750
+	text_far _DynabearDexEntry
+	text_end
+
+CruiseDexEntry:
+	db "AQUA PUP@"
+	db 2,7
+	dw 390
+	text_far _CruiseDexEntry
+	text_end
+
+AquaDexEntry:
+	db "SEA DRAKE@"
+	db 4,3
+	dw 920
+	text_far _AquaDexEntry
+	text_end
+
+AquariaDexEntry:
+	db "LEVIATHAN@"
+	db 6,11
+	dw 2100
+	text_far _AquariaDexEntry
+	text_end
+
+KotoraDexEntry:
+	db "TIGER CUB@"
+	db 2,0
+	dw 360
+	text_far _KotoraDexEntry
+	text_end
+
+RaitoraDexEntry:
+	db "THUNDERCAT@"
+	db 4,7
+	dw 1340
+	text_far _RaitoraDexEntry
+	text_end
+
+NorowaraDexEntry:
+	db "CURSE DOLL@"
+	db 2,4
+	dw 150
+	text_far _NorowaraDexEntry
+	text_end
+
+KyonpanDexEntry:
+	db "HOPPING@"
+	db 4,3
+	dw 520
+	text_far _KyonpanDexEntry
+	text_end
+
+WolfmanDexEntry:
+	db "FROST WOLF@"
+	db 3,7
+	dw 790
+	text_far _WolfmanDexEntry
+	text_end
+
+WarwolfDexEntry:
+	db "BLIZZARD@"
+	db 5,3
+	dw 1480
+	text_far _WarwolfDexEntry
+	text_end
+
+BombseekerDexEntry:
+	db "SEA MINE@"
+	db 3,3
+	dw 960
+	text_far _BombseekerDexEntry
+	text_end
+
+MadameDexEntry:
+	db "WILD DUCK@"
+	db 4,3
+	dw 680
+	text_far _MadameDexEntry
+	text_end
+
+PlucksDexEntry:
+	db "STAG BEETLE@"
+	db 5,7
+	dw 1620
+	text_far _PlucksDexEntry
+	text_end
+
+AnimonDexEntry:
+	db "ALLOY@"
+	db 2,0
+	dw 840
+	text_far _AnimonDexEntry
+	text_end
+
+TsubomittoDexEntry:
+	db "EMBER BELL@"
+	db 3,11
+	dw 410
+	text_far _TsubomittoDexEntry
+	text_end
+
+IkariDexEntry:
+	db "ANCHOR@"
+	db 4,7
+	dw 1540
+	text_far _IkariDexEntry
+	text_end
+
+GrotesqueDexEntry:
+	db "ABYSSAL@"
+	db 4,11
+	dw 1120
+	text_far _GrotesqueDexEntry
+	text_end
+
+TurbanDexEntry:
+	db "SPIRAL@"
+	db 3,7
+	dw 980
+	text_far _TurbanDexEntry
+	text_end
+
+TwinzDexEntry:
+	db "TWIN SPIRIT@"
+	db 2,4
+	dw 120
+	text_far _TwinzDexEntry
+	text_end

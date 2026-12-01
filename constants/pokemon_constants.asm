@@ -197,6 +197,27 @@
 	const BELLSPROUT         ; $BC
 	const WEEPINBELL         ; $BD
 	const VICTREEBEL         ; $BE
+	const HONOGUMA
+	const VOLBEAR
+	const DYNABEAR
+	const CRUISE
+	const AQUA
+	const AQUARIA
+	const KOTORA
+	const RAITORA
+	const NOROWARA
+	const KYONPAN
+	const WOLFMAN
+	const WARWOLF
+	const BOMBSEEKER
+	const MADAME
+	const PLUCKS
+	const ANIMON
+	const TSUBOMITTO
+	const IKARI
+	const GROTESQUE
+	const TURBAN
+	const TWINZ
 
 DEF NUM_POKEMON_INDEXES EQU const_value - 1
 

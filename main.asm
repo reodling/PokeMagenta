@@ -164,7 +164,7 @@ INCLUDE "data/pokemon/base_stats.asm"
 INCLUDE "data/pokemon/cries.asm"
 INCLUDE "engine/battle/trainer_ai.asm"
 INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"
-INCLUDE "gfx/trade.asm"
+
 INCLUDE "engine/pokemon/evos_moves.asm"
 
 
@@ -557,3 +557,6 @@ TreeCanBeCutText:
 LikeToUseCutText:
 	text_far _LikeToUseCutText
 	text_end
+
+SECTION "Spaceworld Data", ROMX
+INCLUDE "gfx/trade.asm"
