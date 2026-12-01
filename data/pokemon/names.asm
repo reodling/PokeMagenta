@@ -194,7 +194,7 @@ MonsterNames::
 	dname "VOLBEAR"
 	dname "DYNABEAR"
 	dname "PLESSIE"
-	dname "KELPDRAKE"
+	dname "KELPFIN"
 	dname "AQUATHORN"
 	dname "KOTORA"
 	dname "RAITORA"
