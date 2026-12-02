@@ -496,7 +496,7 @@ OptionsControl:
 	ld a, [hl]
 	cp OPT_CANCEL ; skip the dummy option before Cancel
 	jr nz, .doNotSkip
-	ld [hl], OPT_CANCEL - 1
+	ld [hl], OPT_BACKGROUND_PALETTE
 	scf
 	ret
 .doNotSkip
