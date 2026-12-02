@@ -390,8 +390,13 @@ FishingAnim:
 	ld hl, vNPCSprites
 	ld c, 12
 	call CopyVideoData
-	ld a, $4
+	ld a, [wPlayerGender]
+	and a
 	ld hl, RedFishingTiles
+	jr z, .loadFishingTiles
+	ld hl, MagentaFishingTiles
+.loadFishingTiles
+	ld a, $4
 	call LoadAnimSpriteGfx
 	ld a, [wSpritePlayerStateData1ImageIndex]
 	ld c, a
@@ -493,6 +498,12 @@ RedFishingTiles:
 	fishing_gfx RedFishingTilesBack,  2, $06
 	fishing_gfx RedFishingTilesSide,  2, $0a
 	fishing_gfx RedFishingRodTiles,   2, $fd
+
+MagentaFishingTiles:
+	fishing_gfx MagentaFishingTilesFront, 2, $02
+	fishing_gfx MagentaFishingTilesBack,  2, $06
+	fishing_gfx MagentaFishingTilesSide,  2, $0a
+	fishing_gfx RedFishingRodTiles,      2, $fd
 
 _HandleMidJump::
 	ld a, [wPlayerJumpingYScreenCoordsIndex]

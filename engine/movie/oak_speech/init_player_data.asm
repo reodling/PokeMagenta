@@ -40,7 +40,6 @@ DEF START_MONEY EQU $3000
 	ld hl, wObtainedBadges
 	ld [hli], a
 	ASSERT wObtainedBadges + 1 == wBackgroundPalette
-	ld [hl], a
 
 	ld hl, wPlayerCoins
 	ld [hli], a
