@@ -1,0 +1,19 @@
+	object_const_def
+	const_export FOUR_ISLAND_OBJ_1
+	const_export FOUR_ISLAND_OBJ_2
+	const_export FOUR_ISLAND_OBJ_3
+
+FourIsland_Object:
+	db $0b ; border block
+
+	def_warp_events
+	warp_event 21, 18, FOUR_ISLAND_HOUSE, 1
+
+	def_bg_events
+
+	def_object_events
+	object_event  7, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_1
+	object_event  6,  8, SPRITE_GRANNY, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_2
+	object_event 10,  9, SPRITE_LITTLE_BOY, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_3
+
+	def_warps_to FOUR_ISLAND

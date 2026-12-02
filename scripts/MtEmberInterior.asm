@@ -1,0 +1,12 @@
+MtEmberInterior_Script:
+	jp EnableAutoTextBoxDrawing
+MtEmberInterior_TextPointers:
+	def_text_pointers
+	dw_const MtEmberInteriorT1, TEXT_MT_EMBER_INTERIOR_OBJ_1
+	dw_const MtEmberInteriorT2, TEXT_MT_EMBER_INTERIOR_OBJ_2
+MtEmberInteriorT1:
+	text_far _MtEmberInteriorText1
+	text_end
+MtEmberInteriorT2:
+	text_far _MtEmberInteriorText2
+	text_end

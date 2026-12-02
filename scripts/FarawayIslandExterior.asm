@@ -11,7 +11,7 @@ FarawayExtSailorText:
 	ld a, [wCurrentMenuItem]
 	and a
 	jr nz, .stay
-	ld a, ORANGE_EAST_SEA
+	ld a, VERMILION_CITY
 	ld [wDestinationMap], a
 	ld hl, wStatusFlags6
 	set BIT_FLY_OR_DUNGEON_WARP, [hl]

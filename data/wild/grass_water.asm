@@ -11,7 +11,7 @@ WildDataPointers:
 	dw NothingWildMons         ; CINNABAR_ISLAND
 	dw NothingWildMons         ; INDIGO_PLATEAU
 	dw NothingWildMons         ; SAFFRON_CITY
-	dw OrangeArchipelagoWildMons ; ORANGE_ARCHIPELAGO
+	dw NothingWildMons
 	dw Route1WildMons          ; ROUTE_1
 	dw Route2WildMons          ; ROUTE_2
 	dw Route3WildMons          ; ROUTE_3
@@ -249,6 +249,11 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw SevenIslandWildMons
+	dw SevaultCanyonWildMons
+	dw TanobyRuinsWildMons
+	dw NothingWildMons
+	dw NothingWildMons
 	assert_table_length NUM_MAPS
 	dw -1 ; end
 
@@ -324,4 +329,7 @@ INCLUDE "data/wild/maps/VictoryRoad3F.asm"
 INCLUDE "data/wild/maps/VictoryRoad1F.asm"
 INCLUDE "data/wild/maps/DiglettsCave.asm"
 
-INCLUDE "data/wild/maps/OrangeArchipelago.asm"
+
+INCLUDE "data/wild/maps/SevenIsland.asm"
+INCLUDE "data/wild/maps/SevaultCanyon.asm"
+INCLUDE "data/wild/maps/TanobyRuins.asm"

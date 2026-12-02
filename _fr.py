@@ -1,0 +1,30 @@
+import json, pathlib, re, struct
+FR = pathlib.Path("/tmp/audit-pret-pokefirered")
+LAY = {l["id"]: l for l in json.loads((FR/"data/layouts/layouts.json").read_text())["layouts"] if "id" in l}
+MAPS = [
+ ("ONE_ISLAND","OneIsland",15,16,"OVERWORLD","OneIsland"),
+ ("ONE_ISLAND_PC","OneIslandPC",7,4,"POKECENTER","OneIsland_PokemonCenter_1F"),
+ ("KINDLE_ROAD","KindleRoad",10,27,"OVERWORLD","OneIsland_KindleRoad"),
+ ("MT_EMBER_EXTERIOR","MtEmberExterior",16,18,"PLATEAU","MtEmber_Exterior"),
+ ("MT_EMBER_INTERIOR","MtEmberInterior",10,10,"CAVERN","MtEmber_RubyPath_B3F"),
+ ("TWO_ISLAND","TwoIsland",15,14,"OVERWORLD","TwoIsland"),
+ ("CAPE_BRINK","CapeBrink",10,14,"OVERWORLD","TwoIsland_CapeBrink"),
+ ("TWO_ISLAND_HOUSE","TwoIslandHouse",7,4,"HOUSE","TwoIsland_JoyfulGameCorner"),
+ ("THREE_ISLAND","ThreeIsland",18,16,"OVERWORLD","ThreeIsland"),
+ ("BOND_BRIDGE","BondBridge",20,16,"OVERWORLD","ThreeIsland_BondBridge"),
+ ("FOUR_ISLAND","FourIsland",15,16,"OVERWORLD","FourIsland"),
+ ("ICEFALL_CAVE","IcefallCave",12,12,"CAVERN","FourIsland_IcefallCave_Back"),
+ ("FOUR_ISLAND_HOUSE","FourIslandHouse",7,4,"HOUSE","FourIsland_LoreleisHouse"),
+ ("FIVE_ISLAND","FiveIsland",15,16,"OVERWORLD","FiveIsland"),
+ ("FIVE_ISLE_MEADOW","FiveIsleMeadow",18,18,"OVERWORLD","FiveIsland_Meadow"),
+ ("LOST_CAVE","LostCave",10,10,"CAVERN","FiveIsland_LostCave_Room10"),
+ ("ROCKET_WAREHOUSE","RocketWarehouse",10,10,"FACILITY","FiveIsland_RocketWarehouse"),
+ ("SIX_ISLAND","SixIsland",15,16,"OVERWORLD","SixIsland"),
+ ("WATER_PATH","WaterPath",14,22,"OVERWORLD","SixIsland_WaterPath"),
+ ("DOTTED_HOLE","DottedHole",10,10,"CAVERN","SixIsland_DottedHole_SapphireRoom"),
+ ("SEVEN_ISLAND","SevenIsland",15,16,"OVERWORLD","SevenIsland"),
+ ("SEVAULT_CANYON","SevaultCanyon",14,24,"PLATEAU","SevenIsland_SevaultCanyon"),
+ ("TANOBY_RUINS","TanobyRuins",10,10,"CAVERN","SevenIsland_TanobyRuins_MoneanChamber"),
+ ("SEVII_POKECENTER","SeviiPokecenter",7,4,"POKECENTER","TwoIsland_PokemonCenter_1F"),
+ ("SEVII_MART","SeviiMart",4,4,"MART","ThreeIsland_Mart"),
+]

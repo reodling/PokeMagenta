@@ -188,7 +188,7 @@ VermilionCitySailor1Text:
 	jr nz, .seagallop_decline
 	ld hl, .SeagallopSetSailText
 	call PrintText
-	ld a, ORANGE_ARCHIPELAGO
+	ld a, ONE_ISLAND
 	ld [wDestinationMap], a
 	ld hl, wStatusFlags6
 	set BIT_FLY_OR_DUNGEON_WARP, [hl]

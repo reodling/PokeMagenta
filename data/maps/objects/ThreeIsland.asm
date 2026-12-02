@@ -1,0 +1,18 @@
+	object_const_def
+	const_export THREE_ISLAND_OBJ_1
+	const_export THREE_ISLAND_OBJ_2
+	const_export THREE_ISLAND_OBJ_3
+
+ThreeIsland_Object:
+	db $0b ; border block
+
+	def_warp_events
+
+	def_bg_events
+
+	def_object_events
+	object_event  9, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_1
+	object_event  9,  8, SPRITE_BIKER, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_2
+	object_event  6,  7, SPRITE_COOLTRAINER_M, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_3
+
+	def_warps_to THREE_ISLAND

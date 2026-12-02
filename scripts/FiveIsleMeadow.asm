@@ -1,0 +1,12 @@
+FiveIsleMeadow_Script:
+	jp EnableAutoTextBoxDrawing
+FiveIsleMeadow_TextPointers:
+	def_text_pointers
+	dw_const FiveIsleMeadowT1, TEXT_FIVE_ISLE_MEADOW_OBJ_1
+	dw_const FiveIsleMeadowT2, TEXT_FIVE_ISLE_MEADOW_OBJ_2
+FiveIsleMeadowT1:
+	text_far _FiveIsleMeadowText1
+	text_end
+FiveIsleMeadowT2:
+	text_far _FiveIsleMeadowText2
+	text_end

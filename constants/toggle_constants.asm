@@ -322,8 +322,8 @@ ENDM
 	const TOGGLE_SILPH_CO_11F_2                ; BD
 	const TOGGLE_SILPH_CO_11F_JESSIE           ; BE
 
-	toggle_consts_for UNUSED_MAP_F4
-	const TOGGLE_UNUSED_MAP_F4_1               ; BF XXX sprite doesn't exist
+	toggle_consts_for DOTTED_HOLE
+	const TOGGLE_DOTTED_HOLE_1               ; BF XXX sprite doesn't exist
 
 	toggle_consts_for POKEMON_MANSION_2F
 	const TOGGLE_POKEMON_MANSION_2F_ITEM       ; C0 X
