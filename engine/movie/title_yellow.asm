@@ -47,7 +47,7 @@ LoadTitleTrainerGraphics:
 	dw TitleTrainerBlueGraphics
 	dw TitleTrainerGreenGraphics
 	dw TitleTrainerYellowGraphics
-	dw TitleTrainerYellowGraphics
+	dw TitleTrainerMagentaPlaceholderGraphics
 	dw TitleTrainerCyanGraphics
 
 TitleScreen_PlacePokemonLogo:
@@ -195,4 +195,7 @@ TitleTrainerRedGraphics: INCBIN "gfx/trainers/red.2bpp"
 TitleTrainerBlueGraphics: INCBIN "gfx/trainers/blue.2bpp"
 TitleTrainerGreenGraphics: INCBIN "gfx/trainers/green.2bpp"
 TitleTrainerYellowGraphics: INCBIN "gfx/player/magenta.2bpp"
-TitleTrainerCyanGraphics: INCBIN "gfx/trainers/blue.2bpp"
+TitleTrainerCyanGraphics: INCBIN "gfx/trainers/rival1.2bpp"
+
+; Magenta's character is undecided; keep the original title portrait as a placeholder.
+TitleTrainerMagentaPlaceholderGraphics: INCBIN "gfx/title/magenta_placeholder.2bpp"

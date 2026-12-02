@@ -117,7 +117,24 @@ SetPal_Slots:
 	ret
 
 SetPal_TitleScreen:
-	ld hl, PalPacket_Titlescreen
+; Use grayscale for Oak on a fresh game; otherwise follow the selected version.
+	ld hl, PalPacket_Empty
+	ld de, wPalPacket
+	ld bc, $10
+	call CopyData
+	ld a, [wTitleScreenNoSave]
+	and a
+	jr z, .selectedPalette
+	ld a, PAL_GRAYMON
+	jr .setTitlePalette
+.selectedPalette
+	call GetBackgroundPaletteID
+.setTitlePalette
+	ld [wPalPacket + 1], a
+	ld [wPalPacket + 3], a
+	ld [wPalPacket + 5], a
+	ld [wPalPacket + 7], a
+	ld hl, wPalPacket
 	ld de, BlkPacket_Titlescreen
 	ret
 

@@ -75,7 +75,8 @@ OakSpeech:
 	ldh [hTileAnimations], a
 	ld a, [wStatusFlags6]
 	bit BIT_DEBUG_MODE, a
-	jp nz, .skipSpeech
+	jp nz, .debugGenderSelection
+	; Normal new games show the full Oak introduction before gender selection.
 	ld de, ProfOakPic
 	lb bc, BANK(ProfOakPic), $00
 	call IntroDisplayPicCenteredOrUpperRight
@@ -120,6 +121,16 @@ OakSpeech:
 	ld hl, IntroduceRivalText
 	call PrintText
 	call ChooseRivalName
+	jr .skipSpeech
+.debugGenderSelection
+	call GBFadeOutToWhite
+	call ClearScreen
+	ld hl, ChoosePlayerGenderText
+	call PrintText
+	call ChoosePlayerGender
+	ld a, [wCurrentMenuItem]
+	ld [wPlayerGender], a
+	jp .skipSpeech
 .skipSpeech
 	call GBFadeOutToWhite
 	call ClearScreen

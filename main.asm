@@ -406,6 +406,10 @@ INCLUDE "engine/battle/get_trainer_name.asm"
 INCLUDE "engine/math/random.asm"
 INCLUDE "engine/predefs.asm"
 
+SECTION "Title Oak Graphics", ROMX
+
+TitleTrainerOakGraphics: INCBIN "gfx/trainers/prof.oak.2bpp"
+
 
 SECTION "Colosseum", ROMX
 

@@ -94,6 +94,7 @@ CGBBasePalettes:
 	assert_table_length NUM_SGB_PALS
 
 BackgroundPaletteIDs:
+; entries follow BG_PALETTE_* order
 	table_width 1
 	db PAL_REDMON
 	db PAL_BLUEMON

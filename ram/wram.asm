@@ -1011,6 +1011,7 @@ wWereAnyMonsAsleep::
 wNumShakes::
 wWhichBadge::
 wUnusedTitleMonSpecies::
+wTitleScreenNoSave:: db
 wPlayerCharacterOAMTile::
 ; the number of small stars OAM entries to move down
 wMoveDownSmallStarsOAMCount::
