@@ -127,6 +127,8 @@ InitOptions:
 	ld [wLetterPrintingDelayFlags], a
 	ld a, TEXT_DELAY_MEDIUM
 	ld [wOptions], a
+	ld a, BG_PALETTE_RED
+	ld [wBackgroundPalette], a
 	ld a, 64 ; audio?
 	ld [wPrinterSettings], a
 	ret

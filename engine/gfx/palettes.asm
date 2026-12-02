@@ -123,7 +123,13 @@ SetPal_TitleScreen:
 
 ; used mostly for menus and the Oak intro
 SetPal_Generic:
-	ld hl, PalPacket_Generic
+	ld hl, PalPacket_Empty
+	ld de, wPalPacket
+	ld bc, $10
+	call CopyData
+	call GetBackgroundPaletteID
+	ld [wPalPacket + 1], a
+	ld hl, wPalPacket
 	ld de, BlkPacket_WholeScreen
 	ret
 
@@ -172,7 +178,7 @@ SetPal_Overworld:
 	jr c, .town
 	ld a, PAL_ROUTE - 1
 .town
-	inc a ; a town's palette ID is its map ID + 1
+	call GetBackgroundPaletteID
 	ld hl, wPalPacket + 1
 	ld [hld], a
 	ld de, BlkPacket_WholeScreen
@@ -796,9 +802,23 @@ GetCGBBasePalAddress::
 	pop hl
 	ret
 
+GetBackgroundPaletteID:
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, BackgroundPaletteIDs
+	add hl, bc
+	ld a, [hl]
+	ret
+
 DMGPalToCGBPal::
 ; Populate wCGBPal with colors from a base palette, selected using one of the
 ; DMG palette registers.
+; The background palette option overrides the base palette for BGP conversions.
 ; Input:
 ; a = which DMG palette register
 ; de = address of CGB base palette
@@ -806,6 +826,10 @@ DMGPalToCGBPal::
 	jr nz, .notBGP
 	ldh a, [rBGP]
 	ld [wLastBGP], a
+	push af
+	call GetBackgroundPaletteID
+	call GetCGBBasePalAddress
+	pop af
 	jr .convert
 .notBGP
 	dec a

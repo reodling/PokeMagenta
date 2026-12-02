@@ -5,7 +5,8 @@
 	const OPT_BATTLE_STYLE ; 2
 	const OPT_SOUND        ; 3
 	const OPT_PRINTER      ; 4
-	const_skip 2
+	const OPT_BACKGROUND_PALETTE ; 5
+	const_skip 1
 	const OPT_CANCEL       ; 7
 DEF NUM_OPTIONS EQU const_value ; 8
 
@@ -47,7 +48,7 @@ OptionMenuJumpTable:
 	dw OptionsMenu_BattleStyle
 	dw OptionsMenu_SpeakerSettings
 	dw OptionsMenu_GBPrinterBrightness
-	dw OptionsMenu_Dummy
+	dw OptionsMenu_BackgroundPalette
 	dw OptionsMenu_Dummy
 	dw OptionsMenu_Cancel
 
@@ -371,6 +372,85 @@ GetGBPrinterBrightness:
 	lb de, PRINTER_BRIGHTNESS_DARKER, PRINTER_BRIGHTNESS_LIGHTEST
 	ret
 
+OptionsMenu_BackgroundPalette:
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+	ld [wBackgroundPalette], a
+.validPalette
+	ld c, a
+	ldh a, [hJoy5]
+	bit B_PAD_RIGHT, a
+	jr nz, .pressedRight
+	bit B_PAD_LEFT, a
+	jr nz, .pressedLeft
+	jr .display
+
+.pressedRight
+	ld a, c
+	inc a
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .save
+	xor a
+	jr .save
+
+.pressedLeft
+	ld a, c
+	and a
+	jr nz, .decrease
+	ld a, NUM_BACKGROUND_PALETTES
+.decrease
+	dec a
+
+.save
+	ld [wBackgroundPalette], a
+	ld c, a
+	ld a, [wOnSGB]
+	and a
+	jr z, .checkCGB
+	push bc
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
+	pop bc
+	jr .display
+
+.checkCGB
+	ldh a, [hOnCGB]
+	and a
+	jr z, .display
+	push bc
+	farcall _UpdateCGBPal_BGP
+	pop bc
+
+.display
+	ld b, 0
+	ld hl, .Strings
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	hlcoord 12, 12
+	call PlaceString
+	and a ; clear carry flag
+	ret
+
+.Strings:
+	dw .Red
+	dw .Blue
+	dw .Green
+	dw .Yellow
+	dw .Magenta
+	dw .Cyan
+
+.Red:     db "RED@"
+.Blue:    db "BLUE@"
+.Green:   db "GREEN@"
+.Yellow:  db "YELLOW@"
+.Magenta: db "MAGENTA@"
+.Cyan:    db "CYAN@"
+
 OptionsMenu_Dummy:
 	and a ; clear carry flag
 	ret
@@ -404,9 +484,9 @@ OptionsControl:
 	scf
 	ret
 .doNotWrap
-	cp OPT_PRINTER ; skip the next two dummy options
+	cp OPT_BACKGROUND_PALETTE ; skip the dummy option before Cancel
 	jr c, .increase
-	ld [hl], OPT_CANCEL - 1 ; Cancel is after Print
+	ld [hl], OPT_CANCEL - 1
 .increase
 	inc [hl]
 	scf
@@ -414,9 +494,9 @@ OptionsControl:
 
 .pressedUp
 	ld a, [hl]
-	cp OPT_CANCEL ; skip the previous two dummy options
+	cp OPT_CANCEL ; skip the dummy option before Cancel
 	jr nz, .doNotSkip
-	ld [hl], OPT_PRINTER ; Print is before Cancel
+	ld [hl], OPT_CANCEL - 1
 	scf
 	ret
 .doNotSkip
@@ -456,7 +536,7 @@ InitOptionsMenu:
 	call PlaceString
 	xor a
 	ld [wOptionsCursorLocation], a
-	ld c, 5 ; the number of options to loop through
+	ld c, 6 ; the number of options to loop through
 .loop
 	push bc
 	call GetOptionPointer ; updates the next option
@@ -477,7 +557,8 @@ AllOptionsText:
 	next "ANIMATION  :"
 	next "BATTLESTYLE:"
 	next "SOUND:"
-	next "PRINT:@"
+	next "PRINT:"
+	next "BG COLOR:@"
 
 OptionMenuCancelText:
 	db "CANCEL@"

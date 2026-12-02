@@ -1,6 +1,4 @@
 # Credits & Attribution — Pokémon Magenta Version
-
-## Upstream Source & Build Toolchain
 * **pret** (`pret/pokeyellow`, `pret/pokered`, `pret/gb-asm-tools`) — Pokémon Yellow source/disassembly used as the project base, Pokémon Red/Blue disassembly references, build system, and documentation.
 
 ## Clefairy Assets & Inspiration

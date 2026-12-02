@@ -1946,7 +1946,8 @@ wOptions:: db
 
 wObtainedBadges:: flag_array NUM_BADGES
 
-wUnusedObtainedBadges:: db
+; Reuses the old unused byte to keep the saved Main Data block size unchanged.
+wBackgroundPalette:: db
 
 wLetterPrintingDelayFlags:: db
 
