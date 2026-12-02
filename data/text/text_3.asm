@@ -478,6 +478,11 @@ _IntroduceRivalText::
 	line "her name again?"
 	prompt
 
+_ChoosePlayerGenderText::
+	text "Are you a boy"
+	line "or a girl?"
+	done
+
 _OakSpeechText3::
 	text "<PLAYER>!"
 

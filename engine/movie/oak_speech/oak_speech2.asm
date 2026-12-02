@@ -1,11 +1,20 @@
+; Choose a default name from the selected gender's list, or enter a custom name.
 ChoosePlayerName:
 	call OakSpeechSlidePicRight
-	ld de, DefaultNamesPlayer
+	ld a, [wPlayerGender]
+	and a
+	ld de, DefaultNamesBoy
+	ld hl, DefaultNamesBoyList
+	jr z, .displayNames
+	ld de, DefaultNamesGirl
+	ld hl, DefaultNamesGirlList
+.displayNames
+	push hl
 	call DisplayIntroNameTextBox
+	pop hl
 	ld a, [wCurrentMenuItem]
 	and a
 	jr z, .customName
-	ld hl, DefaultNamesPlayerList
 	call GetDefaultName
 	ld de, wPlayerName
 	call OakSpeechSlidePicLeft
@@ -20,8 +29,9 @@ ChoosePlayerName:
 	jr z, .customName
 	call ClearScreen
 	call Delay3
-	ld de, RedPicFront
-	ld b, BANK(RedPicFront)
+	call GetPlayerFrontPic
+	ld b, a
+	ld c, 0
 	call IntroDisplayPicCenteredOrUpperRight
 .done
 	ld hl, YourNameIsText

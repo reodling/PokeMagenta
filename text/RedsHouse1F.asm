@@ -1,4 +1,15 @@
-_RedsHouse1FMomWakeUpText::
+_RedsHouse1FMomWakeUpBoyText::
+	text "MOM: Right."
+	line "All boys dream"
+	cont "of travelling."
+	cont "It said so on TV."
+
+	para "PROF.OAK, next"
+	line "door, is looking"
+	cont "for you."
+	done
+
+_RedsHouse1FMomWakeUpGirlText::
 	text "MOM: Right."
 	line "All girls dream"
 	cont "of travelling."
@@ -28,7 +39,17 @@ _RedsHouse1FMomLookingGreatText::
 	cont "Take care now!"
 	done
 
-_RedsHouse1FTVStandByMeMovieText::
+_RedsHouse1FTVBoyMovieText::
+	text "There's a movie"
+	line "on TV. A boy"
+	cont "with a cap is"
+	cont "walking up a"
+	cont "brick road."
+
+	para "I better go too."
+	done
+
+_RedsHouse1FTVGirlMovieText::
 	text "There's a movie"
 	line "on TV. A girl"
 	cont "with her hair"

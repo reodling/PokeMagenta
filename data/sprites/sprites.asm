@@ -7,6 +7,7 @@ ENDM
 SpriteSheetPointerTable:
 	table_width 4
 	; graphics, tile count
+	; The player slot is Magenta; the runtime replaces its graphics for boys.
 	overworld_sprite MagentaSprite, 12              ; Sprite_Magenta
 	overworld_sprite BlueSprite, 12             ; SPRITE_BLUE
 	overworld_sprite OakSprite, 12              ; SPRITE_OAK

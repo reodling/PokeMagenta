@@ -1744,11 +1744,10 @@ RunMapScript::
 	ret
 
 LoadWalkingPlayerSpriteGraphics::
-; new sprite copy stuff
 	xor a
 	ld [wPlayerState], a
-	ld b, BANK(MagentaSprite)
-	ld de, MagentaSprite
+	call GetPlayerOverworldSprite
+	ld b, a
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadSurfingPlayerSpriteGraphicsByState::
@@ -1778,8 +1777,8 @@ LoadSurfingPlayerSpriteGraphics::
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadBikePlayerSpriteGraphics::
-	ld b, BANK(MagentaBikeSprite)
-	ld de, MagentaBikeSprite
+	call GetPlayerBikeSprite
+	ld b, a
 	; fallthrough
 LoadPlayerSpriteGraphicsCommon::
 	ld hl, vNPCSprites

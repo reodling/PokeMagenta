@@ -385,9 +385,9 @@ FishingAnim:
 	call DelayFrames
 	ld hl, wMovementFlags
 	set BIT_LEDGE_OR_FISHING, [hl]
+	call GetPlayerOverworldSprite
+	ld b, a
 	ld hl, vNPCSprites
-	ld de, MagentaSprite
-	ld b, BANK(MagentaSprite)
 	ld c, 12
 	call CopyVideoData
 	ld a, $4

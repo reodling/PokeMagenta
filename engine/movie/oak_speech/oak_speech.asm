@@ -91,8 +91,17 @@ OakSpeech:
 	call PrintText
 	call GBFadeOutToWhite
 	call ClearScreen
-	ld de, RedPicFront
-	lb bc, BANK(RedPicFront), $00
+	ld hl, ChoosePlayerGenderText
+	call PrintText
+	call ChoosePlayerGender
+	; The two-option menu item matches PLAYER_GENDER_MALE/FEMALE.
+	ld a, [wCurrentMenuItem]
+	ld [wPlayerGender], a
+	call GBFadeOutToWhite
+	call ClearScreen
+	call GetPlayerFrontPic
+	ld b, a
+	ld c, 0
 	call IntroDisplayPicCenteredOrUpperRight
 	call MovePicLeft
 	ld hl, IntroducePlayerText
@@ -110,8 +119,9 @@ OakSpeech:
 .skipSpeech
 	call GBFadeOutToWhite
 	call ClearScreen
-	ld de, RedPicFront
-	lb bc, BANK(RedPicFront), $00
+	call GetPlayerFrontPic
+	ld b, a
+	ld c, 0
 	call IntroDisplayPicCenteredOrUpperRight
 	call GBFadeInFromWhite
 	ld a, [wStatusFlags3]
@@ -131,9 +141,9 @@ OakSpeech:
 	call BankswitchCommon
 	ld c, 4
 	call DelayFrames
+	call GetPlayerOverworldSprite
+	ld b, a
 	ld hl, vSprites
-	ld de, MagentaSprite
-	ld b, BANK(MagentaSprite)
 	ld c, $0C
 	call CopyVideoData
 	ld de, ShrinkPic1
@@ -191,6 +201,21 @@ IntroduceRivalText:
 OakSpeechText3:
 	text_far _OakSpeechText3
 	text_end
+
+ChoosePlayerGenderText:
+	text_far _ChoosePlayerGenderText
+	text_end
+
+ChoosePlayerGender:
+	call SaveScreenTilesToBuffer1
+	ld a, BOY_GIRL_MENU
+	ld [wTwoOptionMenuID], a
+	hlcoord 13, 7
+	lb bc, 8, 14
+	ld a, TWO_OPTION_MENU
+	ld [wTextBoxID], a
+	call DisplayTextBoxID
+	jp LoadScreenTilesFromBuffer1
 
 FadeInIntroPic:
 	ld hl, IntroFadePalettes
