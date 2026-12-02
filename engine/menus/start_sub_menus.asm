@@ -517,8 +517,8 @@ StartMenu_TrainerInfo::
 
 ; loads tile patterns and draws everything except for gym leader faces / badges
 DrawTrainerInfo:
-	call GetPlayerFrontPic
-	ld b, a
+	farcall GetPlayerFrontPic
+	ld b, l
 	ld c, $01
 	predef DisplayPicCenteredOrUpperRight
 	call DisableLCD

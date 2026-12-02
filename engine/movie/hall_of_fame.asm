@@ -197,7 +197,8 @@ HoFMonInfoText:
 	next "TYPE2/@"
 
 HoFLoadPlayerPics:
-	call GetPlayerFrontPic
+	farcall GetPlayerFrontPic
+	ld a, l
 	call UncompressSpriteFromDE
 	ld a, BANK("Sprite Buffers")
 	call OpenSRAM
@@ -208,7 +209,8 @@ HoFLoadPlayerPics:
 	call CloseSRAM
 	ld de, vFrontPic
 	call InterlaceMergeSpriteBuffers
-	call GetPlayerBackPic
+	farcall GetPlayerBackPic
+	ld a, l
 	call UncompressSpriteFromDE
 	predef ScaleSpriteByTwo
 	ld de, vBackPic

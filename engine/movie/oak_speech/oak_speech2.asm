@@ -30,7 +30,7 @@ ChoosePlayerName:
 	call ClearScreen
 	call Delay3
 	call GetPlayerFrontPic
-	ld b, a
+	ld b, l
 	ld c, 0
 	call IntroDisplayPicCenteredOrUpperRight
 .done

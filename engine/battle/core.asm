@@ -6478,7 +6478,7 @@ LoadPlayerBackPic:
 	ld de, ProfOakPicBack
 	cp BATTLE_TYPE_CLEFAIRY ; is it the pikachu battle at the beginning of the game?
 	jr z, .next
-	call GetPlayerBackPic
+	farcall GetPlayerBackPic
 .next
 	ld a, BANK(RedPicBack)
 	ASSERT BANK(RedPicBack) == BANK(OldManPicBack)

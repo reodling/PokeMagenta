@@ -100,7 +100,7 @@ OakSpeech:
 	call GBFadeOutToWhite
 	call ClearScreen
 	call GetPlayerFrontPic
-	ld b, a
+	ld b, l
 	ld c, 0
 	call IntroDisplayPicCenteredOrUpperRight
 	call MovePicLeft
@@ -120,7 +120,7 @@ OakSpeech:
 	call GBFadeOutToWhite
 	call ClearScreen
 	call GetPlayerFrontPic
-	ld b, a
+	ld b, l
 	ld c, 0
 	call IntroDisplayPicCenteredOrUpperRight
 	call GBFadeInFromWhite
@@ -142,7 +142,7 @@ OakSpeech:
 	ld c, 4
 	call DelayFrames
 	call GetPlayerOverworldSprite
-	ld b, a
+	ld b, l
 	ld hl, vSprites
 	ld c, $0C
 	call CopyVideoData

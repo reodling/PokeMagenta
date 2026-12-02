@@ -1,48 +1,40 @@
-; Return the selected player's asset pointer in DE and its ROM bank in A.
+; Return the selected player's asset pointer in DE and its ROM bank in L.
 GetPlayerFrontPic::
 	ld a, [wPlayerGender]
 	and a
-	jr nz, .girl
 	ld de, YellowPlayerPicFront
-	ld a, BANK(YellowPlayerPicFront)
-	ret
-.girl
+	ld l, BANK(YellowPlayerPicFront)
+	ret z
 	ld de, RedPicFront
-	ld a, BANK(RedPicFront)
+	ld l, BANK(RedPicFront)
 	ret
 
 GetPlayerBackPic::
 	ld a, [wPlayerGender]
 	and a
-	jr nz, .girl
 	ld de, YellowPlayerPicBack
-	ld a, BANK(YellowPlayerPicBack)
-	ret
-.girl
+	ld l, BANK(YellowPlayerPicBack)
+	ret z
 	ld de, RedPicBack
-	ld a, BANK(RedPicBack)
+	ld l, BANK(RedPicBack)
 	ret
 
 GetPlayerOverworldSprite::
 	ld a, [wPlayerGender]
 	and a
-	jr nz, .girl
 	ld de, YellowPlayerSprite
-	ld a, BANK(YellowPlayerSprite)
-	ret
-.girl
+	ld l, BANK(YellowPlayerSprite)
+	ret z
 	ld de, MagentaSprite
-	ld a, BANK(MagentaSprite)
+	ld l, BANK(MagentaSprite)
 	ret
 
 GetPlayerBikeSprite::
 	ld a, [wPlayerGender]
 	and a
-	jr nz, .girl
 	ld de, YellowPlayerBikeSprite
-	ld a, BANK(YellowPlayerBikeSprite)
-	ret
-.girl
+	ld l, BANK(YellowPlayerBikeSprite)
+	ret z
 	ld de, MagentaBikeSprite
-	ld a, BANK(MagentaBikeSprite)
+	ld l, BANK(MagentaBikeSprite)
 	ret

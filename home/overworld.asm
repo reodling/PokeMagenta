@@ -1746,8 +1746,8 @@ RunMapScript::
 LoadWalkingPlayerSpriteGraphics::
 	xor a
 	ld [wPlayerState], a
-	call GetPlayerOverworldSprite
-	ld b, a
+	farcall GetPlayerOverworldSprite
+	ld b, l
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadSurfingPlayerSpriteGraphicsByState::
@@ -1777,19 +1777,14 @@ LoadSurfingPlayerSpriteGraphics::
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadBikePlayerSpriteGraphics::
-	call GetPlayerBikeSprite
-	ld b, a
+	farcall GetPlayerBikeSprite
+	ld b, l
 	; fallthrough
 LoadPlayerSpriteGraphicsCommon::
 	ld hl, vNPCSprites
-	push de
-	push hl
-	push bc
+	; CopyVideoData preserves B, DE, and HL; C is reset before each copy.
 	ld c, $c
 	call CopyVideoData
-	pop bc
-	pop hl
-	pop de
 	ld a, $c0
 	add e
 	ld e, a

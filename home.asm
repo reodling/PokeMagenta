@@ -9,7 +9,6 @@ SECTION "High Home", ROM0
 INCLUDE "home/lcd.asm"
 INCLUDE "home/clear_sprites.asm"
 INCLUDE "home/copy.asm"
-INCLUDE "home/player_gender.asm"
 
 
 SECTION "Home", ROM0
