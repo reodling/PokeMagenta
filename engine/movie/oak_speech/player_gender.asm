@@ -5,8 +5,8 @@ GetPlayerFrontPic::
 	ld de, YellowPlayerPicFront
 	ld l, BANK(YellowPlayerPicFront)
 	ret z
-	ld de, RedPicFront
-	ld l, BANK(RedPicFront)
+	ld de, YellowGirlPicFront
+	ld l, BANK(YellowGirlPicFront)
 	ret
 
 GetPlayerBackPic::
@@ -15,8 +15,8 @@ GetPlayerBackPic::
 	ld de, YellowPlayerPicBack
 	ld l, BANK(YellowPlayerPicBack)
 	ret z
-	ld de, RedPicBack
-	ld l, BANK(RedPicBack)
+	ld de, YellowGirlPicBack
+	ld l, BANK(YellowGirlPicBack)
 	ret
 
 GetPlayerOverworldSprite::
@@ -25,8 +25,8 @@ GetPlayerOverworldSprite::
 	ld de, YellowPlayerSprite
 	ld l, BANK(YellowPlayerSprite)
 	ret z
-	ld de, MagentaSprite
-	ld l, BANK(MagentaSprite)
+	ld de, YellowGirlSprite
+	ld l, BANK(YellowGirlSprite)
 	ret
 
 GetPlayerBikeSprite::
@@ -35,6 +35,6 @@ GetPlayerBikeSprite::
 	ld de, YellowPlayerBikeSprite
 	ld l, BANK(YellowPlayerBikeSprite)
 	ret z
-	ld de, MagentaBikeSprite
-	ld l, BANK(MagentaBikeSprite)
+	ld de, YellowGirlBikeSprite
+	ld l, BANK(YellowGirlBikeSprite)
 	ret

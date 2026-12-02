@@ -9,6 +9,7 @@ LoadYellowTitleScreenGFX:
 	ld bc, PokemonLogoCornerGraphicsEnd - PokemonLogoCornerGraphics
 	ld a, BANK(PokemonLogoCornerGraphics)
 	call FarCopyData
+	call LoadTitleTrainerGraphics
 	ld hl, TitleClefairyBGGraphics
 	ld de, vChars1
 	ld bc, TitleClefairyBGGraphicsEnd - TitleClefairyBGGraphics
@@ -20,6 +21,34 @@ LoadYellowTitleScreenGFX:
 	ld a, BANK(TitleClefairyOBGraphics)
 	call FarCopyData
 	ret
+
+LoadTitleTrainerGraphics:
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, .TrainerGraphics
+	add hl, bc
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, vChars1 tile $30
+	ld bc, 784
+	ld a, BANK(TitleTrainerRedGraphics)
+	call FarCopyData
+	ret
+
+.TrainerGraphics:
+	dw TitleTrainerRedGraphics
+	dw TitleTrainerBlueGraphics
+	dw TitleTrainerGreenGraphics
+	dw TitleTrainerYellowGraphics
+	dw TitleTrainerYellowGraphics
+	dw TitleTrainerCyanGraphics
 
 TitleScreen_PlacePokemonLogo:
 	hlcoord 2, 1
@@ -68,6 +97,60 @@ TitleScreenClefairyEyesOAMData:
 	db $68, $60, $f2, $02
 	db $68, $68, $f3, $02
 
+TitleScreen_PlaceTrainer:
+	hlcoord 5, 8
+	ld a, $30
+	ld c, 7
+.row
+	push bc
+	push hl
+	ld b, 7
+.column
+	ld [hl], a
+	inc hl
+	inc a
+	dec b
+	jr nz, .column
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	dec c
+	jr nz, .row
+
+	hlcoord 5, 16
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, .Strings
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ld h, d
+	ld l, e
+	jp PlaceString
+
+.Strings:
+	dw .Red
+	dw .Blue
+	dw .Green
+	dw .Yellow
+	dw .Magenta
+	dw .Cyan
+
+.Red:     db "RED VERSION@"
+.Blue:    db "BLUE VERSION@"
+.Green:   db "GREEN VERSION@"
+.Yellow:  db "YELLOW VERSION@"
+.Magenta: db "MAGENTA VERSION@"
+.Cyan:    db "CYAN VERSION@"
+
 Bank3D_CopyBox:
 ; copy cxb (xy) screen area from de to hl
 .row
@@ -107,3 +190,9 @@ TitleClefairyBGGraphics: INCBIN "gfx/title/pikachu_bg.2bpp"
 TitleClefairyBGGraphicsEnd:
 TitleClefairyOBGraphics: INCBIN "gfx/title/pikachu_ob.2bpp"
 TitleClefairyOBGraphicsEnd:
+
+TitleTrainerRedGraphics: INCBIN "gfx/trainers/red.2bpp"
+TitleTrainerBlueGraphics: INCBIN "gfx/trainers/blue.2bpp"
+TitleTrainerGreenGraphics: INCBIN "gfx/trainers/green.2bpp"
+TitleTrainerYellowGraphics: INCBIN "gfx/player/magenta.2bpp"
+TitleTrainerCyanGraphics: INCBIN "gfx/trainers/blue.2bpp"

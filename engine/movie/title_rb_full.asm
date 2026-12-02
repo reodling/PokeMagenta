@@ -128,7 +128,16 @@ DisplayTitleScreen:
 	call LoadScreenTilesFromBuffer2
 	call EnableLCD
 
-	ld a, CLEFAIRY ; which Pokemon to show first on the title screen
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, TitlePaletteMons
+	add hl, bc
+	ld a, [hl]
 	ld [wUnusedTitleMonSpecies], a
 	call LoadTitleMonSprite
 
@@ -401,15 +410,48 @@ CopyrightTextString:
 
 INCLUDE "data/pokemon/title_mons.asm"
 
+TitlePaletteMons:
+	db CHARMANDER
+	db SQUIRTLE
+	db BULBASAUR
+	db CUBONE
+	db PIKACHU
+	db CLEFAIRY
+
+TitleVersionStrings:
+	dw .Red
+	dw .Blue
+	dw .Green
+	dw .Yellow
+	dw .Magenta
+	dw .Cyan
+
+.Red:     db "RED VERSION@"
+.Blue:    db "BLUE VERSION@"
+.Green:   db "GREEN VERSION@"
+.Yellow:  db "YELLOW VERSION@"
+.Magenta: db "MAGENTA VERSION@"
+.Cyan:    db "CYAN VERSION@"
+
 ; prints version text (red, blue)
 PrintGameVersionOnTitleScreen:
 	hlcoord 5, 8
-	ld de, VersionOnTitleScreenText
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, TitleVersionStrings
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ld h, d
+	ld l, e
 	jp PlaceString
-
-; these point to special tiles specifically loaded for that purpose and are not usual text
-VersionOnTitleScreenText:
-	db $60,$61,$62,$63,$64,$65,$66,$67,$68,$69,"@" ; "Magenta Version"
 
 DebugNewGamePlayerName:
 	db "NINTEN@"

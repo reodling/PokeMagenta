@@ -394,7 +394,7 @@ FishingAnim:
 	and a
 	ld hl, RedFishingTiles
 	jr z, .loadFishingTiles
-	ld hl, MagentaFishingTiles
+	ld hl, YellowGirlFishingTiles
 .loadFishingTiles
 	ld a, $4
 	call LoadAnimSpriteGfx
@@ -499,10 +499,10 @@ RedFishingTiles:
 	fishing_gfx RedFishingTilesSide,  2, $0a
 	fishing_gfx RedFishingRodTiles,   2, $fd
 
-MagentaFishingTiles:
-	fishing_gfx MagentaFishingTilesFront, 2, $02
-	fishing_gfx MagentaFishingTilesBack,  2, $06
-	fishing_gfx MagentaFishingTilesSide,  2, $0a
+YellowGirlFishingTiles:
+	fishing_gfx YellowGirlFishingTilesFront, 2, $02
+	fishing_gfx YellowGirlFishingTilesBack,  2, $06
+	fishing_gfx YellowGirlFishingTilesSide,  2, $0a
 	fishing_gfx RedFishingRodTiles,      2, $fd
 
 _HandleMidJump::
