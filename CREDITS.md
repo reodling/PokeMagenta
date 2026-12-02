@@ -25,6 +25,5 @@
 * **Daniel Harding** (via `pret/pokered` wiki) — Remove artificial save delay (`SaveMenu`).
 * **sabra55** (via `pret/pokered` wiki) — Remove redundant Card Key function (`ItemUseCardKey`).
 * **kagnusdev, MechanicalPen, rjd1922, YakiNeen, Engezerstorung** (via `pret/pokered` wiki) — Oak's Lab custom starter Dex display (`StarterDex`), Rival victory speeches, Elite Four battle music, and Pokédex AREA memory optimization.
-* **kagnusdev, MechanicalPen, rjd1922, YakiNeen, Engezerstorung** (via `pret/pokered` wiki) — Oak's Lab custom starter Dex display (`StarterDex`), Rival victory speeches, Elite Four battle music, and Pokédex AREA memory optimization.
 * **YakiNeen** (via `pret/pokered` wiki) — Left shore wild encounters, Dakuten/Handakuten cleanup, blank Gym Leader name cleanup, and unused fishing rod tile removal.
 * **JoJoBear13 & Sharpie** (via `pret/pokered` wiki) — Remove redundant Japanese move grammar functions (`GetMoveGrammar`).

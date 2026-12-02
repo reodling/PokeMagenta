@@ -1,23 +1,40 @@
-DEF DATA_SIZE EQU (NUM_POKEMON + 7) / 8
-
-; this function temporarily makes all Pokemon owned
-; so that the full Pokedex information gets displayed in Oak's lab
+; Temporarily mark the starter as owned so its full Pokedex entry is displayed.
 StarterDex:
+	ld a, [wPokedexNum]
+	push af
+	ld a, STARTER
+	ld [wPokedexNum], a
+	predef IndexToPokedex
+	ld a, [wPokedexNum]
+	dec a
+	ld c, a
+	ld b, FLAG_TEST
 	ld hl, wPokedexOwned
-	ld b, DATA_SIZE
-	ld a, $ff
-.markAsOwned
-	ld [hli], a
-	dec b
-	jr nz, .markAsOwned
+	predef FlagActionPredef
+	ld a, c
+	push af
+	ld a, [wPokedexNum]
+	dec a
+	ld c, a
+	ld b, FLAG_SET
+	ld hl, wPokedexOwned
+	predef FlagActionPredef
+	ld a, STARTER
+	ld [wPokedexNum], a
 	predef ShowPokedexData
+	pop af
+	and a
+	jr nz, .restorePokedexNum
+	ld a, STARTER
+	ld [wPokedexNum], a
+	predef IndexToPokedex
+	ld a, [wPokedexNum]
+	dec a
+	ld c, a
+	ld b, FLAG_RESET
 	ld hl, wPokedexOwned
-	ld b, DATA_SIZE
-	xor a
-.clearOwned
-	ld [hli], a
-	dec b
-	jr nz, .clearOwned
+	predef FlagActionPredef
+.restorePokedexNum
+	pop af
+	ld [wPokedexNum], a
 	ret
-
-PURGE DATA_SIZE

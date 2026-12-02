@@ -921,6 +921,7 @@ OaksLabPokedexText:
 	text_asm
 	ld hl, .Text
 	call PrintText
+	predef StarterDex
 	jp TextScriptEnd
 
 .Text:
