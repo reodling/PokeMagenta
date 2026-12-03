@@ -6,6 +6,7 @@ SevaultCanyon_Object:
 	db $0f ; border block
 
 	def_warp_events
+	warp_event  7, 11, TANOBY_RUINS, 1
 
 	def_bg_events
 

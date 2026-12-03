@@ -6,6 +6,7 @@ KindleRoad_Object:
 	db $0b ; border block
 
 	def_warp_events
+	warp_event  5, 19, MT_EMBER_EXTERIOR, 1
 
 	def_bg_events
 

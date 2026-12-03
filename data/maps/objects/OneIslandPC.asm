@@ -7,6 +7,8 @@ OneIslandPC_Object:
 	db $00 ; border block
 
 	def_warp_events
+	warp_event  2,  7, ONE_ISLAND, 1
+	warp_event  3,  7, ONE_ISLAND, 1
 
 	def_bg_events
 
