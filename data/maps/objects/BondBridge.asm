@@ -6,6 +6,7 @@ BondBridge_Object:
 	db $0b ; border block
 
 	def_warp_events
+	warp_event  2,  4, BERRY_FOREST, 1
 
 	def_bg_events
 

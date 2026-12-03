@@ -69,16 +69,16 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw BerryForestWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw PatternBushWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
+	dw NavelRockWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -173,7 +173,7 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
+	dw BirthIslandWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -333,3 +333,7 @@ INCLUDE "data/wild/maps/DiglettsCave.asm"
 INCLUDE "data/wild/maps/SevenIsland.asm"
 INCLUDE "data/wild/maps/SevaultCanyon.asm"
 INCLUDE "data/wild/maps/TanobyRuins.asm"
+INCLUDE "data/wild/maps/BerryForest.asm"
+INCLUDE "data/wild/maps/PatternBush.asm"
+INCLUDE "data/wild/maps/NavelRock.asm"
+INCLUDE "data/wild/maps/BirthIsland.asm"

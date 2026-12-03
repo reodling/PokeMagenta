@@ -114,7 +114,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const MT_MOON_POKECENTER,             7,  4 ; $44
 	end_indoor_group ROUTE_4
 
-	map_const CERULEAN_TRASHED_HOUSE_COPY,    4,  4 ; $45
+	map_const BERRY_FOREST, 14, 16
 	end_indoor_group CERULEAN_CITY_2
 
 	map_const ROUTE_5_GATE,                   4,  3 ; $46
@@ -124,12 +124,13 @@ DEF FIRST_INDOOR_MAP EQU const_value
 
 	map_const ROUTE_6_GATE,                   4,  3 ; $49
 	map_const UNDERGROUND_PATH_ROUTE_6,       4,  4 ; $4A
-	map_const UNDERGROUND_PATH_ROUTE_6_COPY,  4,  4 ; $4B
+	map_const PATTERN_BUSH, 16, 14
 	end_indoor_group ROUTE_6
 
 	map_const ROUTE_7_GATE,                   3,  4 ; $4C
 	map_const UNDERGROUND_PATH_ROUTE_7,       4,  4 ; $4D
-	map_const UNDERGROUND_PATH_ROUTE_7_COPY,  4,  4 ; $4E
+	map_const NAVEL_ROCK, 12, 14
+	DEF UNDERGROUND_PATH_ROUTE_7_COPY_WIDTH EQU 4
 	end_indoor_group ROUTE_7
 
 	map_const ROUTE_8_GATE,                   3,  4 ; $4F
@@ -274,7 +275,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const CINNABAR_LAB_FOSSIL_ROOM,       4,  4 ; $AA
 	map_const CINNABAR_POKECENTER,            7,  4 ; $AB
 	map_const CINNABAR_MART,                  4,  4 ; $AC
-	map_const CINNABAR_MART_COPY,             4,  4 ; $AD
+	map_const BIRTH_ISLAND, 12, 12
 	end_indoor_group CINNABAR_ISLAND
 
 	map_const INDIGO_PLATEAU_LOBBY,           5,  5 ; $AE

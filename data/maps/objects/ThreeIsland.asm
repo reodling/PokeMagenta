@@ -7,6 +7,8 @@ ThreeIsland_Object:
 	db $0b ; border block
 
 	def_warp_events
+	warp_event  7, 11, SEVII_POKECENTER, 1
+	warp_event 15, 11, SEVII_MART, 1
 
 	def_bg_events
 

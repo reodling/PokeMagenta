@@ -442,3 +442,9 @@ _TwinzDexEntry::
 	next "single shadow that"
 	next "never separates."
 	dex
+
+SECTION "FRLG Submaps Text", ROMX
+INCLUDE "text/BerryForest.asm"
+INCLUDE "text/PatternBush.asm"
+INCLUDE "text/NavelRock.asm"
+INCLUDE "text/BirthIsland.asm"
