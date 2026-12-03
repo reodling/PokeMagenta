@@ -12,6 +12,6 @@ FiveIsleMeadow_Object:
 
 	def_object_events
 	object_event  6, 10, SPRITE_ROCKET, STAY, DOWN, TEXT_FIVE_ISLE_MEADOW_OBJ_1
-	object_event 15,  6, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_FIVE_ISLE_MEADOW_OBJ_2
+	object_event 15,  5, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_FIVE_ISLE_MEADOW_OBJ_2
 
 	def_warps_to FIVE_ISLE_MEADOW

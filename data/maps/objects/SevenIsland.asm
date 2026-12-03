@@ -10,7 +10,7 @@ SevenIsland_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  7, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_SEVEN_ISLAND_OBJ_1
-	object_event  8,  8, SPRITE_COOLTRAINER_M, STAY, DOWN, TEXT_SEVEN_ISLAND_OBJ_2
+	object_event  3, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_SEVEN_ISLAND_OBJ_1
+	object_event  3,  10, SPRITE_COOLTRAINER_M, STAY, DOWN, TEXT_SEVEN_ISLAND_OBJ_2
 
 	def_warps_to SEVEN_ISLAND

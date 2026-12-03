@@ -12,7 +12,7 @@ FourIslandHouse_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  3, SPRITE_LORELEI, STAY, DOWN, TEXT_FOUR_ISLAND_HOUSE_OBJ_1
+	object_event  4,  0, SPRITE_LORELEI, STAY, DOWN, TEXT_FOUR_ISLAND_HOUSE_OBJ_1
 	object_event  9,  3, SPRITE_GRANNY, STAY, DOWN, TEXT_FOUR_ISLAND_HOUSE_OBJ_2
 
 	def_warps_to FOUR_ISLAND_HOUSE

@@ -1,2 +1,3 @@
-	map_header KindleRoad, KINDLE_ROAD, OVERWORLD, 0
+	map_header KindleRoad, KINDLE_ROAD, OVERWORLD, WEST
+	connection west, OneIsland, ONE_ISLAND, 10
 	end_map_header

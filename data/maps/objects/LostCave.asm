@@ -11,7 +11,7 @@ LostCave_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  3, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_LOST_CAVE_OBJ_1
-	object_event  4,  6, SPRITE_GRANNY, STAY, DOWN, TEXT_LOST_CAVE_OBJ_2
+	object_event  5,  1, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_LOST_CAVE_OBJ_1
+	object_event  4,  5, SPRITE_GRANNY, STAY, DOWN, TEXT_LOST_CAVE_OBJ_2
 
 	def_warps_to LOST_CAVE

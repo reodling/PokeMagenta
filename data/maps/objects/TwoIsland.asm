@@ -11,7 +11,7 @@ TwoIsland_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  7, 11, SPRITE_SAILOR, STAY, DOWN, TEXT_TWO_ISLAND_OBJ_1
-	object_event 10,  7, SPRITE_MIDDLE_AGED_MAN, STAY, DOWN, TEXT_TWO_ISLAND_OBJ_2
+	object_event  8, 11, SPRITE_SAILOR, STAY, DOWN, TEXT_TWO_ISLAND_OBJ_1
+	object_event 9,  10, SPRITE_MIDDLE_AGED_MAN, STAY, DOWN, TEXT_TWO_ISLAND_OBJ_2
 
 	def_warps_to TWO_ISLAND

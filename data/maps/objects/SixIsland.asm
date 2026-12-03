@@ -10,7 +10,7 @@ SixIsland_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  7, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_SIX_ISLAND_OBJ_1
-	object_event  8,  8, SPRITE_GRAMPS, STAY, DOWN, TEXT_SIX_ISLAND_OBJ_2
+	object_event  12, 7, SPRITE_SAILOR, STAY, DOWN, TEXT_SIX_ISLAND_OBJ_1
+	object_event  8,  5, SPRITE_GRAMPS, STAY, DOWN, TEXT_SIX_ISLAND_OBJ_2
 
 	def_warps_to SIX_ISLAND

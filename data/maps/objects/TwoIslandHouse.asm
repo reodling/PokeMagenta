@@ -12,7 +12,7 @@ TwoIslandHouse_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  3, SPRITE_MIDDLE_AGED_MAN, STAY, DOWN, TEXT_TWO_ISLAND_HOUSE_OBJ_1
+	object_event  0,  3, SPRITE_MIDDLE_AGED_MAN, STAY, DOWN, TEXT_TWO_ISLAND_HOUSE_OBJ_1
 	object_event  9,  3, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_TWO_ISLAND_HOUSE_OBJ_2
 
 	def_warps_to TWO_ISLAND_HOUSE

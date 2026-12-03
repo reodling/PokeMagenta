@@ -11,7 +11,7 @@ DottedHole_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  3, SPRITE_SCIENTIST, STAY, DOWN, TEXT_DOTTED_HOLE_OBJ_1
-	object_event  5,  2, SPRITE_POKE_BALL, STAY, DOWN, TEXT_DOTTED_HOLE_OBJ_2
+	object_event  5,  1, SPRITE_SCIENTIST, STAY, DOWN, TEXT_DOTTED_HOLE_OBJ_1
+	object_event  4,  1, SPRITE_POKE_BALL, STAY, DOWN, TEXT_DOTTED_HOLE_OBJ_2
 
 	def_warps_to DOTTED_HOLE

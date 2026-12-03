@@ -10,6 +10,6 @@ FarawayIslandExterior_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  7, 13, SPRITE_SAILOR, STAY, UP, TEXT_FARAWAYEXT_SAILOR
+	object_event  6, 11, SPRITE_SAILOR, STAY, UP, TEXT_FARAWAYEXT_SAILOR
 
 	def_warps_to FARAWAY_ISLAND_EXTERIOR

@@ -11,8 +11,8 @@ ThreeIsland_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  9, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_1
+	object_event  11, 11, SPRITE_SAILOR, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_1
 	object_event  9,  8, SPRITE_BIKER, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_2
-	object_event  6,  7, SPRITE_COOLTRAINER_M, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_3
+	object_event  8,  7, SPRITE_COOLTRAINER_M, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_3
 
 	def_warps_to THREE_ISLAND

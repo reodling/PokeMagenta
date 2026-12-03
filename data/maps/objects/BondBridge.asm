@@ -10,7 +10,7 @@ BondBridge_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  4, SPRITE_LITTLE_GIRL, STAY, DOWN, TEXT_BOND_BRIDGE_OBJ_1
+	object_event  12,  4, SPRITE_LITTLE_GIRL, STAY, DOWN, TEXT_BOND_BRIDGE_OBJ_1
 	object_event 14,  8, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_BOND_BRIDGE_OBJ_2
 
 	def_warps_to BOND_BRIDGE

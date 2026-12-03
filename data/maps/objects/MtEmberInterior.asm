@@ -11,7 +11,7 @@ MtEmberInterior_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  4, SPRITE_ROCKET, STAY, DOWN, TEXT_MT_EMBER_INTERIOR_OBJ_1
-	object_event  5,  2, SPRITE_POKE_BALL, STAY, DOWN, TEXT_MT_EMBER_INTERIOR_OBJ_2
+	object_event  4,  5, SPRITE_ROCKET, STAY, DOWN, TEXT_MT_EMBER_INTERIOR_OBJ_1
+	object_event  5,  1, SPRITE_POKE_BALL, STAY, DOWN, TEXT_MT_EMBER_INTERIOR_OBJ_2
 
 	def_warps_to MT_EMBER_INTERIOR

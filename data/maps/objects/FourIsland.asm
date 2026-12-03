@@ -12,8 +12,8 @@ FourIsland_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  7, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_1
-	object_event  6,  8, SPRITE_GRANNY, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_2
-	object_event 10,  9, SPRITE_LITTLE_BOY, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_3
+	object_event  5, 13, SPRITE_SAILOR, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_1
+	object_event  6,  9, SPRITE_GRANNY, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_2
+	object_event 10,  7, SPRITE_LITTLE_BOY, STAY, DOWN, TEXT_FOUR_ISLAND_OBJ_3
 
 	def_warps_to FOUR_ISLAND

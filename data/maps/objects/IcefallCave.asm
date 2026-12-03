@@ -11,7 +11,7 @@ IcefallCave_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  6,  4, SPRITE_LORELEI, STAY, DOWN, TEXT_ICEFALL_CAVE_OBJ_1
+	object_event  4,  5, SPRITE_LORELEI, STAY, DOWN, TEXT_ICEFALL_CAVE_OBJ_1
 	object_event  5,  5, SPRITE_ROCKET, STAY, DOWN, TEXT_ICEFALL_CAVE_OBJ_2
 
 	def_warps_to ICEFALL_CAVE
