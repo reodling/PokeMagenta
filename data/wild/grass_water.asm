@@ -106,17 +106,17 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
+	dw KindleRoadWildMons      ; KINDLE_ROAD
+	dw MtEmberExteriorWildMons ; MT_EMBER_EXTERIOR
 	dw VictoryRoad1FWildMons
+	dw MtEmberInteriorWildMons ; MT_EMBER_INTERIOR
+	dw NothingWildMons
+	dw CapeBrinkWildMons       ; CAPE_BRINK
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
+	dw BondBridgeWildMons      ; BOND_BRIDGE
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -205,7 +205,7 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
+	dw IcefallCaveWildMons     ; ICEFALL_CAVE
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -237,14 +237,14 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw FiveIsleMeadowWildMons  ; FIVE_ISLE_MEADOW
+	dw LostCaveWildMons        ; LOST_CAVE
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
+	dw WaterPathWildMons       ; WATER_PATH
+	dw DottedHoleWildMons      ; DOTTED_HOLE
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -337,3 +337,13 @@ INCLUDE "data/wild/maps/BerryForest.asm"
 INCLUDE "data/wild/maps/PatternBush.asm"
 INCLUDE "data/wild/maps/NavelRock.asm"
 INCLUDE "data/wild/maps/BirthIsland.asm"
+INCLUDE "data/wild/maps/KindleRoad.asm"
+INCLUDE "data/wild/maps/MtEmberExterior.asm"
+INCLUDE "data/wild/maps/MtEmberInterior.asm"
+INCLUDE "data/wild/maps/CapeBrink.asm"
+INCLUDE "data/wild/maps/BondBridge.asm"
+INCLUDE "data/wild/maps/IcefallCave.asm"
+INCLUDE "data/wild/maps/FiveIsleMeadow.asm"
+INCLUDE "data/wild/maps/LostCave.asm"
+INCLUDE "data/wild/maps/WaterPath.asm"
+INCLUDE "data/wild/maps/DottedHole.asm"

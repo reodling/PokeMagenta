@@ -38,4 +38,5 @@ UsableItems_PartyMenu:
 	db MAX_ELIXER
 	db LINK_CABLE
 	db CHAMPION_CUP
+	db SUN_STONE
 	db -1 ; end

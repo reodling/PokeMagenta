@@ -85,6 +85,7 @@ ItemNames::
 	li "MAX ELIXER"
         li "LINK CABLE"
         li "CHAMPION CUP"
+	li "SUN STONE"
 	assert_list_length NUM_ITEMS
 	li "B2F"
 	li "B1F"

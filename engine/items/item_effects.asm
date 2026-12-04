@@ -102,6 +102,7 @@ ItemUsePtrTable:
 	dw ItemUsePPRestore  ; MAX_ELIXER
 	dw ItemUseEvoStone   ; LINK_CABLE
 	dw ItemUseEvoStone   ; CHAMPION_CUP
+	dw ItemUseEvoStone   ; SUN_STONE
 
 ItemUseBall:
 

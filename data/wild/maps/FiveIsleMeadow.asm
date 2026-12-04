@@ -1,25 +1,25 @@
 FiveIsleMeadowWildMons:
 	def_grass_wildmons 20
-	db 42, KOFFING
-	db 42, MEOWTH
-	db 44, WEEZING
-	db 45, MADAME
-	db 46, PERSIAN
-	db 48, PLUCKS
-	db 48, WEEZING
-	db 50, PORYGON
-	db 50, PLUCKS
-	db 52, PORYGON
+	db 44, TSUBOMITTO
+	db 45, ANIMON
+	db 46, MADAME
+	db 47, PIDGEOTTO
+	db 48, TSUBOMITTO
+	db 49, PLUCKS
+	db 50, ANIMON
+	db 51, MADAME
+	db 52, PLUCKS
+	db 53, ANIMON
 	end_grass_wildmons
 	def_water_wildmons 10
-	db 42, CRUISE
-	db 44, IKARI
-	db 45, BOMBSEEKER
-	db 46, GROTESQUE
-	db 48, IKARI
-	db 50, AQUARIA
-	db 50, GROTESQUE
+	db 44, TENTACOOL
+	db 45, IKARI
+	db 46, TURBAN
+	db 47, GROTESQUE
+	db 48, TENTACRUEL
+	db 49, IKARI
+	db 50, TURBAN
+	db 51, GROTESQUE
 	db 52, AQUARIA
-	db 52, GROTESQUE
-	db 54, AQUARIA
+	db 53, AQUARIA
 	end_water_wildmons

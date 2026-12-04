@@ -1,15 +1,15 @@
 DottedHoleWildMons:
-	def_grass_wildmons 15
-	db 46, ANIMON
+	def_grass_wildmons 20
 	db 46, TWINZ
-	db 48, OMANYTE
-	db 48, KABUTO
-	db 50, ANIMON
+	db 47, ANIMON
+	db 48, NOROWARA
+	db 49, TSUBOMITTO
 	db 50, TWINZ
-	db 52, OMASTAR
-	db 52, KABUTOPS
+	db 51, ANIMON
+	db 52, KYONPAN
+	db 53, TWINZ
 	db 54, ANIMON
-	db 55, AERODACTYL
+	db 55, ANIMON
 	end_grass_wildmons
 	def_water_wildmons 0
 	end_water_wildmons

@@ -95,6 +95,7 @@ DEF SAFARI_ROCK EQU ICEFALLBADGE ; overload
 	const MAX_ELIXER    ; $53
 	const LINK_CABLE    ; $62
 	const CHAMPION_CUP  ; $65
+	const SUN_STONE     ; $64
 DEF NUM_ITEMS EQU const_value - 1
 
 ; elevator floors use item IDs (see scripts/CeladonMartElevator.asm and scripts/SilphCoElevator.asm)

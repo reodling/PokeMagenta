@@ -10,6 +10,7 @@ SummerBeachHouse_TextPointers:
 	dw_const SummerBeachHousePoster2Text,    TEXT_SUMMERBEACHHOUSE_POSTER2
 	dw_const SummerBeachHousePoster3Text,    TEXT_SUMMERBEACHHOUSE_POSTER3
 	dw_const SummerBeachHousePrinterText,    TEXT_SUMMERBEACHHOUSE_PRINTER
+	dw_const SummerBeachHousePrizeDudeText,  TEXT_SUMMERBEACHHOUSE_PRIZEDUDE
 
 SummerBeachHouseSurfinDudeText:
 	text_asm
@@ -207,3 +208,8 @@ ENDC
 .SummerBeachHousePrinterText4
 	text_far _SummerBeachHousePrinterText4
 	text_end
+
+SummerBeachHousePrizeDudeText:
+	text_asm
+	farcall SeviiMinigamePrizeExchange
+	jp TextScriptEnd
