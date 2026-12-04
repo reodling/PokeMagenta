@@ -23,6 +23,9 @@ LoadYellowTitleScreenGFX:
 	ret
 
 LoadTitleTrainerGraphics:
+	ld a, [wTitleScreenNoSave]
+	and a
+	jr nz, .noSaveOak
 	ld a, [wBackgroundPalette]
 	cp NUM_BACKGROUND_PALETTES
 	jr c, .validPalette
@@ -36,6 +39,10 @@ LoadTitleTrainerGraphics:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+	jr .copyGfx
+.noSaveOak
+	ld hl, TitleTrainerOakGraphics
+.copyGfx
 	ld de, vChars1 tile $30
 	ld bc, 784
 	ld a, BANK(TitleTrainerRedGraphics)
@@ -47,8 +54,9 @@ LoadTitleTrainerGraphics:
 	dw TitleTrainerBlueGraphics
 	dw TitleTrainerGreenGraphics
 	dw TitleTrainerYellowGraphics
-	dw TitleTrainerMagentaPlaceholderGraphics
+	dw TitleTrainerMagentaGraphics
 	dw TitleTrainerCyanGraphics
+	dw TitleTrainerOrangeGraphics
 
 TitleScreen_PlacePokemonLogo:
 	hlcoord 2, 1
@@ -150,6 +158,7 @@ TitleScreen_PlaceTrainer:
 .Yellow:  db "YELLOW VERSION@"
 .Magenta: db "MAGENTA VERSION@"
 .Cyan:    db "CYAN VERSION@"
+.Orange:  db "ORANGE VERSION@"
 
 Bank3D_CopyBox:
 ; copy cxb (xy) screen area from de to hl
@@ -197,5 +206,5 @@ TitleTrainerGreenGraphics: INCBIN "gfx/trainers/green.2bpp"
 TitleTrainerYellowGraphics: INCBIN "gfx/player/magenta.2bpp"
 TitleTrainerCyanGraphics: INCBIN "gfx/trainers/rival1.2bpp"
 
-; Magenta's character is undecided; keep the original title portrait as a placeholder.
-TitleTrainerMagentaPlaceholderGraphics: INCBIN "gfx/title/magenta_placeholder.2bpp"
+TitleTrainerMagentaGraphics: INCBIN "gfx/trainers/trace.2bpp"
+TitleTrainerOrangeGraphics:  INCBIN "gfx/trainers/chase.2bpp"

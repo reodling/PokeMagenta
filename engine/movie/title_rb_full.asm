@@ -435,7 +435,7 @@ DrawPlayerCharacter:
 	dw TitleTrainerBlueGraphics
 	dw TitleTrainerGreenGraphics
 	dw TitleTrainerYellowGraphics
-	dw TitleTrainerMagentaPlaceholderGraphics
+	dw TitleTrainerMagentaGraphics
 	dw TitleTrainerCyanGraphics
 
 ClearBothBGMaps:

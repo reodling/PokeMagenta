@@ -59,4 +59,6 @@ TrainerAIPointers:
 	dbw 1, SabrinaAI ; RUDY
 	dbw 1, ErikaAI ; LUANA
 	dbw 1, LanceAI ; DRAKE
+	dbw 1, Rival3AI ; MAGENTA
+	dbw 1, Rival3AI ; ORANGE
 	assert_table_length NUM_TRAINERS

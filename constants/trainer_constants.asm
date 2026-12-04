@@ -70,4 +70,6 @@ ENDM
 	trainer_const RUDY           ; $35
 	trainer_const LUANA          ; $36
 	trainer_const DRAKE          ; $37
+	trainer_const MAGENTA        ; $38
+	trainer_const ORANGE         ; $39
 DEF NUM_TRAINERS EQU const_value - 1

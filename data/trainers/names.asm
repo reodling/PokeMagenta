@@ -55,4 +55,6 @@ TrainerNames::
 	li "RUDY"
 	li "LUANA"
 	li "DRAKE"
+	li "MAGENTA"
+	li "ORANGE"
 	assert_list_length NUM_TRAINERS
