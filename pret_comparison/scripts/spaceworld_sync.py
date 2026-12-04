@@ -3,7 +3,7 @@ import sys
 
 from pathlib import Path
 
-SW_DIR = Path.home() / "pokegold-spaceworld"
+SW_DIR = Path.home() / "pret_repos/pokegold-spaceworld"
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 MONS = [

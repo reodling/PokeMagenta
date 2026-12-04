@@ -36,10 +36,10 @@ SHARED = [
 ]
 
 def get_fr():
-    for p in [Path("/tmp/pokefirered"), Path.home() / "pokefirered"]:
+    for p in [Path("pret_repos/pokefirered"), Path.home() / "pret_repos/pokefirered"]:
         if (p / "data/layouts/layouts.json").exists():
             return p
-    dst = Path("/tmp/pokefirered")
+    dst = Path("pret_repos/pokefirered")
     subprocess.run(["rm", "-rf", str(dst)], check=True)
     u = "/".join(["https://github.com", "pret", "pokefirered.git"])
     subprocess.run(["git", "clone", "--depth", "1", u, str(dst)], check=True)
