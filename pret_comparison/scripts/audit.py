@@ -359,6 +359,9 @@ def run_kanto():
         preview_ok = sum(1 for name in kanto_maps if pathlib.Path(f"pret_comparison/previews/{name}.png").exists())
         print(f"Rendered Kanto visual previews: {preview_ok}/{len(kanto_maps)} PNGs verified")
 
+def run_roundtrip():
+    import _rt_helper; _rt_helper.solve_and_render(pathlib.Path("pret_repos/pokefirered"), pathlib.Path("pret_comparison/scripts/firered_to_gen1_dictionary.json"), pathlib.Path("pret_comparison/docs/roundtrip_validation.md"), pathlib.Path("pret_comparison/previews/FireRed"))
+
 def run_previews():
     import runpy
     runpy.run_path(str(pathlib.Path(__file__).resolve().parent / "render_previews.py"), run_name="__main__")
@@ -529,6 +532,7 @@ if __name__ == "__main__":
         "blocks": run_blocks,
         "features": run_features,
         "kanto": run_kanto,
+        "roundtrip": run_roundtrip,
         "previews": run_previews,
             }
     if cmd == "all":

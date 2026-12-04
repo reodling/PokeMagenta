@@ -1,0 +1,36 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
+3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>endobj
+4 0 obj<< /Length 1011 >>stream
+BT /F1 10 Tf 45 755 Td 16 TL
+(PokeMagenta Summary & Design Goals \(v4.4 - Dec 4, 2026\)) Tj T*
+(======================================================) Tj T*
+(1. Self-Updating Bidirectional Calibration \(bidir_loop.py\)) Tj T*
+( - Generalizable primary-tileset 2x2 quads \(q2x2\) + 4-neighbor context.) Tj T*
+( - Converged: FR->Red 94.6% \(7863/8313\), Red->FR 69.1% \(5741/8313\).) Tj T*
+( - Roundtrip PokeMagenta Kanto parity: 90.4% \(7516/8313\) via pr_to_pm.) Tj T*
+(2. Automated Sevii & Bidirectional Preview Pipeline) Tj T*
+( - sevii_batch.py updated 72 Sevii .blk files via normalized matching.) Tj T*
+( - render_previews.py refreshed 233 previews; bidir_loop.py outputs) Tj T*
+(   predicted_kanto/ \(33 pngs\) and predicted_firered/ \(32 pngs\).) Tj T*
+(3. Next Steps) Tj T*
+( - Smooth Red->FR 2x2 seams & refresh ground-truth previews/FireRed/.) Tj T*
+( - Verify Sevii outdoor warps, connection offsets & collision/ledges.) Tj T*
+( - Complete remaining OPEN goals in PokeMagenta_progress.csv.) Tj T*
+ET
+endstream
+endobj
+5 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000111 00000 n 
+0000000235 00000 n 
+0000001296 00000 n 
+trailer<< /Size 6 /Root 1 0 R >>
+startxref
+1362
+%%EOF
