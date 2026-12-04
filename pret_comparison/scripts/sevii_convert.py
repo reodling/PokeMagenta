@@ -411,7 +411,7 @@ def run_dict():
             break
         unresolved = still_unresolved
     
-    out_path = Path("pret_comparison/firered_to_gen1_dictionary.json")
+    out_path = Path("pret_comparison/scripts/firered_to_gen1_dictionary.json")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(equivalency, indent=2, sort_keys=True))
     
