@@ -359,6 +359,10 @@ def run_kanto():
         preview_ok = sum(1 for name in kanto_maps if pathlib.Path(f"pret_comparison/previews/{name}.png").exists())
         print(f"Rendered Kanto visual previews: {preview_ok}/{len(kanto_maps)} PNGs verified")
 
+def run_previews():
+    import runpy
+    runpy.run_path(str(pathlib.Path(__file__).resolve().parent / "render_previews.py"), run_name="__main__")
+
 def run_goals():
     import json, re, subprocess
     from datetime import datetime
@@ -525,12 +529,13 @@ if __name__ == "__main__":
         "blocks": run_blocks,
         "features": run_features,
         "kanto": run_kanto,
+        "previews": run_previews,
             }
     if cmd == "all":
-        for k in ("goals", "blocks", "features", "kanto"):
+        for k in ("goals", "blocks", "features", "kanto", "previews"):
             print(f"\n=== {k.upper()} ===")
             cmds[k]()
     elif cmd in cmds:
         cmds[cmd]()
     else:
-        print("Usage: python3 audit.py [goals|blocks|features|kanto|all]")
+        print("Usage: python3 audit.py [goals|blocks|features|kanto|previews|all]")

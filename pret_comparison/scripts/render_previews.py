@@ -11,7 +11,7 @@ os.chdir(ROOT)
 dims = {}
 mc = Path("constants/map_constants.asm").read_text()
 for m in re.finditer(r"map_const\s+([A-Z0-9_]+),\s*(\d+),\s*(\d+)", mc):
-    dims[m.group(1)] = (int(m.group(3)), int(m.group(2))) # (w, h) in blocks
+    dims[m.group(1)] = (int(m.group(2)), int(m.group(3))) # (w, h) in blocks
 
 # 2. Parse tileset names -> gfx/bst paths from data/tilesets/tileset_headers.asm
 tsets = {}
