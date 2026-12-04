@@ -1,22 +1,22 @@
 Check_ID,Goal_Name,Status,Delta,Baseline,Details,Commit,Updated
-01,Hardware ROM (Size/CGB/Checksum),PASS,SAME,PASS,"2097152B, CGB=0x80",8e90c0c,2026-12-04T12:06:38
-02,PokeStadium Rules & Bugfixes,PASS,SAME,PASS,"1103 LOC, 3 battle files hooked",8e90c0c,2026-12-04T12:06:38
-03,Ghost Special & Dragon Physical,PASS,SAME,PASS,"DRAGON=8, SPECIAL=20, GHOST=26",8e90c0c,2026-12-04T12:06:38
-04,Type Matchups & Move Variety,PASS,SAME,PASS,Ice->Fire resistance + TOMBSTONER verified,8e90c0c,2026-12-04T12:06:38
-05,Clefairy/Clefable Pure Ice Type,PASS,SAME,PASS,Both pure ICE=True,8e90c0c,2026-12-04T12:06:38
-06,Clefairy/Clefable == Pika/Raichu BST,PASS,SAME,OPEN,"Clefairy=260/260, Clefable=395/395",8e90c0c,2026-12-04T12:06:38
-07,Digital League & 5 Stadium Cups,PASS,SAME,PASS,PC terminal + 5 cups wired,8e90c0c,2026-12-04T12:06:38
-08,Link Cable Evos & Champeon,PASS,SAME,PASS,"LINK_CABLE evos=4/4, Champeon=True",8e90c0c,2026-12-04T12:06:38
-09,3 Protagonists (Red/Green/Yellow),PASS,SAME,PASS,8 PicFront branches (needs 3+),8e90c0c,2026-12-04T12:06:38
-10,3 Rivals (Blue/Daisy/Trace),PASS,OPEN->PASS,OPEN,Daisy/Trace defined in 5 files,8e90c0c,2026-12-04T12:06:38
-11,6 Base Palettes in Options,PASS,SAME,PASS,All 6 palette strings present,8e90c0c,2026-12-04T12:06:38
-12,Title Screen Oak Default & Rival Sync,PASS,SAME,OPEN,Active title.asm uses ProfOak/Rival sync,8e90c0c,2026-12-04T12:06:38
-13,Partner Starters (Pika/Eevee/Clef),PASS,SAME,PASS,"Found ['PIKACHU', 'EEVEE', 'CLEFAIRY']",8e90c0c,2026-12-04T12:06:38
-14,Standard 3-Mon Starter Pick Mode,OPEN,SAME,OPEN,3-starter toggle in OaksLab,8e90c0c,2026-12-04T12:06:38
-15,Spaceworld Pokemon Integration,PASS,SAME,PASS,12/12 sampled species in Pokedex,8e90c0c,2026-12-04T12:06:38
-16,Faraway Island Mew Port,PASS,SAME,PASS,6 files,8e90c0c,2026-12-04T12:06:38
-17,Silver (Young Giovanni) Cameo,OPEN,SAME,OPEN,0 files,8e90c0c,2026-12-04T12:06:38
-18,Sevii Islands Map Port,PASS,SAME,PASS,10 Sevii island map_consts,8e90c0c,2026-12-04T12:06:38
-19,Orange Islands & Crew Renaming,OPEN,SAME,OPEN,"1 Orange map_consts, 4 Crew files",8e90c0c,2026-12-04T12:06:38
-20,Orange League Minigame Score Gates,OPEN,SAME,OPEN,0 minigame files,8e90c0c,2026-12-04T12:06:38
-21,Misty Elite Four / Lorelei Gym Swap,PASS,SAME,PASS,"MistysRoom active, LoreleisRoom removed",8e90c0c,2026-12-04T12:06:38
+01,Hardware ROM (Size/CGB/Checksum),PASS,SAME,PASS,"2097152B, CGB=0x80",7a26208,2026-12-04T19:06:50
+02,PokeStadium Rules & Bugfixes,PASS,SAME,PASS,"1114 LOC, 3 battle files hooked",7a26208,2026-12-04T19:06:50
+03,Ghost Special & Dragon Physical,PASS,SAME,PASS,"DRAGON=8, SPECIAL=20, GHOST=26",7a26208,2026-12-04T19:06:50
+04,Type Matchups & Move Variety,PASS,SAME,PASS,Ice->Fire resistance + TOMBSTONER verified,7a26208,2026-12-04T19:06:50
+05,Clefairy/Clefable Pure Ice Type,PASS,SAME,PASS,Both pure ICE=True,7a26208,2026-12-04T19:06:50
+06,Clefairy/Clefable == Pika/Raichu BST,PASS,SAME,OPEN,"Clefairy=260/260, Clefable=395/395",7a26208,2026-12-04T19:06:50
+07,Digital League & 5 Stadium Cups,PASS,SAME,PASS,PC terminal + 5 cups wired,7a26208,2026-12-04T19:06:50
+08,Link Cable Evos & Champeon,PASS,SAME,PASS,"LINK_CABLE evos=4/4, Champeon=True",7a26208,2026-12-04T19:06:50
+09,3 Protagonists (Red/Green/Yellow),PASS,SAME,PASS,8 PicFront branches (needs 3+),7a26208,2026-12-04T19:06:50
+10,3 Rivals (Blue/Daisy/Trace),PASS,SAME,OPEN,Daisy/Trace defined in 6 files,7a26208,2026-12-04T19:06:50
+11,6 Base Palettes in Options,PASS,SAME,PASS,All 6 palette strings present,7a26208,2026-12-04T19:06:50
+12,Title Screen Oak Default & Rival Sync,PASS,SAME,OPEN,Active title.asm uses ProfOak/Rival sync,7a26208,2026-12-04T19:06:50
+13,Partner Starters (Pika/Eevee/Clef),PASS,SAME,PASS,"Found ['PIKACHU', 'EEVEE', 'CLEFAIRY']",7a26208,2026-12-04T19:06:50
+14,Standard 3-Mon Starter Pick Mode,OPEN,SAME,OPEN,3-starter toggle in OaksLab,7a26208,2026-12-04T19:06:50
+15,Spaceworld Pokemon Integration,PASS,SAME,PASS,12/12 sampled species in Pokedex,7a26208,2026-12-04T19:06:50
+16,Faraway Island Mew Port,PASS,SAME,PASS,6 files,7a26208,2026-12-04T19:06:50
+17,Silver (Young Giovanni) Cameo,OPEN,SAME,OPEN,0 files,7a26208,2026-12-04T19:06:50
+18,Sevii Islands Map Port,PASS,SAME,PASS,10 Sevii island map_consts,7a26208,2026-12-04T19:06:50
+19,Orange Islands & Crew Renaming,OPEN,SAME,OPEN,"1 Orange map_consts, 4 Crew files",7a26208,2026-12-04T19:06:50
+20,Orange League Minigame Score Gates,OPEN,SAME,OPEN,0 minigame files,7a26208,2026-12-04T19:06:50
+21,Misty Elite Four / Lorelei Gym Swap,PASS,SAME,PASS,"MistysRoom active, LoreleisRoom removed",7a26208,2026-12-04T19:06:50
