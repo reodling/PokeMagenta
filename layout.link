@@ -223,7 +223,6 @@ ROMX $3C
 ROMX $3D
 	"Battle Engine 8"
 	"Pics 7"
-	"Battle Engine 9"
 ROMX $3E
 	"Colosseum"
 	"Colosseum Sprites"
@@ -242,6 +241,8 @@ ROMX $43
 	"Orange Archipelago Text"
 ROMX $44
 	"Orange Archipelago Maps 3"
+ROMX $45
+	"Battle Engine 9"
 WRAM0
 	"Audio RAM"
 	org $c100

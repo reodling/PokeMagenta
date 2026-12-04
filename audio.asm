@@ -539,7 +539,7 @@ INCLUDE "audio/music/yellowunusedsong.asm"
 INCLUDE "audio/music/meetjessiejames.asm"
 
 IF !DEF(_DEBUG)
-	INCBIN "garbage/bank20.2bpp", 185
+	INCBIN "garbage/bank20.2bpp", 220
 ENDC
 
 
@@ -551,3 +551,7 @@ INCLUDE "audio/pikachu_cries_pointers.asm"
 
 ; Pikachu cries are in different banks
 INCLUDE "audio/pikachu_cries.asm"
+
+SECTION "SW Nidorino Music", ROMX
+INCLUDE "audio/music/sw_leaderbattle.asm"
+INCLUDE "audio/music/sw_nidorinointro.asm"

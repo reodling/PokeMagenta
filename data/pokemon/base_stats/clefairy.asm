@@ -1,6 +1,6 @@
 	db DEX_CLEFAIRY ; pokedex id
 
-	db  70,  45,  50,  35,  60
+	db  70,  45,  50,  35,  70
 	;   hp  atk  def  spd  spc
 
 	db ICE, ICE ; type

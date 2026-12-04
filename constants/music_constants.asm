@@ -62,6 +62,8 @@ ENDM
 	music_const MUSIC_YELLOW_UNUSED_SONG,  Music_YellowUnusedSong
 	music_const MUSIC_UNUSED_SONG,         Music_UnusedSong
 	music_const MUSIC_GB_PRINTER,          Music_GBPrinter
+	music_const MUSIC_SW_LEADER_BATTLE,    Music_SWLeaderBattle
+	music_const MUSIC_SW_NIDORINO_INTRO,   Music_SWNidorinoIntro
 
 	; AUDIO_1 AUDIO_2 AUDIO_3 AUDIO_4
 DEF NOISE_INSTRUMENTS_START EQUS "SFX_NOISE_INSTRUMENT01"

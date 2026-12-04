@@ -2299,7 +2299,7 @@ BellsproutEvosMoves:
 WeepinbellEvosMoves:
 ; Evolutions
 	db EVOLVE_ITEM, LEAF_STONE, 1, VICTREEBEL
-	db EVOLVE_ITEM, FIRE_STONE, 1, TSUBOMITTO
+	db EVOLVE_ITEM, SUN_STONE, 1, TSUBOMITTO
 	db 0
 ; Learnset
 	db 13, WRAP
@@ -2325,11 +2325,9 @@ HonogumaEvosMoves:
 	db EVOLVE_LEVEL, 16, VOLBEAR
 	db 0
 ; Learnset
-	db 8, EMBER
-	db 15, BITE
-	db 22, FIRE_SPIN
-	db 30, SLASH
-	db 38, FLAMETHROWER
+	db 25, REST
+	db 31, FIRE_PUNCH
+	db 38, LEER
 	db 0
 
 VolbearEvosMoves:
@@ -2337,22 +2335,18 @@ VolbearEvosMoves:
 	db EVOLVE_LEVEL, 32, DYNABEAR
 	db 0
 ; Learnset
-	db 8, EMBER
-	db 16, KARATE_CHOP
-	db 24, FIRE_PUNCH
-	db 34, SUBMISSION
-	db 44, FIRE_BLAST
+	db 30, REST
+	db 37, FIRE_PUNCH
+	db 45, LEER
 	db 0
 
 DynabearEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 8, EMBER
-	db 16, KARATE_CHOP
-	db 24, FIRE_PUNCH
-	db 36, SUBMISSION
-	db 48, FIRE_BLAST
+	db 35, REST
+	db 43, FIRE_PUNCH
+	db 52, LEER
 	db 0
 
 CruiseEvosMoves:
@@ -2361,10 +2355,9 @@ CruiseEvosMoves:
 	db 0
 ; Learnset
 	db 8, WATER_GUN
-	db 15, BITE
-	db 22, AURORA_BEAM
-	db 30, BODY_SLAM
-	db 38, HYDRO_PUMP
+	db 26, AURORA_BEAM
+	db 34, LIGHT_SCREEN
+	db 43, BODY_SLAM
 	db 0
 
 AquaEvosMoves:
@@ -2372,187 +2365,152 @@ AquaEvosMoves:
 	db EVOLVE_LEVEL, 32, AQUARIA
 	db 0
 ; Learnset
-	db 8, WATER_GUN
-	db 16, RAZOR_LEAF
-	db 24, AURORA_BEAM
-	db 34, SOLARBEAM
-	db 44, HYDRO_PUMP
+	db 10, WATER_GUN
+	db 31, AURORA_BEAM
+	db 40, LIGHT_SCREEN
+	db 50, BODY_SLAM
 	db 0
 
 AquariaEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 8, WATER_GUN
-	db 16, RAZOR_LEAF
-	db 24, AURORA_BEAM
-	db 36, SOLARBEAM
-	db 48, HYDRO_PUMP
+	db 12, WATER_GUN
+	db 36, AURORA_BEAM
+	db 46, LIGHT_SCREEN
+	db 57, BODY_SLAM
 	db 0
 
 KotoraEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 28, RAITORA
+	db EVOLVE_LEVEL, 35, RAITORA
 	db 0
 ; Learnset
-	db 8, THUNDERSHOCK
-	db 16, QUICK_ATTACK
-	db 24, BITE
-	db 32, THUNDERBOLT
-	db 40, THUNDER
+	db 23, BITE
+	db 37, LEER
+	db 45, THUNDER
 	db 0
 
 RaitoraEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 8, THUNDERSHOCK
-	db 16, QUICK_ATTACK
-	db 28, SLASH
-	db 36, THUNDERBOLT
-	db 46, THUNDER
+	db 27, BITE
+	db 43, LEER
+	db 52, THUNDER
 	db 0
 
 NorowaraEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 30, KYONPAN
+	db EVOLVE_LEVEL, 1, KYONPAN
 	db 0
 ; Learnset
-	db 10, NIGHT_SHADE
-	db 18, CONFUSE_RAY
-	db 26, HYPNOSIS
-	db 34, DREAM_EATER
-	db 42, PSYCHIC_M
+	db 16, NIGHT_SHADE
+	db 25, NIGHT_SHADE
+	db 58, SUBSTITUTE
+	db 85, SUPER_FANG
 	db 0
 
 KyonpanEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 10, NIGHT_SHADE
-	db 18, CONFUSE_RAY
-	db 30, BODY_SLAM
-	db 38, DREAM_EATER
-	db 46, PSYCHIC_M
+	db 25, NIGHT_SHADE
+	db 58, SUBSTITUTE
+	db 71, BODY_SLAM
+	db 85, SUPER_FANG
 	db 0
 
 WolfmanEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 30, WARWOLF
+	db EVOLVE_LEVEL, 35, WARWOLF
 	db 0
 ; Learnset
-	db 10, AURORA_BEAM
-	db 18, KARATE_CHOP
-	db 26, ICE_PUNCH
-	db 34, ICE_BEAM
-	db 42, BLIZZARD
+	db 7, AURORA_BEAM
+	db 21, LIGHT_SCREEN
+	db 56, BLIZZARD
 	db 0
 
 WarwolfEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 10, AURORA_BEAM
-	db 18, KARATE_CHOP
-	db 30, ICE_PUNCH
-	db 38, ICE_BEAM
-	db 48, BLIZZARD
+	db 8, AURORA_BEAM
+	db 24, LIGHT_SCREEN
+	db 64, BLIZZARD
 	db 0
 
 BombseekerEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 12, WATER_GUN
-	db 20, EMBER
-	db 28, SELFDESTRUCT
-	db 36, FLAMETHROWER
-	db 44, HYDRO_PUMP
+	db 17, WATER_GUN
+	db 33, FIRE_PUNCH
+	db 49, TAKE_DOWN
 	db 0
 
 MadameEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 12, PECK
-	db 20, SWORDS_DANCE
-	db 28, KARATE_CHOP
-	db 36, PSYCHIC_M
-	db 44, SKY_ATTACK
+	db 31, SWORDS_DANCE
+	db 37, SLASH
+	db 55, CUT
 	db 0
 
 PlucksEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 14, VICEGRIP
-	db 22, DIG
-	db 30, GUILLOTINE
-	db 38, EARTHQUAKE
-	db 46, HYPER_BEAM
+	db 25, SEISMIC_TOSS
+	db 36, DIG
+	db 48, SWORDS_DANCE
+	db 54, EARTHQUAKE
 	db 0
 
 AnimonEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 10, HARDEN
-	db 20, BODY_SLAM
-	db 30, ROCK_SLIDE
-	db 40, HYPER_BEAM
 	db 0
 
 TsubomittoEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 14, VINE_WHIP
-	db 22, EMBER
-	db 30, RAZOR_LEAF
-	db 38, FLAMETHROWER
-	db 46, SOLARBEAM
 	db 0
 
 IkariEvosMoves:
 ; Evolutions
+	db EVOLVE_LEVEL, 38, GROTESQUE
 	db 0
 ; Learnset
-	db 12, WATER_GUN
-	db 20, THUNDERSHOCK
-	db 28, ROCK_SLIDE
-	db 36, THUNDERBOLT
-	db 44, HYDRO_PUMP
+	db 12, RAGE
+	db 18, WATER_GUN
+	db 30, DOUBLE_TEAM
+	db 36, LEER
+	db 48, SLAM
 	db 0
 
 GrotesqueEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 12, CONFUSE_RAY
-	db 20, THUNDERSHOCK
-	db 28, NIGHT_SHADE
-	db 36, THUNDERBOLT
-	db 44, THUNDER
+	db 14, RAGE
+	db 21, WATER_GUN
+	db 35, DOUBLE_TEAM
+	db 43, LEER
+	db 56, SLAM
 	db 0
 
 TurbanEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 12, WITHDRAW
-	db 20, AURORA_BEAM
-	db 28, SLUDGE
-	db 36, ICE_BEAM
-	db 44, BLIZZARD
 	db 0
 
 TwinzEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
-	db 10, LICK
-	db 18, CONFUSE_RAY
-	db 26, NIGHT_SHADE
-	db 34, HYPNOSIS
-	db 42, PSYCHIC_M
 	db 0

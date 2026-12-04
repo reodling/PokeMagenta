@@ -1,11 +1,11 @@
 	db DEX_RAITORA ; pokedex id
 
 	db  65,  60,  55,  60,  60
-	;   hp  atk  def  spd  spc
+	; hp  atk  def  spd  spc
 
 	db ELECTRIC, NORMAL ; type
-	db 45 ; catch rate
-	db 150 ; base exp
+	db 75 ; catch rate
+	db 165 ; base exp
 
 	INCBIN "gfx/pokemon/front/raitora.pic", 0, 1 ; sprite dimensions
 	dw RaitoraPicFront, RaitoraPicBack
@@ -14,7 +14,7 @@
 	db GROWTH_MEDIUM_SLOW ; growth rate
 
 	; tm/hm learnset
-	tmhm TOXIC, BODY_SLAM, TAKE_DOWN, DOUBLE_EDGE, HYPER_BEAM, RAGE, MIMIC, DOUBLE_TEAM, BIDE, REST, SUBSTITUTE
+	tmhm THUNDERBOLT, THUNDER, THUNDER_WAVE, SWIFT, FLASH, TOXIC, DOUBLE_TEAM, BIDE, REST, SUBSTITUTE
 	; end
 
 	db 0 ; padding

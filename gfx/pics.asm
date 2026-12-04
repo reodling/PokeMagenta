@@ -434,3 +434,6 @@ TurbanPicFront:: INCBIN "gfx/pokemon/front/turban.pic"
 TurbanPicBack:: INCBIN "gfx/pokemon/back/turbanb.pic"
 TwinzPicFront:: INCBIN "gfx/pokemon/front/twinz.pic"
 TwinzPicBack:: INCBIN "gfx/pokemon/back/twinzb.pic"
+
+TracePic::           INCBIN "gfx/trainers/trace.pic"
+ChasePic::           INCBIN "gfx/trainers/chase.pic"
