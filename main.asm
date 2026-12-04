@@ -565,3 +565,4 @@ LikeToUseCutText:
 
 SECTION "Spaceworld Data", ROMX
 INCLUDE "gfx/trade.asm"
+INCLUDE "engine/minigames/sevii_prize_exchange.asm"

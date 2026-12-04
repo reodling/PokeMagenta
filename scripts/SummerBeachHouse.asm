@@ -6,11 +6,11 @@ SummerBeachHouse_TextPointers:
 	def_text_pointers
 	dw_const SummerBeachHouseSurfinDudeText, TEXT_SUMMERBEACHHOUSE_SURFINDUDE
 	dw_const SummerBeachHouseClefairyText,    TEXT_SUMMERBEACHHOUSE_PIKACHU
+	dw_const SummerBeachHousePrizeDudeText,  TEXT_SUMMERBEACHHOUSE_PRIZEDUDE
 	dw_const SummerBeachHousePoster1Text,    TEXT_SUMMERBEACHHOUSE_POSTER1
 	dw_const SummerBeachHousePoster2Text,    TEXT_SUMMERBEACHHOUSE_POSTER2
 	dw_const SummerBeachHousePoster3Text,    TEXT_SUMMERBEACHHOUSE_POSTER3
 	dw_const SummerBeachHousePrinterText,    TEXT_SUMMERBEACHHOUSE_PRINTER
-	dw_const SummerBeachHousePrizeDudeText,  TEXT_SUMMERBEACHHOUSE_PRIZEDUDE
 
 SummerBeachHouseSurfinDudeText:
 	text_asm
