@@ -197,3 +197,5 @@ def train(iters=5):
 
 if __name__ == "__main__":
     train()
+
+SHARED = [x for x in SHARED if x[0] not in {"CeruleanCave1F","CeruleanCave2F","CeruleanCaveB1F","CERULEAN_CAVE_1F","CERULEAN_CAVE_2F","CERULEAN_CAVE_B1F","UnknownDungeon1F","UnknownDungeon2F","UnknownDungeonB1F","UNKNOWN_DUNGEON_1F","UNKNOWN_DUNGEON_2F","UNKNOWN_DUNGEON_B1F"} and x[1] not in {"CeruleanCave1F","CeruleanCave2F","CeruleanCaveB1F","CERULEAN_CAVE_1F","CERULEAN_CAVE_2F","CERULEAN_CAVE_B1F","UnknownDungeon1F","UnknownDungeon2F","UnknownDungeonB1F","UNKNOWN_DUNGEON_1F","UNKNOWN_DUNGEON_2F","UNKNOWN_DUNGEON_B1F"}]
