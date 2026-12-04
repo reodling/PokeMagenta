@@ -7,7 +7,6 @@
 - **Warp Coordinates & 8x8 Sub-Tiles:** Resolved each `warp_event` `(x, y)` step to block `(x // 2, y // 2)` and mapped the 2x2 8x8-tile sub-quadrant (`sc = (x % 2) * 2`, `sr = (y % 2) * 2`) inside the 4x4 `.bst` block grid.
 - **Warp, Collision & Ledge Checks:** Checked warp step tiles against `data/tilesets/warp*_tile_ids.asm`, cut-tree source blocks, `data/tilesets/pair_collision_tile_ids.asm`, and `data/tilesets/ledge_tiles.asm`, using `~/tmp/` for helper scripts in Termux.
 
-
 ## Next Steps
 
 - Align blocks under outdoor/island/route warps that currently land on plain ground, grass, or plateau blocks.
