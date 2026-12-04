@@ -1,7 +1,7 @@
 from pathlib import Path
 
 SW_DIR = Path.home() / "pokegold-spaceworld"
-REPO_ROOT = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 MONS = [
     "animon", "aqua", "aquaria", "bombseeker", "cruise",

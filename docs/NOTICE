@@ -1,5 +1,5 @@
 PokéMagenta is based on the pret/pokeyellow disassembly and references pret/pokered and pret/gb-asm-tools. Those upstream repositories do not publish an explicit license file or GitHub license declaration.
 
-This repository does not declare a project-wide license. This notice is not a license grant. Pokémon-related names, characters, code, graphics, audio, and other third-party material remain subject to the rights of their respective owners. See CREDITS.md for known sources and attributions.
+This repository does not declare a project-wide license. This notice is not a license grant. Pokémon-related names, characters, code, graphics, audio, and other third-party material remain subject to the rights of their respective owners. See docs/CREDITS.md for known sources and attributions.
 
 The project history begins with an initial import and does not preserve a complete upstream revision or extraction-author record.

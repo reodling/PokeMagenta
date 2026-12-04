@@ -2,8 +2,8 @@ import json, re, subprocess
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(".")
-STATE_FILE = ROOT / ".audit_v4_state.json"
+ROOT = Path(__file__).resolve().parents[2]
+STATE_FILE = Path(__file__).resolve().parent / ".audit_v4_state.json"
 SKIP_DIRS = {".git", "__pycache__", "pret_comparison", "garbage"}
 
 def iter_files(dirs=("constants", "data", "engine", "home", "macros", "maps", "ram", "scripts", "text"), exts=(".asm", ".inc")):
@@ -137,7 +137,7 @@ def main():
         print(f"[{st:4}] [{tag:10}] {k:<44} | {info}")
     if not base: base = curr_map
     import csv
-    csv_path = ROOT / "PokeMagenta_progress.csv"
+    csv_path = ROOT / "pret_comparison/docs/PokeMagenta_progress.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["Check_ID", "Goal_Name", "Status", "Delta", "Baseline", "Details", "Commit", "Updated"])
