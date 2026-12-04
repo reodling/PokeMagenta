@@ -29,12 +29,24 @@ BluesHouseDaisySittingText:
 	jr nz, .got_town_map
 	CheckEvent EVENT_GOT_POKEDEX
 	jr nz, .give_town_map
-	ld hl, BluesHouseDaisyRivalAtLabText
-	call PrintText
-	jr .done
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .blue_at_lab
+	ld hl, BluesHouseCyanRivalAtLabText
+	jr .print_done
+.blue_at_lab
+	ld hl, BluesHouseBlueRivalAtLabText
+	jr .print_done
 
 .give_town_map
-	ld hl, BluesHouseDaisyOfferMapText
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .blue_offer
+	ld hl, BluesHouseCyanOfferMapText
+	jr .do_offer
+.blue_offer
+	ld hl, BluesHouseBlueOfferMapText
+.do_offer
 	call PrintText
 	lb bc, TOWN_MAP, 1
 	call GiveItem
@@ -48,22 +60,36 @@ BluesHouseDaisySittingText:
 	jr .done
 
 .got_town_map
-	ld hl, BluesHouseDaisyUseMapText
-	call PrintText
-	jr .done
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .blue_use_map
+	ld hl, BluesHouseCyanUseMapText
+	jr .print_done
+.blue_use_map
+	ld hl, BluesHouseBlueUseMapText
+	jr .print_done
 
 .bag_full
 	ld hl, BluesHouseDaisyBagFullText
+.print_done
 	call PrintText
 .done
 	jp TextScriptEnd
 
-BluesHouseDaisyRivalAtLabText:
-	text_far _BluesHouseDaisyRivalAtLabText
+BluesHouseCyanRivalAtLabText:
+	text_far _BluesHouseCyanRivalAtLabText
 	text_end
 
-BluesHouseDaisyOfferMapText:
-	text_far _BluesHouseDaisyOfferMapText
+BluesHouseBlueRivalAtLabText:
+	text_far _BluesHouseBlueRivalAtLabText
+	text_end
+
+BluesHouseCyanOfferMapText:
+	text_far _BluesHouseCyanOfferMapText
+	text_end
+
+BluesHouseBlueOfferMapText:
+	text_far _BluesHouseBlueOfferMapText
 	text_end
 
 GotMapText:
@@ -75,12 +101,35 @@ BluesHouseDaisyBagFullText:
 	text_far _BluesHouseDaisyBagFullText
 	text_end
 
-BluesHouseDaisyUseMapText:
-	text_far _BluesHouseDaisyUseMapText
+BluesHouseCyanUseMapText:
+	text_far _BluesHouseCyanUseMapText
+	text_end
+
+BluesHouseBlueUseMapText:
+	text_far _BluesHouseBlueUseMapText
 	text_end
 
 BluesHouseDaisyWalkingText:
-	text_far _BluesHouseDaisyWalkingText
+	text_asm
+	ld a, [wPlayerGender]
+	cp PLAYER_YELLOW
+	jr z, .blue_walking
+	cp PLAYER_ORANGE
+	jr z, .blue_walking
+	ld hl, BluesHouseMagentaWalkingText
+	jr .print
+.blue_walking
+	ld hl, BluesHouseBlueWalkingText
+.print
+	call PrintText
+	jp TextScriptEnd
+
+BluesHouseMagentaWalkingText:
+	text_far _BluesHouseMagentaWalkingText
+	text_end
+
+BluesHouseBlueWalkingText:
+	text_far _BluesHouseBlueWalkingText
 	text_end
 
 BluesHouseTownMapText:

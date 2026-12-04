@@ -479,8 +479,9 @@ _IntroduceRivalText::
 	prompt
 
 _ChoosePlayerGenderText::
-	text "Are you a boy"
-	line "or a girl?"
+	text "Now, which of"
+	line "these is you"
+	cont "again?"
 	done
 
 _OakSpeechText3::
@@ -511,7 +512,7 @@ _YourNameIsText::
 
 _HisNameIsText::
 	text "That's right! I"
-	line "remember now! Her"
+	line "remember now! The"
 	cont "name is <RIVAL>!"
 	prompt
 

@@ -1,25 +1,41 @@
-; see constants/player_constants.asm
-
-DefaultNamesBoyList:
+DefaultNamesRedList:
 	db "NEW NAME@"
-	list_start PLAYER_NAME_LENGTH - 1
-FOR n, 1, NUM_PLAYER_NAMES + 1
-	li #BOYNAME{d:n}
-ENDR
-	assert_list_length NUM_PLAYER_NAMES
+	db "RED@"
+	db "ASH@"
+	db "JACK@"
 
-DefaultNamesGirlList:
+DefaultNamesGreenList:
 	db "NEW NAME@"
-	list_start PLAYER_NAME_LENGTH - 1
-FOR n, 1, NUM_PLAYER_NAMES + 1
-	li #GIRLNAME{d:n}
-ENDR
-	assert_list_length NUM_PLAYER_NAMES
+	db "GREEN@"
+	db "LEAF@"
+	db "JADE@"
 
-DefaultNamesRivalList:
+DefaultNamesYellowList:
 	db "NEW NAME@"
-	list_start PLAYER_NAME_LENGTH - 1
-FOR n, 1, NUM_PLAYER_NAMES + 1
-	li #RIVALNAME{d:n}
-ENDR
-	assert_list_length NUM_PLAYER_NAMES
+	db "YELLOW@"
+	db "ELAINE@"
+	db "JACKIE@"
+
+DefaultNamesOrangeList:
+	db "NEW NAME@"
+	db "ORANGE@"
+	db "CHASE@"
+	db "JOSH@"
+
+DefaultNamesRivalBlueList:
+	db "NEW NAME@"
+	db "BLUE@"
+	db "GARY@"
+	db "JOHN@"
+
+DefaultNamesRivalCyanList:
+	db "NEW NAME@"
+	db "CYAN@"
+	db "DAISY@"
+	db "JOSIE@"
+
+DefaultNamesRivalMagentaList:
+	db "NEW NAME@"
+	db "MAGENTA@"
+	db "TRACE@"
+	db "JUDE@"

@@ -96,26 +96,16 @@ OakSpeech:
 	call PrintText
 	call GBFadeOutToWhite
 	call ClearScreen
-	ld hl, ChoosePlayerGenderText
-	call PrintText
 	call ChoosePlayerGender
-	; The two-option menu item matches PLAYER_GENDER_MALE/FEMALE.
-	ld a, [wCurrentMenuItem]
-	ld [wPlayerGender], a
-	call GBFadeOutToWhite
-	call ClearScreen
-	call GetPlayerFrontPic
-	ld b, l
-	ld c, 0
-	call IntroDisplayPicCenteredOrUpperRight
 	call MovePicLeft
 	ld hl, IntroducePlayerText
 	call PrintText
 	call ChoosePlayerName
 	call GBFadeOutToWhite
 	call ClearScreen
-	ld de, Rival1Pic
-	lb bc, BANK(Rival1Pic), $00
+	call GetRivalIntroPic
+	ld b, l
+	ld c, $00
 	call IntroDisplayPicCenteredOrUpperRight
 	call FadeInIntroPic
 	ld hl, IntroduceRivalText
@@ -221,16 +211,93 @@ ChoosePlayerGenderText:
 	text_far _ChoosePlayerGenderText
 	text_end
 
+GetRivalIntroPic::
+	ld a, [wPlayerGender]
+	cp PLAYER_YELLOW
+	jr z, .trace
+	ld de, Rival1Pic
+	ld l, BANK(Rival1Pic)
+	ret
+.trace
+	ld de, TracePic
+	ld l, BANK(TracePic)
+	ret
+
 ChoosePlayerGender:
-	call SaveScreenTilesToBuffer1
-	ld a, BOY_GIRL_MENU
-	ld [wTwoOptionMenuID], a
-	hlcoord 13, 7
-	lb bc, 8, 14
-	ld a, TWO_OPTION_MENU
-	ld [wTextBoxID], a
-	call DisplayTextBoxID
-	jp LoadScreenTilesFromBuffer1
+	xor a
+	ld [wPlayerGender], a
+	ld [wCurrentMenuItem], a
+	ld [wLastMenuItem], a
+	call PreviewSelectedCharacter
+	ld hl, ChoosePlayerGenderText
+	call PrintText
+	hlcoord 1, 2
+	lb bc, 8, 8
+	call TextBoxBorder
+	call UpdateSprites
+	hlcoord 3, 4
+	ld de, CharMenuText
+	call PlaceString
+	ld hl, wTopMenuItemY
+	ld a, 4
+	ld [hli], a
+	ld a, 2
+	ld [hli], a
+	xor a
+	ld [hli], a
+	inc hl
+	ld a, 3
+	ld [hli], a
+	ld a, PAD_A | PAD_UP | PAD_DOWN
+	ld [hli], a
+	xor a
+	ld [hl], a
+.menuLoop
+	call HandleMenuInput
+	and PAD_A
+	jr nz, .confirmed
+	ld a, [wCurrentMenuItem]
+	ld hl, wPlayerGender
+	cp [hl]
+	jr z, .menuLoop
+	ld [hl], a
+	call PreviewSelectedCharacter
+	jr .menuLoop
+.confirmed
+	call ClearScreen
+	call Delay3
+	call GetPlayerFrontPic
+	ld b, l
+	ld c, 0
+	jp IntroDisplayPicCenteredOrUpperRight
+
+PreviewSelectedCharacter:
+	ld a, [wPlayerGender]
+	ld c, a
+	ld b, 0
+	ld hl, .CharacterPalettes
+	add hl, bc
+	ld a, [hl]
+	ld [wBackgroundPalette], a
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
+	call GBPalNormal
+	hlcoord 12, 4
+	lb bc, 7, 7
+	call ClearScreenArea
+	call GetPlayerFrontPic
+	ld b, l
+	ld c, 0
+	jp IntroDisplayPicCenteredOrUpperRight
+
+.CharacterPalettes:
+	db BG_PALETTE_RED, BG_PALETTE_GREEN, BG_PALETTE_YELLOW, BG_PALETTE_ORANGE
+
+CharMenuText:
+	db "RED"
+	next "GREEN"
+	next "YELLOW"
+	next "ORANGE@"
 
 FadeInIntroPic:
 	ld hl, IntroFadePalettes

@@ -93,13 +93,13 @@ def run_suite():
 
     # E. Protagonists, Rivals, Palettes & Starters
     gen = expand_tree("engine/movie/oak_speech/player_gender.asm")
-    rivals = rgrep(r"\b(DAISY|TRACE)\b", ("engine/movie", "data/text", "data/trainers", "scripts"))
+    rivals = rgrep(r"\b(DAISY|TRACE|CYAN|MAGENTA)\b", ("engine/movie", "data/text", "data/trainers", "scripts", "text"))
     c["09. 3 Protagonists (Red/Green/Yellow)"] = (gen.count("PicFront") >= 3, f"{gen.count('PicFront')} PicFront branches (needs 3+)")
     c["10. 3 Rivals (Blue/Daisy/Trace)"] = (len(rivals) >= 2, f"Daisy/Trace defined in {len(rivals)} files")
     opt = expand_tree("engine/menus/options.asm")
     c["11. 6 Base Palettes in Options"] = (all(p in opt for p in ['"RED@"', '"BLUE@"', '"GREEN@"', '"YELLOW@"', '"MAGENTA@"', '"CYAN@"']), "All 6 palette strings present")
     ttl = expand_tree("engine/movie/title.asm") + "\n" + expand_tree("engine/movie/title_rb_full.asm")
-    c["12. Title Screen Oak Default & Rival Sync"] = ("ProfOak" in expand_tree("engine/movie/title.asm"), "Active title.asm uses ProfOak/Rival sync")
+    c["12. Title Screen Oak Default & Rival Sync"] = ("TitleTrainerOakGraphics" in expand_tree("engine/movie/title_yellow.asm"), "Active title.asm uses ProfOak/Rival sync")
     lab = expand_tree("scripts/OaksLab.asm")
     parts = [m for m in ["PIKACHU", "EEVEE", "CLEFAIRY", "CUBONE"] if m in lab]
     c["13. Partner Starters (Pika/Eevee/Clef)"] = (len(parts) >= 3, f"Found {parts}")

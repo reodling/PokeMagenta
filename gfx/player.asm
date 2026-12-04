@@ -1,5 +1,6 @@
-; Yellow is the girl portrait; the male portrait uses the original player.
-YellowGirlPicFront:: INCBIN "gfx/player/magenta.pic"
+YellowGirlPicFront::   INCBIN "gfx/player/yellow.pic"
 YellowPlayerPicFront:: INCBIN "gfx/player/red.pic"
-ShrinkPic1::  INCBIN "gfx/player/shrink1.pic"
-ShrinkPic2::  INCBIN "gfx/player/shrink2.pic"
+GreenPlayerPicFront::  INCBIN "gfx/trainers/green.pic"
+OrangePlayerPicFront:: INCBIN "gfx/trainers/chase.pic"
+ShrinkPic1::           INCBIN "gfx/player/shrink1.pic"
+ShrinkPic2::           INCBIN "gfx/player/shrink2.pic"

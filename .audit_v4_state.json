@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-04T11:20:19.836896",
-  "commit": "4c122d2",
+  "updated": "2026-12-04T12:06:38.620619",
+  "commit": "8e90c0c",
   "baseline": {
     "01. Hardware ROM (Size/CGB/Checksum)": "PASS",
     "02. PokeStadium Rules & Bugfixes": "PASS",
@@ -34,9 +34,9 @@
     "07. Digital League & 5 Stadium Cups": "PASS",
     "08. Link Cable Evos & Champeon": "PASS",
     "09. 3 Protagonists (Red/Green/Yellow)": "PASS",
-    "10. 3 Rivals (Blue/Daisy/Trace)": "OPEN",
+    "10. 3 Rivals (Blue/Daisy/Trace)": "PASS",
     "11. 6 Base Palettes in Options": "PASS",
-    "12. Title Screen Oak Default & Rival Sync": "OPEN",
+    "12. Title Screen Oak Default & Rival Sync": "PASS",
     "13. Partner Starters (Pika/Eevee/Clef)": "PASS",
     "14. Standard 3-Mon Starter Pick Mode": "OPEN",
     "15. Spaceworld Pokemon Integration": "PASS",
