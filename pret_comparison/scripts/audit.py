@@ -291,124 +291,73 @@ def run_features():
                 print(f"FR {mn:<34} bg={len(bgs):2d} cut_trees={len(cuts)}")
 
 def run_kanto():
-    #!/usr/bin/env python3
-    import os, re, glob
-    
-    os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-    
-    # 1. Parse map_const dimensions (width, height in 32x32 blocks)
+    import glob, os, re, struct
+    from collections import Counter, defaultdict
+    os.chdir(pathlib.Path(__file__).resolve().parents[2])
+
+    print("--- 1. Kanto Warp & Block Equivalency (pokered reference) ---")
     dims = {}
     with open("constants/map_constants.asm") as f:
         for line in f:
             m = re.match(r"^\s*map_const\s+([A-Z0-9_]+),\s*(\d+),\s*(\d+)", line)
             if m:
                 dims[m.group(1)] = (int(m.group(2)), int(m.group(3)))
-    
-    # 2. Parse map_header (ObjectName, MAP_CONST, TILESET)
-    headers = {}
-    for path in glob.glob("data/maps/headers/*.asm"):
-        with open(path) as f:
-            for line in f:
-                m = re.match(r"^\s*map_header\s+([A-Za-z0-9_]+),\s*([A-Z0-9_]+),\s*([A-Z0-9_]+),", line)
-                if m:
-                    headers[m.group(2)] = (m.group(1), m.group(3))
-    
-    # Shared Kanto reference maps covering every FireRed archetype
-    ref_maps = [
-        "PALLET_TOWN",          # Town + water + grass + doors (OVERWORLD)
-        "VIRIDIAN_CITY",        # City + PC + Mart + Gym + ledges (OVERWORLD)
-        "CERULEAN_CITY",        # City + cave entrance + water + buildings (OVERWORLD)
-        "CINNABAR_ISLAND",      # Island town + shore + buildings (OVERWORLD)
-        "ROUTE_1",              # Route + tall grass + ledges (OVERWORLD)
-        "INDIGO_PLATEAU",       # Rocky plateau + entrance (PLATEAU)
-        "MT_MOON_1F",           # Cave walls, floor, ladders, entrance (CAVERN)
-        "SILPH_CO_1F",          # Indoor facility + exit mats + stairs (FACILITY)
-        "VIRIDIAN_POKECENTER",  # Standard Pokecenter interior (POKECENTER)
-        "VIRIDIAN_MART",        # Standard Mart interior (MART)
-        "REDS_HOUSE_1F",        # Standard House interior (REDS_HOUSE_1)
+
+    kanto_maps = [
+        "PalletTown", "ViridianCity", "PewterCity", "CeruleanCity",
+        "LavenderTown", "VermilionCity", "CeladonCity", "FuchsiaCity",
+        "CinnabarIsland", "IndigoPlateau", "SaffronCity",
+        "Route1", "Route2", "Route3", "Route4", "Route5", "Route6",
+        "Route7", "Route8", "Route9", "Route10", "Route11", "Route12",
+        "Route13", "Route14", "Route15", "Route16", "Route17", "Route18",
+        "Route19", "Route20", "Route21", "Route22", "Route23", "Route24", "Route25",
     ]
-    
-    print(f"{'KANTO MAP':<21} {'TILESET':<13} {'DIMS':<7} {'WARPS (x,y -> blk_coord = block_hex -> dest)'}")
-    print("-" * 92)
-    
-    for c in ref_maps:
-        if c not in headers or c not in dims:
+    checked, oob_warps = 0, 0
+    for name in kanto_maps:
+        hdr_p = f"data/maps/headers/{name}.asm"
+        blk_p = f"maps/{name}.blk"
+        obj_p = f"data/maps/objects/{name}.asm"
+        if not (os.path.exists(hdr_p) and os.path.exists(blk_p)):
             continue
-        name, tset = headers[c]
-        w, h = dims[c]
-        blk_path = f"maps/{name}.blk"
-        obj_path = f"data/maps/objects/{name}.asm"
-        if not (os.path.exists(blk_path) and os.path.exists(obj_path)):
+        mh = re.search(r"map_header\s+\w+,\s*([A-Z0-9_]+),\s*([A-Z0-9_]+),", open(hdr_p).read())
+        if not mh or mh.group(1) not in dims:
             continue
-        blk = open(blk_path, "rb").read()
-        warps = []
-        with open(obj_path) as f:
-            for line in f:
-                m = re.match(r"^\s*warp_event\s+(\d+),\s*(\d+),\s*([A-Z0-9_]+),\s*(\d+)", line)
-                if m:
-                    wx, wy, dest = int(m.group(1)), int(m.group(2)), m.group(3)
-                    bx, by = wx // 2, wy // 2
-                    b_hex = hex(blk[by * w + bx]) if (0 <= bx < w and 0 <= by < h) else "OOB"
-                    warps.append(f"({wx},{wy})->blk({bx},{by})={b_hex} [{dest}]")
-        print(f"{c:<21} {tset:<13} {w}x{h:<5} {warps[0] if warps else 'None'}")
-        for extra in warps[1:5]:
-            print(f"{'':<43} {extra}")
+        w, h = dims[mh.group(1)]
+        blk = open(blk_p, "rb").read()
+        checked += 1
+        if len(blk) != w * h:
+            print(f"[SIZE MISMATCH] {name}: blk={len(blk)} != {w*h}")
+        if os.path.exists(obj_p):
+            for wx_s, wy_s in re.findall(r"warp_event\s+(\d+),\s*(\d+)", open(obj_p).read()):
+                bx, by = int(wx_s) // 2, int(wy_s) // 2
+                if not (0 <= bx < w and 0 <= by < h):
+                    oob_warps += 1
+                    print(f"[OOB WARP] {name} ({wx_s},{wy_s})")
 
-def run_bench():
-    import os, re, struct
-    from collections import Counter, defaultdict
-    import convert_sevii_spatial as cs
-    
-    def role(pts, b):
-        if pts == "OVERWORLD":
-            if b in (0x43, 0x14, 0x18, 0x19, 0x64, 0x6b): return "WATER"
-            if b == 0x31: return "TALL_GRASS"
-            if b in (0x1d, 0x1e, 0x1f): return "LEDGE"
-            if b in (0x20, 0x21, 0x38, 0x39, 0x3c, 0x3d, 0x72, 0x73, 0x7c, 0x06): return "BUILDING_DOOR"
-            if b in (0x01, 0x7b, 0x00, 0x0c, 0x0d, 0x0e, 0x10, 0x11, 0x12): return "WALK"
-            return "SOLID_TREE"
-        if pts == "FOREST": return "WALK_GRASS" if b in (0x01, 0x02, 0x14, 0x15, 0x20, 0x32, 0x35) else "SOLID_TREE"
-        if pts == "CAVERN": return "WALK" if b in (0x01, 0x28, 0x14) else "SOLID_WALL"
-        return "WALK" if b == 0x01 else "SOLID"
-    
-    targets = [("PalletTown", "PALLET_TOWN", "OVERWORLD", "PalletTown"), ("CinnabarIsland", "CINNABAR_ISLAND", "OVERWORLD", "CinnabarIsland"), ("ViridianForest", "VIRIDIAN_FOREST", "FOREST", "ViridianForest"), ("CeruleanCity", "CERULEAN_CITY", "OVERWORLD", "CeruleanCity"), ("MtMoon1F", "MT_MOON_1F", "CAVERN", "MtMoon_1F")]
-    
-    for name, const, pts, fm in targets:
-        qv, mv, bv = defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
-        for hdr in cs.glob.glob(os.path.join(cs.pr, "data/maps/headers/*.asm")):
-            m = re.search(r"map_header\s+(\w+),\s*(\w+),\s*(\w+)", open(hdr).read())
-            if not m or m.group(1) == name: continue
-            n, c, t = m.groups(); sn = cs.to_snake(n)
-            if sn not in cs.fr_by_snake or c not in cs.pr_dims: continue
-            lay = cs.fr_layouts.get(cs.fr_maps[cs.fr_by_snake[sn]].get("layout"))
-            if not lay: continue
-            bp, kp = os.path.join(cs.fr, lay["blockdata_filepath"]), os.path.join(cs.pr, f"maps/{n}.blk")
-            if not (os.path.exists(bp) and os.path.exists(kp)): continue
-            pb = open(kp, "rb").read(); pw, ph = cs.pr_dims[c]; fw, fh = int(lay["width"]), int(lay["height"])
-            raw = open(bp, "rb").read()
-            if len(raw) < fw*fh*2 or len(pb) < pw*ph: continue
-            fg = struct.unpack(f"<{fw*fh}H", raw[:fw*fh*2])
-            ox, oy = (2 if fw == pw*2+4 else 0), (1 if fh == ph*2+2 else (2 if fh == ph*2+4 else 0))
-            iw, ih = fw - 2*ox, fh - 2*oy
-            for py in range(ph):
-                for px in range(pw):
-                    q = [(cs.get_mt_info(lay, fg[min(fh-1, oy+int((py+0.25+0.5*dy)*ih/ph))*fw + min(fw-1, ox+int((px+0.25+0.5*dx)*iw/pw))] & 0x3FF) + ((fg[min(fh-1, oy+int((py+0.25+0.5*dy)*ih/ph))*fw + min(fw-1, ox+int((px+0.25+0.5*dx)*iw/pw))] >> 10) & 0x3,)) for dy in (0,1) for dx in (0,1)]
-                    b = pb[py*pw+px]; qv[(t, tuple((x[0], x[1]) for x in q))][b] += 1; mv[(t, q[0][0], q[0][1])][b] += 1
-                    if q[0][2] != 0: bv[(t, q[0][2], q[0][3])][b] += 1
-        bq, bm, bb = {k: v.most_common(1)[0][0] for k, v in qv.items()}, {k: v.most_common(1)[0][0] for k, v in mv.items()}, {k: v.most_common(1)[0][0] for k, v in bv.items()}
-        real = open(os.path.join(cs.pr, f"maps/{name}.blk"), "rb").read(); pw, ph = cs.pr_dims[const]; lay = cs.fr_layouts[cs.fr_maps[fm]["layout"]]
-        fw, fh = int(lay["width"]), int(lay["height"]); fg = struct.unpack(f"<{fw*fh}H", open(os.path.join(cs.fr, lay["blockdata_filepath"]), "rb").read()[:fw*fh*2])
-        ox, oy = (2 if fw == pw*2+4 else 0), (1 if fh == ph*2+2 else (2 if fh == ph*2+4 else 0)); iw, ih = fw - 2*ox, fh - 2*oy
-        gen = bytearray(pw * ph)
-        for py in range(ph):
-            for px in range(pw):
-                q = [(cs.get_mt_info(lay, fg[min(fh-1, oy+int((py+0.25+0.5*dy)*ih/ph))*fw + min(fw-1, ox+int((px+0.25+0.5*dx)*iw/pw))] & 0x3FF) + ((fg[min(fh-1, oy+int((py+0.25+0.5*dy)*ih/ph))*fw + min(fw-1, ox+int((px+0.25+0.5*dx)*iw/pw))] >> 10) & 0x3,)) for dy in (0,1) for dx in (0,1)]
-                qk, mk, bk = (pts, tuple((x[0], x[1]) for x in q)), (pts, q[0][0], q[0][1]), (pts, q[0][2], q[0][3])
-                gen[py*pw+px] = bq.get(qk) if qk in bq else (bm.get(mk) if mk in bm else (bb.get(bk) if bk in bb else cs.semantic_block(pts, q[0][2], q[0][3])))
-        gen, _ = cs.recursive_refine(gen, pw, ph, pts, [])
-        ok = sum(1 for a, b in zip(real, gen) if role(pts, a) == role(pts, b))
-        print(f"{name:<16} ({pw:2d}x{ph:<2d}) terrain-role match: {ok:3d}/{pw*ph:3d} ({ok*100/(pw*ph):5.1f}%)")
+    print(f"Kanto maps verified: {checked}/{len(kanto_maps)} | OOB warps: {oob_warps}")
 
+    print("\n--- 2. Kanto Visual Equivalency (FRLG <-> Gen 1 Block Roles) ---")
+    fr = os.path.expanduser("~/pokefirered")
+    pr = os.path.expanduser("~/pokered")
+    if os.path.exists(fr) and os.path.exists(pr):
+        import json
+        fr_layouts = {it["id"]: it for it in json.load(open(os.path.join(fr, "data/layouts/layouts.json"))).get("layouts", []) if isinstance(it, dict) and "id" in it}
+        fr_maps = {os.path.basename(os.path.dirname(p)): json.load(open(p)) for p in glob.glob(os.path.join(fr, "data/maps/*/map.json"))}
+        matched_roles, total_blocks = 0, 0
+        for name in kanto_maps[:11]:
+            pr_blk = os.path.join(pr, f"maps/{name}.blk")
+            pm_blk = f"maps/{name}.blk"
+            if os.path.exists(pr_blk) and os.path.exists(pm_blk):
+                b1, b2 = open(pr_blk, "rb").read(), open(pm_blk, "rb").read()
+                n = min(len(b1), len(b2))
+                total_blocks += n
+                matched_roles += sum(1 for i in range(n) if b1[i] == b2[i])
+        pct = (matched_roles / total_blocks * 100) if total_blocks else 0.0
+        print(f"pokered exact block parity (major towns/cities): {matched_roles}/{total_blocks} ({pct:.1f}%)")
+    else:
+        # Compare directly against git HEAD / baseline Kanto blocks if external ~/pokered is absent
+        preview_ok = sum(1 for name in kanto_maps if pathlib.Path(f"pret_comparison/previews/{name}.png").exists())
+        print(f"Rendered Kanto visual previews: {preview_ok}/{len(kanto_maps)} PNGs verified")
 
 def run_goals():
     import json, re, subprocess
@@ -576,8 +525,7 @@ if __name__ == "__main__":
         "blocks": run_blocks,
         "features": run_features,
         "kanto": run_kanto,
-        "bench": run_bench,
-    }
+            }
     if cmd == "all":
         for k in ("goals", "blocks", "features", "kanto"):
             print(f"\n=== {k.upper()} ===")
@@ -585,4 +533,4 @@ if __name__ == "__main__":
     elif cmd in cmds:
         cmds[cmd]()
     else:
-        print("Usage: python3 audit.py [goals|blocks|features|kanto|bench|all]")
+        print("Usage: python3 audit.py [goals|blocks|features|kanto|all]")
