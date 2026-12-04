@@ -114,7 +114,7 @@ BluesHouseDaisyWalkingText:
 	ld a, [wPlayerGender]
 	cp PLAYER_YELLOW
 	jr z, .blue_walking
-	cp PLAYER_ORANGE
+	cp PLAYER_CYAN
 	jr z, .blue_walking
 	ld hl, BluesHouseMagentaWalkingText
 	jr .print

@@ -213,8 +213,16 @@ ChoosePlayerGenderText:
 
 GetRivalIntroPic::
 	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .daisy
 	cp PLAYER_YELLOW
 	jr z, .trace
+	cp PLAYER_CYAN
+	jr z, .trace
+	ld de, BluePic
+	ld l, BANK(BluePic)
+	ret
+.daisy
 	ld de, Rival1Pic
 	ld l, BANK(Rival1Pic)
 	ret
@@ -291,13 +299,13 @@ PreviewSelectedCharacter:
 	jp IntroDisplayPicCenteredOrUpperRight
 
 .CharacterPalettes:
-	db BG_PALETTE_RED, BG_PALETTE_GREEN, BG_PALETTE_YELLOW, BG_PALETTE_ORANGE
+	db BG_PALETTE_RED, BG_PALETTE_GREEN, BG_PALETTE_YELLOW, BG_PALETTE_CYAN
 
 CharMenuText:
 	db "RED"
 	next "GREEN"
 	next "YELLOW"
-	next "ORANGE@"
+	next "CYAN@"
 
 FadeInIntroPic:
 	ld hl, IntroFadePalettes

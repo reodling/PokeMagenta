@@ -56,7 +56,6 @@ LoadTitleTrainerGraphics:
 	dw TitleTrainerYellowGraphics
 	dw TitleTrainerMagentaGraphics
 	dw TitleTrainerCyanGraphics
-	dw TitleTrainerOrangeGraphics
 
 TitleScreen_PlacePokemonLogo:
 	hlcoord 2, 1
@@ -158,7 +157,6 @@ TitleScreen_PlaceTrainer:
 .Yellow:  db "YELLOW VERSION@"
 .Magenta: db "MAGENTA VERSION@"
 .Cyan:    db "CYAN VERSION@"
-.Orange:  db "ORANGE VERSION@"
 
 Bank3D_CopyBox:
 ; copy cxb (xy) screen area from de to hl
@@ -204,7 +202,5 @@ TitleTrainerRedGraphics: INCBIN "gfx/trainers/red.2bpp"
 TitleTrainerBlueGraphics: INCBIN "gfx/trainers/blue.2bpp"
 TitleTrainerGreenGraphics: INCBIN "gfx/trainers/green.2bpp"
 TitleTrainerYellowGraphics: INCBIN "gfx/player/yellow.2bpp"
-TitleTrainerCyanGraphics: INCBIN "gfx/trainers/rival1.2bpp"
-
-TitleTrainerMagentaGraphics: INCBIN "gfx/trainers/trace.2bpp"
-TitleTrainerOrangeGraphics:  INCBIN "gfx/trainers/chase.2bpp"
+TitleTrainerMagentaGraphics: INCBIN "gfx/trainers/rival1.2bpp"
+TitleTrainerCyanGraphics:    INCBIN "gfx/trainers/chase.2bpp"

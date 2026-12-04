@@ -4,8 +4,8 @@ GetPlayerFrontPic::
 	jr z, .green
 	cp PLAYER_YELLOW
 	jr z, .yellow
-	cp PLAYER_ORANGE
-	jr z, .orange
+	cp PLAYER_CYAN
+	jr z, .cyan
 	ld de, YellowPlayerPicFront
 	ld l, BANK(YellowPlayerPicFront)
 	ret
@@ -17,9 +17,9 @@ GetPlayerFrontPic::
 	ld de, YellowGirlPicFront
 	ld l, BANK(YellowGirlPicFront)
 	ret
-.orange
-	ld de, OrangePlayerPicFront
-	ld l, BANK(OrangePlayerPicFront)
+.cyan
+	ld de, CyanPlayerPicFront
+	ld l, BANK(CyanPlayerPicFront)
 	ret
 
 GetPlayerBackPic::

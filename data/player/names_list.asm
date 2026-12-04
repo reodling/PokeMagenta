@@ -16,9 +16,9 @@ DefaultNamesYellowList:
 	db "ELAINE@"
 	db "JACKIE@"
 
-DefaultNamesOrangeList:
+DefaultNamesCyanList:
 	db "NEW NAME@"
-	db "ORANGE@"
+	db "CYAN@"
 	db "CHASE@"
 	db "JOSH@"
 
@@ -28,14 +28,20 @@ DefaultNamesRivalBlueList:
 	db "GARY@"
 	db "JOHN@"
 
-DefaultNamesRivalCyanList:
-	db "NEW NAME@"
-	db "CYAN@"
-	db "DAISY@"
-	db "JOSIE@"
-
 DefaultNamesRivalMagentaList:
 	db "NEW NAME@"
 	db "MAGENTA@"
+	db "DAISY@"
+	db "JOSIE@"
+
+DefaultNamesRivalCyanList:
+	db "NEW NAME@"
+	db "CYAN@"
+	db "TRACE@"
+	db "JUDE@"
+
+DefaultNamesRivalYellowList:
+	db "NEW NAME@"
+	db "YELLOW@"
 	db "TRACE@"
 	db "JUDE@"

@@ -19,9 +19,9 @@ DefaultNamesYellow:
 	next "JACKIE"
 	db   "@"
 
-DefaultNamesOrange:
+DefaultNamesCyan:
 	db   "NEW NAME"
-	next "ORANGE"
+	next "CYAN"
 	next "CHASE"
 	next "JOSH"
 	db   "@"
@@ -33,16 +33,23 @@ DefaultNamesRivalBlue:
 	next "JOHN"
 	db   "@"
 
-DefaultNamesRivalCyan:
+DefaultNamesRivalMagenta:
 	db   "NEW NAME"
-	next "CYAN"
+	next "MAGENTA"
 	next "DAISY"
 	next "JOSIE"
 	db   "@"
 
-DefaultNamesRivalMagenta:
+DefaultNamesRivalCyan:
 	db   "NEW NAME"
-	next "MAGENTA"
+	next "CYAN"
+	next "TRACE"
+	next "JUDE"
+	db   "@"
+
+DefaultNamesRivalYellow:
+	db   "NEW NAME"
+	next "YELLOW"
 	next "TRACE"
 	next "JUDE"
 	db   "@"

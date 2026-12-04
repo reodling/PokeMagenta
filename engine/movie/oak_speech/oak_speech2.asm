@@ -6,8 +6,8 @@ ChoosePlayerName:
 	jr z, .greenNames
 	cp PLAYER_YELLOW
 	jr z, .yellowNames
-	cp PLAYER_ORANGE
-	jr z, .orangeNames
+	cp PLAYER_CYAN
+	jr z, .cyanNames
 	ld de, DefaultNamesRed
 	ld hl, DefaultNamesRedList
 	jr .displayNames
@@ -19,9 +19,9 @@ ChoosePlayerName:
 	ld de, DefaultNamesYellow
 	ld hl, DefaultNamesYellowList
 	jr .displayNames
-.orangeNames
-	ld de, DefaultNamesOrange
-	ld hl, DefaultNamesOrangeList
+.cyanNames
+	ld de, DefaultNamesCyan
+	ld hl, DefaultNamesCyanList
 .displayNames
 	push hl
 	call DisplayIntroNameTextBox
@@ -61,17 +61,23 @@ ChooseRivalName:
 	cp PLAYER_GREEN
 	jr z, .daisyRival
 	cp PLAYER_YELLOW
-	jr z, .traceRival
+	jr z, .traceCyanRival
+	cp PLAYER_CYAN
+	jr z, .traceYellowRival
 	ld de, DefaultNamesRivalBlue
 	ld hl, DefaultNamesRivalBlueList
 	jr .showRivalNames
 .daisyRival
+	ld de, DefaultNamesRivalMagenta
+	ld hl, DefaultNamesRivalMagentaList
+	jr .showRivalNames
+.traceCyanRival
 	ld de, DefaultNamesRivalCyan
 	ld hl, DefaultNamesRivalCyanList
 	jr .showRivalNames
-.traceRival
-	ld de, DefaultNamesRivalMagenta
-	ld hl, DefaultNamesRivalMagentaList
+.traceYellowRival
+	ld de, DefaultNamesRivalYellow
+	ld hl, DefaultNamesRivalYellowList
 .showRivalNames
 	push hl
 	call DisplayIntroNameTextBox
