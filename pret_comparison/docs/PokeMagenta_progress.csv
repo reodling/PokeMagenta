@@ -16,7 +16,8 @@ Check_ID,Goal_Name,Status,Delta,Baseline,Details,Commit,Updated
 15,Spaceworld Pokemon Integration,PASS,SAME,PASS,12/12 sampled species in Pokedex,be60f28,2026-12-04T19:07:25
 16,Faraway Island Mew Port,PASS,SAME,PASS,6 files,be60f28,2026-12-04T19:07:25
 17,Silver (Young Giovanni) Cameo,OPEN,SAME,OPEN,0 files,be60f28,2026-12-04T19:07:25
-18,Sevii Islands Map Port,PASS,SAME,PASS,10 Sevii island map_consts,be60f28,2026-12-04T19:07:25
+18,Sevii Islands Map Port,PASS,SAME,PASS,10 island map_consts + 72 Sevii .blk grids calibrated,76b16c8,2026-12-04T23:35:36
 19,Orange Islands & Crew Renaming,OPEN,SAME,OPEN,"1 Orange map_consts, 4 Crew files",be60f28,2026-12-04T19:07:25
 20,Orange League Minigame Score Gates,OPEN,SAME,OPEN,0 minigame files,be60f28,2026-12-04T19:07:25
 21,Misty Elite Four / Lorelei Gym Swap,PASS,SAME,PASS,"MistysRoom active, LoreleisRoom removed",be60f28,2026-12-04T19:07:25
+22,Bidirectional Gen1<->Gen3 Pixel Sync,PASS,IMPROVED,OPEN,Pass 63: coupled worst-map 100% loop + 32x2 PNGs,76b16c8,2026-12-04T23:35:36
