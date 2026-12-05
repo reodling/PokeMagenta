@@ -2,7 +2,7 @@ from collections import deque
 import json, pathlib, struct, sys
 from PIL import Image, ImageChops
 sys.path.append("pret_comparison/scripts")
-import kanto_trainer as kt, render_pred_fr as rpf
+import grid_0pct, kanto_trainer as kt, render_pred_fr as rpf
 
 PR = pathlib.Path("pret_repos/pokered")
 FR = pathlib.Path("pret_repos/pokefirered")
@@ -229,6 +229,8 @@ def run_solver(full=False):
         diffs = _diff_dicts(orig, st)
         print("Merged best FWD + REV dictionaries.")
         print("Diffs:", " | ".join(diffs) if diffs else "none")
+
+    grid_0pct.build_grids(st)
 
 if __name__ == "__main__":
     run_solver(full=("--full" in sys.argv or "-f" in sys.argv))
