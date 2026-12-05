@@ -245,7 +245,7 @@ def run_solver(full=False):
             print(f"100%: {len(st['solved_r'])}R {len(st['solved_fr'])}FR")
             print(f"{mr:g}% R: {','.join(lr) or 'none'}")
             print(f"{mf:g}% FR: {','.join(lf) or 'none'}")
-        hist.append((fh, ft, rh, rt, upd))
+        hist.append((fh, ft, rh, rt))
         if len(hist) == 4 and (len(set(hist)) == 1
                 or (hist[0] == hist[2] and hist[1] == hist[3])):
             print("Stopped: steady state or 2-cycle oscillation.")
