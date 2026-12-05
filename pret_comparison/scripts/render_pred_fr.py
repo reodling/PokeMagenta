@@ -55,8 +55,8 @@ def render_fr(st):
         if gc not in dims or gc not in hdrs or fn not in fmaps: continue
         nm, ts = hdrs[gc]; w, h = dims[gc]; lay = lays.get(fmaps[fn])
         pd = rth._ts_dir(ac.fr, lay["primary_tileset"])
-        sd = rth._ts_dir(ac.fr, lay["secondary_tileset"])
-        if not pd or not sd or not (pd/"tiles.png").exists() or not (sd/"tiles.png").exists(): continue
+        sd = rth._ts_dir(ac.fr, lay["secondary_tileset"]) if lay.get("secondary_tileset") not in (None, "", "NULL") else None
+        if not pd or not (pd/"tiles.png").exists(): continue
         blk = (ac.pr/f"maps/{nm}.blk").read_bytes()
         pk, pg = ts + "|" + lay["primary_tileset"], [0] * (w * 2 * h * 2)
         hs = he.get(lay["primary_tileset"], set())
@@ -78,11 +78,11 @@ def render_fr(st):
                     pg[(by*2 + i//2)*(w*2) + bx*2 + i%2] = v
         tmp.write_bytes(b"".join(struct.pack("<H", v) for v in pg))
         mb = (pd/"metatiles.bin").read_bytes().ljust(640*16, b"\0")
-        mb += (sd/"metatiles.bin").read_bytes()
+        mb += (sd/"metatiles.bin").read_bytes() if (sd and (sd/"metatiles.bin").exists()) else b""
         pals = rth.load_pals(pd/"palettes")[:6]
-        pals += rth.load_pals(sd/"palettes")[6:13]
+        pals += rth.load_pals(sd/"palettes")[6:13] if (sd and (sd/"palettes").exists()) else rth.load_pals(pd/"palettes")[6:13]
         t1 = rth.load_4bpp_tiles(pd/"tiles.png")
-        t2 = rth.load_4bpp_tiles(sd/"tiles.png")
+        t2 = rth.load_4bpp_tiles(sd/"tiles.png") if (sd and (sd/"tiles.png").exists()) else []
         rth.render_fr_maps(tmp, w*2, h*2, mb, t1, t2, pals, pf/f"{fn}.png")
         rth.render_fr_maps(ac.fr/lay["blockdata_filepath"], lay["width"],
                            lay["height"], mb, t1, t2, pals, gt/f"{fn}.png")
