@@ -150,6 +150,8 @@ YellowIntro_NextScene:
 	ret
 
 YellowIntroScene0:
+        xor a
+        call YellowIntro_PrepareNextScenePalette
 	xor a
 	ldh [hLCDCPointer], a
 	lb de, $58, $58
