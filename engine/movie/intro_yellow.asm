@@ -20,7 +20,7 @@ PlayYellowPetsSegment::
 	call DelayFrame
 	jr .petsLoop
 
-PlayYellowIntroScene:
+PlayYellowIntroScene::
 	ldh a, [rIE]
 	push af
 	xor a
