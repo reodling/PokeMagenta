@@ -31,7 +31,7 @@ def render_metatile(idx, m_bin, p_t, s_t, pals):
             td = (p_t[tid] if tid < len(p_t) else [0]*64) if tid < 640 else (
                 s_t[tid-640] if tid-640 < len(s_t) else [0]*64)
             pal = pals[pid] if pid < len(pals) else pals[0]
-            px = [(0,0,0,0) if (lyr==1 and (x&15)==0) else (*pal[x&15], 255) for x in td]
+            px = [(0,0,0,0) if (lyr==1 and (x&15)==0) else ((0,0,0,255) if (x&15)==0 and pal[0]==(255,0,255) else (*pal[x&15], 255)) for x in td]
             ti = Image.new("RGBA", (8, 8)); ti.putdata(px)
             if hf: ti = ti.transpose(Image.FLIP_LEFT_RIGHT)
             if vf: ti = ti.transpose(Image.FLIP_TOP_BOTTOM)
@@ -50,7 +50,7 @@ def render_fr_maps(m_path, w, h, m_bin, p_t, s_t, pals, out_png):
     out.convert("RGB").save(out_png)
 
 def _ts_dir(fr, name):
-    s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name.replace("gTileset_", ""))
+    s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name.replace("gTileset_", "")))
     s = re.sub(r"([A-Za-z])([0-9])", r"\1_\2", s).lower()
     for sub in ("primary", "secondary"):
         d = fr / "data/tilesets" / sub / s
@@ -96,7 +96,7 @@ def score_roundtrip(fr_root, d):
     for gc, fn in kt.SHARED:
         if gc not in hdrs or gc not in dims: continue
         nm, ts = hdrs[gc]; w, h = dims[gc]
-        bp, fj = Path(f"maps/{nm}.blk"), fr_root/"data/maps"/fn/"map.json"
+        bp, fj = Path(f"pret_repos/pokered/maps/{nm}.blk"), fr_root/"data/maps"/fn/"map.json"
         if not (bp.exists() and fj.exists()): continue
         lay = lays.get(json.loads(fj.read_text()).get("layout"))
         if not lay: continue

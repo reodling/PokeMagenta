@@ -57,8 +57,8 @@ def _render_kanto(st, dims, tsets, hdrs, lays, fmaps, gt_k, pk_k, skip):
                 rb = (st["rev_xy"].get(f"{nm}:{bx},{by}")
                       or st["rev_c8"].get(f"{pk}|{q}|{nb8}")
                       or st["rev_c"].get(f"{pk}|{q}|{nb4}") or pg[by][bx])
-                out.append(int(tri.get(f"{ts}|{rb:02x}", f"{rb:02x}"), 16))
-        mb = pathlib.Path(f"maps/{nm}.blk").read_bytes()
+                out.append(rb)
+        mb = (PR / f"maps/{nm}.blk").read_bytes()
         i1 = kt.render(bytes(out), w, h, ts, tsets, [False] * len(out))
         i2 = kt.render(mb, w, h, ts, tsets, [False] * len(mb))
         if i1: i1.save(pk_k / f"{nm}.png")
@@ -101,12 +101,15 @@ def _eval_map(st, gc, fn, nm, ts, w, h, lay, pf, gf, pk_k, gt_k):
                 else:
                     nb4, nb8 = _nb8(bg, w, h, bx, by)
                     k4, k8 = f"{pk}|{b:02x}|{nb4}", f"{pk}|{b:02x}|{nb8}"
-                    if st["fwd_c"].get(k4) != q:
+                    if k4 not in st["fwd_c"]:
                         st["fwd_c"][k4] = q; upd += 1
-                    elif k8 not in st["fwd_c8"]:
-                        st["fwd_c8"][k8] = q; upd += 1
-                    elif st["fwd_xy"].get(f"{fn}:{bx},{by}") != q:
-                        st["fwd_xy"][f"{fn}:{bx},{by}"] = q; upd += 1
+                    elif st["fwd_c"][k4] != q:
+                        if k8 not in st["fwd_c8"]:
+                            st["fwd_c8"][k8] = q; upd += 1
+                        elif st["fwd_c8"][k8] != q:
+                            st["fwd_xy"][f"{nm}:{bx},{by}"] = q; upd += 1
+                    elif k8 in st["fwd_c8"] and st["fwd_c8"][k8] != q:
+                        st["fwd_xy"][f"{nm}:{bx},{by}"] = q; upd += 1
                     st["rev_s"].setdefault(f"{pk}|{q}", b)
             if dk is not None:
                 rt += 1
@@ -115,11 +118,14 @@ def _eval_map(st, gc, fn, nm, ts, w, h, lay, pf, gf, pk_k, gt_k):
                 else:
                     nb4, nb8 = _nb8(pg, w, h, bx, by)
                     k4, k8 = f"{pk}|{q}|{nb4}", f"{pk}|{q}|{nb8}"
-                    if st["rev_c"].get(k4) != b:
+                    if k4 not in st["rev_c"]:
                         st["rev_c"][k4] = b; upd += 1
-                    elif k8 not in st["rev_c8"]:
-                        st["rev_c8"][k8] = b; upd += 1
-                    elif st["rev_xy"].get(f"{nm}:{bx},{by}") != b:
+                    elif st["rev_c"][k4] != b:
+                        if k8 not in st["rev_c8"]:
+                            st["rev_c8"][k8] = b; upd += 1
+                        elif st["rev_c8"][k8] != b:
+                            st["rev_xy"][f"{nm}:{bx},{by}"] = b; upd += 1
+                    elif k8 in st["rev_c8"] and st["rev_c8"][k8] != b:
                         st["rev_xy"][f"{nm}:{bx},{by}"] = b; upd += 1
                     st["fwd_s"].setdefault(f"{pk}|{b:02x}", q)
     return fh, ft, rh, rt, upd

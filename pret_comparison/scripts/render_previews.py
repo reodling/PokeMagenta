@@ -9,23 +9,19 @@ os.chdir(ROOT)
 
 # 1. Parse map dimensions (WIDTH, HEIGHT) from constants/map_constants.asm
 dims = {}
-mc = Path("constants/map_constants.asm").read_text()
+pr = Path("pret_repos/pokered")
+mc = (pr/"constants/map_constants.asm").read_text() + "\n" + Path("constants/map_constants.asm").read_text()
 for m in re.finditer(r"map_const\s+([A-Z0-9_]+),\s*(\d+),\s*(\d+)", mc):
-    dims[m.group(1)] = (int(m.group(2)), int(m.group(3))) # (w, h) in blocks
-
-# 2. Parse tileset names -> gfx/bst paths from data/tilesets/tileset_headers.asm
+    dims.setdefault(m.group(1), (int(m.group(2)), int(m.group(3))))
 tsets = {}
-th = Path("data/tilesets/tileset_headers.asm").read_text()
-for m in re.finditer(
-    r"tileset\s+([A-Za-z0-9_]+),\s*([A-Za-z0-9_]+)", th
-):
-    name, gfx = m.group(1).upper(), m.group(2)
-    # Match snake_case filenames in gfx/tilesets/ and gfx/blocksets/
-    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", gfx).lower()
-    tsets[name] = snake
-
-# 3. Render each map header in data/maps/headers/
-for hdr in sorted(Path("data/maps/headers").glob("*.asm")):
+th = (pr/"data/tilesets/tileset_headers.asm").read_text() + "\n" + Path("data/tilesets/tileset_headers.asm").read_text()
+for m in re.finditer(r"tileset\s+([A-Za-z0-9_]+),\s*([A-Za-z0-9_]+)", th):
+    tsets.setdefault(m.group(1).upper(), re.sub(r"(?<!^)(?=[A-Z])", "_", m.group(2)).lower())
+hmap = {x.name: x for x in Path("data/maps/headers").glob("*.asm")}
+if (pr/"data/maps/headers").exists():
+    hmap.update({x.name: x for x in (pr/"data/maps/headers").glob("*.asm")})
+    tsets.update({'DOJO': 'gym', 'MART': 'pokecenter', 'REDS_HOUSE_1': 'reds_house'})
+for hdr in sorted(hmap.values()):
     txt = hdr.read_text()
     m = re.search(
         r"map_header\s+([A-Za-z0-9_]+),\s*([A-Z0-9_]+),\s*([A-Z0-9_]+)", txt
@@ -33,14 +29,15 @@ for hdr in sorted(Path("data/maps/headers").glob("*.asm")):
     if not m:
         continue
     name, const, ts = m.group(1), m.group(2), m.group(3)
-    blk_f = Path(f"maps/{name}.blk")
+    blk_f = p if (p := Path(f"pret_repos/pokered/maps/{name}.blk")).exists() else Path(f"maps/{name}.blk")
     if const not in dims or not blk_f.exists():
         continue
 
     # Resolve tileset files (fallback to lowercase constant name)
     base = tsets.get(ts, ts.lower())
-    bst_f = Path(f"gfx/blocksets/{base}.bst")
-    png_f = Path(f"gfx/tilesets/{base}.png")
+    pr = Path("pret_repos/pokered")
+    bst_f = (pr/f"gfx/blocksets/{base}.bst" if (pr/f"gfx/blocksets/{base}.bst").exists() else Path(f"gfx/blocksets/{base}.bst"))
+    png_f = (pr/f"gfx/tilesets/{base}.png" if (pr/f"gfx/tilesets/{base}.png").exists() else Path(f"gfx/tilesets/{base}.png"))
     if not (bst_f.exists() and png_f.exists()):
         continue
 

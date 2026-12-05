@@ -47,16 +47,22 @@ def get_fr():
 
 def load_meta():
     dims, tsets, hdrs = {}, {}, {}
-    mc = Path("constants/map_constants.asm").read_text()
+    pr = Path("pret_repos/pokered")
+    mc = (pr/"constants/map_constants.asm").read_text() + "\n" + Path("constants/map_constants.asm").read_text()
     for m in re.finditer(r"map_const\s+([A-Z0-9_]+),\s*(\d+),\s*(\d+)", mc):
-        dims[m.group(1)] = (int(m.group(2)), int(m.group(3)))
-    th = Path("data/tilesets/tileset_headers.asm").read_text()
+        dims.setdefault(m.group(1), (int(m.group(2)), int(m.group(3))))
+    th = (pr/"data/tilesets/tileset_headers.asm").read_text() + "\n" + Path("data/tilesets/tileset_headers.asm").read_text()
     for m in re.finditer(r"tileset\s+([A-Za-z0-9_]+),\s*([A-Za-z0-9_]+)", th):
-        tsets[m.group(1).upper()] = re.sub(r"(?<!^)(?=[A-Z])", "_", m.group(2)).lower()
-    for p in sorted(Path("data/maps/headers").glob("*.asm")):
+        tsets.setdefault(m.group(1).upper(), re.sub(r"(?<!^)(?=[A-Z])", "_", m.group(2)).lower())
+    hdr_files = list(sorted(Path("data/maps/headers").glob("*.asm")))
+    hdr_map = {x.name: x for x in hdr_files}
+    if (pr/"data/maps/headers").exists():
+        hdr_map.update({x.name: x for x in (pr/"data/maps/headers").glob("*.asm")})
+    for p in sorted(hdr_map.values()):
         m = re.search(r"map_header\s+([A-Za-z0-9_]+),\s*([A-Z0-9_]+),\s*([A-Z0-9_]+)", p.read_text())
         if m:
             hdrs[m.group(2)] = (m.group(1), m.group(3))
+    tsets.update({"DOJO": "gym", "MART": "pokecenter", "REDS_HOUSE_1": "reds_house"})
     return dims, tsets, hdrs
 
 def sample(grid, fw, fh, gw, gh, bx, by):
@@ -74,7 +80,9 @@ def sample(grid, fw, fh, gw, gh, bx, by):
 
 def render(blk, w, h, ts, tsets, diff=None):
     b = tsets.get(ts, ts.lower())
-    bf, pf = Path(f"gfx/blocksets/{b}.bst"), Path(f"gfx/tilesets/{b}.png")
+    pr = Path("pret_repos/pokered")
+    bf = (pr/f"gfx/blocksets/{b}.bst" if (pr/f"gfx/blocksets/{b}.bst").exists() else Path(f"gfx/blocksets/{b}.bst"))
+    pf = (pr/f"gfx/tilesets/{b}.png" if (pr/f"gfx/tilesets/{b}.png").exists() else Path(f"gfx/tilesets/{b}.png"))
     if not (bf.exists() and pf.exists()):
         return None
     bst, sh = bf.read_bytes(), Image.open(pf).convert("RGB")
@@ -105,7 +113,7 @@ def train(iters=5):
             continue
         nm, ts = hdrs[gc]
         w, h = dims[gc]
-        bp, fj = Path(f"maps/{nm}.blk"), fr / "data/maps" / fn / "map.json"
+        bp, fj = Path(f"pret_repos/pokered/maps/{nm}.blk"), fr / "data/maps" / fn / "map.json"
         if not (bp.exists() and fj.exists()):
             continue
         lay = lays.get(json.loads(fj.read_text()).get("layout"))

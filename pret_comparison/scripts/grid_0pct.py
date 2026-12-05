@@ -27,7 +27,7 @@ def _select_targets(st, hdrs):
         return zeros, "0% maps"
     sc = st.get("scores", {})
     ranked = sorted(
-        [(v[0] + v[1], hdrs[g][0], f) for g, f in kt.SHARED
+        [(sc[g][0] + sc[g][1], hdrs[g][0], f) for g, f in kt.SHARED
          if g in hdrs and g in sc], key=lambda x: x[0])
     return [(nm, fn) for _, nm, fn in ranked[:5]], "5 worst maps"
 

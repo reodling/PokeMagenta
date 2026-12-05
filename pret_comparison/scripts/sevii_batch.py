@@ -1,9 +1,10 @@
 import json, pathlib, re, struct, sys
 sys.path.append("pret_comparison/scripts")
-import auto_calibrator as ac, kanto_trainer as kt
+import solver as ac, kanto_trainer as kt
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower().replace("pokemoncenter", "pokecenter"))
+
 def convert_all():
-    st = ac.load_state()
+    st = json.loads(pathlib.Path("pret_comparison/scripts/bidir_state.json").read_text())
     tri = json.loads(pathlib.Path("pret_comparison/scripts/gen1_tri_dictionary.json").read_text())["pairs"]["pr_to_pm"]
     dims, _, hdrs = kt.load_meta()
     ls = json.loads((ac.fr/"data/layouts/layouts.json").read_text())["layouts"]
@@ -19,13 +20,14 @@ def convert_all():
         g = [struct.unpack_from("<H", raw, i)[0] for i in range(0, len(raw), 2)]
         pk = ts + "|" + lay["primary_tileset"]
         qs = [[ac.q2x2(g, lay["width"], lay["height"], w, h, bx, by) for bx in range(w)] for by in range(h)]
-        pg = [[st["single"].get(f"{pk}|{qs[by][bx]}", 1) for bx in range(w)] for by in range(h)]
+        pg = [[st["rev_s"].get(f"{pk}|{qs[by][bx]}", 1) for bx in range(w)] for by in range(h)]
         out = bytearray()
         for by in range(h):
             for bx in range(w):
                 nb = f"{pg[by-1][bx] if by>0 else -1},{pg[by+1][bx] if by+1<h else -1},{pg[by][bx-1] if bx>0 else -1},{pg[by][bx+1] if bx+1<w else -1}"
-                rb = st["ctx"].get(f"{pk}|{qs[by][bx]}|{nb}", pg[by][bx])
+                rb = st["rev_c"].get(f"{pk}|{qs[by][bx]}|{nb}", pg[by][bx])
                 out.append(int(tri.get(f"{ts}|{rb:02x}", f"{rb:02x}"), 16))
         pathlib.Path(f"maps/{nm}.blk").write_bytes(out); n += 1
-    print(f"Updated {n} Sevii .blk maps via 94.0% calibrated rules")
+    print(f"Updated {n} Sevii .blk maps via 96.23% bidir_state rules")
+
 if __name__ == "__main__": convert_all()
