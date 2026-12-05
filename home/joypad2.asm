@@ -53,6 +53,9 @@ JoypadLowSensitivity::
 	ret
 
 WaitForTextScrollButtonPress::
+	ld a, [wUnusedFlag]
+	and a
+	jr nz, ManualTextScroll.inLinkBattle
 	ldh a, [hDownArrowBlinkCount1]
 	push af
 	ldh a, [hDownArrowBlinkCount2]

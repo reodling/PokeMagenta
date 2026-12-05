@@ -98,7 +98,6 @@ Init::
 	dec a
 	ld [wUpdateSpritesEnabled], a
 
-	farcall BootCheckSave
 	farjp BootOakSpeech
 
 ClearVram::

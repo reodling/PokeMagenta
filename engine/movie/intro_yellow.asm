@@ -162,6 +162,10 @@ YellowIntroScene0:
 	ldh [hSCY], a
 	ld a, $90
 	ldh [hWY], a
+        ld a, $ff
+        ld [wLastBGP], a
+        ld [wLastOBP0], a
+        ld [wLastOBP1], a
 	ld a, $e4
 	ldh [rBGP], a
 	ldh [rOBP0], a
@@ -621,6 +625,10 @@ YellowIntroScene14:
 	call DelayFrame
 	xor a
 	ldh [hAutoBGTransferEnabled], a
+        ld a, $ff
+        ld [wLastBGP], a
+        ld [wLastOBP0], a
+        ld [wLastOBP1], a
 	ld a, $e4
 	ldh [rOBP0], a
 	ldh [rBGP], a
@@ -654,6 +662,10 @@ YellowIntroScene15:
 .expired
 	xor a
 	ldh [hLCDCPointer], a
+        ld a, $ff
+        ld [wLastBGP], a
+        ld [wLastOBP0], a
+        ld [wLastOBP1], a
 	ld a, $e4
 	ldh [rBGP], a
 	ldh [rOBP0], a
@@ -796,6 +808,10 @@ YellowIntro_PrepareNextScenePalette:
 	ldh [hWY], a
 	ld a, $e3
 	ldh [rLCDC], a
+        ld a, $ff
+        ld [wLastBGP], a
+        ld [wLastOBP0], a
+        ld [wLastOBP1], a
 	ld a, $e4
 	ldh [rBGP], a
 	ldh [rOBP0], a
@@ -842,8 +858,9 @@ Request7TileTransferFromC810ToC710:
 	ret
 
 InitYellowIntroGFXAndMusic:
-        ld a, LCDC_DEFAULT
-        ldh [rLCDC], a
+	ld a, LCDC_DEFAULT | LCDC_OBJ_ON
+	ldh [rLCDC], a
+	call GBPalNormal
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	ldh [hSCX], a

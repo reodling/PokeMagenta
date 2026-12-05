@@ -1,4 +1,19 @@
 BootOakSpeech::
+	farcall BootCheckSave
+	xor a
+	ldh [hAutoBGTransferDest], a
+	ld a, HIGH(vBGMap0)
+	ldh [hAutoBGTransferDest + 1], a
+	xor a
+	ldh [hAutoBGTransferDest], a
+	ld a, HIGH(vBGMap0)
+	ldh [hAutoBGTransferDest + 1], a
+	ld a, 1
+	ldh [hAutoBGTransferEnabled], a
+	call LoadFontTilePatterns
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
+	call GBPalNormal
 	ld a, 1
 	ld [wUnusedFlag], a
 	jr OakSpeech
@@ -108,6 +123,8 @@ OakSpeech:
 	call OakDemoPetsAndFights
 	call GBFadeOutToWhite
 	call ClearScreen
+	xor a
+	ld [wUnusedFlag], a
 	call ChoosePlayerGender
 	call MovePicLeft
 	ld hl, IntroducePlayerText
@@ -413,38 +430,54 @@ IntroDisplayPicCenteredOrUpperRight:
 	predef_jump CopyUncompressedPicToTilemap
 
 OakDemoPetsAndFights:
-call GBFadeOutToWhite
-call ClearScreen
-farcall PlayYellowPetsSegment
-ld a, BANK(Music_Routes2)
-ld c, a
-ld a, MUSIC_ROUTES2
-call PlayMusic
-call ClearScreen
-call LoadTextBoxTilePatterns
-call GBPalNormal
-ld hl, OakSpeechTextPets
-call PrintText
-call GBFadeOutToWhite
-call ClearScreen
-farcall PlayYellowIntroScene
-ld a, BANK(Music_Routes2)
-ld c, a
-ld a, MUSIC_ROUTES2
-call PlayMusic
-call ClearScreen
-call LoadTextBoxTilePatterns
-call GBPalNormal
-ld hl, OakSpeechTextFights
-call PrintText
-call GBFadeOutToWhite
-call ClearScreen
-ld de, ProfOakPic
-lb bc, BANK(ProfOakPic), $00
-call IntroDisplayPicCenteredOrUpperRight
-call FadeInIntroPic
-ld hl, OakSpeechTextMyself
-jp PrintText
+	call GBFadeOutToWhite
+	call ClearScreen
+	xor a
+	ld [wUpdateSpritesEnabled], a
+	farcall PlayYellowPetsSegment
+	ld a, BANK(Music_Routes2)
+	ld c, a
+	ld a, MUSIC_ROUTES2
+	call PlayMusic
+	call ClearScreen
+	ld a, 1
+	ld [wUpdateSpritesEnabled], a
+	ldh [hAutoBGTransferEnabled], a
+	call LoadFontTilePatterns
+	call LoadTextBoxTilePatterns
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
+	call GBPalNormal
+	ld hl, OakSpeechTextPets
+	call PrintText
+	call GBFadeOutToWhite
+	call ClearScreen
+	xor a
+	ld [wUpdateSpritesEnabled], a
+	farcall PlayYellowIntroScene
+	ld a, BANK(Music_Routes2)
+	ld c, a
+	ld a, MUSIC_ROUTES2
+	call PlayMusic
+	call ClearScreen
+	ld a, 1
+	ld [wUpdateSpritesEnabled], a
+	ldh [hAutoBGTransferEnabled], a
+	call LoadFontTilePatterns
+	call LoadTextBoxTilePatterns
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
+	call GBPalNormal
+	ld hl, OakSpeechTextFights
+	call PrintText
+	call GBFadeOutToWhite
+	call ClearScreen
+	ld de, ProfOakPic
+	lb bc, BANK(ProfOakPic), $00
+	call IntroDisplayPicCenteredOrUpperRight
+	call FadeInIntroPic
+	ld hl, OakSpeechTextMyself
+	jp PrintText
 
 OakSpeechTextPets:
 text_far _OakSpeechText2Pets
