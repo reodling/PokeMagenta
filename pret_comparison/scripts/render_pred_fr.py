@@ -39,7 +39,7 @@ def _best_fwd(st, pk, b, nb, l_col, t_row, hs, vs, nb8=""):
         if sc > best[0]: best = (sc, q)
     return best[1]
 
-def render_fr(st):
+def render_fr(st, skip=()):
     pf = pathlib.Path("pret_comparison/previews/predicted_firered")
     gt = pathlib.Path("pret_comparison/previews/FireRed")
     pf.mkdir(parents=True, exist_ok=True); gt.mkdir(parents=True, exist_ok=True)
@@ -52,7 +52,7 @@ def render_fr(st):
              for m in (ac.fr/"data/maps").glob("*/map.json")}
     n = 0
     for gc, fn in sorted(kt.SHARED):
-        if gc not in dims or gc not in hdrs or fn not in fmaps: continue
+        if gc in skip or gc not in dims or gc not in hdrs or fn not in fmaps: continue
         if gc in st.get('solved', []) and (pf/f'{fn}.png').exists(): continue
         nm, ts = hdrs[gc]; w, h = dims[gc]; lay = lays.get(fmaps[fn])
         pd = rth._ts_dir(ac.fr, lay["primary_tileset"])
@@ -88,4 +88,3 @@ def render_fr(st):
         rth.render_fr_maps(ac.fr/lay["blockdata_filepath"], lay["width"],
                            lay["height"], mb, t1, t2, pals, gt/f"{fn}.png")
         n += 1
-    print(f"Rendered {n} smoothed predicted_firered + FireRed PNGs")
