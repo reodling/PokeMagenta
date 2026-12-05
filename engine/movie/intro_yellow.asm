@@ -840,6 +840,8 @@ Request7TileTransferFromC810ToC710:
 	ret
 
 InitYellowIntroGFXAndMusic:
+        ld a, LCDC_DEFAULT
+        ldh [rLCDC], a
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	ldh [hSCX], a

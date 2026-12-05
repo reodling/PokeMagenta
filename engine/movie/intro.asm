@@ -11,7 +11,7 @@ PlayIntro::
 	inc a
 	ldh [hAutoBGTransferEnabled], a
 	call PlayShootingStar
-	call PlayIntroScene
+	farcall PlayYellowIntroScene
 	call GBFadeOutToWhite
 	call StopAllMusic
 	xor a

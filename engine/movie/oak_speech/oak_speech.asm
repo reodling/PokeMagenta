@@ -427,7 +427,7 @@ ld hl, OakSpeechTextPets
 call PrintText
 call GBFadeOutToWhite
 call ClearScreen
-farcall PlayIntroScene
+farcall PlayYellowIntroScene
 ld a, BANK(Music_Routes2)
 ld c, a
 ld a, MUSIC_ROUTES2
