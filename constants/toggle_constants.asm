@@ -91,6 +91,8 @@ ENDM
 	toggle_consts_for OAKS_LAB
 	const TOGGLE_OAKS_LAB_RIVAL                ; 2B
 	const TOGGLE_STARTER_BALL_1                ; 2C
+	const TOGGLE_STARTER_BALL_2
+	const TOGGLE_STARTER_BALL_3
 	const TOGGLE_OAKS_LAB_OAK_1                ; 2D
 	const TOGGLE_POKEDEX_1                     ; 2E
 	const TOGGLE_POKEDEX_2                     ; 2F

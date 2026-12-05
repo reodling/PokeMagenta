@@ -126,19 +126,24 @@ OakSpeech:
 	xor a
 	ld [wUnusedFlag], a
 	call ChoosePlayerGender
+	call GBFadeOutToWhite
+	call ClearScreen
+	call GetPlayerFrontPic
+	ld b, l
+	ld c, 0
+	call IntroDisplayPicCenteredOrUpperRight
 	call MovePicLeft
 	ld hl, IntroducePlayerText
 	call PrintText
 	call ChoosePlayerName
 	call GBFadeOutToWhite
 	call ClearScreen
-	call GetRivalIntroPic
-	ld b, l
-	ld c, $00
-	call IntroDisplayPicCenteredOrUpperRight
-	call FadeInIntroPic
+	call ShowRivalLineup
 	call PrintRivalIntroText
 	call ChooseRivalName
+	call GBFadeOutToWhite
+	call ClearScreen
+	call ChooseStarterOrPartnerMode
 	jr .skipSpeech
 .debugGenderSelection
 	call GBFadeOutToWhite
@@ -291,42 +296,42 @@ ChoosePlayerGender:
 	ld [wPlayerGender], a
 	ld [wCurrentMenuItem], a
 	ld [wLastMenuItem], a
-	call PreviewSelectedCharacter
+	call DrawProtagonistSilhouettes
 	ld hl, ChoosePlayerGenderText
 	call PrintText
-	hlcoord 1, 2
-	lb bc, 8, 8
-	call TextBoxBorder
-	call UpdateSprites
-	hlcoord 3, 4
-	ld de, CharMenuText
-	call PlaceString
-	ld hl, wTopMenuItemY
-	ld a, 4
-	ld [hli], a
-	ld a, 2
-	ld [hli], a
-	xor a
-	ld [hli], a
-	inc hl
-	ld a, 3
-	ld [hli], a
-	ld a, PAD_A | PAD_UP | PAD_DOWN
-	ld [hli], a
-	xor a
-	ld [hl], a
 .menuLoop
-	call HandleMenuInput
-	and PAD_A
+	call JoypadLowSensitivity
+	ldh a, [hJoyPressed]
+	bit B_PAD_A, a
 	jr nz, .confirmed
-	ld a, [wCurrentMenuItem]
-	ld hl, wPlayerGender
-	cp [hl]
-	jr z, .menuLoop
-	ld [hl], a
-	call PreviewSelectedCharacter
+	bit B_PAD_LEFT, a
+	jr nz, .moveLeft
+	bit B_PAD_RIGHT, a
+	jr nz, .moveRight
+	call DelayFrame
+	jr .menuLoop
+.moveLeft
+	ld a, [wPlayerGender]
+	dec a
+	and $03
+	ld [wPlayerGender], a
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	call UpdateProtagonistHighlight
+	jr .menuLoop
+.moveRight
+	ld a, [wPlayerGender]
+	inc a
+	and $03
+	ld [wPlayerGender], a
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	call UpdateProtagonistHighlight
 	jr .menuLoop
 .confirmed
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	call ResetOakSpeechOnCGBAttributes
 	call ClearScreen
 	call Delay3
 	call GetPlayerFrontPic
@@ -334,33 +339,558 @@ ChoosePlayerGender:
 	ld c, 0
 	jp IntroDisplayPicCenteredOrUpperRight
 
-PreviewSelectedCharacter:
+DrawProtagonistSilhouettes:
+	call ClearScreen
+	xor a
+	ld [wNumHoFTeams], a
+.loop
+	ld a, [wNumHoFTeams]
+	cp 4
+	jr nc, .doneLoad
+	ld [wPlayerGender], a
+	call GetPlayerFrontPic
+	ld a, l
+	call UncompressSpriteFromDE
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sSpriteBuffer1
+	ld de, sSpriteBuffer0
+	ld bc, 2 * SPRITEBUFFERSIZE
+	call CopyData
+	call CloseSRAM
+	ld de, sSpriteBuffer2
+	call InterlaceMergeSpriteBuffers
+	call FindFirstNonBlankColumn
+	push hl
+	ld a, [wNumHoFTeams]
+	ld c, a
+	ld b, 0
+	ld hl, .VramOffsets
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	pop hl
+	ld bc, 28 * 16
+	call CopyData
+	ld a, [wNumHoFTeams]
+	ld c, a
+	ld b, 0
+	ld hl, .ScreenCoords
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ld h, d
+	ld l, e
+	ld a, [wNumHoFTeams]
+	add a
+	add a
+	ld b, a
+	add a
+	add a
+	add a
+	sub b
+	ld [wNamedObjectIndex], a
+	ld a, [wNumHoFTeams]
+	ld [wMiscFlags], a
+	call Blit4x7Portrait
+	ld hl, wNumHoFTeams
+	inc [hl]
+	jr .loop
+.doneLoad
+	xor a
+	ld [wPlayerGender], a
+	ld [wNumHoFTeams], a
+	call UpdateProtagonistHighlight
+	jp GBPalNormal
+
+.VramOffsets:
+	dw vFrontPic + 0 * 28 * 16, vFrontPic + 1 * 28 * 16, vFrontPic + 2 * 28 * 16, vFrontPic + 3 * 28 * 16
+.ScreenCoords:
+	dwcoord 2, 4
+	dwcoord 6, 4
+	dwcoord 10, 4
+	dwcoord 14, 4
+
+FindFirstNonBlankColumn:
+	ld hl, sSpriteBuffer2
+	ld d, 0
+.colCheck
+	push hl
+	ld bc, 7 * 16
+.byteLoop
+	ld a, [hli]
+	and a
+	jr nz, .found
+	dec bc
+	ld a, b
+	or c
+	jr nz, .byteLoop
+	pop hl
+	ld bc, 7 * 16
+	add hl, bc
+	inc d
+	ld a, d
+	cp 3
+	jr c, .colCheck
+	ret
+.found
+	pop hl
+	ret
+
+Blit4x7Portrait:
+	ld c, 4
+.colLoop
+	push bc
+	push hl
+	ld b, 7
+.rowLoop
+	ld a, [wNamedObjectIndex]
+	ld [hl], a
+	inc a
+	ld [wNamedObjectIndex], a
+	call SetTileCGBAttrAtHL
+	ld de, SCREEN_WIDTH
+	add hl, de
+	dec b
+	jr nz, .rowLoop
+	pop hl
+	inc hl
+	pop bc
+	dec c
+	jr nz, .colLoop
+	ret
+
+Blit5x7Portrait:
+	ld c, 5
+.colLoop
+	push bc
+	push hl
+	ld b, 7
+.rowLoop
+	ld a, [wNamedObjectIndex]
+	ld [hl], a
+	inc a
+	ld [wNamedObjectIndex], a
+	call SetTileCGBAttrAtHL
+	ld de, SCREEN_WIDTH
+	add hl, de
+	dec b
+	jr nz, .rowLoop
+	pop hl
+	inc hl
+	pop bc
+	dec c
+	jr nz, .colLoop
+	ret
+
+SetTileCGBAttrAtHL:
+	ldh a, [hOnCGB]
+	and a
+	ret z
+	push hl
+	push bc
+	ld bc, -wTileMap
+	add hl, bc
+	ld b, 0
+.div20
+	ld a, h
+	and a
+	jr nz, .sub20
+	ld a, l
+	cp SCREEN_WIDTH
+	jr c, .doneDiv20
+.sub20
+	ld de, -SCREEN_WIDTH
+	add hl, de
+	inc b
+	jr .div20
+.doneDiv20
+	ld a, l
+	ld e, a
+	ld d, 0
+	ld h, 0
+	ld l, b
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	add hl, hl
+	add hl, de
+	ld bc, vBGMap0
+	add hl, bc
+	ld a, 1
+	ldh [rVBK], a
+.waitVRAM
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .waitVRAM
+	ld a, [wMiscFlags]
+	ld [hl], a
+	xor a
+	ldh [rVBK], a
+	pop bc
+	pop hl
+	ret
+
+ResetOakSpeechOnCGBAttributes:
+	ldh a, [hOnCGB]
+	and a
+	ret z
+	ld a, 1
+	ldh [rVBK], a
+	ld hl, vBGMap0
+	ld bc, $400
+	xor a
+	call FillMemory
+	xor a
+	ldh [rVBK], a
+	ret
+
+UpdateProtagonistHighlight:
+	hlcoord 3, 3
+	ld [hl], ' '
+	hlcoord 7, 3
+	ld [hl], ' '
+	hlcoord 11, 3
+	ld [hl], ' '
+	hlcoord 15, 3
+	ld [hl], ' '
 	ld a, [wPlayerGender]
 	ld c, a
 	ld b, 0
-	ld hl, .CharacterPalettes
+	ld hl, .ArrowCoords
 	add hl, bc
-	ld a, [hl]
-	ld [wBackgroundPalette], a
-	ld b, SET_PAL_GENERIC
-	call RunPaletteCommand
-	call GBPalNormal
-	hlcoord 12, 4
-	lb bc, 7, 7
-	call ClearScreenArea
-	call GetPlayerFrontPic
-	ld b, l
-	ld c, 0
-	jp IntroDisplayPicCenteredOrUpperRight
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ld a, '▼'
+	ld [de], a
+	ldh a, [hOnCGB]
+	and a
+	ret z
+	xor a
+	ld [wNumHoFTeams], a
+.palLoop
+	ld a, [wNumHoFTeams]
+	cp 4
+	jr nc, .donePal
+	ld b, a
+	ld a, [wPlayerGender]
+	cp b
+	jr z, .activePal
+	ld a, b
+	call LoadSilhouetteCGBPalette
+	jr .nextPal
+.activePal
+	ld a, b
+	ld hl, .ActivePalPtrs
+	ld c, a
+	ld b, 0
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ld a, [wNumHoFTeams]
+	call WriteCGBBGPalette8Bytes
+.nextPal
+	ld hl, wNumHoFTeams
+	inc [hl]
+	jr .palLoop
+.donePal
+	xor a
+	ld [wNumHoFTeams], a
+	ret
 
-.CharacterPalettes:
-	db BG_PALETTE_RED, BG_PALETTE_GREEN, BG_PALETTE_YELLOW, BG_PALETTE_CYAN
+.ArrowCoords:
+	dwcoord 3, 3
+	dwcoord 7, 3
+	dwcoord 11, 3
+	dwcoord 15, 3
+.ActivePalPtrs:
+	dw .PalRed, .PalGreen, .PalYellow, .PalCyan
+.PalRed:
+	RGB 31, 31, 31
+	RGB 31, 18, 12
+	RGB 27, 05, 05
+	RGB 04, 04, 06
+.PalGreen:
+	RGB 31, 31, 31
+	RGB 31, 22, 16
+	RGB 06, 23, 09
+	RGB 03, 07, 04
+.PalYellow:
+	RGB 31, 31, 31
+	RGB 31, 24, 15
+	RGB 31, 24, 03
+	RGB 07, 05, 02
+.PalCyan:
+	RGB 31, 31, 31
+	RGB 28, 22, 16
+	RGB 04, 22, 29
+	RGB 02, 05, 09
+.SilhouettePal:
+	RGB 31, 31, 31
+	RGB 03, 03, 03
+	RGB 01, 01, 01
+	RGB 00, 00, 00
 
-CharMenuText:
-	db "RED"
-	next "GREEN"
-	next "YELLOW"
-	next "CYAN@"
+LoadSilhouetteCGBPalette:
+	ld de, UpdateProtagonistHighlight.SilhouettePal
+WriteCGBBGPalette8Bytes:
+	add a
+	add a
+	add a
+	or $80
+	ldh [rBGPI], a
+	ld c, 8
+.wait
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .wait
+	ld a, [de]
+	ldh [rBGPD], a
+	inc de
+	dec c
+	jr nz, .wait
+	ret
+
+ShowRivalLineup:
+	call ClearScreen
+	call ResetOakSpeechOnCGBAttributes
+	ld de, BluePic
+	ld a, BANK(BluePic)
+	ld bc, vFrontPic + 0 * 35 * 16
+	call Load5x7FrontPicToVRAM
+	hlcoord 2, 4
+	xor a
+	ld [wNamedObjectIndex], a
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	ld de, Rival1Pic
+	ld a, BANK(Rival1Pic)
+	ld bc, vFrontPic + 1 * 35 * 16
+	call Load5x7FrontPicToVRAM
+	hlcoord 8, 4
+	ld a, 35
+	ld [wNamedObjectIndex], a
+	ld a, 1
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	ld de, TracePic
+	ld a, BANK(TracePic)
+	ld bc, vFrontPic + 2 * 35 * 16
+	call Load5x7FrontPicToVRAM
+	hlcoord 14, 4
+	ld a, 70
+	ld [wNamedObjectIndex], a
+	ld a, 2
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	ldh a, [hOnCGB]
+	and a
+	jr z, .fadeIn
+	xor a
+	call LoadSilhouetteCGBPalette
+	ld a, 1
+	call LoadSilhouetteCGBPalette
+	ld a, 2
+	call LoadSilhouetteCGBPalette
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .litDaisy
+	cp PLAYER_YELLOW
+	jr z, .litTrace
+	cp PLAYER_CYAN
+	jr z, .litTrace
+	ld de, .PalBlue
+	xor a
+	call WriteCGBBGPalette8Bytes
+	jr .fadeIn
+.litDaisy
+	ld de, .PalDaisy
+	ld a, 1
+	call WriteCGBBGPalette8Bytes
+	jr .fadeIn
+.litTrace
+	ld de, .PalTrace
+	ld a, 2
+	call WriteCGBBGPalette8Bytes
+.fadeIn
+	jp FadeInIntroPic
+
+.PalBlue:
+	RGB 31, 31, 31
+	RGB 30, 21, 14
+	RGB 08, 12, 28
+	RGB 04, 04, 07
+.PalDaisy:
+	RGB 31, 31, 31
+	RGB 31, 22, 16
+	RGB 28, 12, 18
+	RGB 06, 03, 05
+.PalTrace:
+	RGB 31, 31, 31
+	RGB 30, 22, 15
+	RGB 24, 15, 05
+	RGB 05, 04, 02
+
+Load5x7FrontPicToVRAM:
+	push bc
+	call UncompressSpriteFromDE
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sSpriteBuffer1
+	ld de, sSpriteBuffer0
+	ld bc, 2 * SPRITEBUFFERSIZE
+	call CopyData
+	call CloseSRAM
+	ld de, sSpriteBuffer2
+	call InterlaceMergeSpriteBuffers
+	pop de
+	ld hl, sSpriteBuffer2 + 7 * 16
+	ld bc, 35 * 16
+	jp CopyData
+
+ChooseStarterOrPartnerMode:
+	call ResetOakSpeechOnCGBAttributes
+	ResetEvent EVENT_STANDARD_STARTER_MODE
+	call DrawPartnerSilhouettes
+	ld hl, ChooseJourneyStyleText
+	call PrintText
+.loop
+	call JoypadLowSensitivity
+	ldh a, [hJoyPressed]
+	bit B_PAD_A, a
+	jr nz, .done
+	bit B_PAD_LEFT, a
+	jr nz, .toggle
+	bit B_PAD_RIGHT, a
+	jr nz, .toggle
+	bit B_PAD_UP, a
+	jr nz, .toggle
+	bit B_PAD_DOWN, a
+	jr nz, .toggle
+	call DelayFrame
+	jr .loop
+.toggle
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	CheckEvent EVENT_STANDARD_STARTER_MODE
+	jr nz, .setPartner
+	SetEvent EVENT_STANDARD_STARTER_MODE
+	call DrawStarterSilhouettes
+	jr .loop
+.setPartner
+	ResetEvent EVENT_STANDARD_STARTER_MODE
+	call DrawPartnerSilhouettes
+	jr .loop
+.done
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	jp ResetOakSpeechOnCGBAttributes
+
+DrawStarterSilhouettes:
+	call ClearScreen
+	call ResetOakSpeechOnCGBAttributes
+	ld a, BULBASAUR
+	ld bc, vFrontPic + 0 * 35 * 16
+	call LoadMon5x7ToVRAM
+	hlcoord 2, 3
+	xor a
+	ld [wNamedObjectIndex], a
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	ld a, CHARMANDER
+	ld bc, vFrontPic + 1 * 35 * 16
+	call LoadMon5x7ToVRAM
+	hlcoord 8, 3
+	ld a, 35
+	ld [wNamedObjectIndex], a
+	ld a, 1
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	ld a, SQUIRTLE
+	ld bc, vFrontPic + 2 * 35 * 16
+	call LoadMon5x7ToVRAM
+	hlcoord 14, 3
+	ld a, 70
+	ld [wNamedObjectIndex], a
+	ld a, 2
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	hlcoord 2, 11
+	ld de, StarterModeLabelText
+	call PlaceString
+	jr ApplySilhouettePalettes012
+
+DrawPartnerSilhouettes:
+	call ClearScreen
+	call ResetOakSpeechOnCGBAttributes
+	ld a, PIKACHU
+	ld bc, vFrontPic + 0 * 35 * 16
+	call LoadMon5x7ToVRAM
+	hlcoord 4, 3
+	xor a
+	ld [wNamedObjectIndex], a
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	ld a, CLEFAIRY
+	ld bc, vFrontPic + 1 * 35 * 16
+	call LoadMon5x7ToVRAM
+	hlcoord 11, 3
+	ld a, 35
+	ld [wNamedObjectIndex], a
+	ld a, 1
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	hlcoord 3, 11
+	ld de, PartnerModeLabelText
+	call PlaceString
+ApplySilhouettePalettes012:
+	ldh a, [hOnCGB]
+	and a
+	jr z, .dmg
+	xor a
+	call LoadSilhouetteCGBPalette
+	ld a, 1
+	call LoadSilhouetteCGBPalette
+	ld a, 2
+	call LoadSilhouetteCGBPalette
+	ret
+.dmg
+	ld a, %11111100
+	ldh [rBGP], a
+	ret
+
+LoadMon5x7ToVRAM:
+	push bc
+	ld [wCurSpecies], a
+	ld [wCurPartySpecies], a
+	call GetMonHeader
+	ld hl, wMonHFrontSprite - wMonHeader
+	call UncompressMonSprite
+	pop de
+	ld hl, sSpriteBuffer2 + 7 * 16
+	ld bc, 35 * 16
+	jp CopyData
+
+ChooseJourneyStyleText:
+	text "OAK: <PLAYER>!"
+	line "Choose a STARTER"
+	cont "or find a PARTNER?"
+	prompt
+
+StarterModeLabelText:
+	db "3-STARTER MODE@"
+
+PartnerModeLabelText:
+	db "PARTNER MODE@"
 
 FadeInIntroPic:
 	ld hl, IntroFadePalettes
