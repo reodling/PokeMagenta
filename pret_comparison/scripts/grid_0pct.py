@@ -32,12 +32,13 @@ def _select_targets(st, hdrs):
         [(sc[g][0] + sc[g][1], hdrs[g][0], f) for g, f in kt.SHARED
          if g in hdrs and g in sc and g in uniq], key=lambda x: x[0])
     picked, seen = [], set()
-    for _, nm, fn in ranked:
+    for tot, nm, fn in ranked:
+        if tot >= 200.0: continue
         fam = re.sub(r"(Center|East|North|West|B?\d+F)$", "", nm)
         if fam in seen: continue
         seen.add(fam); picked.append((nm, fn))
         if len(picked) == 5: break
-    return picked, "5 distinct worst maps"
+    return picked, f"{len(picked)} distinct worst maps"
 
 def build_grids(st=None):
     if st is None:

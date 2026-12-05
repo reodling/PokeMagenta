@@ -84,9 +84,10 @@ def _render_kanto(st, dims, tsets, hdrs, lays, fmaps, gt_k, pk_k, skip):
         for by in range(h):
             for bx in range(w):
                 nb4, nb8 = _nb8(pg, w, h, bx, by); q = qs[by][bx]
-                rb = (st["rev_xy"].get(f"{nm}:{bx},{by}")
-                      or st["rev_c8"].get(f"{pk}|{q}|{nb8}")
-                      or st["rev_c"].get(f"{pk}|{q}|{nb4}") or pg[by][bx])
+                rb = st["rev_xy"].get(f"{nm}:{bx},{by}")
+                if rb is None: rb = st["rev_c8"].get(f"{pk}|{q}|{nb8}")
+                if rb is None: rb = st["rev_c"].get(f"{pk}|{q}|{nb4}")
+                if rb is None: rb = pg[by][bx]
                 out.append(rb)
         mb = (PR / f"maps/{nm}.blk").read_bytes()
         i1 = kt.render(bytes(out), w, h, ts, tsets, [False] * len(out))
@@ -198,9 +199,9 @@ def run_solver(full=False):
     st['unique_shared'] = [g for g, _ in all_p]
     hist, last = deque(maxlen=4), None
     while True:
-        skip = (set(st["solved"]) | set(st["zero_pct"])
+        skip = (set(st["solved"]) 
                 | (set(st["solved_r"]) & set(st["solved_fr"]))
-                | (set(st["zero_r"]) & set(st["zero_fr"])))
+                )
         active = [(g, f) for g, f in all_p if g not in skip]
         if not active: break
         rpf.render_fr(st, skip)
@@ -276,8 +277,10 @@ def run_solver(full=False):
         print("Diffs:", " | ".join(diffs) if diffs else "none")
 
     grid_0pct.build_grids(st)
-
-    grid_0pct.build_grids(st)
+    import shutil
+    for d in (pk_k, pf):
+        if d.exists(): shutil.rmtree(d)
+    print('Dropped predicted_kanto & predicted_firered')
 
 if __name__ == "__main__":
     run_solver(full=("--full" in sys.argv or "-f" in sys.argv))
