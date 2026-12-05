@@ -1,3 +1,4 @@
+import re
 import json, pathlib, sys
 from PIL import Image, ImageDraw
 sys.path.append("pret_comparison/scripts")
@@ -26,10 +27,17 @@ def _select_targets(st, hdrs):
     if zeros:
         return zeros, "0% maps"
     sc = st.get("scores", {})
+    uniq = set(st.get('unique_shared', [g for g, _ in kt.SHARED]))
     ranked = sorted(
         [(sc[g][0] + sc[g][1], hdrs[g][0], f) for g, f in kt.SHARED
-         if g in hdrs and g in sc], key=lambda x: x[0])
-    return [(nm, fn) for _, nm, fn in ranked[:5]], "5 worst maps"
+         if g in hdrs and g in sc and g in uniq], key=lambda x: x[0])
+    picked, seen = [], set()
+    for _, nm, fn in ranked:
+        fam = re.sub(r"(Center|East|North|West|B?\d+F)$", "", nm)
+        if fam in seen: continue
+        seen.add(fam); picked.append((nm, fn))
+        if len(picked) == 5: break
+    return picked, "5 distinct worst maps"
 
 def build_grids(st=None):
     if st is None:

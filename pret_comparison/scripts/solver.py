@@ -1,3 +1,33 @@
+import hashlib
+
+def dedup_shared(all_p, dims, hdrs, lays, fmaps):
+    seen, uniq = set(), []
+    for g, f in all_p:
+        nm, ts = hdrs[g]; lay = lays[fmaps[f]]
+        rb = (PR / f"maps/{nm}.blk").read_bytes()
+        fb = (FR / lay["blockdata_filepath"]).read_bytes()
+        sig = hashlib.sha1(
+            f"{dims[g]}|{ts}|{lay['primary_tileset']}|"
+            f"{lay.get('secondary_tileset')}".encode() + rb + fb
+        ).hexdigest()
+        if sig not in seen:
+            seen.add(sig); uniq.append((g, f))
+    return uniq
+import hashlib
+
+def dedup_shared(all_p, dims, hdrs, lays, fmaps):
+    seen, uniq = set(), []
+    for g, f in all_p:
+        nm, ts = hdrs[g]; lay = lays[fmaps[f]]
+        rb = (PR / f"maps/{nm}.blk").read_bytes()
+        fb = (FR / lay["blockdata_filepath"]).read_bytes()
+        sig = hashlib.sha1(
+            f"{dims[g]}|{ts}|{lay['primary_tileset']}|"
+            f"{lay.get('secondary_tileset')}".encode() + rb + fb
+        ).hexdigest()
+        if sig not in seen:
+            seen.add(sig); uniq.append((g, f))
+    return uniq
 from collections import deque
 import json, pathlib, struct, sys
 from PIL import Image, ImageChops
@@ -77,9 +107,8 @@ def _eval_map(st, gc, fn, nm, ts, w, h, lay, pf, gf, pk_k, gt_k):
     i1 = Image.open(p1) if p1.exists() else None
     i2 = Image.open(p2) if p2.exists() else None
     fw, fh_l = lay["width"], lay["height"]
-    ox = 2 if fw == w * 2 + 4 else (1 if fw == w * 2 + 2 else 0)
-    oy = 2 if fh_l == h * 2 + 4 else (1 if fh_l == h * 2 + 2 else 0)
-    iw, ih = max(1, fw - 2 * ox), max(1, fh_l - 2 * oy)
+    ox = (fw - w * 2) // 2 if fw >= w * 2 else (2 if fw == w * 2 + 4 else 0)
+    oy = (fh_l - h * 2) // 2 if fh_l >= h * 2 else (2 if fh_l == h * 2 + 4 else 0)
     k1, k2 = pk_k / f"{nm}.png", gt_k / f"{nm}.png"
     dk = ImageChops.difference(Image.open(k1), Image.open(k2)) if (
         k1.exists() and k2.exists()
@@ -92,8 +121,8 @@ def _eval_map(st, gc, fn, nm, ts, w, h, lay, pf, gf, pk_k, gt_k):
             b, q = bg[by][bx], qs[by][bx]
             if i1 and i2:
                 ft += 1
-                fx = min(fw - 2, max(0, ox + int(bx / max(1, w) * iw)))
-                fy = min(fh_l - 2, max(0, oy + int(by / max(1, h) * ih)))
+                fx = min(fw - 2, max(0, ox + bx * 2))
+                fy = min(fh_l - 2, max(0, oy + by * 2))
                 b2 = (fx * 16, fy * 16, fx * 16 + 32, fy * 16 + 32)
                 if not ImageChops.difference(
                         i1.crop(box), i2.crop(b2)).getbbox():
@@ -107,10 +136,12 @@ def _eval_map(st, gc, fn, nm, ts, w, h, lay, pf, gf, pk_k, gt_k):
                         if k8 not in st["fwd_c8"]:
                             st["fwd_c8"][k8] = q; upd += 1
                         elif st["fwd_c8"][k8] != q:
-                            st["fwd_xy"][f"{nm}:{bx},{by}"] = q; upd += 1
-                    elif k8 in st["fwd_c8"] and st["fwd_c8"][k8] != q:
+                            if st["fwd_xy"].get(f"{nm}:{bx},{by}") != q:
+                                st["fwd_xy"][f"{nm}:{bx},{by}"] = q; upd += 1
+                    elif st["fwd_xy"].get(f"{nm}:{bx},{by}") != q:
                         st["fwd_xy"][f"{nm}:{bx},{by}"] = q; upd += 1
                     st["rev_s"].setdefault(f"{pk}|{q}", b)
+                    st["fwd_xy"][f"{nm}:{bx},{by}"] = q; upd += 1
             if dk is not None:
                 rt += 1
                 if not dk.crop(box).getbbox():
@@ -124,10 +155,12 @@ def _eval_map(st, gc, fn, nm, ts, w, h, lay, pf, gf, pk_k, gt_k):
                         if k8 not in st["rev_c8"]:
                             st["rev_c8"][k8] = b; upd += 1
                         elif st["rev_c8"][k8] != b:
-                            st["rev_xy"][f"{nm}:{bx},{by}"] = b; upd += 1
-                    elif k8 in st["rev_c8"] and st["rev_c8"][k8] != b:
+                            if st["rev_xy"].get(f"{nm}:{bx},{by}") != b:
+                                st["rev_xy"][f"{nm}:{bx},{by}"] = b; upd += 1
+                    elif st["rev_xy"].get(f"{nm}:{bx},{by}") != b:
                         st["rev_xy"][f"{nm}:{bx},{by}"] = b; upd += 1
                     st["fwd_s"].setdefault(f"{pk}|{b:02x}", q)
+                    st["rev_xy"][f"{nm}:{bx},{by}"] = b; upd += 1
     return fh, ft, rh, rt, upd
 
 def _diff_dicts(old_st, new_st):
@@ -159,6 +192,10 @@ def run_solver(full=False):
     all_p = [(g, f) for g, f in sorted(kt.SHARED)
              if g in dims and g in hdrs and f in fmaps
              and (gf / f"{f}.png").exists()]
+    all_p = dedup_shared(all_p, dims, hdrs, lays, fmaps)
+    st['unique_shared'] = [g for g, _ in all_p]
+    all_p = dedup_shared(all_p, dims, hdrs, lays, fmaps)
+    st['unique_shared'] = [g for g, _ in all_p]
     hist, last = deque(maxlen=4), None
     while True:
         skip = (set(st["solved"]) | set(st["zero_pct"])
