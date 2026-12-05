@@ -49,7 +49,7 @@ def run_sevii():
     for gc, nm, ts, fn, lid in sevii:
         lay = lays[lid]; w, h = dims[gc]; pk = f"{ts}|{lay['primary_tileset']}"
         valid_mts = sorted({int(m, 16) for k in st["rev_s"] if k.startswith(pk + "|")
-                            for m in k.split("|")[1].split(",") if int(m, 16) < 640})
+                            for m in k.split("|")[2].split(",") if int(m, 16) < 640})
         if not valid_mts: valid_mts = list(range(1, 128))
         if lid not in mt_cache:
             imgs, mb, t1, t2, pals = _mt_imgs(lay)
