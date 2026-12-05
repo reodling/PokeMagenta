@@ -1,4 +1,26 @@
-PlayIntroScene:
+PlayYellowPetsSegment::
+	ldh a, [rIE]
+	push af
+	xor a
+	ldh [rIF], a
+	ld a, $f
+	ldh [rIE], a
+	ld a, $8
+	ldh [rSTAT], a
+	call InitYellowIntroGFXAndMusic
+	call DelayFrame
+.petsLoop
+	ld a, [wYellowIntroCurrentScene]
+	cp $6
+	jp nc, PlayYellowIntroScene.go_to_title_screen
+	call DoIntroCutscene
+	xor a
+	ld [wCurrentAnimatedObjectOAMBufferOffset], a
+	call RunObjectAnimations
+	call DelayFrame
+	jr .petsLoop
+
+PlayYellowIntroScene:
 	ldh a, [rIE]
 	push af
 	xor a

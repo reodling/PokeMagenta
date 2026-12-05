@@ -2277,6 +2277,13 @@ LoadSprite::
 	ret
 
 CheckForUserInterruption::
+	ld a, [wSaveFileStatus]
+	cp 1
+	jr nz, .allowSkip
+	call DelayFrames
+	and a
+	ret
+.allowSkip
 ; Return carry if Up+Select+B, Start or A are pressed in c frames.
 ; Used only in the intro and title screen.
 	call DelayFrame

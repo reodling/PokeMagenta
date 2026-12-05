@@ -1,3 +1,8 @@
+BootOakSpeech::
+	ld a, 1
+	ld [wUnusedFlag], a
+	jr OakSpeech
+
 PrepareOakSpeech:
 	ld a, [wLetterPrintingDelayFlags]
 	push af
@@ -85,15 +90,22 @@ OakSpeech:
 	call PrintText
 	call GBFadeOutToWhite
 	call ClearScreen
-	ld a, STARTER
+	ld a, SFX_BALL_POOF
+	call PlaySound
+	ld a, NIDORAN_M
 	ld [wCurSpecies], a
 	ld [wCurPartySpecies], a
 	call GetMonHeader
+	ld b, SET_PAL_POKEMON_WHOLE_SCREEN
+	call RunPaletteCommand
 	hlcoord 6, 4
 	call LoadFlippedFrontSpriteByMonIndex
 	call MovePicLeft
 	ld hl, OakSpeechText2
 	call PrintText
+	ld a, NIDORAN_M
+	call PlayCry
+	call OakDemoPetsAndFights
 	call GBFadeOutToWhite
 	call ClearScreen
 	call ChoosePlayerGender
@@ -108,8 +120,7 @@ OakSpeech:
 	ld c, $00
 	call IntroDisplayPicCenteredOrUpperRight
 	call FadeInIntroPic
-	ld hl, IntroduceRivalText
-	call PrintText
+	call PrintRivalIntroText
 	call ChooseRivalName
 	jr .skipSpeech
 .debugGenderSelection
@@ -191,16 +202,43 @@ OakSpeechText1:
 
 OakSpeechText2:
 	text_far _OakSpeechText2A
-	sound_cry_pikachu
-	text_far _OakSpeechText2B
 	text_end
 
 IntroducePlayerText:
 	text_far _IntroducePlayerText
 	text_end
 
-IntroduceRivalText:
-	text_far _IntroduceRivalText
+PrintRivalIntroText:
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .daisy
+	cp PLAYER_YELLOW
+	jr z, .trace
+	cp PLAYER_CYAN
+	jr z, .trace
+	ld hl, IntroduceRivalTextBlue
+	jp PrintText
+.daisy
+	ld hl, IntroduceRivalTextDaisy
+	jp PrintText
+.trace
+	ld hl, IntroduceRivalTextTrace
+	jp PrintText
+
+IntroduceRivalTextBlue:
+	text_far _IntroduceRivalTextBlue
+	text_end
+IntroduceRivalTextDaisy:
+	text_far _IntroduceRivalTextDaisy
+	text_end
+IntroduceRivalTextTrace:
+	text_far _IntroduceRivalTextTrace
+	text_end
+OakSpeechTextWhatAboutYou:
+	text_far _OakSpeechText2WhatAboutYou
+	text_end
+OakSpeechTextKnowAlready:
+	text_far _OakSpeechText2KnowAlready
 	text_end
 
 OakSpeechText3:
@@ -373,3 +411,49 @@ IntroDisplayPicCenteredOrUpperRight:
 	xor a
 	ldh [hStartTileID], a
 	predef_jump CopyUncompressedPicToTilemap
+
+OakDemoPetsAndFights:
+call GBFadeOutToWhite
+call ClearScreen
+farcall PlayYellowPetsSegment
+ld a, BANK(Music_Routes2)
+ld c, a
+ld a, MUSIC_ROUTES2
+call PlayMusic
+call ClearScreen
+call LoadTextBoxTilePatterns
+call GBPalNormal
+ld hl, OakSpeechTextPets
+call PrintText
+call GBFadeOutToWhite
+call ClearScreen
+farcall PlayIntroScene
+ld a, BANK(Music_Routes2)
+ld c, a
+ld a, MUSIC_ROUTES2
+call PlayMusic
+call ClearScreen
+call LoadTextBoxTilePatterns
+call GBPalNormal
+ld hl, OakSpeechTextFights
+call PrintText
+call GBFadeOutToWhite
+call ClearScreen
+ld de, ProfOakPic
+lb bc, BANK(ProfOakPic), $00
+call IntroDisplayPicCenteredOrUpperRight
+call FadeInIntroPic
+ld hl, OakSpeechTextMyself
+jp PrintText
+
+OakSpeechTextPets:
+text_far _OakSpeechText2Pets
+text_end
+
+OakSpeechTextFights:
+text_far _OakSpeechText2Fights
+text_end
+
+OakSpeechTextMyself:
+text_far _OakSpeechText2Myself
+text_end

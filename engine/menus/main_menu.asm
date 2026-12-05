@@ -1,3 +1,12 @@
+BootCheckSave::
+	ld a, 1
+	ld [wSaveFileStatus], a
+	call CheckForPlayerNameInSRAM
+	ret nc
+	ld a, 2
+	ld [wSaveFileStatus], a
+	ret
+
 MainMenu:
 ; Check save file
 	call InitOptions

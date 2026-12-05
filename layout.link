@@ -243,6 +243,8 @@ ROMX $44
 	"Orange Archipelago Maps 3"
 ROMX $45
 	"Battle Engine 9"
+ROMX $46
+	"Yellow Intro"
 WRAM0
 	"Audio RAM"
 	org $c100
