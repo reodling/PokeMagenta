@@ -11,10 +11,13 @@ def _panel(path, label, size):
         Image.new("RGB", size, (40, 40, 40)))
     if im.size != size:
         im = im.resize(size, Image.Resampling.NEAREST)
-    d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, len(label) * 6 + 6, 12), fill=(0, 0, 0))
-    d.text((3, 1), label, fill=(255, 255, 0))
-    return im
+    pw = max(size[0], len(label) * 6 + 16, 220)
+    card = Image.new("RGB", (pw, size[1] + 18), (24, 24, 28))
+    d = ImageDraw.Draw(card)
+    d.rectangle((0, 0, pw, 18), fill=(12, 12, 16))
+    d.text((6, 4), label, fill=(255, 220, 60))
+    card.paste(im, ((pw - size[0]) // 2, 18))
+    return card
 
 def _select_targets(st, hdrs):
     zr, zf = set(st.get("zero_r", [])), set(st.get("zero_fr", []))
@@ -44,18 +47,22 @@ def build_grids(st=None):
         p_fa = BASE / "FireRed" / f"{fn}.png"
         p_fp = BASE / "predicted_firered" / f"{fn}.png"
         sz = Image.open(p_ra).size if p_ra.exists() else (128, 128)
-        g = Image.new("RGB", (sz[0] * 2, sz[1] * 2))
-        g.paste(_panel(p_ra, f"Red actual ({nm})", sz), (0, 0))
-        g.paste(_panel(p_rp, "Red Predicted", sz), (sz[0], 0))
-        g.paste(_panel(p_fa, f"FR actual ({fn})", sz), (0, sz[1]))
-        g.paste(_panel(p_fp, "FR predicted", sz), (sz[0], sz[1]))
+        c1 = _panel(p_ra, f"Red actual: {nm}", sz)
+        c2 = _panel(p_rp, f"Red Predicted: {nm}", sz)
+        c3 = _panel(p_fa, f"FR actual: {fn}", sz)
+        c4 = _panel(p_fp, f"FR predicted: {fn}", sz)
+        cw = max(c1.width, c2.width, c3.width, c4.width)
+        ch = c1.height
+        g = Image.new("RGB", (cw * 2 + 4, ch * 2 + 4), (45, 45, 52))
+        g.paste(c1, (0, 0)); g.paste(c2, (cw + 4, 0))
+        g.paste(c3, (0, ch + 4)); g.paste(c4, (cw + 4, ch + 4))
         g.save(OUT / f"{nm}_grid.png"); rows.append(g)
     if rows:
         W = max(r.width for r in rows)
-        H = sum(r.height + 4 for r in rows)
-        sheet = Image.new("RGB", (W, H), (20, 20, 20)); y = 0
+        H = sum(r.height + 8 for r in rows)
+        sheet = Image.new("RGB", (W, H), (16, 16, 20)); y = 0
         for r in rows:
-            sheet.paste(r, (0, y)); y += r.height + 4
+            sheet.paste(r, ((W - r.width) // 2, y)); y += r.height + 8
         sheet.save(OUT / "all_zero_pct.png")
     print(f"Saved {len(rows)} 2x2 grids ({mode}) to {OUT}")
 
