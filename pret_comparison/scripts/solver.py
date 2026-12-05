@@ -6,6 +6,7 @@ import grid_0pct, kanto_trainer as kt, render_pred_fr as rpf
 
 PR = pathlib.Path("pret_repos/pokered")
 FR = pathlib.Path("pret_repos/pokefirered")
+pr, fr = PR, FR
 STATE = pathlib.Path("pret_comparison/scripts/bidir_state.json")
 
 def q2x2(g, fw, fh, w, h, bx, by):
@@ -19,7 +20,7 @@ def _nb8(grid, w, h, bx, by):
     pts = []
     for dy, dx in ((-1,0),(1,0),(0,-1),(0,1),(-1,-1),(-1,1),(1,-1),(1,1)):
         ny, nx = by + dy, bx + dx
-        v = grid[ny][nx] if 0 <= ny < h and 0 <= nx < w else "-1"
+        v = (grid[ny*w+nx] if isinstance(grid, (bytes, bytearray)) else grid[ny][nx]) if 0 <= ny < h and 0 <= nx < w else "-1"
         pts.append(str(v))
     return ",".join(pts[:4]), ",".join(pts)
 
@@ -169,6 +170,7 @@ def run_solver(full=False):
             fh += a; ft += b; rh += c; rt += d; upd += u
             if b > 0: fr_sc[fn] = round(a / b * 100, 1)
             if d > 0: r_sc[nm] = round(c / d * 100, 1)
+            st.setdefault("scores", {})[gc] = [round(c / d * 100, 1) if d else 0.0, round(a / b * 100, 1) if b else 0.0]
             if b > 0 and a == b and fn not in st["solved_fr"]:
                 st["solved_fr"].append(fn)
             if d > 0 and c == d and nm not in st["solved_r"]:
@@ -229,6 +231,8 @@ def run_solver(full=False):
         diffs = _diff_dicts(orig, st)
         print("Merged best FWD + REV dictionaries.")
         print("Diffs:", " | ".join(diffs) if diffs else "none")
+
+    grid_0pct.build_grids(st)
 
     grid_0pct.build_grids(st)
 

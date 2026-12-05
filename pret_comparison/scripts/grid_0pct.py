@@ -16,21 +16,33 @@ def _panel(path, label, size):
     d.text((3, 1), label, fill=(255, 255, 0))
     return im
 
+def _select_targets(st, hdrs):
+    zr, zf = set(st.get("zero_r", [])), set(st.get("zero_fr", []))
+    zeros = [(hdrs[g][0], f) for g, f in sorted(kt.SHARED)
+             if g in hdrs and (hdrs[g][0] in zr or f in zf)]
+    if zeros:
+        return zeros, "0% maps"
+    sc = st.get("scores", {})
+    ranked = sorted(
+        [(v[0] + v[1], hdrs[g][0], f) for g, f in kt.SHARED
+         if g in hdrs and g in sc], key=lambda x: x[0])
+    return [(nm, fn) for _, nm, fn in ranked[:5]], "5 worst maps"
+
 def build_grids(st=None):
     if st is None:
         st = json.loads(pathlib.Path(
             "pret_comparison/scripts/bidir_state.json").read_text())
     _, _, hdrs = kt.load_meta()
-    zr, zf = set(st.get("zero_r", [])), set(st.get("zero_fr", []))
-    targets = [(hdrs[g][0], f) for g, f in sorted(kt.SHARED)
-               if g in hdrs and (hdrs[g][0] in zr or f in zf)]
+    targets, mode = _select_targets(st, hdrs)
+    if OUT.exists():
+        for f in OUT.glob("*.png"): f.unlink()
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     for nm, fn in targets:
-        p_ra, p_rp = BASE / "Kanto" / f"{nm}.png", (
-            BASE / "predicted_kanto" / f"{nm}.png")
-        p_fa, p_fp = BASE / "FireRed" / f"{fn}.png", (
-            BASE / "predicted_firered" / f"{fn}.png")
+        p_ra = BASE / "Kanto" / f"{nm}.png"
+        p_rp = BASE / "predicted_kanto" / f"{nm}.png"
+        p_fa = BASE / "FireRed" / f"{fn}.png"
+        p_fp = BASE / "predicted_firered" / f"{fn}.png"
         sz = Image.open(p_ra).size if p_ra.exists() else (128, 128)
         g = Image.new("RGB", (sz[0] * 2, sz[1] * 2))
         g.paste(_panel(p_ra, f"Red actual ({nm})", sz), (0, 0))
@@ -45,7 +57,7 @@ def build_grids(st=None):
         for r in rows:
             sheet.paste(r, (0, y)); y += r.height + 4
         sheet.save(OUT / "all_zero_pct.png")
-    print(f"Saved {len(rows)} 0% 2x2 grids to {OUT}")
+    print(f"Saved {len(rows)} 2x2 grids ({mode}) to {OUT}")
 
 if __name__ == "__main__":
     build_grids()

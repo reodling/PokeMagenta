@@ -1,6 +1,6 @@
 import json, os, pathlib, struct, sys
 sys.path.append("pret_comparison/scripts")
-import auto_calibrator as ac, kanto_trainer as kt, _rt_helper as rth
+import solver as ac, kanto_trainer as kt, _rt_helper as rth
 
 def _build_edges(lays):
     he, ve = {}, {}
@@ -74,7 +74,7 @@ def render_fr(st, skip=()):
                       pg[(by*2+1)*(w*2)+bx*2-1]) if bx>0 else None
                 tr = (pg[(by*2-1)*(w*2)+bx*2],
                       pg[(by*2-1)*(w*2)+bx*2+1]) if by>0 else None
-                import pixel_loop as pl; _, nb8 = pl._nb8(blk, w, h, bx, by); q = st.get('fwd_xy', {}).get(f'{nm}:{bx},{by}') or _best_fwd(st, pk, b, nb, lc, tr, hs, vs, nb8)
+                import solver as pl; _, nb8 = pl._nb8(blk, w, h, bx, by); q = st.get('fwd_xy', {}).get(f'{nm}:{bx},{by}') or _best_fwd(st, pk, b, nb, lc, tr, hs, vs, nb8)
                 for i, v in enumerate([int(x, 16) for x in q.split(",")]):
                     pg[(by*2 + i//2)*(w*2) + bx*2 + i%2] = v
         tmp.write_bytes(b"".join(struct.pack("<H", v) for v in pg))
