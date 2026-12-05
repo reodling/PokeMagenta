@@ -24,7 +24,10 @@ def _best_fwd(st, pk, b, nb, l_col, t_row, hs, vs, nb8=""):
     cands = [st["fwd_s"].get(f"{pk}|{b:02x}", "001,001,001,001")]
     cands += [q for k, q in st["fwd_c"].items() if k.startswith(pref)]
     exact = st.get("fwd_c8", {}).get(f"{pk}|{b:02x}|{nb8}") or st["fwd_c"].get(f"{pk}|{b:02x}|{nb}")
-    if exact: return exact
+    water = {0x14, 0x32, 0x48}
+    nbs = [int(x) for x in nb.split(',') if x != '-1']
+    coast = (b in water and any(x not in water for x in nbs))
+    if exact and not coast: return exact
     best = (-99, exact or cands[0])
     for q in dict.fromkeys(([exact] if exact else []) + cands):
         vs4 = [int(x, 16) for x in q.split(",")]
@@ -70,7 +73,7 @@ def render_fr(st):
                       pg[(by*2+1)*(w*2)+bx*2-1]) if bx>0 else None
                 tr = (pg[(by*2-1)*(w*2)+bx*2],
                       pg[(by*2-1)*(w*2)+bx*2+1]) if by>0 else None
-                import pixel_loop as pl; _, nb8 = pl._nb8(blk, w, h, bx, by); q = _best_fwd(st, pk, b, nb, lc, tr, hs, vs, nb8)
+                import pixel_loop as pl; _, nb8 = pl._nb8(blk, w, h, bx, by); q = st.get('fwd_xy', {}).get(f'{nm}:{bx},{by}') or _best_fwd(st, pk, b, nb, lc, tr, hs, vs, nb8)
                 for i, v in enumerate([int(x, 16) for x in q.split(",")]):
                     pg[(by*2 + i//2)*(w*2) + bx*2 + i%2] = v
         tmp.write_bytes(b"".join(struct.pack("<H", v) for v in pg))

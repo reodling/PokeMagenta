@@ -198,4 +198,17 @@ def train(iters=5):
 if __name__ == "__main__":
     train()
 
-SHARED = [x for x in SHARED if x[0] not in {"CeruleanCave1F","CeruleanCave2F","CeruleanCaveB1F","CERULEAN_CAVE_1F","CERULEAN_CAVE_2F","CERULEAN_CAVE_B1F","UnknownDungeon1F","UnknownDungeon2F","UnknownDungeonB1F","UNKNOWN_DUNGEON_1F","UNKNOWN_DUNGEON_2F","UNKNOWN_DUNGEON_B1F"} and x[1] not in {"CeruleanCave1F","CeruleanCave2F","CeruleanCaveB1F","CERULEAN_CAVE_1F","CERULEAN_CAVE_2F","CERULEAN_CAVE_B1F","UnknownDungeon1F","UnknownDungeon2F","UnknownDungeonB1F","UNKNOWN_DUNGEON_1F","UNKNOWN_DUNGEON_2F","UNKNOWN_DUNGEON_B1F"}]
+import re as _re
+_BAD = ['MtMoon_B1F','TRADE_CENTER','TradeCenter','COLOSSEUM','Colosseum','MT_MOON_B1F','MtMoonB1F','CERULEAN_CAVE_1F', 'CERULEAN_CAVE_2F', 'CERULEAN_CAVE_B1F', 'CeruleanCave1F', 'CeruleanCave2F', 'CeruleanCaveB1F', 'UnknownDungeon1F', 'UnknownDungeon2F', 'UnknownDungeonB1F', 'VERMILION_DOCK', 'VermilionDock']
+def _expand_shared(base):
+    dims, _, hdrs = load_meta()
+    fmaps = {m.parent.name for m in (Path('pret_repos/pokefirered/data/maps')).glob('*/map.json')}
+    fnorm = {_re.sub(r'[^A-Z0-9]', '', k.upper()): k for k in fmaps}
+    out = [x for x in base if x[0] not in _BAD and x[1] not in _BAD]
+    seen = {x[0] for x in out}
+    for gc, (nm, _) in sorted(hdrs.items()):
+        k = _re.sub(r'[^A-Z0-9]', '', nm.upper())
+        if (gc not in seen and gc not in _BAD and nm not in _BAD and k in fnorm and gc in dims and Path(f'pret_repos/pokered/maps/{nm}.blk').exists()):
+            out.append((gc, fnorm[k]))
+    return out
+SHARED = _expand_shared(SHARED)

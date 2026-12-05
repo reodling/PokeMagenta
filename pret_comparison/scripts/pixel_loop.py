@@ -57,7 +57,7 @@ def run_coupled():
     while True:
         pairs = [(gc, fn) for gc, fn in sorted(kt.SHARED)
                  if not target or gc == target]
-        rpf.render_fr(st) if not target else None
+        rpf.render_fr(st)
         _render_kanto(st, dims, tsets, hdrs, lays, fmaps, gt_k, pk_k) if not target else None
         fh = ft = rh = rt = upd = 0; fm, rm = {}, {}
         for gc, fn in pairs:
