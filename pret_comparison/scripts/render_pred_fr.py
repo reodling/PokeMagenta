@@ -53,6 +53,7 @@ def render_fr(st):
     n = 0
     for gc, fn in sorted(kt.SHARED):
         if gc not in dims or gc not in hdrs or fn not in fmaps: continue
+        if gc in st.get('solved', []) and (pf/f'{fn}.png').exists(): continue
         nm, ts = hdrs[gc]; w, h = dims[gc]; lay = lays.get(fmaps[fn])
         pd = rth._ts_dir(ac.fr, lay["primary_tileset"])
         sd = rth._ts_dir(ac.fr, lay["secondary_tileset"]) if lay.get("secondary_tileset") not in (None, "", "NULL") else None

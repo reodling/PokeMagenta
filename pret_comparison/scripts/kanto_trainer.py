@@ -32,7 +32,7 @@ SHARED = [
     ("OAKS_LAB", "PalletTown_ProfessorOaksLab"),
     ("VIRIDIAN_FOREST", "ViridianForest"),
     ("POKEMON_MANSION_1F", "PokemonMansion_1F"),
-    ("SS_ANNE_1F", "SSAnne_1F"), ("VERMILION_DOCK", "VermilionCity_Port"),
+    ("SS_ANNE_1F", "SSAnne_1F_Corridor"), ("VERMILION_DOCK", "VermilionCity_Port"),
 ]
 
 def get_fr():

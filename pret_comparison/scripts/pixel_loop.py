@@ -42,7 +42,7 @@ def _render_kanto(st, dims, tsets, hdrs, lays, fmaps, gt_k, pk_k):
         if i2: i2.save(gt_k / f"{nm}.png")
 
 def run_coupled():
-    st = bl.load(); st.setdefault("fwd_c8", {}); st.setdefault("rev_c8", {}); st.setdefault("fwd_xy", {}); st.setdefault("rev_xy", {})
+    st = bl.load(); st.setdefault("fwd_c8", {}); st.setdefault("rev_c8", {}); st.setdefault("fwd_xy", {}); st.setdefault("rev_xy", {}); st.setdefault("solved", [])
     dims, tsets, hdrs = kt.load_meta()
     ls = json.loads((ac.fr/"data/layouts/layouts.json").read_text())["layouts"]
     lays = {x["id"]: x for x in ls if isinstance(x, dict) and "id" in x}
@@ -62,6 +62,7 @@ def run_coupled():
         fh = ft = rh = rt = upd = 0; fm, rm = {}, {}
         for gc, fn in pairs:
             if gc not in dims or gc not in hdrs or fn not in fmaps: continue
+            if gc in st['solved']: continue
             nm, ts = hdrs[gc]; w, h = dims[gc]; lay = lays.get(fmaps[fn])
             blk = (ac.pr/f"maps/{nm}.blk").read_bytes()
             bg = [[blk[by*w+bx] for bx in range(w)] for by in range(h)]
@@ -125,16 +126,21 @@ def run_coupled():
             return f"Best {b[0]} {b[1][0]}/{b[1][1]} ({b[1][0]/b[1][1]*100:.1f}%) | Worst {w[0]} {w[1][0]}/{w[1][1]} ({w[1][0]/w[1][1]*100:.1f}%)"
         if fm: print("  Red->FR:", _bw(fm))
         if rm: print("  FR->Red:", _bw(rm))
+        if target and fh == ft and rh == rt and ft > 0:
+            if target not in st['solved']: st['solved'].append(target)
         if target and ((fh == ft and rh == rt) or upd == 0):
             print(f"  -> Locked target {target}: Red->FR {fh}/{ft}, FR->Red {rh}/{rt}")
             target = None; continue
         if not target:
             if (fh == ft and rh == rt) or upd == 0: break
+            for k, v in kt.SHARED:
+                if k in hdrs and v in fm and hdrs[k][0] in rm:
+                    if fm[v][0] == fm[v][1] > 0 and rm[hdrs[k][0]][0] == rm[hdrs[k][0]][1] > 0:
+                        if k not in st['solved']: st['solved'].append(k)
             sc = {k: (fm.get(v,[1,1])[0]/max(1,fm.get(v,[1,1])[1]) +
                       rm.get(hdrs[k][0],[1,1])[0]/max(1,rm.get(hdrs[k][0],[1,1])[1]))
-                  for k, v in kt.SHARED if k in hdrs}
-            target = min(sc, key=sc.get)
-            print(f"  -> Focusing worst map: {target} ({hdrs[target][0]})")
+                  for k, v in kt.SHARED if k in hdrs and k not in st['solved']}
+            pass
         else:
             rpf.render_fr(st); _render_kanto(st, dims, tsets, hdrs, lays, fmaps, gt_k, pk_k)
 
