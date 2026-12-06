@@ -24,10 +24,16 @@ GetPlayerFrontPic::
 
 GetPlayerBackPic::
 	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .green
 	cp PLAYER_YELLOW
 	jr z, .yellow
 	ld de, YellowPlayerPicBack
 	ld l, BANK(YellowPlayerPicBack)
+	ret
+.green
+	ld de, GreenPlayerPicBack
+	ld l, BANK(GreenPlayerPicBack)
 	ret
 .yellow
 	ld de, YellowGirlPicBack
@@ -36,10 +42,16 @@ GetPlayerBackPic::
 
 GetPlayerOverworldSprite::
 	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .green
 	cp PLAYER_YELLOW
 	jr z, .yellow
 	ld de, YellowPlayerSprite
 	ld l, BANK(YellowPlayerSprite)
+	ret
+.green
+	ld de, GreenSprite
+	ld l, BANK(GreenSprite)
 	ret
 .yellow
 	ld de, YellowGirlSprite
@@ -48,10 +60,16 @@ GetPlayerOverworldSprite::
 
 GetPlayerBikeSprite::
 	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .green
 	cp PLAYER_YELLOW
 	jr z, .yellow
 	ld de, YellowPlayerBikeSprite
 	ld l, BANK(YellowPlayerBikeSprite)
+	ret
+.green
+	ld de, GreenBikeSprite
+	ld l, BANK(GreenBikeSprite)
 	ret
 .yellow
 	ld de, YellowGirlBikeSprite
