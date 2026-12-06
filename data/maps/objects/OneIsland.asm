@@ -4,7 +4,7 @@ const_export ONE_ISLAND_OBJ_2
 const_export ONE_ISLAND_OBJ_3
 
 OneIsland_Object:
-db $43 ; border block
+db $0b ; border block
 
 def_warp_events
 warp_event  7,  9, ONE_ISLAND_PC, 1

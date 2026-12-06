@@ -24,10 +24,19 @@ def build_sevii_grids():
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path(os.environ.get("TMPDIR", "/tmp")) / "sevii_tmp"
     tmp.mkdir(parents=True, exist_ok=True)
+    em = pathlib.Path.home() / "pokeemerald"
+    els = json.loads((em/"data/layouts/layouts.json").read_text())["layouts"]
+    elays = {x["id"]: x for x in els if isinstance(x, dict) and "id" in x}
+    efmaps = {norm(m.parent.name): (m.parent.name, json.loads(m.read_text()).get("layout"))
+              for m in (em/"data/maps").glob("FarawayIsland*/map.json")}
     rows = []
     for gc, (nm, ts) in sorted(hdrs.items()):
-        if gc in kanto or gc not in dims or norm(nm) not in fmaps: continue
-        fn, lid = fmaps[norm(nm)]; lay = lays.get(lid); w, h = dims[gc]
+        if not gc.startswith(('ONE_ISLAND', 'TWO_ISLAND', 'THREE_ISLAND', 'FOUR_ISLAND', 'FIVE_ISLAND', 'SIX_ISLAND', 'SEVEN_ISLAND', 'KINDLE_ROAD', 'MT_EMBER', 'CAPE_BRINK', 'BOND_BRIDGE', 'ICEFALL_CAVE', 'FIVE_ISLE', 'LOST_CAVE', 'ROCKET_WAREHOUSE', 'WATER_PATH', 'DOTTED_HOLE', 'SEVAULT_CANYON', 'TANOBY', 'FARAWAY_ISLAND')) or gc not in dims: continue
+        is_em = norm(nm) in efmaps
+        if not is_em and norm(nm) not in fmaps: continue
+        src = em if is_em else ac.fr
+        fn, lid = efmaps[norm(nm)] if is_em else fmaps[norm(nm)]
+        lay = (elays if is_em else lays).get(lid); w, h = dims[gc]
         if not lay: continue
         pd = rth._ts_dir(ac.fr, lay["primary_tileset"])
         sd = rth._ts_dir(ac.fr, lay["secondary_tileset"]) if lay.get("secondary_tileset") not in (None, "", "NULL") else None
@@ -40,7 +49,7 @@ def build_sevii_grids():
         t1 = rth.load_4bpp_tiles(pd/"tiles.png")
         t2 = rth.load_4bpp_tiles(gd/"tiles.png") if (gd and (gd/"tiles.png").exists()) else []
         p_fa, p_rg, p_fp = tmp/f"{nm}_fa.png", tmp/f"{nm}_rg.png", tmp/f"{nm}_fp.png"
-        rth.render_fr_maps(ac.fr/lay["blockdata_filepath"], lay["width"], lay["height"], mb, t1, t2, pals, p_fa)
+        rth.render_fr_maps(src/lay["blockdata_filepath"], lay["width"], lay["height"], mb, t1, t2, pals, p_fa)
         pm_blk = pathlib.Path(f"maps/{nm}.blk").read_bytes()
         pr_blk = bytes(int(inv.get(ts, {}).get(f"{b:02x}", f"{b:02x}"), 16) for b in pm_blk)
         kt.render(pr_blk, w, h, ts, tsets).save(p_rg)

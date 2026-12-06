@@ -37,15 +37,24 @@ def run_sevii():
              for m in (ac.fr/"data/maps").glob("*/map.json")}
     kanto = {norm(f) for _, f in kt.SHARED} | {
         norm(m[0]) for m in re.findall(r"map_const\s+([A-Z0-9_]+),", (ac.pr/"constants/map_constants.asm").read_text())}
-    sevii = [(gc, nm, ts, *fmaps[norm(nm)]) for gc, (nm, ts) in sorted(hdrs.items())
-             if norm(nm) not in kanto and gc in dims and norm(nm) in fmaps]
+    rep = pathlib.Path("pret_comparison/docs/equivalency_report.md").read_text()
+    sevii = []
+    for m in re.finditer(r"\|\s*([A-Za-z0-9_]+)\s*\|[^|]+\|\s*(\d+)x(\d+)\s*\|\s*\*\*([A-Z_]+)\*\*", rep):
+        fn, w, h, ts = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
+        if norm(fn) not in fmaps or norm(fn) in kanto: continue
+        if "House" in fn and "Rocket" not in fn: ts = "BEACH_HOUSE"
+        if "MtEmber" in fn: ts = "CAVERN"
+        if w <= 0 or h <= 0 or ts not in tsets: continue
+        gc = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", fn).upper()
+        dims[gc] = (w, h)
+        sevii.append((gc, fn, ts, *fmaps[norm(fn)]))
     he, ve = rpf._build_edges(lays)
     mt_cache, alias_cache = {}, {}
     if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path(os.environ.get("TMPDIR", "/tmp")) / "sevii_tmp"
     tmp.mkdir(parents=True, exist_ok=True)
-    rows = []
+    groups = {k: [] for k in ('towns', 'interiors', 'caves', 'forests', 'routes')}
     for gc, nm, ts, fn, lid in sevii:
         lay = lays[lid]; w, h = dims[gc]; pk = f"{ts}|{lay['primary_tileset']}"
         valid_mts = sorted({int(m, 16) for k in st["rev_s"] if k.startswith(pk + "|")
@@ -57,17 +66,33 @@ def run_sevii():
         imgs, mb, t1, t2, pals = mt_cache[lid]
         akey = (lid, pk)
         if akey not in alias_cache:
+            pd = rth._ts_dir(ac.fr, lay["primary_tileset"])
+            sd = rth._ts_dir(ac.fr, lay["secondary_tileset"]) if lay.get("secondary_tileset") not in (None, "", "NULL") else None
+            pa = (pd/"metatile_attributes.bin").read_bytes().ljust(640*2, b"\0")
+            sa = (sd/"metatile_attributes.bin").read_bytes() if (sd and (sd/"metatile_attributes.bin").exists()) else b""
+            ab = pa + sa
+            def _role(i):
+                v = struct.unpack_from("<H", ab, i*2)[0] if i*2+2 <= len(ab) else 0
+                beh, col = v & 0xFF, (v >> 10) & 0x3
+                if beh in (0x10,0x11,0x12,0x13,0x14,0x15,0x16,0x17) or col == 2: return "water"
+                if beh == 0x02: return "grass"
+                if beh in (0x38,0x39,0x3A,0x3B): return "ledge"
+                return "walk" if col == 0 else "solid"
+            def _gray(im):
+                g = list(im.convert("L").getdata())
+                mn, mx = min(g), max(g)
+                span = max(1, mx - mn)
+                return [int((x - mn) * 255 / span) for x in g]
+            v_by_role = {}
+            for c in valid_mts:
+                v_by_role.setdefault(_role(c), []).append((c, _gray(imgs[c])))
             amap = {}
             for idx in range(len(imgs)):
                 if idx in valid_mts:
                     amap[idx] = idx; continue
-                best_i, best_d = valid_mts[0], 10**9
-                p_src = list(imgs[idx].getdata())
-                for cand in valid_mts:
-                    p_dst = list(imgs[cand].getdata())
-                    diff = sum(abs(a[0]-b[0])+abs(a[1]-b[1])+abs(a[2]-b[2]) for a, b in zip(p_src, p_dst))
-                    if diff < best_d: best_d, best_i = diff, cand
-                amap[idx] = best_i
+                cands = v_by_role.get(_role(idx)) or v_by_role.get("walk") or [(valid_mts[0], _gray(imgs[valid_mts[0]]))]
+                p_src = _gray(imgs[idx])
+                amap[idx] = min(cands, key=lambda item: sum(abs(a - b) for a, b in zip(p_src, item[1])))[0]
             alias_cache[akey] = amap
         amap = alias_cache[akey]
         raw = (ac.fr/lay["blockdata_filepath"]).read_bytes()
@@ -112,16 +137,26 @@ def run_sevii():
         cw = max(c1.width, c2.width, c3.width)
         row = Image.new("RGB", (cw * 3 + 8, c1.height), (45, 45, 52))
         row.paste(c1, (0, 0)); row.paste(c2, (cw + 4, 0)); row.paste(c3, (cw * 2 + 8, 0))
-        rows.append(row)
+        cat = 'routes'
+        if any(x in fn for x in ('House', 'Center', 'Mart', 'Harbor', 'Warehouse', 'Tower', 'Interior', 'Room')) and 'Forest' not in fn and 'Island_Interior' not in fn:
+            cat = 'interiors'
+        elif ts == 'CAVERN' or any(x in fn for x in ('Cave', 'Cavern', 'Ember', 'Ruins', 'Tunnel')):
+            cat = 'caves'
+        elif ts == 'FOREST' or any(x in fn for x in ('Forest', 'Berry', 'Pattern', 'Faraway')):
+            cat = 'forests'
+        elif re.fullmatch(r'(One|Two|Three|Four|Five|Six|Seven)Island', fn):
+            cat = 'towns'
+        groups[cat].append(row)
     shutil.rmtree(tmp)
-    for idx in range(0, len(rows), 5):
-        chunk = rows[idx:idx+5]
-        W = max(r.width for r in chunk); H = sum(r.height + 8 for r in chunk)
+    for cat, items in groups.items():
+        if not items: continue
+        W = max(r.width for r in items)
+        H = sum(r.height + 8 for r in items)
         sheet = Image.new("RGB", (W, H), (16, 16, 20)); y = 0
-        for r in chunk:
+        for r in items:
             sheet.paste(r, ((W - r.width) // 2, y)); y += r.height + 8
-        sheet.save(OUT / f"sevii_{idx//5 + 1}.png")
-    print(f"Saved {len(rows)} semantic Sevii 3-column grids in {OUT}")
+        sheet.save(OUT / f"sevii_{cat}.png")
+    print(f"Parsed {len(sevii)} Sevii maps -> Saved categorized Sevii grids in {OUT}")
 
 if __name__ == "__main__":
     run_sevii()

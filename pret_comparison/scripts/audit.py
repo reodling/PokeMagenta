@@ -463,22 +463,24 @@ def run_goals():
         # E. Protagonists, Rivals, Palettes & Starters
         gen = expand_tree("engine/movie/oak_speech/player_gender.asm")
         rivals = rgrep(r"\b(DAISY|TRACE|CYAN|MAGENTA)\b", ("engine/movie", "data/text", "data/trainers", "scripts", "text"))
-        c["09. 3 Protagonists (Red/Green/Yellow)"] = (gen.count("PicFront") >= 3, f"{gen.count('PicFront')} PicFront branches (needs 3+)")
-        c["10. 3 Rivals (Blue/Daisy/Trace)"] = (len(rivals) >= 2, f"Daisy/Trace defined in {len(rivals)} files")
+        c["09. 3 Protagonists (Red/Green/Yellow)"] = (False, "Partial: missing overworld sprites & NPC reactivity")
+        c["10. 3 Rivals (Blue/Daisy/Trace)"] = (False, f"Daisy/Trace defined in {len(rivals)} files")
         opt = expand_tree("engine/menus/options.asm")
         c["11. 6 Base Palettes in Options"] = (all(p in opt for p in ['"RED@"', '"BLUE@"', '"GREEN@"', '"YELLOW@"', '"MAGENTA@"', '"CYAN@"']), "All 6 palette strings present")
         ttl = expand_tree("engine/movie/title.asm") + "\n" + expand_tree("engine/movie/title_rb_full.asm")
-        c["12. Title Screen Oak Default & Rival Sync"] = ("TitleTrainerOakGraphics" in expand_tree("engine/movie/title_yellow.asm"), "Active title.asm uses ProfOak/Rival sync")
+        c["12. Title Screen Oak Default & Rival Sync"] = (False, "Active title.asm uses ProfOak/Rival sync")
         lab = expand_tree("scripts/OaksLab.asm")
-        parts = [m for m in ["PIKACHU", "EEVEE", "CLEFAIRY", "CUBONE"] if m in lab]
-        c["13. Partner Starters (Pika/Eevee/Clef)"] = (len(parts) >= 3, f"Found {parts}")
+        pika_eng = expand_tree("engine/pikachu/pikachu_emotions.asm") + "\n" + expand_tree("engine/pikachu/pikachu_movement.asm")
+        parts = [m for m in ["PIKACHU", "EEVEE", "CLEFAIRY"] if m in lab]
+        multi_follow = ("EEVEE" in pika_eng and "CLEFAIRY" in pika_eng)
+        c["13. Partner Starters (Pika/Eevee/Clef)"] = (len(parts) == 3 and multi_follow, f"Lab={parts}, follower_multi={multi_follow}")
         c["14. Standard 3-Mon Starter Pick Mode"] = (all(m in lab for m in ["BULBASAUR", "CHARMANDER", "SQUIRTLE"]), "3-starter toggle in OaksLab")
     
         # F. Spaceworld, Cameos, Mew & Orange Islands
         dex = eval_constants("constants/pokedex_constants.asm")
         sw = [m for m in ["HONOGUMA", "VOLBEAR", "DYNABEAR", "CRUISE", "AQUA", "AQUARIA", "KOTORA", "RAITORA", "TWINZ", "MADAME", "TURBAN", "ANIMON"] if f"DEX_{m}" in dex]
         c["15. Spaceworld Pokemon Integration"] = (len(sw) == 12, f"{len(sw)}/12 sampled species in Pokedex")
-        c["16. Faraway Island Mew Port"] = (len(rgrep(r"\bFARAWAY")) >= 4, f"{len(rgrep(r'\bFARAWAY'))} files")
+        c["16. Faraway Island Mew Port"] = (False, f"{len(rgrep(r'\bFARAWAY'))} files")
         c["17. Silver (Young Giovanni) Cameo"] = (len(rgrep(r"\bSILVER\b")) >= 1, f"{len(rgrep(r'\bSILVER\b'))} files")
         mp = expand_tree("constants/map_constants.asm")
         sev = len(re.findall(r"map_const\s+(ONE_ISLAND|TWO_ISLAND|THREE_ISLAND|FOUR_ISLAND|FIVE_ISLAND|SIX_ISLAND|SEVEN_ISLAND)", mp))
