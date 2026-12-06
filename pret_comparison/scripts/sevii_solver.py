@@ -58,7 +58,7 @@ def run_sevii():
     for gc, nm, ts, fn, lid in sevii:
         lay = lays[lid]; w, h = dims[gc]; pk = f"{ts}|{lay['primary_tileset']}"
         valid_mts = sorted({int(m, 16) for k in st["rev_s"] if k.startswith(pk + "|")
-                            for m in k.split("|")[2].split(",") if int(m, 16) < 640})
+                            for m in k.split("|")[2].split(",") if int(m, 16) < 1024})
         if not valid_mts: valid_mts = list(range(1, 128))
         if lid not in mt_cache:
             imgs, mb, t1, t2, pals = _mt_imgs(lay)
@@ -79,10 +79,7 @@ def run_sevii():
                 if beh in (0x38,0x39,0x3A,0x3B): return "ledge"
                 return "walk" if col == 0 else "solid"
             def _gray(im):
-                g = list(im.convert("L").getdata())
-                mn, mx = min(g), max(g)
-                span = max(1, mx - mn)
-                return [int((x - mn) * 255 / span) for x in g]
+              return list(im.convert('L').getdata())
             v_by_role = {}
             for c in valid_mts:
                 v_by_role.setdefault(_role(c), []).append((c, _gray(imgs[c])))

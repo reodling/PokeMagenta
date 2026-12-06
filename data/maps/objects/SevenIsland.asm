@@ -6,8 +6,10 @@ SevenIsland_Object:
 	db $0b ; border block
 
 	def_warp_events
-	warp_event  7,  9, SEVII_POKECENTER, 1
-	warp_event 15,  9, SEVII_MART, 1
+	warp_event   6,  9, SEVII_POKECENTER, 1
+	warp_event 14,  9, SEVII_MART, 1
+	warp_event  4,  9, SEVEN_ISLAND_HOUSE_1, 1
+	warp_event 10,  9, SEVEN_ISLAND_HOUSE_2, 1
 
 	def_bg_events
 

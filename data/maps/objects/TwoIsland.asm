@@ -6,7 +6,9 @@ TwoIsland_Object:
 	db $0b ; border block
 
 	def_warp_events
-	warp_event 25, 13, TWO_ISLAND_HOUSE, 1
+	warp_event 20,  7, TWO_ISLAND_HOUSE, 1
+	warp_event 32,  9, TWO_ISLAND_HOUSE_2, 1
+	warp_event 38,  9, TWO_ISLAND_HOUSE_3, 1
 
 	def_bg_events
 
