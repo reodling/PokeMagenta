@@ -5,7 +5,7 @@ export PATH="$HOME/.local/bin:$HOME/.local/share/gb-asm-tools/tools:$PATH"
 mkdir -p "$HOME/.local/bin" "$HOME/.local/share" "$HOME/.fluxbox"
 
 if ! command -v websockify >/dev/null || ! command -v cmake >/dev/null; then
-  sudo apt-get update && sudo apt-get install -y xdotool \
+  sudo apt-get update && sudo apt-get install -y xdotool x11-xserver-utils \
     xvfb fluxbox x11vnc novnc websockify cmake libx11-dev \
     libxft-dev libxext-dev libxfixes-dev libxcursor-dev \
     libxrender-dev libxinerama-dev libfontconfig1-dev \
@@ -76,7 +76,7 @@ MENU
 
 if ! pgrep -x Xvfb >/dev/null; then
   Xvfb :1 -screen 0 1920x1080x24 >/dev/null 2>&1 &
-DISPLAY=:1 xsetroot -cursor_name left_ptr
+command -v xsetroot >/dev/null && DISPLAY=:1 xsetroot -cursor_name left_ptr
   sleep 1
   DISPLAY=:1 fluxbox >/dev/null 2>&1 &
   x11vnc -display :1 -forever -nopw -rfbport 5901 >/dev/null 2>&1 &
