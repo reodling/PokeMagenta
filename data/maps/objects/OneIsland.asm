@@ -7,11 +7,11 @@ OneIsland_Object:
 db $0b ; border block
 
 def_warp_events
-	warp_event   6,  9, ONE_ISLAND_PC, 1
-	warp_event 14,  9, SEVII_MART, 1
-	warp_event 14,  5, ONE_ISLAND_HOUSE_1, 1
-	warp_event 18,  9, ONE_ISLAND_HOUSE_2, 1
-	warp_event  8, 11, SEVII_HOUSE_1, 1
+	warp_event 12,  5, ONE_ISLAND_PC, 1
+	warp_event 29, 12, SEVII_MART, 1
+	warp_event 29, 12, ONE_ISLAND_HOUSE_1, 1
+	warp_event 20,  9, ONE_ISLAND_HOUSE_2, 1
+	warp_event  9, 11, SEVII_HOUSE_1, 1
 
 def_bg_events
 
