@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+[ -z "$FLOCKED" ] && exec env FLOCKED=1 flock -n /tmp/start_gui.lock "$0" "$@"
 set -e
 export PATH="$HOME/.local/bin:$HOME/.local/share/gb-asm-tools/tools:$PATH"
 mkdir -p "$HOME/.local/bin" "$HOME/.local/share" "$HOME/.fluxbox"
@@ -15,7 +16,7 @@ if [ ! -x "$HOME/.local/bin/fltk-config" ]; then
   R_FL=$(printf 'https://%s/%s/%s' github.com fltk fltk.git)
   rm -rf /tmp/fltk
   git clone --depth 1 --branch release-1.4.4 "$R_FL" /tmp/fltk
-  cmake -S /tmp/fltk -B /tmp/fltk/build \
+  cmake -DFLTK_BUILD_GL=OFF -S /tmp/fltk -B /tmp/fltk/build \
     -DCMAKE_INSTALL_PREFIX="$HOME/.local" \
     -DFLTK_BUILD_TEST=OFF -DFLTK_BUILD_EXAMPLES=OFF
   cmake --build /tmp/fltk/build -j"$(nproc)"
