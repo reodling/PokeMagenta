@@ -1,8 +1,11 @@
 {
   "name": "PokeMagenta",
+  "remoteEnv": {
+    "PATH": "${containerEnv:HOME}/.local/bin:${containerEnv:HOME}/.local/share/gb-asm-tools/tools:${containerEnv:PATH}"
+  },
   "postStartCommand": "nohup bash tools/start_gui.sh >/tmp/gui.log 2>&1 &",
   "forwardPorts": [6080],
   "portsAttributes": {
-    "6080": { "label": "Polished Map (noVNC)", "onAutoForward": "openBrowser" }
+    "6080": { "label": "PokeMagenta GUI (noVNC)", "onAutoForward": "openBrowser" }
   }
 }
