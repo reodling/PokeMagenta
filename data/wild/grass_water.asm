@@ -1,6 +1,6 @@
 WildDataPointers:
 	table_width 2
-	dw NothingWildMons         ; PALLET_TOWN
+	table_width 2
 	dw NothingWildMons         ; VIRIDIAN_CITY
 	dw NothingWildMons         ; PEWTER_CITY
 	dw NothingWildMons         ; CERULEAN_CITY
@@ -254,6 +254,8 @@ WildDataPointers:
 	dw TanobyRuinsWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw Nothing
+	dw Nothing
 	assert_table_length NUM_MAPS
 	dw -1 ; end
 
@@ -347,3 +349,6 @@ INCLUDE "data/wild/maps/FiveIsleMeadow.asm"
 INCLUDE "data/wild/maps/LostCave.asm"
 INCLUDE "data/wild/maps/WaterPath.asm"
 INCLUDE "data/wild/maps/DottedHole.asm"
+
+Nothing::
+	db $00, $00

@@ -40,8 +40,6 @@ HiddenEventMaps:
 	hidden_event_map ROUTE_4
 	hidden_event_map MT_MOON_POKECENTER
 	hidden_event_map ROUTE_9
-	hidden_event_map TRADE_CENTER
-	hidden_event_map COLOSSEUM
 	hidden_event_map INDIGO_PLATEAU
 	hidden_event_map INDIGO_PLATEAU_LOBBY
 	hidden_event_map COPYCATS_HOUSE_2F

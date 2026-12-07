@@ -11,9 +11,7 @@ def_warp_events
 	warp_event 14,  9, SEVII_MART, 1
 	warp_event 14,  5, ONE_ISLAND_HOUSE_1, 1
 	warp_event 18,  9, ONE_ISLAND_HOUSE_2, 1
-	warp_event  8, 11, ONE_ISLAND_HOUSE_3, 1
-warp_event   6,  9, ONE_ISLAND_PC, 1
-warp_event 14,  9, SEVII_MART, 1
+	warp_event  8, 11, SEVII_HOUSE_1, 1
 
 def_bg_events
 

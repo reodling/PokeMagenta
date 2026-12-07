@@ -8,8 +8,8 @@ SixIsland_Object:
 	def_warp_events
 	warp_event   6, 11, SEVII_POKECENTER, 1
 	warp_event 14, 11, SEVII_MART, 1
-	warp_event 10, 11, SIX_ISLAND_HOUSE_1, 1
-	warp_event 16, 17, SIX_ISLAND_HOUSE_2, 1
+	warp_event 10, 11, SEVII_HOUSE_6, 1
+	warp_event 16, 17, SEVII_HOUSE_6, 1
 
 	def_bg_events
 

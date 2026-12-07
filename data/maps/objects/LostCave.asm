@@ -6,7 +6,7 @@ LostCave_Object:
 	db $03 ; border block
 
 	def_warp_events
-	warp_event  9, 19, FIVE_ISLE_MEADOW, 1
+	warp_event  9, 19, FIVE_ISLAND, 1
 
 	def_bg_events
 

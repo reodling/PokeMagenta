@@ -1,0 +1,5 @@
+FourIslandHouse2_Script:
+	jp EnableAutoTextBoxDrawing
+
+FourIslandHouse2_TextPointers:
+	def_text_pointers

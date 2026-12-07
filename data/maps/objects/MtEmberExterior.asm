@@ -1,6 +1,6 @@
 	object_const_def
-	const_export MT_EMBER_EXTERIOR_OBJ_1
-	const_export MT_EMBER_EXTERIOR_OBJ_2
+	const_export KINDLE_ROAD_OBJ_1
+	const_export KINDLE_ROAD_OBJ_2
 
 MtEmberExterior_Object:
 	db $0f ; border block
@@ -11,7 +11,7 @@ MtEmberExterior_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  8,  3, SPRITE_BIRD, STAY, DOWN, TEXT_MT_EMBER_EXTERIOR_OBJ_1
-	object_event  7,  7, SPRITE_ROCKET, STAY, DOWN, TEXT_MT_EMBER_EXTERIOR_OBJ_2
+	object_event  8,  3, SPRITE_BIRD, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_1
+	object_event  7,  7, SPRITE_ROCKET, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_2
 
-	def_warps_to MT_EMBER_EXTERIOR
+	def_warps_to KINDLE_ROAD

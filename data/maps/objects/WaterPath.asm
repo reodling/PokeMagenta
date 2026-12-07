@@ -1,6 +1,6 @@
 	object_const_def
-	const_export WATER_PATH_OBJ_1
-	const_export WATER_PATH_OBJ_2
+	const_export SIX_ISLAND_OBJ_1
+	const_export SIX_ISLAND_OBJ_2
 
 WaterPath_Object:
 	db $0b ; border block
@@ -12,7 +12,7 @@ WaterPath_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  7, 10, SPRITE_HIKER, STAY, DOWN, TEXT_WATER_PATH_OBJ_1
-	object_event  9, 16, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_WATER_PATH_OBJ_2
+	object_event  7, 10, SPRITE_HIKER, STAY, DOWN, TEXT_SIX_ISLAND_OBJ_1
+	object_event  9, 16, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_SIX_ISLAND_OBJ_2
 
-	def_warps_to WATER_PATH
+	def_warps_to SIX_ISLAND

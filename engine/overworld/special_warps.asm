@@ -30,7 +30,7 @@ PrepareForSpecialWarp::
 
 LoadSpecialWarpData:
 	ld a, [wCableClubDestinationMap]
-	cp TRADE_CENTER
+	cp SEVII_HOUSE_1
 	jr nz, .notTradeCenter
 	ld hl, TradeCenterPlayerWarp
 	ldh a, [hSerialConnectionStatus]
@@ -39,7 +39,7 @@ LoadSpecialWarpData:
 	ld hl, TradeCenterFriendWarp
 	jr .copyWarpData
 .notTradeCenter
-	cp COLOSSEUM
+	cp SEVII_HOUSE_2
 	jr nz, .notColosseum
 	ld hl, ColosseumPlayerWarp
 	ldh a, [hSerialConnectionStatus]

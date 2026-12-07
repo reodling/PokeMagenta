@@ -1,0 +1,5 @@
+OneIslandHouse2_Script:
+	jp EnableAutoTextBoxDrawing
+
+OneIslandHouse2_TextPointers:
+	def_text_pointers

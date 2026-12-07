@@ -75,4 +75,5 @@ DEF SET_PAL_DEFAULT EQU $ff
 	const PAL_VERSION_MAGENTA      ; $2E
 	const PAL_VERSION_CYAN         ; $2F
 	const PAL_VERSION_ORANGE       ; $30
+	const PAL_CITRUS               ; $31
 DEF NUM_SGB_PALS EQU const_value

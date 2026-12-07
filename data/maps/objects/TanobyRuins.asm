@@ -1,6 +1,6 @@
 	object_const_def
-	const_export TANOBY_RUINS_OBJ_1
-	const_export TANOBY_RUINS_OBJ_2
+	const_export SEVAULT_CANYON_OBJ_1
+	const_export SEVAULT_CANYON_OBJ_2
 
 TanobyRuins_Object:
 	db $03 ; border block
@@ -11,7 +11,7 @@ TanobyRuins_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  5, SPRITE_SCIENTIST, STAY, DOWN, TEXT_TANOBY_RUINS_OBJ_1
-	object_event  4,  5, SPRITE_BOULDER, STAY, DOWN, TEXT_TANOBY_RUINS_OBJ_2
+	object_event  5,  5, SPRITE_SCIENTIST, STAY, DOWN, TEXT_SEVAULT_CANYON_OBJ_1
+	object_event  4,  5, SPRITE_BOULDER, STAY, DOWN, TEXT_SEVAULT_CANYON_OBJ_2
 
-	def_warps_to TANOBY_RUINS
+	def_warps_to SEVAULT_CANYON

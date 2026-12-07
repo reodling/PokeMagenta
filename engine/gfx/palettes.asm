@@ -184,9 +184,9 @@ SetPal_Overworld:
 	jr z, .Lorelei
 	cp BRUNOS_ROOM
 	jr z, .caveOrBruno
-	cp TRADE_CENTER
+	cp SEVII_HOUSE_1
 	jr z, .trade_center_colosseum
-	cp COLOSSEUM
+	cp SEVII_HOUSE_2
 	jr z, .trade_center_colosseum
 .normalDungeonOrBuilding
 	ld a, [wLastMap] ; town or route that current dungeon or building is located
@@ -431,13 +431,23 @@ GetPal_Clefairy::
 	jr z, .Lorelei
 	cp BRUNOS_ROOM
 	jr z, .caveOrBruno
-	cp TRADE_CENTER
-	jr z, .battleOrTradeCenter
-	cp COLOSSEUM
-	jr z, .battleOrTradeCenter
 .normalDungeonOrBuilding
 	ld a, [wLastMap] ; town or route that current dungeon or building is located
 .townOrRoute
+	cp ONE_ISLAND
+	jr z, .seviiTown
+	cp TWO_ISLAND
+	jr z, .seviiTown
+	cp THREE_ISLAND
+	jr z, .seviiTown
+	cp FOUR_ISLAND
+	jr z, .seviiTown
+	cp FIVE_ISLAND
+	jr z, .seviiTown
+	cp SIX_ISLAND
+	jr z, .seviiTown
+	cp SEVEN_ISLAND
+	jr z, .seviiTown
 	cp SAFFRON_CITY + 1
 	jr c, .town
 	ld a, PAL_ROUTE - 1
@@ -451,6 +461,10 @@ GetPal_Clefairy::
 
 .caveOrBruno
 	ld a, PAL_CAVE - 1
+	jr .town
+
+.seviiTown
+	ld a, PAL_CITRUS - 1
 	jr .town
 
 .Lorelei

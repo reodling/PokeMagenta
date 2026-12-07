@@ -7,7 +7,7 @@ RocketWarehouse_Object:
 	db $00 ; border block
 
 	def_warp_events
-	warp_event 17, 18, FIVE_ISLE_MEADOW, 1
+	warp_event 17, 18, FIVE_ISLAND, 1
 
 	def_bg_events
 

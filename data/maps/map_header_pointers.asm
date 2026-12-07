@@ -79,7 +79,7 @@ MapHeaderPointers::
 	dw PatternBush_h
 	dw Route7Gate_h
 	dw UndergroundPathRoute7_h
-	dw NavelRock_h
+	dw OneIslandHouse1_h
 	dw Route8Gate_h
 	dw UndergroundPathRoute8_h
 	dw RockTunnelPokecenter_h
@@ -108,14 +108,14 @@ MapHeaderPointers::
 	dw SSAnneB1FRooms_h
 	dw OneIslandPC_h ; ONE_ISLAND_PC
 	dw KindleRoad_h ; KINDLE_ROAD
-	dw MtEmberExterior_h ; MT_EMBER_EXTERIOR
+	dw OneIslandHouse2_h ; MT_EMBER_EXTERIOR
 	dw MtEmberInterior_h ; MT_EMBER_INTERIOR
 	dw TwoIsland_h ; TWO_ISLAND
-	dw CapeBrink_h ; CAPE_BRINK
+	dw TrainerTower_h ; CAPE_BRINK
 	dw TwoIslandHouse_h ; TWO_ISLAND_HOUSE
 	dw ThreeIsland_h ; THREE_ISLAND
-	dw FarawayIslandInterior_h
-	dw BondBridge_h ; BOND_BRIDGE
+	dw ThreeIslandHouse1_h
+	dw SeviiHouse4_h ; BOND_BRIDGE
 	dw FourIsland_h ; FOUR_ISLAND
 	dw IcefallCave_h ; ICEFALL_CAVE
 	dw FourIslandHouse_h ; FOUR_ISLAND_HOUSE
@@ -174,7 +174,7 @@ MapHeaderPointers::
 	dw CinnabarLabFossilRoom_h
 	dw CinnabarPokecenter_h
 	dw CinnabarMart_h
-	dw BirthIsland_h
+	dw ThreeIslandHouse2_h
 	dw IndigoPlateauLobby_h
 	dw CopycatsHouse1F_h
 	dw CopycatsHouse2F_h
@@ -203,10 +203,10 @@ MapHeaderPointers::
 	dw RocketHideoutB1F_h
 	dw RocketHideoutB2F_h
 	dw RocketHideoutB3F_h
-	dw FarawayIslandExterior_h
+	dw FourIslandHouse2_h
 	dw RocketHideoutElevator_h
 	dw FiveIsland_h ; FIVE_ISLAND
-	dw FiveIsleMeadow_h ; FIVE_ISLE_MEADOW
+	dw SeviiHouse5_h ; FIVE_ISLE_MEADOW
 	dw LostCave_h ; LOST_CAVE
 	dw SilphCo2F_h
 	dw SilphCo3F_h
@@ -239,9 +239,9 @@ MapHeaderPointers::
 	dw SilphCo11F_h
 	dw SilphCoElevator_h
 	dw SixIsland_h ; SIX_ISLAND
-	dw WaterPath_h ; WATER_PATH
-	dw TradeCenter_h
-	dw Colosseum_h
+	dw SeviiHouse6_h ; WATER_PATH
+	dw SeviiHouse1_h
+	dw SeviiHouse2_h
 	dw DottedHole_h ; DOTTED_HOLE
 	dw SilphCo2F_h ; UNUSED_MAP_F2
 	dw SilphCo2F_h ; UNUSED_MAP_F3
@@ -252,7 +252,8 @@ MapHeaderPointers::
 	dw SummerBeachHouse_h
 	dw SevenIsland_h
 	dw SevaultCanyon_h
-	dw TanobyRuins_h
+	dw SeviiHouse7_h
 	dw SeviiPokecenter_h
 	dw SeviiMart_h
+	dw SeviiHouse3_h
 	assert_table_length NUM_MAPS

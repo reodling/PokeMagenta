@@ -12,8 +12,8 @@ IndigoPlateauLobby_Object:
 	warp_event  7,  9, LAST_MAP, 1
 	warp_event  8,  9, LAST_MAP, 2
 	warp_event  8,  0, MISTYS_ROOM, 1
-	warp_event  9,  7, COLOSSEUM, 1
-	warp_event  9,  1, COLOSSEUM, 1
+	warp_event  9,  7, SEVII_HOUSE_2, 1
+	warp_event  9,  1, SEVII_HOUSE_2, 1
 
 	def_bg_events
 
