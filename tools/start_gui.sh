@@ -76,6 +76,7 @@ MENU
 
 if ! pgrep -x Xvfb >/dev/null; then
   Xvfb :1 -screen 0 1920x1080x24 >/dev/null 2>&1 &
+DISPLAY=:1 xsetroot -cursor_name left_ptr
   sleep 1
   DISPLAY=:1 fluxbox >/dev/null 2>&1 &
   x11vnc -display :1 -forever -nopw -rfbport 5901 >/dev/null 2>&1 &

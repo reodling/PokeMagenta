@@ -8,6 +8,7 @@ while true; do
     bash tools/start_gui.sh >/tmp/gui.log 2>&1
   fi
   pgrep -x Xvfb >/dev/null || Xvfb :1 -screen 0 1920x1080x24 &
+  DISPLAY=:1 xsetroot -cursor_name left_ptr 2>/dev/null
   ss -tln | grep -q :5901 || \
     x11vnc -display :1 -forever -nopw -rfbport 5901 &
   ss -tln | grep -q :6080 || \
