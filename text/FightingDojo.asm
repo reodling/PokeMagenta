@@ -1,44 +1,46 @@
 _FightingDojoKarateMasterText::
-	text "Grunt!"
-
-	para "I am the KARATE"
-	line "MASTER! I am the"
-	cont "LEADER here!"
-
-	para "You wish to"
-	line "challenge us?"
-	cont "Expect no mercy!"
-
-	para "Fwaaa!"
+	text "Hoho! Who's this?"
+	para "I'm MUSTARD! I used"
+	line "to be CHAMPION"
+	cont "over in GALAR."
+	para "After I stepped"
+	line "down from the"
+	cont "LEAGUE, I set out"
+	cont "to see the world."
+	para "This DOJO asked me"
+	line "to help them chart"
+	cont "a new path outside"
+	cont "the GYM system!"
+	para "Care to test your"
+	line "grit in our"
+	cont "seminar? Show me"
+	cont "what you've got!"
 	done
 
 _FightingDojoKarateMasterDefeatedText::
-	text "Hwa!"
-	line "Arrgh! Beaten!"
+	text "Wahaha! Now that"
+	line "was a proper bout!"
 	prompt
 
 _FightingDojoKarateMasterIWillGiveYouAPokemonText::
-	text "Indeed, I have"
-	line "lost!"
-
-	para "But, I beseech"
-	line "you, do not take"
-	cont "our emblem as"
-	cont "your trophy!"
-
-	para "In return, I will"
-	line "give you a prized"
-	cont "fighting #MON!"
-
-	para "Choose whichever"
-	line "one you like!"
+	text "What a rush! You"
+	line "have real fire in"
+	cont "you, kid!"
+	para "Tell you what--"
+	line "pick one of the"
+	cont "DOJO's prized"
+	cont "#MON as a reward!"
 	done
 
 _FightingDojoKarateMasterStayAndTrainWithUsText::
-	text "Ho!"
-
-	para "Stay and train at"
-	line "Karate with us!"
+	text "Hoho! Losing a GYM"
+	line "title isn't the"
+	cont "end of the road."
+	para "Teaching here has"
+	line "got me thinking..."
+	para "Maybe one day I'll"
+	line "open a DOJO of my"
+	cont "own!"
 	done
 
 _FightingDojoBlackbelt1BattleText::
@@ -96,9 +98,9 @@ _FightingDojoBlackbelt3AfterBattleText::
 _FightingDojoBlackbelt4BattleText::
 	text "Hoohah!"
 
-	para "You're trespassing"
-	line "in our FIGHTING"
-	cont "DOJO!"
+	para "Hold it right"
+	line "there! We're in a"
+	cont "private seminar!"
 	done
 
 _FightingDojoBlackbelt4EndBattleText::
@@ -127,4 +129,48 @@ _FightingDojoHitmonchanPokeBallText::
 _FightingDojoBetterNotGetGreedyText::
 	text "Better not get"
 	line "greedy..."
+	done
+
+_FightingDojoKoichiBeforeSabrinaText::
+	text "Grunt! I am KOICHI,"
+	line "MASTER of this"
+	cont "FIGHTING DOJO!"
+	para "We lost our GYM"
+	line "status to SABRINA's"
+	cont "psychic power..."
+	para "So I invited"
+	line "MUSTARD, who left"
+	cont "his own LEAGUE, to"
+	cont "help us rebuild."
+	para "If you ever beat"
+	line "SABRINA, come back."
+	cont "I'll test you"
+	cont "myself!"
+	done
+
+_FightingDojoKoichiBattleText::
+	text "Grunt! Word travels"
+	line "fast in SAFFRON!"
+	para "You actually beat"
+	line "SABRINA's psychic"
+	cont "team?!"
+	para "Fwaaa! Then face"
+	line "the DOJO's true"
+	cont "KARATE MASTER!"
+	para "Expect no mercy!"
+	done
+
+_FightingDojoKoichiEndBattleText::
+	text "Hwa! Arrgh!"
+	line "Beaten again!"
+	prompt
+
+_FightingDojoKoichiAfterBattleText::
+	text "Indeed, I have"
+	line "lost! You proved"
+	cont "pure spirit stands"
+	cont "up to any foe!"
+	para "Go on--take our"
+	line "other prized #MON"
+	cont "with you!"
 	done
