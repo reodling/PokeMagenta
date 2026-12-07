@@ -72,6 +72,7 @@ FightingDojoKarateMasterPostBattleScript:
 	ld [wJoyIgnore], a
 	SetEventRange EVENT_BEAT_KARATE_MASTER, EVENT_BEAT_FIGHTING_DOJO_TRAINER_3
 	ld a, TEXT_FIGHTINGDOJO_KARATE_MASTER_I_WILL_GIVE_YOU_A_POKEMON
+	dw_const FightingDojoKoichiText, TEXT_FIGHTINGDOJO_KOICHI
 	ldh [hTextID], a
 	call DisplayTextID
 	xor a ; SCRIPT_FIGHTINGDOJO_DEFAULT
@@ -101,6 +102,8 @@ FightingDojoTrainerHeader2:
 	trainer EVENT_BEAT_FIGHTING_DOJO_TRAINER_2, 3, FightingDojoBlackbelt3BattleText, FightingDojoBlackbelt3EndBattleText, FightingDojoBlackbelt3AfterBattleText
 FightingDojoTrainerHeader3:
 	trainer EVENT_BEAT_FIGHTING_DOJO_TRAINER_3, 3, FightingDojoBlackbelt4BattleText, FightingDojoBlackbelt4EndBattleText, FightingDojoBlackbelt4AfterBattleText
+FightingDojoTrainerHeader4:
+	trainer EVENT_BEAT_KOICHI_REMATCH, 0, FightingDojoKoichiBattleText, FightingDojoKoichiEndBattleText, FightingDojoKoichiAfterBattleText
 	db -1 ; end
 
 FightingDojoKarateMasterText:
@@ -109,6 +112,9 @@ FightingDojoKarateMasterText:
 	jp nz, .defeated_dojo
 	CheckEventReuseA EVENT_BEAT_KARATE_MASTER
 	jp nz, .defeated_master
+	ld a, MUSIC_SW_LEADER_BATTLE
+	ld c, BANK(Music_SWLeaderBattle)
+	call PlayMusic
 	ld hl, .Text
 	call PrintText
 	ld hl, wStatusFlags3
@@ -225,8 +231,13 @@ FightingDojoBlackbelt4AfterBattleText:
 
 FightingDojoHitmonleePokeBallText:
 	text_asm
+	CheckBothEventsSet EVENT_GOT_HITMONLEE, EVENT_GOT_HITMONCHAN
+	jr nz, .greedy
 	CheckEitherEventSet EVENT_GOT_HITMONLEE, EVENT_GOT_HITMONCHAN
 	jr z, .GetMon
+	CheckEvent EVENT_BEAT_KOICHI_REMATCH
+	jr nz, .GetMon
+.greedy
 	ld hl, FightingDojoBetterNotGetGreedyText
 	call PrintText
 	jr .done
@@ -259,8 +270,13 @@ FightingDojoHitmonleePokeBallText:
 
 FightingDojoHitmonchanPokeBallText:
 	text_asm
+	CheckBothEventsSet EVENT_GOT_HITMONLEE, EVENT_GOT_HITMONCHAN
+	jr nz, .greedy
 	CheckEitherEventSet EVENT_GOT_HITMONLEE, EVENT_GOT_HITMONCHAN
 	jr z, .GetMon
+	CheckEvent EVENT_BEAT_KOICHI_REMATCH
+	jr nz, .GetMon
+.greedy
 	ld hl, FightingDojoBetterNotGetGreedyText
 	call PrintText
 	jr .done
@@ -293,4 +309,28 @@ FightingDojoHitmonchanPokeBallText:
 
 FightingDojoBetterNotGetGreedyText:
 	text_far _FightingDojoBetterNotGetGreedyText
+	text_end
+
+FightingDojoKoichiText:
+	text_asm
+	CheckEvent EVENT_BEAT_SABRINA
+	jr nz, .can_fight
+	ld hl, .BeforeSabrinaText
+	call PrintText
+	jp TextScriptEnd
+.can_fight
+	ld hl, FightingDojoTrainerHeader4
+	call TalkToTrainer
+	jp TextScriptEnd
+.BeforeSabrinaText:
+	text_far _FightingDojoKoichiBeforeSabrinaText
+	text_end
+FightingDojoKoichiBattleText:
+	text_far _FightingDojoKoichiBattleText
+	text_end
+FightingDojoKoichiEndBattleText:
+	text_far _FightingDojoKoichiEndBattleText
+	text_end
+FightingDojoKoichiAfterBattleText:
+	text_far _FightingDojoKoichiAfterBattleText
 	text_end

@@ -490,8 +490,8 @@ BirdKeeperData:
 	db 28, SPEAROW, DODUO, FEAROW, 0
 
 BlackbeltData:
-; Fighting Dojo
-	db 37, HITMONLEE, HITMONCHAN, 0
+; Fighting Dojo (Mustard)
+	db 37, HITMONLEE, HITMONCHAN, MADAME, POLIWRATH, 0
 	db 31, MANKEY, MANKEY, PRIMEAPE, 0
 	db 32, MACHOP, MACHOKE, 0
 	db 36, PRIMEAPE, 0
@@ -502,6 +502,8 @@ BlackbeltData:
 	db 38, DUGTRIO, SANDSLASH, MAROWAK, 0
 ; Victory Road 2F
 	db 43, MACHOKE, MACHOP, MACHOKE, 0
+; Fighting Dojo Audience (Koichi)
+	db 44, HITMONLEE, HITMONCHAN, MACHAMP, 0
 
 Rival1Data:
 ; Oak's Lab
