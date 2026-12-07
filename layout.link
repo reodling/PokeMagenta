@@ -70,7 +70,6 @@ ROMX $8
 	"Music 2"
 ROMX $9
 	"Pics 1"
-	"Battle Engine 3"
 ROMX $A
 	"Pics 2"
 	"Battle Engine 4"
@@ -232,6 +231,7 @@ ROMX $3F
 	"Overworld Pikachu"
 	"NPC Sprites 3"
 ROMX $40
+	"Battle Engine 3"
 	"Orange Archipelago Maps"
 ROMX $41
 	"Music 5"

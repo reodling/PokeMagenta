@@ -133,3 +133,10 @@ Music_IndigoPlateau::
 	channel 2, Music_IndigoPlateau_Ch2
 	channel 3, Music_IndigoPlateau_Ch3
 	channel 4, Music_IndigoPlateau_Ch4
+
+Music_UnusedSong::
+	channel_count 4
+	channel 1, Music_UnusedSong_Ch1
+	channel 2, Music_UnusedSong_Ch2
+	channel 3, Music_UnusedSong_Ch3
+	channel 4, Music_UnusedSong_Ch4
