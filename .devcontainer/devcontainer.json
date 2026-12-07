@@ -1,0 +1,8 @@
+{
+  "name": "PokeMagenta",
+  "postStartCommand": "nohup bash tools/start_gui.sh >/tmp/gui.log 2>&1 &",
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "Polished Map (noVNC)", "onAutoForward": "openBrowser" }
+  }
+}
