@@ -108,7 +108,7 @@ MapHeaderPointers::
 	dw SSAnneB1FRooms_h ; SS_ANNE_B1F_ROOMS
 	dw OneIslandPC_h ; ONE_ISLAND_PC
 	dw KindleRoad_h ; KINDLE_ROAD
-	dw OneIslandHouse2_h ; ONE_ISLAND_HOUSE_2
+	dw MtEmberExterior_h ; MT_EMBER_EXTERIOR
 	dw VictoryRoad1F_h ; VICTORY_ROAD_1F
 	dw MtEmberInterior_h ; MT_EMBER_INTERIOR
 	dw TwoIsland_h ; TWO_ISLAND

@@ -176,8 +176,8 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	end_indoor_group SS_ANNE
 
 		map_const ONE_ISLAND_PC, 7, 4
-	map_const KINDLE_ROAD, 20, 65
-		map_const ONE_ISLAND_HOUSE_2, 7, 4
+	map_const KINDLE_ROAD, 16, 45
+		map_const MT_EMBER_EXTERIOR, 24, 35
 	map_const VICTORY_ROAD_1F,               10,  9 ; $6C
 	end_indoor_group VICTORY_ROAD
 

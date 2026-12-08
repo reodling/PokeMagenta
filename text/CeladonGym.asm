@@ -102,7 +102,7 @@ _CeladonGymAfterBattleText2::
 	text "What's so funny"
 	line "'bout peace, "
 	cont "love and "
-	para "understanding?
+	para "understanding?"
 	done
 
 _CeladonGymBattleText3::

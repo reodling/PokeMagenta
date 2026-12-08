@@ -31,7 +31,7 @@ _CeladonMansion1Text2::
 
 _CeladonMansion1Text6::
 	text "Oh, you have an"
-	line "adorable <PARTNER>"
+	line "adorable PIKACHU"
 	cont "with you.@"
 	text_end
 
@@ -44,7 +44,7 @@ _CeladonMansion1Text7::
 _CeladonMansion1Text8::
 	text "Why don't you"
 	line "take more care"
-	cont "with <PARTNER>?"
+	cont "with PIKACHU?"
 	done
 
 _CeladonMansion1Text9::
@@ -54,12 +54,12 @@ _CeladonMansion1Text9::
 	done
 
 _CeladonMansion1Text10::
-	text "Your <PARTNER> seems"
+	text "Your PIKACHU seems"
 	line "tamed."
 	done
 
 _CeladonMansion1Text11::
-	text "Your <PARTNER> looks"
+	text "Your PIKACHU looks"
 	line "happy with you."
 	done
 

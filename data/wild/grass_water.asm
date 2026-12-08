@@ -107,7 +107,7 @@ WildDataPointers:
 	dw Nothing ; SS_ANNE_B1F_ROOMS
 	dw Nothing ; ONE_ISLAND_PC
 	dw KindleRoadWildMons      ; KINDLE_ROAD
-	dw Nothing ; ONE_ISLAND_HOUSE_2
+	dw MtEmberExteriorWildMons ; MT_EMBER_EXTERIOR
 	dw Nothing ; VICTORY_ROAD_1F
 	dw MtEmberInteriorWildMons ; MT_EMBER_INTERIOR
 	dw Nothing ; TWO_ISLAND

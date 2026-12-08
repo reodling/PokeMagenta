@@ -11,7 +11,7 @@ _BluesHouseBlueRivalAtLabText::
 	cont "at Gramps' lab."
 	done
 
-_BluesHouseMAGENTAOfferMapText::
+_BluesHouseCyanOfferMapText::
 	text "MAGENTA: Grampa "
 	line "sent on an "
 	cont "Errand? Here,"
@@ -41,7 +41,7 @@ _BluesHouseDaisyBagFullText::
 _BluesHouseCyanUseMapText::
 	text "MAGENTA: Use the "
 	line "TOWN MAP so you "
-	cont "don't" wander in"
+	cont "don't wander in"
 	para "circles."
 
 	para "Do try to keep"
@@ -57,7 +57,7 @@ _BluesHouseBlueUseMapText::
 	line "<PLAYER>!"
 	done
 
-_BluesHouseCyanWalkingText::
+_BluesHouseMagentaWalkingText::
 	text "Hi! I'm BLUE"
 	line "and MAGENTA's"
 	cont " little bro!"
@@ -70,7 +70,7 @@ _BluesHouseCyanWalkingText::
 _BluesHouseBlueWalkingText::
 	text "BLUE: My little"
 	line "bro <RIVAL> is"
-	cont "off challenging 
+	cont "off challenging"
 	para "gyms."
 
 	para "Raise your #MON"

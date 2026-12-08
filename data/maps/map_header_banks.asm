@@ -108,7 +108,7 @@ MapHeaderBanks::
 	db BANK(SSAnneB1FRooms_h) ; SS_ANNE_B1F_ROOMS
 	db BANK(OneIslandPC_h) ; ONE_ISLAND_PC
 	db BANK(KindleRoad_h) ; KINDLE_ROAD
-	db BANK(OneIslandHouse2_h) ; ONE_ISLAND_HOUSE_2
+	db BANK(MtEmberExterior_h) ; MT_EMBER_EXTERIOR
 	db BANK(VictoryRoad1F_h) ; VICTORY_ROAD_1F
 	db BANK(MtEmberInterior_h) ; MT_EMBER_INTERIOR
 	db BANK(TwoIsland_h) ; TWO_ISLAND

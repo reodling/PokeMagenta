@@ -9,7 +9,7 @@ db $0b ; border block
 def_warp_events
 	warp_event 12,  5, ONE_ISLAND_PC, 1
 	warp_event 29, 12, ONE_ISLAND_HOUSE_1, 1
-	warp_event 20,  9, ONE_ISLAND_HOUSE_2, 1
+	warp_event 20,  9, ONE_ISLAND_HOUSE_1, 1
 
 def_bg_events
 
