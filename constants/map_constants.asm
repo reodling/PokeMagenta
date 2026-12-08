@@ -114,7 +114,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const MT_MOON_POKECENTER,             7,  4 ; $44
 	end_indoor_group ROUTE_4
 
-	map_const BERRY_FOREST, 24, 16
+	map_const BERRY_FOREST, 40, 28
 	end_indoor_group CERULEAN_CITY_2
 
 	map_const ROUTE_5_GATE,                   4,  3 ; $46
@@ -176,20 +176,19 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	end_indoor_group SS_ANNE
 
 		map_const ONE_ISLAND_PC, 7, 4
-		map_const KINDLE_ROAD, 16, 45
+	map_const KINDLE_ROAD, 20, 65
 		map_const ONE_ISLAND_HOUSE_2, 7, 4
 	map_const VICTORY_ROAD_1F,               10,  9 ; $6C
 	end_indoor_group VICTORY_ROAD
 
 		map_const MT_EMBER_INTERIOR, 24, 23
-		map_const TWO_ISLAND, 24, 24
+	map_const TWO_ISLAND, 24, 30
 		map_const TRAINER_TOWER, 8, 8
 		map_const TWO_ISLAND_HOUSE, 7, 4
 	map_const LANCES_ROOM,                   13, 13 ; $71
-		map_const THREE_ISLAND, 22, 32
+	map_const THREE_ISLAND, 45, 28
 	map_const THREE_ISLAND_HOUSE_1, 7, 4 ; $73
-		map_const SEVII_HOUSE_4, 7, 4
-		map_const FOUR_ISLAND, 24, 20
+	map_const FOUR_ISLAND, 24, 20
 	map_const HALL_OF_FAME,                   5,  4 ; $76
 	end_indoor_group POKEMON_LEAGUE
 
@@ -375,7 +374,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const CERULEAN_BADGE_HOUSE,           4,  4 ; $E6
 	end_indoor_group CERULEAN_CITY_3
 
-		map_const FIVE_ISLAND, 30, 30
+	map_const FIVE_ISLAND, 34, 38
 	map_const ROCK_TUNNEL_B1F,               20, 18 ; $E8
 	end_indoor_group ROCK_TUNNEL_2
 
@@ -385,13 +384,9 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const SILPH_CO_ELEVATOR,              2,  2 ; $EC
 	end_indoor_group SILPH_CO_2
 
-		map_const SEVII_HOUSE_5, 7, 4
 		map_const LOST_CAVE, 34, 25
-	map_const SEVII_HOUSE_1, 24, 20 ; $EF
-	map_const SEVII_HOUSE_2, 24, 20 ; $F0
 		map_const ROCKET_WAREHOUSE, 10, 10
-		map_const SIX_ISLAND, 26, 22
-		map_const SEVII_HOUSE_6, 7, 4
+	map_const SIX_ISLAND, 24, 50
 		map_const DOTTED_HOLE, 20, 24
 	map_const MISTYS_ROOM,                  5,  6 ; $F5
 	map_const BRUNOS_ROOM,                    5,  6 ; $F6
@@ -400,12 +395,11 @@ DEF FIRST_INDOOR_MAP EQU const_value
 
 	map_const SUMMER_BEACH_HOUSE,             7,  4 ; $F8
 	end_indoor_group ROUTE_19
-	map_const SEVEN_ISLAND, 16, 32
-	map_const SEVAULT_CANYON, 15, 50
-	map_const SEVII_HOUSE_7, 7, 4
-	map_const SEVII_POKECENTER, 7, 4
-	map_const SEVII_MART, 4, 4
-	map_const SEVII_HOUSE_3, 24, 20
+	map_const SEVEN_ISLAND, 39, 33
+	map_const SEVAULT_CANYON, 43, 30
+	map_const WATER_LABYRINTH, 60, 20
+	map_const OUTCAST_ISLAND, 30, 42
+	map_const RUIN_VALLEY, 24, 20
 DEF NUM_MAPS EQU const_value
 
 ; Indoor maps, such as houses, use this as the Map ID in their exit warps

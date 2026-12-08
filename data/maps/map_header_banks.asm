@@ -1,259 +1,253 @@
 ; see also MapHeaderPointers
 MapHeaderBanks::
 	table_width 1
-	db BANK(PalletTown_h)
-	db BANK(ViridianCity_h)
-	db BANK(PewterCity_h)
-	db BANK(CeruleanCity_h)
-	db BANK(LavenderTown_h)
-	db BANK(VermilionCity_h)
-	db BANK(CeladonCity_h)
-	db BANK(FuchsiaCity_h)
-	db BANK(CinnabarIsland_h)
-	db BANK(IndigoPlateau_h)
-	db BANK(SaffronCity_h)
+	db BANK(PalletTown_h) ; PALLET_TOWN
+	db BANK(ViridianCity_h) ; VIRIDIAN_CITY
+	db BANK(PewterCity_h) ; PEWTER_CITY
+	db BANK(CeruleanCity_h) ; CERULEAN_CITY
+	db BANK(LavenderTown_h) ; LAVENDER_TOWN
+	db BANK(VermilionCity_h) ; VERMILION_CITY
+	db BANK(CeladonCity_h) ; CELADON_CITY
+	db BANK(FuchsiaCity_h) ; FUCHSIA_CITY
+	db BANK(CinnabarIsland_h) ; CINNABAR_ISLAND
+	db BANK(IndigoPlateau_h) ; INDIGO_PLATEAU
+	db BANK(SaffronCity_h) ; SAFFRON_CITY
 	db BANK(OneIsland_h) ; ONE_ISLAND
-	db BANK(Route1_h)
-	db BANK(Route2_h)
-	db BANK(Route3_h)
-	db BANK(Route4_h)
-	db BANK(Route5_h)
-	db BANK(Route6_h)
-	db BANK(Route7_h)
-	db BANK(Route8_h)
-	db BANK(Route9_h)
-	db BANK(Route10_h)
-	db BANK(Route11_h)
-	db BANK(Route12_h)
-	db BANK(Route13_h)
-	db BANK(Route14_h)
-	db BANK(Route15_h)
-	db BANK(Route16_h)
-	db BANK(Route17_h)
-	db BANK(Route18_h)
-	db BANK(Route19_h)
-	db BANK(Route20_h)
-	db BANK(Route21_h)
-	db BANK(Route22_h)
-	db BANK(Route23_h)
-	db BANK(Route24_h)
-	db BANK(Route25_h)
-	db BANK(RedsHouse1F_h)
-	db BANK(RedsHouse2F_h)
-	db BANK(BluesHouse_h)
-	db BANK(OaksLab_h)
-	db BANK(ViridianPokecenter_h)
-	db BANK(ViridianMart_h)
-	db BANK(ViridianSchoolHouse_h)
-	db BANK(ViridianNicknameHouse_h)
-	db BANK(ViridianGym_h)
-	db BANK(DiglettsCaveRoute2_h)
-	db BANK(ViridianForestNorthGate_h)
-	db BANK(Route2TradeHouse_h)
-	db BANK(Route2Gate_h)
-	db BANK(ViridianForestSouthGate_h)
-	db BANK(ViridianForest_h)
-	db BANK(Museum1F_h)
-	db BANK(Museum2F_h)
-	db BANK(PewterGym_h)
-	db BANK(PewterNidoranHouse_h)
-	db BANK(PewterMart_h)
-	db BANK(PewterSpeechHouse_h)
-	db BANK(PewterPokecenter_h)
-	db BANK(MtMoon1F_h)
-	db BANK(MtMoonB1F_h)
-	db BANK(MtMoonB2F_h)
-	db BANK(CeruleanTrashedHouse_h)
-	db BANK(CeruleanMelaniesHouse_h)
-	db BANK(CeruleanPokecenter_h)
-	db BANK(CeruleanGym_h)
-	db BANK(BikeShop_h)
-	db BANK(CeruleanMart_h)
-	db BANK(MtMoonPokecenter_h)
-	db BANK(CeruleanTrashedHouse_h)
-	db BANK(Route5Gate_h)
-	db BANK(UndergroundPathRoute5_h)
-	db BANK(Daycare_h)
-	db BANK(Route6Gate_h)
-	db BANK(UndergroundPathRoute6_h)
-	db BANK(UndergroundPathRoute6_h) ; UNDERGROUND_PATH_ROUTE_6_COPY
-	db BANK(Route7Gate_h)
-	db BANK(UndergroundPathRoute7_h)
-	db BANK(UndergroundPathRoute7Copy_h)
-	db BANK(Route8Gate_h)
-	db BANK(UndergroundPathRoute8_h)
-	db BANK(RockTunnelPokecenter_h)
-	db BANK(RockTunnel1F_h)
-	db BANK(PowerPlant_h)
-	db BANK(Route11Gate1F_h)
-	db BANK(DiglettsCaveRoute11_h)
-	db BANK(Route11Gate2F_h)
-	db BANK(Route12Gate1F_h)
-	db BANK(BillsHouse_h)
-	db BANK(VermilionPokecenter_h)
-	db BANK(PokemonFanClub_h)
-	db BANK(VermilionMart_h)
-	db BANK(VermilionGym_h)
-	db BANK(VermilionPidgeyHouse_h)
-	db BANK(VermilionDock_h)
-	db BANK(SSAnne1F_h)
-	db BANK(SSAnne2F_h)
-	db BANK(SSAnne3F_h)
-	db BANK(SSAnneB1F_h)
-	db BANK(SSAnneBow_h)
-	db BANK(SSAnneKitchen_h)
-	db BANK(SSAnneCaptainsRoom_h)
-	db BANK(SSAnne1FRooms_h)
-	db BANK(SSAnne2FRooms_h)
-	db BANK(SSAnneB1FRooms_h)
+	db BANK(Route1_h) ; ROUTE_1
+	db BANK(Route2_h) ; ROUTE_2
+	db BANK(Route3_h) ; ROUTE_3
+	db BANK(Route4_h) ; ROUTE_4
+	db BANK(Route5_h) ; ROUTE_5
+	db BANK(Route6_h) ; ROUTE_6
+	db BANK(Route7_h) ; ROUTE_7
+	db BANK(Route8_h) ; ROUTE_8
+	db BANK(Route9_h) ; ROUTE_9
+	db BANK(Route10_h) ; ROUTE_10
+	db BANK(Route11_h) ; ROUTE_11
+	db BANK(Route12_h) ; ROUTE_12
+	db BANK(Route13_h) ; ROUTE_13
+	db BANK(Route14_h) ; ROUTE_14
+	db BANK(Route15_h) ; ROUTE_15
+	db BANK(Route16_h) ; ROUTE_16
+	db BANK(Route17_h) ; ROUTE_17
+	db BANK(Route18_h) ; ROUTE_18
+	db BANK(Route19_h) ; ROUTE_19
+	db BANK(Route20_h) ; ROUTE_20
+	db BANK(Route21_h) ; ROUTE_21
+	db BANK(Route22_h) ; ROUTE_22
+	db BANK(Route23_h) ; ROUTE_23
+	db BANK(Route24_h) ; ROUTE_24
+	db BANK(Route25_h) ; ROUTE_25
+	db BANK(RedsHouse1F_h) ; REDS_HOUSE_1F
+	db BANK(RedsHouse2F_h) ; REDS_HOUSE_2F
+	db BANK(BluesHouse_h) ; BLUES_HOUSE
+	db BANK(OaksLab_h) ; OAKS_LAB
+	db BANK(ViridianPokecenter_h) ; VIRIDIAN_POKECENTER
+	db BANK(ViridianMart_h) ; VIRIDIAN_MART
+	db BANK(ViridianSchoolHouse_h) ; VIRIDIAN_SCHOOL_HOUSE
+	db BANK(ViridianNicknameHouse_h) ; VIRIDIAN_NICKNAME_HOUSE
+	db BANK(ViridianGym_h) ; VIRIDIAN_GYM
+	db BANK(DiglettsCaveRoute2_h) ; DIGLETTS_CAVE_ROUTE_2
+	db BANK(ViridianForestNorthGate_h) ; VIRIDIAN_FOREST_NORTH_GATE
+	db BANK(Route2TradeHouse_h) ; ROUTE_2_TRADE_HOUSE
+	db BANK(Route2Gate_h) ; ROUTE_2_GATE
+	db BANK(ViridianForestSouthGate_h) ; VIRIDIAN_FOREST_SOUTH_GATE
+	db BANK(ViridianForest_h) ; VIRIDIAN_FOREST
+	db BANK(Museum1F_h) ; MUSEUM_1F
+	db BANK(Museum2F_h) ; MUSEUM_2F
+	db BANK(PewterGym_h) ; PEWTER_GYM
+	db BANK(PewterNidoranHouse_h) ; PEWTER_NIDORAN_HOUSE
+	db BANK(PewterMart_h) ; PEWTER_MART
+	db BANK(PewterSpeechHouse_h) ; PEWTER_SPEECH_HOUSE
+	db BANK(PewterPokecenter_h) ; PEWTER_POKECENTER
+	db BANK(MtMoon1F_h) ; MT_MOON_1F
+	db BANK(MtMoonB1F_h) ; MT_MOON_B1F
+	db BANK(MtMoonB2F_h) ; MT_MOON_B2F
+	db BANK(CeruleanTrashedHouse_h) ; CERULEAN_TRASHED_HOUSE
+	db BANK(CeruleanMelaniesHouse_h) ; CERULEAN_MELANIES_HOUSE
+	db BANK(CeruleanPokecenter_h) ; CERULEAN_POKECENTER
+	db BANK(CeruleanGym_h) ; CERULEAN_GYM
+	db BANK(BikeShop_h) ; BIKE_SHOP
+	db BANK(CeruleanMart_h) ; CERULEAN_MART
+	db BANK(MtMoonPokecenter_h) ; MT_MOON_POKECENTER
+	db BANK(BerryForest_h) ; BERRY_FOREST
+	db BANK(Route5Gate_h) ; ROUTE_5_GATE
+	db BANK(UndergroundPathRoute5_h) ; UNDERGROUND_PATH_ROUTE_5
+	db BANK(Daycare_h) ; DAYCARE
+	db BANK(Route6Gate_h) ; ROUTE_6_GATE
+	db BANK(UndergroundPathRoute6_h) ; UNDERGROUND_PATH_ROUTE_6
+	db BANK(PatternBush_h) ; PATTERN_BUSH
+	db BANK(Route7Gate_h) ; ROUTE_7_GATE
+	db BANK(UndergroundPathRoute7_h) ; UNDERGROUND_PATH_ROUTE_7
+	db BANK(OneIslandHouse1_h) ; ONE_ISLAND_HOUSE_1
+	db BANK(Route8Gate_h) ; ROUTE_8_GATE
+	db BANK(UndergroundPathRoute8_h) ; UNDERGROUND_PATH_ROUTE_8
+	db BANK(RockTunnelPokecenter_h) ; ROCK_TUNNEL_POKECENTER
+	db BANK(RockTunnel1F_h) ; ROCK_TUNNEL_1F
+	db BANK(PowerPlant_h) ; POWER_PLANT
+	db BANK(Route11Gate1F_h) ; ROUTE_11_GATE_1F
+	db BANK(DiglettsCaveRoute11_h) ; DIGLETTS_CAVE_ROUTE_11
+	db BANK(Route11Gate2F_h) ; ROUTE_11_GATE_2F
+	db BANK(Route12Gate1F_h) ; ROUTE_12_GATE_1F
+	db BANK(BillsHouse_h) ; BILLS_HOUSE
+	db BANK(VermilionPokecenter_h) ; VERMILION_POKECENTER
+	db BANK(PokemonFanClub_h) ; POKEMON_FAN_CLUB
+	db BANK(VermilionMart_h) ; VERMILION_MART
+	db BANK(VermilionGym_h) ; VERMILION_GYM
+	db BANK(VermilionPidgeyHouse_h) ; VERMILION_PIDGEY_HOUSE
+	db BANK(VermilionDock_h) ; VERMILION_DOCK
+	db BANK(SSAnne1F_h) ; SS_ANNE_1F
+	db BANK(SSAnne2F_h) ; SS_ANNE_2F
+	db BANK(SSAnne3F_h) ; SS_ANNE_3F
+	db BANK(SSAnneB1F_h) ; SS_ANNE_B1F
+	db BANK(SSAnneBow_h) ; SS_ANNE_BOW
+	db BANK(SSAnneKitchen_h) ; SS_ANNE_KITCHEN
+	db BANK(SSAnneCaptainsRoom_h) ; SS_ANNE_CAPTAINS_ROOM
+	db BANK(SSAnne1FRooms_h) ; SS_ANNE_1F_ROOMS
+	db BANK(SSAnne2FRooms_h) ; SS_ANNE_2F_ROOMS
+	db BANK(SSAnneB1FRooms_h) ; SS_ANNE_B1F_ROOMS
 	db BANK(OneIslandPC_h) ; ONE_ISLAND_PC
 	db BANK(KindleRoad_h) ; KINDLE_ROAD
-	db BANK(OneIslandHouse2_h) ; MT_EMBER_EXTERIOR
+	db BANK(OneIslandHouse2_h) ; ONE_ISLAND_HOUSE_2
+	db BANK(VictoryRoad1F_h) ; VICTORY_ROAD_1F
 	db BANK(MtEmberInterior_h) ; MT_EMBER_INTERIOR
 	db BANK(TwoIsland_h) ; TWO_ISLAND
-	db BANK(TrainerTower_h) ; CAPE_BRINK
+	db BANK(TrainerTower_h) ; TRAINER_TOWER
 	db BANK(TwoIslandHouse_h) ; TWO_ISLAND_HOUSE
+	db BANK(LancesRoom_h) ; LANCES_ROOM
 	db BANK(ThreeIsland_h) ; THREE_ISLAND
-	db BANK(ThreeIslandHouse1_h)
-	db BANK(SeviiHouse4_h) ; BOND_BRIDGE
+	db BANK(ThreeIslandHouse1_h) ; THREE_ISLAND_HOUSE_1
 	db BANK(FourIsland_h) ; FOUR_ISLAND
+	db BANK(HallOfFame_h) ; HALL_OF_FAME
+	db BANK(UndergroundPathNorthSouth_h) ; UNDERGROUND_PATH_NORTH_SOUTH
+	db BANK(ChampionsRoom_h) ; CHAMPIONS_ROOM
+	db BANK(UndergroundPathWestEast_h) ; UNDERGROUND_PATH_WEST_EAST
+	db BANK(CeladonMart1F_h) ; CELADON_MART_1F
+	db BANK(CeladonMart2F_h) ; CELADON_MART_2F
+	db BANK(CeladonMart3F_h) ; CELADON_MART_3F
+	db BANK(CeladonMart4F_h) ; CELADON_MART_4F
+	db BANK(CeladonMartRoof_h) ; CELADON_MART_ROOF
+	db BANK(CeladonMartElevator_h) ; CELADON_MART_ELEVATOR
+	db BANK(CeladonMansion1F_h) ; CELADON_MANSION_1F
+	db BANK(CeladonMansion2F_h) ; CELADON_MANSION_2F
+	db BANK(CeladonMansion3F_h) ; CELADON_MANSION_3F
+	db BANK(CeladonMansionRoof_h) ; CELADON_MANSION_ROOF
+	db BANK(CeladonMansionRoofHouse_h) ; CELADON_MANSION_ROOF_HOUSE
+	db BANK(CeladonPokecenter_h) ; CELADON_POKECENTER
+	db BANK(CeladonGym_h) ; CELADON_GYM
+	db BANK(GameCorner_h) ; GAME_CORNER
+	db BANK(CeladonMart5F_h) ; CELADON_MART_5F
+	db BANK(GameCornerPrizeRoom_h) ; GAME_CORNER_PRIZE_ROOM
+	db BANK(CeladonDiner_h) ; CELADON_DINER
+	db BANK(CeladonChiefHouse_h) ; CELADON_CHIEF_HOUSE
+	db BANK(CeladonHotel_h) ; CELADON_HOTEL
+	db BANK(LavenderPokecenter_h) ; LAVENDER_POKECENTER
+	db BANK(PokemonTower1F_h) ; POKEMON_TOWER_1F
+	db BANK(PokemonTower2F_h) ; POKEMON_TOWER_2F
+	db BANK(PokemonTower3F_h) ; POKEMON_TOWER_3F
+	db BANK(PokemonTower4F_h) ; POKEMON_TOWER_4F
+	db BANK(PokemonTower5F_h) ; POKEMON_TOWER_5F
+	db BANK(PokemonTower6F_h) ; POKEMON_TOWER_6F
+	db BANK(PokemonTower7F_h) ; POKEMON_TOWER_7F
+	db BANK(MrFujisHouse_h) ; MR_FUJIS_HOUSE
+	db BANK(LavenderMart_h) ; LAVENDER_MART
+	db BANK(LavenderCuboneHouse_h) ; LAVENDER_CUBONE_HOUSE
+	db BANK(FuchsiaMart_h) ; FUCHSIA_MART
+	db BANK(FuchsiaBillsGrandpasHouse_h) ; FUCHSIA_BILLS_GRANDPAS_HOUSE
+	db BANK(FuchsiaPokecenter_h) ; FUCHSIA_POKECENTER
+	db BANK(WardensHouse_h) ; WARDENS_HOUSE
+	db BANK(SafariZoneGate_h) ; SAFARI_ZONE_GATE
+	db BANK(FuchsiaGym_h) ; FUCHSIA_GYM
+	db BANK(FuchsiaMeetingRoom_h) ; FUCHSIA_MEETING_ROOM
+	db BANK(SeafoamIslandsB1F_h) ; SEAFOAM_ISLANDS_B1F
+	db BANK(SeafoamIslandsB2F_h) ; SEAFOAM_ISLANDS_B2F
+	db BANK(SeafoamIslandsB3F_h) ; SEAFOAM_ISLANDS_B3F
+	db BANK(SeafoamIslandsB4F_h) ; SEAFOAM_ISLANDS_B4F
+	db BANK(VermilionOldRodHouse_h) ; VERMILION_OLD_ROD_HOUSE
+	db BANK(FuchsiaGoodRodHouse_h) ; FUCHSIA_GOOD_ROD_HOUSE
+	db BANK(PokemonMansion1F_h) ; POKEMON_MANSION_1F
+	db BANK(CinnabarGym_h) ; CINNABAR_GYM
+	db BANK(CinnabarLab_h) ; CINNABAR_LAB
+	db BANK(CinnabarLabTradeRoom_h) ; CINNABAR_LAB_TRADE_ROOM
+	db BANK(CinnabarLabMetronomeRoom_h) ; CINNABAR_LAB_METRONOME_ROOM
+	db BANK(CinnabarLabFossilRoom_h) ; CINNABAR_LAB_FOSSIL_ROOM
+	db BANK(CinnabarPokecenter_h) ; CINNABAR_POKECENTER
+	db BANK(CinnabarMart_h) ; CINNABAR_MART
+	db BANK(ThreeIslandHouse2_h) ; THREE_ISLAND_HOUSE_2
+	db BANK(IndigoPlateauLobby_h) ; INDIGO_PLATEAU_LOBBY
+	db BANK(CopycatsHouse1F_h) ; COPYCATS_HOUSE_1F
+	db BANK(CopycatsHouse2F_h) ; COPYCATS_HOUSE_2F
+	db BANK(FightingDojo_h) ; FIGHTING_DOJO
+	db BANK(SaffronGym_h) ; SAFFRON_GYM
+	db BANK(SaffronPidgeyHouse_h) ; SAFFRON_PIDGEY_HOUSE
+	db BANK(SaffronMart_h) ; SAFFRON_MART
+	db BANK(SilphCo1F_h) ; SILPH_CO_1F
+	db BANK(SaffronPokecenter_h) ; SAFFRON_POKECENTER
+	db BANK(MrPsychicsHouse_h) ; MR_PSYCHICS_HOUSE
+	db BANK(Route15Gate1F_h) ; ROUTE_15_GATE_1F
+	db BANK(Route15Gate2F_h) ; ROUTE_15_GATE_2F
+	db BANK(Route16Gate1F_h) ; ROUTE_16_GATE_1F
+	db BANK(Route16Gate2F_h) ; ROUTE_16_GATE_2F
+	db BANK(Route16FlyHouse_h) ; ROUTE_16_FLY_HOUSE
+	db BANK(Route12SuperRodHouse_h) ; ROUTE_12_SUPER_ROD_HOUSE
+	db BANK(Route18Gate1F_h) ; ROUTE_18_GATE_1F
+	db BANK(Route18Gate2F_h) ; ROUTE_18_GATE_2F
+	db BANK(SeafoamIslands1F_h) ; SEAFOAM_ISLANDS_1F
+	db BANK(Route22Gate_h) ; ROUTE_22_GATE
+	db BANK(VictoryRoad2F_h) ; VICTORY_ROAD_2F
+	db BANK(Route12Gate2F_h) ; ROUTE_12_GATE_2F
+	db BANK(VermilionTradeHouse_h) ; VERMILION_TRADE_HOUSE
+	db BANK(DiglettsCave_h) ; DIGLETTS_CAVE
+	db BANK(VictoryRoad3F_h) ; VICTORY_ROAD_3F
+	db BANK(RocketHideoutB1F_h) ; ROCKET_HIDEOUT_B1F
+	db BANK(RocketHideoutB2F_h) ; ROCKET_HIDEOUT_B2F
+	db BANK(RocketHideoutB3F_h) ; ROCKET_HIDEOUT_B3F
+	db BANK(RocketHideoutB4F_h) ; ROCKET_HIDEOUT_B4F
+	db BANK(RocketHideoutElevator_h) ; ROCKET_HIDEOUT_ELEVATOR
+	db BANK(FourIslandHouse2_h) ; FOUR_ISLAND_HOUSE_2
 	db BANK(IcefallCave_h) ; ICEFALL_CAVE
 	db BANK(FourIslandHouse_h) ; FOUR_ISLAND_HOUSE
-	db BANK(HallOfFame_h)
-	db BANK(UndergroundPathNorthSouth_h)
-	db BANK(ChampionsRoom_h)
-	db BANK(UndergroundPathWestEast_h)
-	db BANK(CeladonMart1F_h)
-	db BANK(CeladonMart2F_h)
-	db BANK(CeladonMart3F_h)
-	db BANK(CeladonMart4F_h)
-	db BANK(CeladonMartRoof_h)
-	db BANK(CeladonMartElevator_h)
-	db BANK(CeladonMansion1F_h)
-	db BANK(CeladonMansion2F_h)
-	db BANK(CeladonMansion3F_h)
-	db BANK(CeladonMansionRoof_h)
-	db BANK(CeladonMansionRoofHouse_h)
-	db BANK(CeladonPokecenter_h)
-	db BANK(CeladonGym_h)
-	db BANK(GameCorner_h)
-	db BANK(CeladonMart5F_h)
-	db BANK(GameCornerPrizeRoom_h)
-	db BANK(CeladonDiner_h)
-	db BANK(CeladonChiefHouse_h)
-	db BANK(CeladonHotel_h)
-	db BANK(LavenderPokecenter_h)
-	db BANK(PokemonTower1F_h)
-	db BANK(PokemonTower2F_h)
-	db BANK(PokemonTower3F_h)
-	db BANK(PokemonTower4F_h)
-	db BANK(PokemonTower5F_h)
-	db BANK(PokemonTower6F_h)
-	db BANK(PokemonTower7F_h)
-	db BANK(MrFujisHouse_h)
-	db BANK(LavenderMart_h)
-	db BANK(LavenderCuboneHouse_h)
-	db BANK(FuchsiaMart_h)
-	db BANK(FuchsiaBillsGrandpasHouse_h)
-	db BANK(FuchsiaPokecenter_h)
-	db BANK(WardensHouse_h)
-	db BANK(SafariZoneGate_h)
-	db BANK(FuchsiaGym_h)
-	db BANK(FuchsiaMeetingRoom_h)
-	db BANK(SeafoamIslandsB1F_h)
-	db BANK(SeafoamIslandsB2F_h)
-	db BANK(SeafoamIslandsB3F_h)
-	db BANK(SeafoamIslandsB4F_h)
-	db BANK(VermilionOldRodHouse_h)
-	db BANK(FuchsiaGoodRodHouse_h)
-	db BANK(PokemonMansion1F_h)
-	db BANK(CinnabarGym_h)
-	db BANK(CinnabarLab_h)
-	db BANK(CinnabarLabTradeRoom_h)
-	db BANK(CinnabarLabMetronomeRoom_h)
-	db BANK(CinnabarLabFossilRoom_h)
-	db BANK(CinnabarPokecenter_h)
-	db BANK(CinnabarMart_h)
-	db BANK(CinnabarMart_h)
-	db BANK(IndigoPlateauLobby_h)
-	db BANK(CopycatsHouse1F_h)
-	db BANK(CopycatsHouse2F_h)
-	db BANK(FightingDojo_h)
-	db BANK(SaffronGym_h)
-	db BANK(SaffronPidgeyHouse_h)
-	db BANK(SaffronMart_h)
-	db BANK(SilphCo1F_h)
-	db BANK(SaffronPokecenter_h)
-	db BANK(MrPsychicsHouse_h)
-	db BANK(Route15Gate1F_h)
-	db BANK(Route15Gate2F_h)
-	db BANK(Route16Gate1F_h)
-	db BANK(Route16Gate2F_h)
-	db BANK(Route16FlyHouse_h)
-	db BANK(Route12SuperRodHouse_h)
-	db BANK(Route18Gate1F_h)
-	db BANK(Route18Gate2F_h)
-	db BANK(SeafoamIslands1F_h)
-	db BANK(Route22Gate_h)
-	db BANK(VictoryRoad2F_h)
-	db BANK(Route12Gate2F_h)
-	db BANK(VermilionTradeHouse_h)
-	db BANK(DiglettsCave_h)
-	db BANK(VictoryRoad3F_h)
-	db BANK(RocketHideoutB1F_h)
-	db BANK(RocketHideoutB2F_h)
-	db BANK(RocketHideoutB3F_h)
-	db BANK(FourIslandHouse2_h)
-	db BANK(RocketHideoutElevator_h)
+	db BANK(SilphCo2F_h) ; SILPH_CO_2F
+	db BANK(SilphCo3F_h) ; SILPH_CO_3F
+	db BANK(SilphCo4F_h) ; SILPH_CO_4F
+	db BANK(SilphCo5F_h) ; SILPH_CO_5F
+	db BANK(SilphCo6F_h) ; SILPH_CO_6F
+	db BANK(SilphCo7F_h) ; SILPH_CO_7F
+	db BANK(SilphCo8F_h) ; SILPH_CO_8F
+	db BANK(PokemonMansion2F_h) ; POKEMON_MANSION_2F
+	db BANK(PokemonMansion3F_h) ; POKEMON_MANSION_3F
+	db BANK(PokemonMansionB1F_h) ; POKEMON_MANSION_B1F
+	db BANK(SafariZoneEast_h) ; SAFARI_ZONE_EAST
+	db BANK(SafariZoneNorth_h) ; SAFARI_ZONE_NORTH
+	db BANK(SafariZoneWest_h) ; SAFARI_ZONE_WEST
+	db BANK(SafariZoneCenter_h) ; SAFARI_ZONE_CENTER
+	db BANK(SafariZoneCenterRestHouse_h) ; SAFARI_ZONE_CENTER_REST_HOUSE
+	db BANK(SafariZoneSecretHouse_h) ; SAFARI_ZONE_SECRET_HOUSE
+	db BANK(SafariZoneWestRestHouse_h) ; SAFARI_ZONE_WEST_REST_HOUSE
+	db BANK(SafariZoneEastRestHouse_h) ; SAFARI_ZONE_EAST_REST_HOUSE
+	db BANK(SafariZoneNorthRestHouse_h) ; SAFARI_ZONE_NORTH_REST_HOUSE
+	db BANK(CeruleanCave2F_h) ; CERULEAN_CAVE_2F
+	db BANK(CeruleanCaveB1F_h) ; CERULEAN_CAVE_B1F
+	db BANK(CeruleanCave1F_h) ; CERULEAN_CAVE_1F
+	db BANK(NameRatersHouse_h) ; NAME_RATERS_HOUSE
+	db BANK(CeruleanBadgeHouse_h) ; CERULEAN_BADGE_HOUSE
 	db BANK(FiveIsland_h) ; FIVE_ISLAND
-	db BANK(SeviiHouse5_h) ; FIVE_ISLE_MEADOW
+	db BANK(RockTunnelB1F_h) ; ROCK_TUNNEL_B1F
+	db BANK(SilphCo9F_h) ; SILPH_CO_9F
+	db BANK(SilphCo10F_h) ; SILPH_CO_10F
+	db BANK(SilphCo11F_h) ; SILPH_CO_11F
+	db BANK(SilphCoElevator_h) ; SILPH_CO_ELEVATOR
 	db BANK(LostCave_h) ; LOST_CAVE
-	db BANK(SilphCo2F_h)
-	db BANK(SilphCo3F_h)
-	db BANK(SilphCo4F_h)
-	db BANK(SilphCo5F_h)
-	db BANK(SilphCo6F_h)
-	db BANK(SilphCo7F_h)
-	db BANK(SilphCo8F_h)
-	db BANK(PokemonMansion2F_h)
-	db BANK(PokemonMansion3F_h)
-	db BANK(PokemonMansionB1F_h)
-	db BANK(SafariZoneEast_h)
-	db BANK(SafariZoneNorth_h)
-	db BANK(SafariZoneWest_h)
-	db BANK(SafariZoneCenter_h)
-	db BANK(SafariZoneCenterRestHouse_h)
-	db BANK(SafariZoneSecretHouse_h)
-	db BANK(SafariZoneWestRestHouse_h)
-	db BANK(SafariZoneEastRestHouse_h)
-	db BANK(SafariZoneNorthRestHouse_h)
-	db BANK(CeruleanCave2F_h)
-	db BANK(CeruleanCaveB1F_h)
-	db BANK(CeruleanCave1F_h)
-	db BANK(NameRatersHouse_h)
-	db BANK(CeruleanBadgeHouse_h)
 	db BANK(RocketWarehouse_h) ; ROCKET_WAREHOUSE
-	db BANK(RockTunnelB1F_h)
-	db BANK(SilphCo9F_h)
-	db BANK(SilphCo10F_h)
-	db BANK(SilphCo11F_h)
-	db BANK(SilphCoElevator_h)
 	db BANK(SixIsland_h) ; SIX_ISLAND
-	db BANK(SeviiHouse6_h) ; WATER_PATH
-	db BANK(SeviiHouse1_h)
-	db BANK(SeviiHouse2_h)
 	db BANK(DottedHole_h) ; DOTTED_HOLE
-	db $11 ; UNUSED_MAP_F2
-	db $11 ; UNUSED_MAP_F3
-	db $11 ; UNUSED_MAP_F4
-	db BANK(MISTYSROOM_h)
-	db BANK(BrunosRoom_h)
-	db BANK(AgathasRoom_h)
-	db BANK(SummerBeachHouse_h)
-	db BANK(SevenIsland_h)
-	db BANK(SevaultCanyon_h)
-	db BANK(SeviiHouse7_h)
-	db BANK(SeviiPokecenter_h)
-	db BANK(SeviiMart_h)
-	db BANK(SeviiHouse3_h)
+	db BANK(MISTYSROOM_h) ; MISTYS_ROOM
+	db BANK(BrunosRoom_h) ; BRUNOS_ROOM
+	db BANK(AgathasRoom_h) ; AGATHAS_ROOM
+	db BANK(SummerBeachHouse_h) ; SUMMER_BEACH_HOUSE
+	db BANK(SevenIsland_h) ; SEVEN_ISLAND
+	db BANK(SevaultCanyon_h) ; SEVAULT_CANYON
+	db BANK(WaterLabyrinth_h) ; WATER_LABYRINTH
+	db BANK(OutcastIsland_h) ; OUTCAST_ISLAND
+	db BANK(RuinValley_h) ; RUIN_VALLEY
 	assert_table_length NUM_MAPS

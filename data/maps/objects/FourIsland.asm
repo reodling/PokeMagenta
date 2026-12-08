@@ -9,9 +9,6 @@ FourIsland_Object:
 	def_warp_events
 	warp_event 12, 13, FOUR_ISLAND_HOUSE, 1
 	warp_event 24, 15, FOUR_ISLAND_HOUSE_2, 1
-	warp_event 18, 21, SEVII_HOUSE_3, 1
-	warp_event 32, 23, SEVII_HOUSE_3, 1
-	warp_event 22, 27, SEVII_HOUSE_3, 1
 
 	def_bg_events
 

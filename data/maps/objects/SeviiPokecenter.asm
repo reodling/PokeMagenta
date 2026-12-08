@@ -13,4 +13,3 @@ SeviiPokecenter_Object:
 	def_object_events
 	object_event  3,  1, SPRITE_NURSE, STAY, DOWN, TEXT_SEVII_POKECENTER_OBJ_1
 
-	def_warps_to SEVII_POKECENTER

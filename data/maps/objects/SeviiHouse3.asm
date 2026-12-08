@@ -7,4 +7,3 @@ SeviiHouse3_Object:
 	warp_event 3,7,LAST_MAP,1
 	def_bg_events
 	def_object_events
-	def_warps_to SEVII_HOUSE_3

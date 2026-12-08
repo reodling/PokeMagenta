@@ -11,4 +11,3 @@ TradeCenter_Object:
 	def_object_events
 	object_event  2,  2, SPRITE_NONE, STAY, ANY_DIR, TEXT_TRADECENTER_OPPONENT
 
-	def_warps_to TRADE_CENTER

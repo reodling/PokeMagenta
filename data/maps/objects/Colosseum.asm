@@ -17,4 +17,3 @@ Colosseum_Object:
 	def_object_events
 	object_event  9,  1, SPRITE_LINK_RECEPTIONIST, STAY, DOWN, TEXT_SEVII_HOUSE_2_RECEPTIONIST
 
-	def_warps_to SEVII_HOUSE_2

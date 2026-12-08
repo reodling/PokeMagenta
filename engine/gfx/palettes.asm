@@ -184,9 +184,9 @@ SetPal_Overworld:
 	jr z, .Lorelei
 	cp BRUNOS_ROOM
 	jr z, .caveOrBruno
-	cp SEVII_HOUSE_1
+	cp $FE
 	jr z, .trade_center_colosseum
-	cp SEVII_HOUSE_2
+	cp $FD
 	jr z, .trade_center_colosseum
 .normalDungeonOrBuilding
 	ld a, [wLastMap] ; town or route that current dungeon or building is located
@@ -845,6 +845,10 @@ GetBackgroundPaletteID:
 	add hl, bc
 	ld a, [hl]
 	ret
+
+BackgroundPaletteIDs:
+	db PAL_VERSION_RED, PAL_VERSION_BLUE, PAL_VERSION_GREEN
+	db PAL_VERSION_YELLOW, PAL_VERSION_MAGENTA, PAL_VERSION_CYAN
 
 DMGPalToCGBPal::
 ; Populate wCGBPal with colors from a base palette, selected using one of the

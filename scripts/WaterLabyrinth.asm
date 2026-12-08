@@ -1,0 +1,4 @@
+WaterLabyrinth_Script:
+	jp EnableAutoTextBoxDrawing
+
+WaterLabyrinth_TextPointers:

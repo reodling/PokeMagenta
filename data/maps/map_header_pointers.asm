@@ -1,259 +1,253 @@
 ; see also MapHeaderBanks
 MapHeaderPointers::
 	table_width 2
-	dw PalletTown_h
-	dw ViridianCity_h
-	dw PewterCity_h
-	dw CeruleanCity_h
-	dw LavenderTown_h
-	dw VermilionCity_h
-	dw CeladonCity_h
-	dw FuchsiaCity_h
-	dw CinnabarIsland_h
-	dw IndigoPlateau_h
-	dw SaffronCity_h
+	dw PalletTown_h ; PALLET_TOWN
+	dw ViridianCity_h ; VIRIDIAN_CITY
+	dw PewterCity_h ; PEWTER_CITY
+	dw CeruleanCity_h ; CERULEAN_CITY
+	dw LavenderTown_h ; LAVENDER_TOWN
+	dw VermilionCity_h ; VERMILION_CITY
+	dw CeladonCity_h ; CELADON_CITY
+	dw FuchsiaCity_h ; FUCHSIA_CITY
+	dw CinnabarIsland_h ; CINNABAR_ISLAND
+	dw IndigoPlateau_h ; INDIGO_PLATEAU
+	dw SaffronCity_h ; SAFFRON_CITY
 	dw OneIsland_h ; ONE_ISLAND
-	dw Route1_h
-	dw Route2_h
-	dw Route3_h
-	dw Route4_h
-	dw Route5_h
-	dw Route6_h
-	dw Route7_h
-	dw Route8_h
-	dw Route9_h
-	dw Route10_h
-	dw Route11_h
-	dw Route12_h
-	dw Route13_h
-	dw Route14_h
-	dw Route15_h
-	dw Route16_h
-	dw Route17_h
-	dw Route18_h
-	dw Route19_h
-	dw Route20_h
-	dw Route21_h
-	dw Route22_h
-	dw Route23_h
-	dw Route24_h
-	dw Route25_h
-	dw RedsHouse1F_h
-	dw RedsHouse2F_h
-	dw BluesHouse_h
-	dw OaksLab_h
-	dw ViridianPokecenter_h
-	dw ViridianMart_h
-	dw ViridianSchoolHouse_h
-	dw ViridianNicknameHouse_h
-	dw ViridianGym_h
-	dw DiglettsCaveRoute2_h
-	dw ViridianForestNorthGate_h
-	dw Route2TradeHouse_h
-	dw Route2Gate_h
-	dw ViridianForestSouthGate_h
-	dw ViridianForest_h
-	dw Museum1F_h
-	dw Museum2F_h
-	dw PewterGym_h
-	dw PewterNidoranHouse_h
-	dw PewterMart_h
-	dw PewterSpeechHouse_h
-	dw PewterPokecenter_h
-	dw MtMoon1F_h
-	dw MtMoonB1F_h
-	dw MtMoonB2F_h
-	dw CeruleanTrashedHouse_h
-	dw CeruleanMelaniesHouse_h
-	dw CeruleanPokecenter_h
-	dw CeruleanGym_h
-	dw BikeShop_h
-	dw CeruleanMart_h
-	dw MtMoonPokecenter_h
-	dw BerryForest_h
-	dw Route5Gate_h
-	dw UndergroundPathRoute5_h
-	dw Daycare_h
-	dw Route6Gate_h
-	dw UndergroundPathRoute6_h
-	dw PatternBush_h
-	dw Route7Gate_h
-	dw UndergroundPathRoute7_h
-	dw OneIslandHouse1_h
-	dw Route8Gate_h
-	dw UndergroundPathRoute8_h
-	dw RockTunnelPokecenter_h
-	dw RockTunnel1F_h
-	dw PowerPlant_h
-	dw Route11Gate1F_h
-	dw DiglettsCaveRoute11_h
-	dw Route11Gate2F_h
-	dw Route12Gate1F_h
-	dw BillsHouse_h
-	dw VermilionPokecenter_h
-	dw PokemonFanClub_h
-	dw VermilionMart_h
-	dw VermilionGym_h
-	dw VermilionPidgeyHouse_h
-	dw VermilionDock_h
-	dw SSAnne1F_h
-	dw SSAnne2F_h
-	dw SSAnne3F_h
-	dw SSAnneB1F_h
-	dw SSAnneBow_h
-	dw SSAnneKitchen_h
-	dw SSAnneCaptainsRoom_h
-	dw SSAnne1FRooms_h
-	dw SSAnne2FRooms_h
-	dw SSAnneB1FRooms_h
+	dw Route1_h ; ROUTE_1
+	dw Route2_h ; ROUTE_2
+	dw Route3_h ; ROUTE_3
+	dw Route4_h ; ROUTE_4
+	dw Route5_h ; ROUTE_5
+	dw Route6_h ; ROUTE_6
+	dw Route7_h ; ROUTE_7
+	dw Route8_h ; ROUTE_8
+	dw Route9_h ; ROUTE_9
+	dw Route10_h ; ROUTE_10
+	dw Route11_h ; ROUTE_11
+	dw Route12_h ; ROUTE_12
+	dw Route13_h ; ROUTE_13
+	dw Route14_h ; ROUTE_14
+	dw Route15_h ; ROUTE_15
+	dw Route16_h ; ROUTE_16
+	dw Route17_h ; ROUTE_17
+	dw Route18_h ; ROUTE_18
+	dw Route19_h ; ROUTE_19
+	dw Route20_h ; ROUTE_20
+	dw Route21_h ; ROUTE_21
+	dw Route22_h ; ROUTE_22
+	dw Route23_h ; ROUTE_23
+	dw Route24_h ; ROUTE_24
+	dw Route25_h ; ROUTE_25
+	dw RedsHouse1F_h ; REDS_HOUSE_1F
+	dw RedsHouse2F_h ; REDS_HOUSE_2F
+	dw BluesHouse_h ; BLUES_HOUSE
+	dw OaksLab_h ; OAKS_LAB
+	dw ViridianPokecenter_h ; VIRIDIAN_POKECENTER
+	dw ViridianMart_h ; VIRIDIAN_MART
+	dw ViridianSchoolHouse_h ; VIRIDIAN_SCHOOL_HOUSE
+	dw ViridianNicknameHouse_h ; VIRIDIAN_NICKNAME_HOUSE
+	dw ViridianGym_h ; VIRIDIAN_GYM
+	dw DiglettsCaveRoute2_h ; DIGLETTS_CAVE_ROUTE_2
+	dw ViridianForestNorthGate_h ; VIRIDIAN_FOREST_NORTH_GATE
+	dw Route2TradeHouse_h ; ROUTE_2_TRADE_HOUSE
+	dw Route2Gate_h ; ROUTE_2_GATE
+	dw ViridianForestSouthGate_h ; VIRIDIAN_FOREST_SOUTH_GATE
+	dw ViridianForest_h ; VIRIDIAN_FOREST
+	dw Museum1F_h ; MUSEUM_1F
+	dw Museum2F_h ; MUSEUM_2F
+	dw PewterGym_h ; PEWTER_GYM
+	dw PewterNidoranHouse_h ; PEWTER_NIDORAN_HOUSE
+	dw PewterMart_h ; PEWTER_MART
+	dw PewterSpeechHouse_h ; PEWTER_SPEECH_HOUSE
+	dw PewterPokecenter_h ; PEWTER_POKECENTER
+	dw MtMoon1F_h ; MT_MOON_1F
+	dw MtMoonB1F_h ; MT_MOON_B1F
+	dw MtMoonB2F_h ; MT_MOON_B2F
+	dw CeruleanTrashedHouse_h ; CERULEAN_TRASHED_HOUSE
+	dw CeruleanMelaniesHouse_h ; CERULEAN_MELANIES_HOUSE
+	dw CeruleanPokecenter_h ; CERULEAN_POKECENTER
+	dw CeruleanGym_h ; CERULEAN_GYM
+	dw BikeShop_h ; BIKE_SHOP
+	dw CeruleanMart_h ; CERULEAN_MART
+	dw MtMoonPokecenter_h ; MT_MOON_POKECENTER
+	dw BerryForest_h ; BERRY_FOREST
+	dw Route5Gate_h ; ROUTE_5_GATE
+	dw UndergroundPathRoute5_h ; UNDERGROUND_PATH_ROUTE_5
+	dw Daycare_h ; DAYCARE
+	dw Route6Gate_h ; ROUTE_6_GATE
+	dw UndergroundPathRoute6_h ; UNDERGROUND_PATH_ROUTE_6
+	dw PatternBush_h ; PATTERN_BUSH
+	dw Route7Gate_h ; ROUTE_7_GATE
+	dw UndergroundPathRoute7_h ; UNDERGROUND_PATH_ROUTE_7
+	dw OneIslandHouse1_h ; ONE_ISLAND_HOUSE_1
+	dw Route8Gate_h ; ROUTE_8_GATE
+	dw UndergroundPathRoute8_h ; UNDERGROUND_PATH_ROUTE_8
+	dw RockTunnelPokecenter_h ; ROCK_TUNNEL_POKECENTER
+	dw RockTunnel1F_h ; ROCK_TUNNEL_1F
+	dw PowerPlant_h ; POWER_PLANT
+	dw Route11Gate1F_h ; ROUTE_11_GATE_1F
+	dw DiglettsCaveRoute11_h ; DIGLETTS_CAVE_ROUTE_11
+	dw Route11Gate2F_h ; ROUTE_11_GATE_2F
+	dw Route12Gate1F_h ; ROUTE_12_GATE_1F
+	dw BillsHouse_h ; BILLS_HOUSE
+	dw VermilionPokecenter_h ; VERMILION_POKECENTER
+	dw PokemonFanClub_h ; POKEMON_FAN_CLUB
+	dw VermilionMart_h ; VERMILION_MART
+	dw VermilionGym_h ; VERMILION_GYM
+	dw VermilionPidgeyHouse_h ; VERMILION_PIDGEY_HOUSE
+	dw VermilionDock_h ; VERMILION_DOCK
+	dw SSAnne1F_h ; SS_ANNE_1F
+	dw SSAnne2F_h ; SS_ANNE_2F
+	dw SSAnne3F_h ; SS_ANNE_3F
+	dw SSAnneB1F_h ; SS_ANNE_B1F
+	dw SSAnneBow_h ; SS_ANNE_BOW
+	dw SSAnneKitchen_h ; SS_ANNE_KITCHEN
+	dw SSAnneCaptainsRoom_h ; SS_ANNE_CAPTAINS_ROOM
+	dw SSAnne1FRooms_h ; SS_ANNE_1F_ROOMS
+	dw SSAnne2FRooms_h ; SS_ANNE_2F_ROOMS
+	dw SSAnneB1FRooms_h ; SS_ANNE_B1F_ROOMS
 	dw OneIslandPC_h ; ONE_ISLAND_PC
 	dw KindleRoad_h ; KINDLE_ROAD
-	dw OneIslandHouse2_h ; MT_EMBER_EXTERIOR
+	dw OneIslandHouse2_h ; ONE_ISLAND_HOUSE_2
+	dw VictoryRoad1F_h ; VICTORY_ROAD_1F
 	dw MtEmberInterior_h ; MT_EMBER_INTERIOR
 	dw TwoIsland_h ; TWO_ISLAND
-	dw TrainerTower_h ; CAPE_BRINK
+	dw TrainerTower_h ; TRAINER_TOWER
 	dw TwoIslandHouse_h ; TWO_ISLAND_HOUSE
+	dw LancesRoom_h ; LANCES_ROOM
 	dw ThreeIsland_h ; THREE_ISLAND
-	dw ThreeIslandHouse1_h
-	dw SeviiHouse4_h ; BOND_BRIDGE
+	dw ThreeIslandHouse1_h ; THREE_ISLAND_HOUSE_1
 	dw FourIsland_h ; FOUR_ISLAND
+	dw HallOfFame_h ; HALL_OF_FAME
+	dw UndergroundPathNorthSouth_h ; UNDERGROUND_PATH_NORTH_SOUTH
+	dw ChampionsRoom_h ; CHAMPIONS_ROOM
+	dw UndergroundPathWestEast_h ; UNDERGROUND_PATH_WEST_EAST
+	dw CeladonMart1F_h ; CELADON_MART_1F
+	dw CeladonMart2F_h ; CELADON_MART_2F
+	dw CeladonMart3F_h ; CELADON_MART_3F
+	dw CeladonMart4F_h ; CELADON_MART_4F
+	dw CeladonMartRoof_h ; CELADON_MART_ROOF
+	dw CeladonMartElevator_h ; CELADON_MART_ELEVATOR
+	dw CeladonMansion1F_h ; CELADON_MANSION_1F
+	dw CeladonMansion2F_h ; CELADON_MANSION_2F
+	dw CeladonMansion3F_h ; CELADON_MANSION_3F
+	dw CeladonMansionRoof_h ; CELADON_MANSION_ROOF
+	dw CeladonMansionRoofHouse_h ; CELADON_MANSION_ROOF_HOUSE
+	dw CeladonPokecenter_h ; CELADON_POKECENTER
+	dw CeladonGym_h ; CELADON_GYM
+	dw GameCorner_h ; GAME_CORNER
+	dw CeladonMart5F_h ; CELADON_MART_5F
+	dw GameCornerPrizeRoom_h ; GAME_CORNER_PRIZE_ROOM
+	dw CeladonDiner_h ; CELADON_DINER
+	dw CeladonChiefHouse_h ; CELADON_CHIEF_HOUSE
+	dw CeladonHotel_h ; CELADON_HOTEL
+	dw LavenderPokecenter_h ; LAVENDER_POKECENTER
+	dw PokemonTower1F_h ; POKEMON_TOWER_1F
+	dw PokemonTower2F_h ; POKEMON_TOWER_2F
+	dw PokemonTower3F_h ; POKEMON_TOWER_3F
+	dw PokemonTower4F_h ; POKEMON_TOWER_4F
+	dw PokemonTower5F_h ; POKEMON_TOWER_5F
+	dw PokemonTower6F_h ; POKEMON_TOWER_6F
+	dw PokemonTower7F_h ; POKEMON_TOWER_7F
+	dw MrFujisHouse_h ; MR_FUJIS_HOUSE
+	dw LavenderMart_h ; LAVENDER_MART
+	dw LavenderCuboneHouse_h ; LAVENDER_CUBONE_HOUSE
+	dw FuchsiaMart_h ; FUCHSIA_MART
+	dw FuchsiaBillsGrandpasHouse_h ; FUCHSIA_BILLS_GRANDPAS_HOUSE
+	dw FuchsiaPokecenter_h ; FUCHSIA_POKECENTER
+	dw WardensHouse_h ; WARDENS_HOUSE
+	dw SafariZoneGate_h ; SAFARI_ZONE_GATE
+	dw FuchsiaGym_h ; FUCHSIA_GYM
+	dw FuchsiaMeetingRoom_h ; FUCHSIA_MEETING_ROOM
+	dw SeafoamIslandsB1F_h ; SEAFOAM_ISLANDS_B1F
+	dw SeafoamIslandsB2F_h ; SEAFOAM_ISLANDS_B2F
+	dw SeafoamIslandsB3F_h ; SEAFOAM_ISLANDS_B3F
+	dw SeafoamIslandsB4F_h ; SEAFOAM_ISLANDS_B4F
+	dw VermilionOldRodHouse_h ; VERMILION_OLD_ROD_HOUSE
+	dw FuchsiaGoodRodHouse_h ; FUCHSIA_GOOD_ROD_HOUSE
+	dw PokemonMansion1F_h ; POKEMON_MANSION_1F
+	dw CinnabarGym_h ; CINNABAR_GYM
+	dw CinnabarLab_h ; CINNABAR_LAB
+	dw CinnabarLabTradeRoom_h ; CINNABAR_LAB_TRADE_ROOM
+	dw CinnabarLabMetronomeRoom_h ; CINNABAR_LAB_METRONOME_ROOM
+	dw CinnabarLabFossilRoom_h ; CINNABAR_LAB_FOSSIL_ROOM
+	dw CinnabarPokecenter_h ; CINNABAR_POKECENTER
+	dw CinnabarMart_h ; CINNABAR_MART
+	dw ThreeIslandHouse2_h ; THREE_ISLAND_HOUSE_2
+	dw IndigoPlateauLobby_h ; INDIGO_PLATEAU_LOBBY
+	dw CopycatsHouse1F_h ; COPYCATS_HOUSE_1F
+	dw CopycatsHouse2F_h ; COPYCATS_HOUSE_2F
+	dw FightingDojo_h ; FIGHTING_DOJO
+	dw SaffronGym_h ; SAFFRON_GYM
+	dw SaffronPidgeyHouse_h ; SAFFRON_PIDGEY_HOUSE
+	dw SaffronMart_h ; SAFFRON_MART
+	dw SilphCo1F_h ; SILPH_CO_1F
+	dw SaffronPokecenter_h ; SAFFRON_POKECENTER
+	dw MrPsychicsHouse_h ; MR_PSYCHICS_HOUSE
+	dw Route15Gate1F_h ; ROUTE_15_GATE_1F
+	dw Route15Gate2F_h ; ROUTE_15_GATE_2F
+	dw Route16Gate1F_h ; ROUTE_16_GATE_1F
+	dw Route16Gate2F_h ; ROUTE_16_GATE_2F
+	dw Route16FlyHouse_h ; ROUTE_16_FLY_HOUSE
+	dw Route12SuperRodHouse_h ; ROUTE_12_SUPER_ROD_HOUSE
+	dw Route18Gate1F_h ; ROUTE_18_GATE_1F
+	dw Route18Gate2F_h ; ROUTE_18_GATE_2F
+	dw SeafoamIslands1F_h ; SEAFOAM_ISLANDS_1F
+	dw Route22Gate_h ; ROUTE_22_GATE
+	dw VictoryRoad2F_h ; VICTORY_ROAD_2F
+	dw Route12Gate2F_h ; ROUTE_12_GATE_2F
+	dw VermilionTradeHouse_h ; VERMILION_TRADE_HOUSE
+	dw DiglettsCave_h ; DIGLETTS_CAVE
+	dw VictoryRoad3F_h ; VICTORY_ROAD_3F
+	dw RocketHideoutB1F_h ; ROCKET_HIDEOUT_B1F
+	dw RocketHideoutB2F_h ; ROCKET_HIDEOUT_B2F
+	dw RocketHideoutB3F_h ; ROCKET_HIDEOUT_B3F
+	dw RocketHideoutB4F_h ; ROCKET_HIDEOUT_B4F
+	dw RocketHideoutElevator_h ; ROCKET_HIDEOUT_ELEVATOR
+	dw FourIslandHouse2_h ; FOUR_ISLAND_HOUSE_2
 	dw IcefallCave_h ; ICEFALL_CAVE
 	dw FourIslandHouse_h ; FOUR_ISLAND_HOUSE
-	dw HallOfFame_h
-	dw UndergroundPathNorthSouth_h
-	dw ChampionsRoom_h
-	dw UndergroundPathWestEast_h
-	dw CeladonMart1F_h
-	dw CeladonMart2F_h
-	dw CeladonMart3F_h
-	dw CeladonMart4F_h
-	dw CeladonMartRoof_h
-	dw CeladonMartElevator_h
-	dw CeladonMansion1F_h
-	dw CeladonMansion2F_h
-	dw CeladonMansion3F_h
-	dw CeladonMansionRoof_h
-	dw CeladonMansionRoofHouse_h
-	dw CeladonPokecenter_h
-	dw CeladonGym_h
-	dw GameCorner_h
-	dw CeladonMart5F_h
-	dw GameCornerPrizeRoom_h
-	dw CeladonDiner_h
-	dw CeladonChiefHouse_h
-	dw CeladonHotel_h
-	dw LavenderPokecenter_h
-	dw PokemonTower1F_h
-	dw PokemonTower2F_h
-	dw PokemonTower3F_h
-	dw PokemonTower4F_h
-	dw PokemonTower5F_h
-	dw PokemonTower6F_h
-	dw PokemonTower7F_h
-	dw MrFujisHouse_h
-	dw LavenderMart_h
-	dw LavenderCuboneHouse_h
-	dw FuchsiaMart_h
-	dw FuchsiaBillsGrandpasHouse_h
-	dw FuchsiaPokecenter_h
-	dw WardensHouse_h
-	dw SafariZoneGate_h
-	dw FuchsiaGym_h
-	dw FuchsiaMeetingRoom_h
-	dw SeafoamIslandsB1F_h
-	dw SeafoamIslandsB2F_h
-	dw SeafoamIslandsB3F_h
-	dw SeafoamIslandsB4F_h
-	dw VermilionOldRodHouse_h
-	dw FuchsiaGoodRodHouse_h
-	dw PokemonMansion1F_h
-	dw CinnabarGym_h
-	dw CinnabarLab_h
-	dw CinnabarLabTradeRoom_h
-	dw CinnabarLabMetronomeRoom_h
-	dw CinnabarLabFossilRoom_h
-	dw CinnabarPokecenter_h
-	dw CinnabarMart_h
-	dw ThreeIslandHouse2_h
-	dw IndigoPlateauLobby_h
-	dw CopycatsHouse1F_h
-	dw CopycatsHouse2F_h
-	dw FightingDojo_h
-	dw SaffronGym_h
-	dw SaffronPidgeyHouse_h
-	dw SaffronMart_h
-	dw SilphCo1F_h
-	dw SaffronPokecenter_h
-	dw MrPsychicsHouse_h
-	dw Route15Gate1F_h
-	dw Route15Gate2F_h
-	dw Route16Gate1F_h
-	dw Route16Gate2F_h
-	dw Route16FlyHouse_h
-	dw Route12SuperRodHouse_h
-	dw Route18Gate1F_h
-	dw Route18Gate2F_h
-	dw SeafoamIslands1F_h
-	dw Route22Gate_h
-	dw VictoryRoad2F_h
-	dw Route12Gate2F_h
-	dw VermilionTradeHouse_h
-	dw DiglettsCave_h
-	dw VictoryRoad3F_h
-	dw RocketHideoutB1F_h
-	dw RocketHideoutB2F_h
-	dw RocketHideoutB3F_h
-	dw FourIslandHouse2_h
-	dw RocketHideoutElevator_h
+	dw SilphCo2F_h ; SILPH_CO_2F
+	dw SilphCo3F_h ; SILPH_CO_3F
+	dw SilphCo4F_h ; SILPH_CO_4F
+	dw SilphCo5F_h ; SILPH_CO_5F
+	dw SilphCo6F_h ; SILPH_CO_6F
+	dw SilphCo7F_h ; SILPH_CO_7F
+	dw SilphCo8F_h ; SILPH_CO_8F
+	dw PokemonMansion2F_h ; POKEMON_MANSION_2F
+	dw PokemonMansion3F_h ; POKEMON_MANSION_3F
+	dw PokemonMansionB1F_h ; POKEMON_MANSION_B1F
+	dw SafariZoneEast_h ; SAFARI_ZONE_EAST
+	dw SafariZoneNorth_h ; SAFARI_ZONE_NORTH
+	dw SafariZoneWest_h ; SAFARI_ZONE_WEST
+	dw SafariZoneCenter_h ; SAFARI_ZONE_CENTER
+	dw SafariZoneCenterRestHouse_h ; SAFARI_ZONE_CENTER_REST_HOUSE
+	dw SafariZoneSecretHouse_h ; SAFARI_ZONE_SECRET_HOUSE
+	dw SafariZoneWestRestHouse_h ; SAFARI_ZONE_WEST_REST_HOUSE
+	dw SafariZoneEastRestHouse_h ; SAFARI_ZONE_EAST_REST_HOUSE
+	dw SafariZoneNorthRestHouse_h ; SAFARI_ZONE_NORTH_REST_HOUSE
+	dw CeruleanCave2F_h ; CERULEAN_CAVE_2F
+	dw CeruleanCaveB1F_h ; CERULEAN_CAVE_B1F
+	dw CeruleanCave1F_h ; CERULEAN_CAVE_1F
+	dw NameRatersHouse_h ; NAME_RATERS_HOUSE
+	dw CeruleanBadgeHouse_h ; CERULEAN_BADGE_HOUSE
 	dw FiveIsland_h ; FIVE_ISLAND
-	dw SeviiHouse5_h ; FIVE_ISLE_MEADOW
+	dw RockTunnelB1F_h ; ROCK_TUNNEL_B1F
+	dw SilphCo9F_h ; SILPH_CO_9F
+	dw SilphCo10F_h ; SILPH_CO_10F
+	dw SilphCo11F_h ; SILPH_CO_11F
+	dw SilphCoElevator_h ; SILPH_CO_ELEVATOR
 	dw LostCave_h ; LOST_CAVE
-	dw SilphCo2F_h
-	dw SilphCo3F_h
-	dw SilphCo4F_h
-	dw SilphCo5F_h
-	dw SilphCo6F_h
-	dw SilphCo7F_h
-	dw SilphCo8F_h
-	dw PokemonMansion2F_h
-	dw PokemonMansion3F_h
-	dw PokemonMansionB1F_h
-	dw SafariZoneEast_h
-	dw SafariZoneNorth_h
-	dw SafariZoneWest_h
-	dw SafariZoneCenter_h
-	dw SafariZoneCenterRestHouse_h
-	dw SafariZoneSecretHouse_h
-	dw SafariZoneWestRestHouse_h
-	dw SafariZoneEastRestHouse_h
-	dw SafariZoneNorthRestHouse_h
-	dw CeruleanCave2F_h
-	dw CeruleanCaveB1F_h
-	dw CeruleanCave1F_h
-	dw NameRatersHouse_h
-	dw CeruleanBadgeHouse_h
 	dw RocketWarehouse_h ; ROCKET_WAREHOUSE
-	dw RockTunnelB1F_h
-	dw SilphCo9F_h
-	dw SilphCo10F_h
-	dw SilphCo11F_h
-	dw SilphCoElevator_h
 	dw SixIsland_h ; SIX_ISLAND
-	dw SeviiHouse6_h ; WATER_PATH
-	dw SeviiHouse1_h
-	dw SeviiHouse2_h
 	dw DottedHole_h ; DOTTED_HOLE
-	dw SilphCo2F_h ; UNUSED_MAP_F2
-	dw SilphCo2F_h ; UNUSED_MAP_F3
-	dw SilphCo2F_h ; UNUSED_MAP_F4
-	dw MISTYSROOM_h
-	dw BrunosRoom_h
-	dw AgathasRoom_h
-	dw SummerBeachHouse_h
-	dw SevenIsland_h
-	dw SevaultCanyon_h
-	dw SeviiHouse7_h
-	dw SeviiPokecenter_h
-	dw SeviiMart_h
-	dw SeviiHouse3_h
+	dw MISTYSROOM_h ; MISTYS_ROOM
+	dw BrunosRoom_h ; BRUNOS_ROOM
+	dw AgathasRoom_h ; AGATHAS_ROOM
+	dw SummerBeachHouse_h ; SUMMER_BEACH_HOUSE
+	dw SevenIsland_h ; SEVEN_ISLAND
+	dw SevaultCanyon_h ; SEVAULT_CANYON
+	dw WaterLabyrinth_h ; WATER_LABYRINTH
+	dw OutcastIsland_h ; OUTCAST_ISLAND
+	dw RuinValley_h ; RUIN_VALLEY
 	assert_table_length NUM_MAPS

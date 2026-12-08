@@ -13,4 +13,3 @@ SeviiMart_Object:
 	def_object_events
 	object_event  0,  5, SPRITE_CLERK, STAY, DOWN, TEXT_SEVII_MART_OBJ_1
 
-	def_warps_to SEVII_MART

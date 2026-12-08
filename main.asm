@@ -518,6 +518,8 @@ LikeToUseSurfText:
 	text_far _LikeToUseSurfText
 	text_end
 
+SECTION "Field Move Cut Data", ROMX
+
 _CutTreeText::
 	ld hl, TreeCanBeCutText
 	call PrintText

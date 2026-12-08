@@ -841,9 +841,9 @@ LinkMenu:
 	ld [wWalkBikeSurfState], a ; start walking
 	ld a, [wCurrentMenuItem]
 	and a
-	ld a, SEVII_HOUSE_2
+	ld a, $FD
 	jr nz, .next
-	ld a, SEVII_HOUSE_1
+	ld a, $FE
 .next
 	ld [wCableClubDestinationMap], a
 	ld hl, ColosseumPleaseWaitText

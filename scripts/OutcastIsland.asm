@@ -1,0 +1,4 @@
+OutcastIsland_Script:
+	jp EnableAutoTextBoxDrawing
+
+OutcastIsland_TextPointers:

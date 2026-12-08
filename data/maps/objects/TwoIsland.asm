@@ -7,8 +7,6 @@ TwoIsland_Object:
 
 	def_warp_events
 	warp_event 20,  7, TWO_ISLAND_HOUSE, 1
-	warp_event 32,  9, SEVII_HOUSE_1, 1
-	warp_event 38,  9, SEVII_HOUSE_1, 1
 
 	def_bg_events
 
