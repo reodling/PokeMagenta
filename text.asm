@@ -52,7 +52,7 @@ INCLUDE "text/VictoryRoad1F.asm"
 INCLUDE "text/LancesRoom.asm"
 INCLUDE "text/HallOfFame.asm"
 INCLUDE "text/ChampionsRoom.asm"
-INCLUDE "text/MISTYSROOM.asm"
+INCLUDE "text/MistysRoom.asm"
 INCLUDE "text/BrunosRoom.asm"
 INCLUDE "text/AgathasRoom.asm"
 INCLUDE "text/RockTunnelB1F.asm"
@@ -265,3 +265,186 @@ INCLUDE "data/pokemon/dex_text.asm"
 SECTION "Move Names", ROMX
 
 INCLUDE "data/moves/names.asm"
+
+
+SECTION "Orange Archipelago Text", ROMX
+INCLUDE "text/OneIsland.asm"
+INCLUDE "text/OneIslandPC.asm"
+INCLUDE "text/KindleRoad.asm"
+INCLUDE "text/MtEmberExterior.asm"
+INCLUDE "text/MtEmberInterior.asm"
+INCLUDE "text/TwoIsland.asm"
+INCLUDE "text/CapeBrink.asm"
+INCLUDE "text/TwoIslandHouse.asm"
+INCLUDE "text/ThreeIsland.asm"
+INCLUDE "text/BondBridge.asm"
+INCLUDE "text/FourIsland.asm"
+INCLUDE "text/IcefallCave.asm"
+INCLUDE "text/FourIslandHouse.asm"
+INCLUDE "text/FiveIsland.asm"
+INCLUDE "text/FiveIsleMeadow.asm"
+INCLUDE "text/LostCave.asm"
+INCLUDE "text/RocketWarehouse.asm"
+INCLUDE "text/SixIsland.asm"
+INCLUDE "text/WaterPath.asm"
+INCLUDE "text/DottedHole.asm"
+INCLUDE "text/SevenIsland.asm"
+INCLUDE "text/SevaultCanyon.asm"
+INCLUDE "text/TanobyRuins.asm"
+INCLUDE "text/SeviiPokecenter.asm"
+INCLUDE "text/SeviiMart.asm"
+INCLUDE "text/FarawayIslandInterior.asm"
+INCLUDE "text/FarawayIslandExterior.asm"
+
+_HonogumaDexEntry::
+	text "Its fiery tail burns"
+	next "brighter whenever it"
+	next "is excited or ready"
+	next "to battle."
+	dex
+
+_VolbearDexEntry::
+	text "It channels volcanic"
+	next "heat through its"
+	next "fists to deliver"
+	next "scorching punches."
+	dex
+
+_DynabearDexEntry::
+	text "A ferocious mountain"
+	next "bear whose blazing"
+	next "fur erupts with"
+	next "tremendous power."
+	dex
+
+_CruiseDexEntry::
+	text "It glides swiftly"
+	next "across warm tropical"
+	next "seas using its broad"
+	next "fin-like tail."
+	dex
+
+_AquaDexEntry::
+	text "Seaweed grows along"
+	next "its sleek shell,"
+	next "camouflaging it in"
+	next "coral reefs."
+	dex
+
+_AquariaDexEntry::
+	text "Ruler of deep ocean"
+	next "currents, it commands"
+	next "both waves and lush"
+	next "marine flora."
+	dex
+
+_KotoraDexEntry::
+	text "Static electricity"
+	next "crackles in its round"
+	next "striped fur when it"
+	next "bounds about."
+	dex
+
+_RaitoraDexEntry::
+	text "Each roar releases"
+	next "a thunderclap that"
+	next "shakes the surrounding"
+	next "archipelago."
+	dex
+
+_NorowaraDexEntry::
+	text "A mysterious straw"
+	next "doll animated by"
+	next "wandering spirits on"
+	next "lonely islands."
+	dex
+
+_KyonpanDexEntry::
+	text "It leaps tirelessly"
+	next "through the night,"
+	next "sealed by a paper"
+	next "talisman on its brow."
+	dex
+
+_WolfmanDexEntry::
+	text "Clad in thick glacial"
+	next "fur, it hunts across"
+	next "blizzard-swept"
+	next "mountain peaks."
+	dex
+
+_WarwolfDexEntry::
+	text "Its icy claws freeze"
+	next "anything they strike"
+	next "in a single swift"
+	next "flurry of blows."
+	dex
+
+_BombseekerDexEntry::
+	text "Floating near reefs,"
+	next "it detonates boiling"
+	next "steam blasts when"
+	next "threatened."
+	dex
+
+_MadameDexEntry::
+	text "Having mastered its"
+	next "stalk like a sacred"
+	next "staff, it strikes"
+	next "with psychic grace."
+	dex
+
+_PlucksDexEntry::
+	text "Its colossal pincers"
+	next "can cleave boulders"
+	next "and burrow deep"
+	next "underground."
+	dex
+
+_AnimonDexEntry::
+	text "Exposed to rare"
+	next "mineral ores, its"
+	next "cells hardened into"
+	next "living stone."
+	dex
+
+_TsubomittoDexEntry::
+	text "Instead of acid, its"
+	next "bell brims with"
+	next "fiery nectar that"
+	next "scorches foes."
+	dex
+
+_IkariDexEntry::
+	text "Its heavy anchor tail"
+	next "locks onto ocean"
+	next "floors during fierce"
+	next "tropical storms."
+	dex
+
+_GrotesqueDexEntry::
+	text "Its eerie glowing"
+	next "lure pierces the"
+	next "pitch-black trenches"
+	next "of the deep sea."
+	dex
+
+_TurbanDexEntry::
+	text "A heavy spiral shell"
+	next "armored with toxic"
+	next "icespikes protects"
+	next "its soft body."
+	dex
+
+_TwinzDexEntry::
+	text "Two mischievous"
+	next "spirits bound to a"
+	next "single shadow that"
+	next "never separates."
+	dex
+
+SECTION "FRLG Submaps Text", ROMX
+INCLUDE "text/BerryForest.asm"
+INCLUDE "text/PatternBush.asm"
+INCLUDE "text/NavelRock.asm"
+INCLUDE "text/BirthIsland.asm"

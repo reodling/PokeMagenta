@@ -4,7 +4,6 @@ These instructions explain how to set up the tools required to build **pokeyello
 
 If you run into trouble, ask for help on IRC or Discord (see [README.md](README.md)).
 
-
 ## Windows 10, 11, or newer
 
 Download and install [**Windows Subsystem for Linux**](https://docs.microsoft.com/en-us/windows/wsl/install-win10). Then open the **WSL terminal**.
@@ -28,7 +27,6 @@ cd /mnt/c/Users/<user>/Desktop
 If this works, then follow [the instructions for **Linux**](#linux) below for whatever distribution you installed for WSL.
 
 Otherwise, continue reading below for [the older Windows instructions](#windows-8-or-older).
-
 
 ## Windows 8 or older
 
@@ -60,7 +58,6 @@ cd /cygdrive/c/Users/<user>/Desktop
 
 Now you're ready to [build **pokeyellow**](#build-pokeyellow).
 
-
 ## macOS
 
 Install [**Homebrew**](https://brew.sh/). Follow the official instructions.
@@ -70,7 +67,6 @@ Open **Terminal** and prepare to enter commands.
 Then follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#pre-built) for macOS to install **rgbds 1.0.4**.
 
 Now you're ready to [build **pokeyellow**](#build-pokeyellow).
-
 
 ## Linux
 
@@ -134,7 +130,6 @@ If your distro is not listed here, try to find the required software in its repo
 If `rgbds` is not available, you'll need to follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#building-from-source) to build **rgbds 1.0.4** from source.
 
 Now you're ready to [build **pokeyellow**](#build-pokeyellow).
-
 
 ## Build pokeyellow
 

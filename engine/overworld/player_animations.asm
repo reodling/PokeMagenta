@@ -385,13 +385,21 @@ FishingAnim:
 	call DelayFrames
 	ld hl, wMovementFlags
 	set BIT_LEDGE_OR_FISHING, [hl]
+	farcall GetPlayerOverworldSprite
+	ld b, l
 	ld hl, vNPCSprites
-	ld de, MagentaSprite
-	ld b, BANK(MagentaSprite)
 	ld c, 12
 	call CopyVideoData
-	ld a, $4
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	ld hl, GreenFishingTiles
+	jr z, .loadFishingTiles
+	and a
 	ld hl, RedFishingTiles
+	jr z, .loadFishingTiles
+	ld hl, YellowGirlFishingTiles
+.loadFishingTiles
+	ld a, $4
 	call LoadAnimSpriteGfx
 	ld a, [wSpritePlayerStateData1ImageIndex]
 	ld c, a
@@ -493,6 +501,20 @@ RedFishingTiles:
 	fishing_gfx RedFishingTilesBack,  2, $06
 	fishing_gfx RedFishingTilesSide,  2, $0a
 	fishing_gfx RedFishingRodTiles,   2, $fd
+
+YellowGirlFishingTiles:
+	fishing_gfx YellowGirlFishingTilesFront, 2, $02
+	fishing_gfx YellowGirlFishingTilesBack,  2, $06
+	fishing_gfx YellowGirlFishingTilesSide,  2, $0a
+	fishing_gfx RedFishingRodTiles,      2, $fd
+
+SECTION "Green Fishing GFX Data", ROMX
+
+GreenFishingTiles:
+	fishing_gfx GreenFishingTilesFront, 2, $02
+	fishing_gfx GreenFishingTilesBack,  2, $06
+	fishing_gfx GreenFishingTilesSide,  2, $0a
+	fishing_gfx RedFishingRodTiles,     2, $fd
 
 _HandleMidJump::
 	ld a, [wPlayerJumpingYScreenCoordsIndex]

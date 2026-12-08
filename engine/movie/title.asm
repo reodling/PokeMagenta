@@ -61,7 +61,7 @@ DisplayTitleScreen:
 	call SaveScreenTilesToBuffer2
 	call LoadScreenTilesFromBuffer2
 	call EnableLCD
-	callfar TitleScreen_PlaceClefairy
+	callfar TitleScreen_PlaceTrainer
 	ld a, HIGH(vBGMap0 + $300)
 	call TitleScreenCopyTileMapToVRAM
 	call SaveScreenTilesToBuffer1
@@ -139,11 +139,10 @@ DisplayTitleScreen:
 	ld a, SFX_INTRO_WHOOSH
 	call PlaySound
 
-	callfar TitleScreen_PlacePikaSpeechBubble
 	ld a, SCREEN_HEIGHT_PX
 	ldh [hWY], a
 	call Delay3
-	ldpikacry e, PikachuCry1
+	ldpikacry e, PikachuCry2
 	call TitleScreen_PlayClefairyPCM
 	call WaitForSoundToFinish
 	call StopAllMusic

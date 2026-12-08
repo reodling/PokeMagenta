@@ -1,0 +1,12 @@
+TwoIslandHouse_Script:
+	jp EnableAutoTextBoxDrawing
+TwoIslandHouse_TextPointers:
+	def_text_pointers
+	dw_const TwoIslandHouseT1, TEXT_TWO_ISLAND_HOUSE_OBJ_1
+	dw_const TwoIslandHouseT2, TEXT_TWO_ISLAND_HOUSE_OBJ_2
+TwoIslandHouseT1:
+	text_far _TwoIslandHouseText1
+	text_end
+TwoIslandHouseT2:
+	text_far _TwoIslandHouseText2
+	text_end

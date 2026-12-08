@@ -1,6 +1,6 @@
 WildDataPointers:
 	table_width 2
-	dw NothingWildMons         ; PALLET_TOWN
+	table_width 2
 	dw NothingWildMons         ; VIRIDIAN_CITY
 	dw NothingWildMons         ; PEWTER_CITY
 	dw NothingWildMons         ; CERULEAN_CITY
@@ -11,7 +11,7 @@ WildDataPointers:
 	dw NothingWildMons         ; CINNABAR_ISLAND
 	dw NothingWildMons         ; INDIGO_PLATEAU
 	dw NothingWildMons         ; SAFFRON_CITY
-	dw NothingWildMons         ; unused
+	dw NothingWildMons
 	dw Route1WildMons          ; ROUTE_1
 	dw Route2WildMons          ; ROUTE_2
 	dw Route3WildMons          ; ROUTE_3
@@ -69,16 +69,16 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw BerryForestWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw PatternBushWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
+	dw NavelRockWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -106,17 +106,17 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
+	dw KindleRoadWildMons      ; KINDLE_ROAD
+	dw MtEmberExteriorWildMons ; MT_EMBER_EXTERIOR
 	dw VictoryRoad1FWildMons
+	dw MtEmberInteriorWildMons ; MT_EMBER_INTERIOR
+	dw NothingWildMons
+	dw CapeBrinkWildMons       ; CAPE_BRINK
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
+	dw BondBridgeWildMons      ; BOND_BRIDGE
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -173,7 +173,7 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
+	dw BirthIslandWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -205,7 +205,7 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
+	dw IcefallCaveWildMons     ; ICEFALL_CAVE
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
@@ -237,18 +237,25 @@ WildDataPointers:
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw FiveIsleMeadowWildMons  ; FIVE_ISLE_MEADOW
+	dw LostCaveWildMons        ; LOST_CAVE
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw WaterPathWildMons       ; WATER_PATH
+	dw DottedHoleWildMons      ; DOTTED_HOLE
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
 	dw NothingWildMons
+	dw SevenIslandWildMons
+	dw SevaultCanyonWildMons
+	dw TanobyRuinsWildMons
 	dw NothingWildMons
 	dw NothingWildMons
-	dw NothingWildMons
-	dw NothingWildMons
+	dw Nothing
+	dw Nothing
 	assert_table_length NUM_MAPS
 	dw -1 ; end
 
@@ -323,3 +330,25 @@ INCLUDE "data/wild/maps/VictoryRoad2F.asm"
 INCLUDE "data/wild/maps/VictoryRoad3F.asm"
 INCLUDE "data/wild/maps/VictoryRoad1F.asm"
 INCLUDE "data/wild/maps/DiglettsCave.asm"
+
+
+INCLUDE "data/wild/maps/SevenIsland.asm"
+INCLUDE "data/wild/maps/SevaultCanyon.asm"
+INCLUDE "data/wild/maps/TanobyRuins.asm"
+INCLUDE "data/wild/maps/BerryForest.asm"
+INCLUDE "data/wild/maps/PatternBush.asm"
+INCLUDE "data/wild/maps/NavelRock.asm"
+INCLUDE "data/wild/maps/BirthIsland.asm"
+INCLUDE "data/wild/maps/KindleRoad.asm"
+INCLUDE "data/wild/maps/MtEmberExterior.asm"
+INCLUDE "data/wild/maps/MtEmberInterior.asm"
+INCLUDE "data/wild/maps/CapeBrink.asm"
+INCLUDE "data/wild/maps/BondBridge.asm"
+INCLUDE "data/wild/maps/IcefallCave.asm"
+INCLUDE "data/wild/maps/FiveIsleMeadow.asm"
+INCLUDE "data/wild/maps/LostCave.asm"
+INCLUDE "data/wild/maps/WaterPath.asm"
+INCLUDE "data/wild/maps/DottedHole.asm"
+
+Nothing::
+	db $00, $00

@@ -152,4 +152,25 @@ MonPartyData:
 	nybble ICON_MON       ; Mewtwo
 	nybble ICON_MON       ; Mew
 	nybble ICON_QUADRUPED ; Champeon
+		nybble ICON_QUADRUPED; HONOGUMA
+	nybble ICON_MON      ; VOLBEAR
+	nybble ICON_MON      ; DYNABEAR
+	nybble ICON_WATER    ; CRUISE
+	nybble ICON_WATER    ; AQUA
+	nybble ICON_WATER    ; AQUARIA
+	nybble ICON_QUADRUPED; KOTORA
+	nybble ICON_QUADRUPED; RAITORA
+	nybble ICON_MON      ; NOROWARA
+	nybble ICON_MON      ; KYONPAN
+	nybble ICON_MON      ; WOLFMAN
+	nybble ICON_MON      ; WARWOLF
+	nybble ICON_WATER    ; BOMBSEEKER
+	nybble ICON_BIRD     ; MADAME
+	nybble ICON_BUG      ; PLUCKS
+	nybble ICON_MON      ; ANIMON
+	nybble ICON_GRASS    ; TSUBOMITTO
+	nybble ICON_WATER    ; IKARI
+	nybble ICON_WATER    ; GROTESQUE
+	nybble ICON_HELIX    ; TURBAN
+	nybble ICON_MON      ; TWINZ
 	end_nybble_array NUM_POKEMON

@@ -449,18 +449,32 @@ _OakSpeechText2A::
 	cont "#MON!@"
 	text_end
 
-_OakSpeechText2B::
-	text_start
-
-	para "For some people,"
+_OakSpeechText2Pets::
+	text "For some people,"
 	line "#MON are"
-	cont "pets. Others use"
-	cont "them for fights."
+	cont "pets."
+	prompt
 
-	para "Myself..."
+_OakSpeechText2Fights::
+	text "Others use"
+	line "them for fights."
+	prompt
+
+_OakSpeechText2Myself::
+	text "Myself..."
 
 	para "I study #MON"
 	line "as a profession."
+	prompt
+
+_OakSpeechText2WhatAboutYou::
+	text "But... what"
+	line "about you?"
+	prompt
+
+_OakSpeechText2KnowAlready::
+	text "But... you know"
+	line "all that already!"
 	prompt
 
 _IntroducePlayerText::
@@ -468,15 +482,37 @@ _IntroducePlayerText::
 	line "your name?"
 	prompt
 
-_IntroduceRivalText::
+_IntroduceRivalTextBlue::
 	text "This is my grand-"
-	line "daughter. She's "
-	cont "been your rival "
+	line "son. He's been"
+	cont "your rival since"
+	cont "you were a baby."
+	prompt
+
+_IntroduceRivalTextDaisy::
+	text "This is my grand-"
+	line "daughter. She's"
+	cont "been your rival"
 	cont "for a long time."
+	prompt
+
+_IntroduceRivalTextTrace::
+	text "This is my grand-"
+	line "son. He's been"
+	cont "your friend and"
+	cont "rival for a long"
+	cont "time."
+	prompt
 
 	para "...Erm, what is"
 	line "her name again?"
 	prompt
+
+_ChoosePlayerGenderText::
+	text "Now, which of"
+	line "these is you"
+	cont "again?"
+	done
 
 _OakSpeechText3::
 	text "<PLAYER>!"
@@ -506,7 +542,7 @@ _YourNameIsText::
 
 _HisNameIsText::
 	text "That's right! I"
-	line "remember now! Her"
+	line "remember now! The"
 	cont "name is <RIVAL>!"
 	prompt
 

@@ -1,0 +1,12 @@
+MtEmberExterior_Script:
+	jp EnableAutoTextBoxDrawing
+MtEmberExterior_TextPointers:
+	def_text_pointers
+	dw_const MtEmberExteriorT1, TEXT_MT_EMBER_EXTERIOR_OBJ_1
+	dw_const MtEmberExteriorT2, TEXT_MT_EMBER_EXTERIOR_OBJ_2
+MtEmberExteriorT1:
+	text_far _MtEmberExteriorText1
+	text_end
+MtEmberExteriorT2:
+	text_far _MtEmberExteriorText2
+	text_end

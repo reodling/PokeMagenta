@@ -2,7 +2,7 @@
 ; SpriteSheetPointerTable indexes (see data/sprites/sprites.asm)
 	const_def
 	const SPRITE_NONE                    ; $00
-	const Sprite_Magenta                     ; $01
+	const Sprite_Yellow                      ; $01
 	const SPRITE_BLUE                    ; $02
 	const SPRITE_OAK                     ; $03
 	const SPRITE_YOUNGSTER               ; $04

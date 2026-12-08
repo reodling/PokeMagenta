@@ -118,6 +118,8 @@ ToggleableObjectStates:
 	toggleable_objects_for OAKS_LAB
 	toggle_object_state OAKSLAB_RIVAL,           ON
 	toggle_object_state OAKSLAB_EEVEE_POKE_BALL, ON
+	toggle_object_state OAKSLAB_CHARMANDER_POKE_BALL, ON
+	toggle_object_state OAKSLAB_BULBASAUR_POKE_BALL,  ON
 	toggle_object_state OAKSLAB_OAK1,            OFF
 	toggle_object_state OAKSLAB_POKEDEX1,        ON
 	toggle_object_state OAKSLAB_POKEDEX2,        ON
@@ -349,7 +351,7 @@ ToggleableObjectStates:
 	toggle_object_state SILPHCO11F_ROCKET,   ON
 	toggle_object_state SILPHCO11F_JESSIE,   ON
 
-	toggleable_objects_for UNUSED_MAP_F4
+	toggleable_objects_for DOTTED_HOLE
 	toggle_object_state $02, ON ; unused
 
 	toggleable_objects_for POKEMON_MANSION_2F

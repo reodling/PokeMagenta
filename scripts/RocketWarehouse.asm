@@ -1,0 +1,16 @@
+RocketWarehouse_Script:
+	jp EnableAutoTextBoxDrawing
+RocketWarehouse_TextPointers:
+	def_text_pointers
+	dw_const RocketWarehouseT1, TEXT_ROCKET_WAREHOUSE_OBJ_1
+	dw_const RocketWarehouseT2, TEXT_ROCKET_WAREHOUSE_OBJ_2
+	dw_const RocketWarehouseT3, TEXT_ROCKET_WAREHOUSE_OBJ_3
+RocketWarehouseT1:
+	text_far _RocketWarehouseText1
+	text_end
+RocketWarehouseT2:
+	text_far _RocketWarehouseText2
+	text_end
+RocketWarehouseT3:
+	text_far _RocketWarehouseText3
+	text_end

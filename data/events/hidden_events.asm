@@ -13,7 +13,6 @@ HiddenEventMaps:
 	hidden_event_map SAFARI_ZONE_WEST
 	hidden_event_map CERULEAN_CAVE_2F
 	hidden_event_map CERULEAN_CAVE_B1F
-	hidden_event_map UNUSED_MAP_6F
 	hidden_event_map SEAFOAM_ISLANDS_B2F
 	hidden_event_map SEAFOAM_ISLANDS_B3F
 	hidden_event_map SEAFOAM_ISLANDS_B4F
@@ -41,8 +40,6 @@ HiddenEventMaps:
 	hidden_event_map ROUTE_4
 	hidden_event_map MT_MOON_POKECENTER
 	hidden_event_map ROUTE_9
-	hidden_event_map TRADE_CENTER
-	hidden_event_map COLOSSEUM
 	hidden_event_map INDIGO_PLATEAU
 	hidden_event_map INDIGO_PLATEAU_LOBBY
 	hidden_event_map COPYCATS_HOUSE_2F
@@ -154,7 +151,6 @@ DEF ANY_FACING EQU $d0
 	hidden_event  8, 14, HiddenItems, PP_UP
 	db -1 ; end
 
-	hidden_events_for UNUSED_MAP_6F
 	hidden_event 14, 11, HiddenItems, MAX_ELIXER
 	db -1 ; end
 
@@ -621,7 +617,7 @@ DEF ANY_FACING EQU $d0
 	hidden_event  9,  7, PrintCinnabarQuiz, (TRUE  << 4) | 3
 	hidden_event  9, 13, PrintCinnabarQuiz, (TRUE  << 4) | 4
 	hidden_event  1, 13, PrintCinnabarQuiz, (FALSE << 4) | 5
-	hidden_event  1,  7, PrintCinnabarQuiz, (TRUE  << 4) | 6
+	hidden_event  1,  7, PrintCinnabarQuiz, (FALSE << 4) | 6
 	db -1 ; end
 
 	hidden_events_for CINNABAR_LAB_FOSSIL_ROOM

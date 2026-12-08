@@ -3,6 +3,18 @@ CopyDebugName:
 	jp CopyData
 
 PrepareTitleScreen::
+	; The title screen runs before MainMenu performs its save-file check.
+	call CheckForPlayerNameInSRAM
+	ld a, 0
+	jr c, .hasSaveFile
+	inc a
+	ld [wTitleScreenNoSave], a
+	ld a, BG_PALETTE_RED
+	ld [wBackgroundPalette], a
+	jr .saveCheckDone
+.hasSaveFile
+	ld [wTitleScreenNoSave], a
+.saveCheckDone
 	; These debug names are already copied later in PrepareOakSpeech.
 	; Removing the unused copies below has no apparent impact.
 	; CopyDebugName can also be safely deleted afterwards.
@@ -128,7 +140,21 @@ DisplayTitleScreen:
 	call LoadScreenTilesFromBuffer2
 	call EnableLCD
 
-	ld a, CLEFAIRY ; which Pokemon to show first on the title screen
+	ld a, [wTitleScreenNoSave]
+	and a
+	ld a, PIDGEY
+	jr nz, .loadTitleMon
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, TitlePaletteMons
+	add hl, bc
+	ld a, [hl]
+.loadTitleMon
 	ld [wUnusedTitleMonSpecies], a
 	call LoadTitleMonSprite
 
@@ -325,11 +351,53 @@ ScrollTitleScreenGameVersion:
 	ret
 
 DrawPlayerCharacter:
-	ld hl, PlayerCharacterTitleGraphics
+	ld a, [wTitleScreenNoSave]
+	and a
+	jr nz, .oak
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, .TitleCharacterGraphics
+	add hl, bc
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jr .copyCharacter
+.oak
+	ld hl, TitleTrainerOakGraphics + TILE_SIZE
 	ld de, vSprites
-	ld bc, PlayerCharacterTitleGraphicsEnd - PlayerCharacterTitleGraphics
-	ld a, BANK(PlayerCharacterTitleGraphics)
+	ld b, 7
+.oakCopyRow
+	push bc
+	ld bc, 5 * TILE_SIZE
+	ld a, BANK(TitleTrainerOakGraphics)
 	call FarCopyData
+	ld bc, 2 * TILE_SIZE
+	add hl, bc ; skip the last tile and the next row's first tile
+	pop bc
+	dec b
+	jr nz, .oakCopyRow
+	jr .characterCopied
+.copyCharacter
+	ld de, vSprites
+	ld b, 7
+.copyRow
+	push bc
+	ld bc, TILE_SIZE
+	add hl, bc ; skip the first tile column of the 7-tile portrait
+	ld bc, 5 * TILE_SIZE
+	call CopyData
+	ld bc, TILE_SIZE
+	add hl, bc ; skip the last tile column
+	pop bc
+	dec b
+	jr nz, .copyRow
+.characterCopied
 	call ClearSprites
 	xor a
 	ld [wPlayerCharacterOAMTile], a
@@ -360,6 +428,15 @@ DrawPlayerCharacter:
 	dec b
 	jr nz, .loop
 	ret
+
+.TitleCharacterGraphics:
+	; Keep this table in BG_PALETTE_* order; Magenta remains provisional.
+	dw TitleTrainerRedGraphics
+	dw TitleTrainerBlueGraphics
+	dw TitleTrainerGreenGraphics
+	dw TitleTrainerYellowGraphics
+	dw TitleTrainerMagentaGraphics
+	dw TitleTrainerCyanGraphics
 
 ClearBothBGMaps:
 	ld hl, vBGMap0
@@ -401,15 +478,49 @@ CopyrightTextString:
 
 INCLUDE "data/pokemon/title_mons.asm"
 
+; Initial featured Pokémon for each BG_PALETTE_* option.
+TitlePaletteMons:
+	db CHARMANDER
+	db SQUIRTLE
+	db BULBASAUR
+	db PIKACHU
+	db CLEFAIRY
+	db CUBONE
+
+TitleVersionStrings:
+	dw .Red
+	dw .Blue
+	dw .Green
+	dw .Yellow
+	dw .Magenta
+	dw .Cyan
+
+.Red:     db "RED VERSION@"
+.Blue:    db "BLUE VERSION@"
+.Green:   db "GREEN VERSION@"
+.Yellow:  db "YELLOW VERSION@"
+.Magenta: db "MAGENTA VERSION@"
+.Cyan:    db "CYAN VERSION@"
+
 ; prints version text (red, blue)
 PrintGameVersionOnTitleScreen:
 	hlcoord 5, 8
-	ld de, VersionOnTitleScreenText
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, TitleVersionStrings
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	ld h, d
+	ld l, e
 	jp PlaceString
-
-; these point to special tiles specifically loaded for that purpose and are not usual text
-VersionOnTitleScreenText:
-	db $60,$61,$62,$63,$64,$65,$66,$67,$68,$69,"@" ; "Magenta Version"
 
 DebugNewGamePlayerName:
 	db "NINTEN@"

@@ -117,13 +117,36 @@ SetPal_Slots:
 	ret
 
 SetPal_TitleScreen:
-	ld hl, PalPacket_Titlescreen
+; Use grayscale for Oak on a fresh game; otherwise follow the selected version.
+	ld hl, PalPacket_Empty
+	ld de, wPalPacket
+	ld bc, $10
+	call CopyData
+	ld a, [wTitleScreenNoSave]
+	and a
+	jr z, .selectedPalette
+	ld a, PAL_GRAYMON
+	jr .setTitlePalette
+.selectedPalette
+	call GetBackgroundPaletteID
+.setTitlePalette
+	ld [wPalPacket + 1], a
+	ld [wPalPacket + 3], a
+	ld [wPalPacket + 5], a
+	ld [wPalPacket + 7], a
+	ld hl, wPalPacket
 	ld de, BlkPacket_Titlescreen
 	ret
 
 ; used mostly for menus and the Oak intro
 SetPal_Generic:
-	ld hl, PalPacket_Generic
+	ld hl, PalPacket_Empty
+	ld de, wPalPacket
+	ld bc, $10
+	call CopyData
+	call GetBackgroundPaletteID
+	ld [wPalPacket + 1], a
+	ld hl, wPalPacket
 	ld de, BlkPacket_WholeScreen
 	ret
 
@@ -161,9 +184,9 @@ SetPal_Overworld:
 	jr z, .Lorelei
 	cp BRUNOS_ROOM
 	jr z, .caveOrBruno
-	cp TRADE_CENTER
+	cp SEVII_HOUSE_1
 	jr z, .trade_center_colosseum
-	cp COLOSSEUM
+	cp SEVII_HOUSE_2
 	jr z, .trade_center_colosseum
 .normalDungeonOrBuilding
 	ld a, [wLastMap] ; town or route that current dungeon or building is located
@@ -172,7 +195,7 @@ SetPal_Overworld:
 	jr c, .town
 	ld a, PAL_ROUTE - 1
 .town
-	inc a ; a town's palette ID is its map ID + 1
+	call GetBackgroundPaletteID
 	ld hl, wPalPacket + 1
 	ld [hld], a
 	ld de, BlkPacket_WholeScreen
@@ -408,13 +431,23 @@ GetPal_Clefairy::
 	jr z, .Lorelei
 	cp BRUNOS_ROOM
 	jr z, .caveOrBruno
-	cp TRADE_CENTER
-	jr z, .battleOrTradeCenter
-	cp COLOSSEUM
-	jr z, .battleOrTradeCenter
 .normalDungeonOrBuilding
 	ld a, [wLastMap] ; town or route that current dungeon or building is located
 .townOrRoute
+	cp ONE_ISLAND
+	jr z, .seviiTown
+	cp TWO_ISLAND
+	jr z, .seviiTown
+	cp THREE_ISLAND
+	jr z, .seviiTown
+	cp FOUR_ISLAND
+	jr z, .seviiTown
+	cp FIVE_ISLAND
+	jr z, .seviiTown
+	cp SIX_ISLAND
+	jr z, .seviiTown
+	cp SEVEN_ISLAND
+	jr z, .seviiTown
 	cp SAFFRON_CITY + 1
 	jr c, .town
 	ld a, PAL_ROUTE - 1
@@ -428,6 +461,10 @@ GetPal_Clefairy::
 
 .caveOrBruno
 	ld a, PAL_CAVE - 1
+	jr .town
+
+.seviiTown
+	ld a, PAL_CITRUS - 1
 	jr .town
 
 .Lorelei
@@ -796,9 +833,23 @@ GetCGBBasePalAddress::
 	pop hl
 	ret
 
+GetBackgroundPaletteID:
+	ld a, [wBackgroundPalette]
+	cp NUM_BACKGROUND_PALETTES
+	jr c, .validPalette
+	xor a
+.validPalette
+	ld c, a
+	ld b, 0
+	ld hl, BackgroundPaletteIDs
+	add hl, bc
+	ld a, [hl]
+	ret
+
 DMGPalToCGBPal::
 ; Populate wCGBPal with colors from a base palette, selected using one of the
 ; DMG palette registers.
+; The background palette option overrides the base palette for BGP conversions.
 ; Input:
 ; a = which DMG palette register
 ; de = address of CGB base palette
@@ -806,6 +857,10 @@ DMGPalToCGBPal::
 	jr nz, .notBGP
 	ldh a, [rBGP]
 	ld [wLastBGP], a
+	push af
+	call GetBackgroundPaletteID
+	call GetCGBBasePalAddress
+	pop af
 	jr .convert
 .notBGP
 	dec a

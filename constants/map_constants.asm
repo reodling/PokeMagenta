@@ -36,7 +36,7 @@ ENDM
 	map_const SAFFRON_CITY,                  20, 18 ; $0A
 DEF NUM_CITY_MAPS EQU const_value
 
-	map_const UNUSED_MAP_0B,                  0,  0 ; $0B
+		map_const ONE_ISLAND, 12, 30
 
 DEF FIRST_ROUTE_MAP EQU const_value
 	map_const ROUTE_1,                       10, 18 ; $0C
@@ -114,7 +114,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const MT_MOON_POKECENTER,             7,  4 ; $44
 	end_indoor_group ROUTE_4
 
-	map_const CERULEAN_TRASHED_HOUSE_COPY,    4,  4 ; $45
+	map_const BERRY_FOREST, 24, 16
 	end_indoor_group CERULEAN_CITY_2
 
 	map_const ROUTE_5_GATE,                   4,  3 ; $46
@@ -124,12 +124,13 @@ DEF FIRST_INDOOR_MAP EQU const_value
 
 	map_const ROUTE_6_GATE,                   4,  3 ; $49
 	map_const UNDERGROUND_PATH_ROUTE_6,       4,  4 ; $4A
-	map_const UNDERGROUND_PATH_ROUTE_6_COPY,  4,  4 ; $4B
+	map_const PATTERN_BUSH, 16, 14
 	end_indoor_group ROUTE_6
 
 	map_const ROUTE_7_GATE,                   3,  4 ; $4C
 	map_const UNDERGROUND_PATH_ROUTE_7,       4,  4 ; $4D
-	map_const UNDERGROUND_PATH_ROUTE_7_COPY,  4,  4 ; $4E
+	map_const ONE_ISLAND_HOUSE_1, 7, 4
+	DEF UNDERGROUND_PATH_ROUTE_7_COPY_WIDTH EQU 4
 	end_indoor_group ROUTE_7
 
 	map_const ROUTE_8_GATE,                   3,  4 ; $4F
@@ -174,21 +175,21 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const SS_ANNE_B1F_ROOMS,             12,  8 ; $68
 	end_indoor_group SS_ANNE
 
-	map_const UNUSED_MAP_69,                  0,  0 ; $69
-	map_const UNUSED_MAP_6A,                  0,  0 ; $6A
-	map_const UNUSED_MAP_6B,                  0,  0 ; $6B
+		map_const ONE_ISLAND_PC, 7, 4
+		map_const KINDLE_ROAD, 16, 45
+		map_const ONE_ISLAND_HOUSE_2, 7, 4
 	map_const VICTORY_ROAD_1F,               10,  9 ; $6C
 	end_indoor_group VICTORY_ROAD
 
-	map_const UNUSED_MAP_6D,                  0,  0 ; $6D
-	map_const UNUSED_MAP_6E,                  0,  0 ; $6E
-	map_const UNUSED_MAP_6F,                  0,  0 ; $6F
-	map_const UNUSED_MAP_70,                  0,  0 ; $70
+		map_const MT_EMBER_INTERIOR, 24, 23
+		map_const TWO_ISLAND, 24, 24
+		map_const TRAINER_TOWER, 8, 8
+		map_const TWO_ISLAND_HOUSE, 7, 4
 	map_const LANCES_ROOM,                   13, 13 ; $71
-	map_const UNUSED_MAP_72,                  0,  0 ; $72
-	map_const UNUSED_MAP_73,                  0,  0 ; $73
-	map_const UNUSED_MAP_74,                  0,  0 ; $74
-	map_const UNUSED_MAP_75,                  0,  0 ; $75
+		map_const THREE_ISLAND, 22, 32
+	map_const THREE_ISLAND_HOUSE_1, 7, 4 ; $73
+		map_const SEVII_HOUSE_4, 7, 4
+		map_const FOUR_ISLAND, 24, 20
 	map_const HALL_OF_FAME,                   5,  4 ; $76
 	end_indoor_group POKEMON_LEAGUE
 
@@ -274,7 +275,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const CINNABAR_LAB_FOSSIL_ROOM,       4,  4 ; $AA
 	map_const CINNABAR_POKECENTER,            7,  4 ; $AB
 	map_const CINNABAR_MART,                  4,  4 ; $AC
-	map_const CINNABAR_MART_COPY,             4,  4 ; $AD
+	map_const THREE_ISLAND_HOUSE_2, 7, 4
 	end_indoor_group CINNABAR_ISLAND
 
 	map_const INDIGO_PLATEAU_LOBBY,           5,  5 ; $AE
@@ -333,9 +334,9 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const ROCKET_HIDEOUT_B3F,            15, 14 ; $C9
 	map_const ROCKET_HIDEOUT_B4F,            15, 12 ; $CA
 	map_const ROCKET_HIDEOUT_ELEVATOR,        3,  4 ; $CB
-	map_const UNUSED_MAP_CC,                  0,  0 ; $CC
-	map_const UNUSED_MAP_CD,                  0,  0 ; $CD
-	map_const UNUSED_MAP_CE,                  0,  0 ; $CE
+	map_const FOUR_ISLAND_HOUSE_2, 7, 4 ; $CC
+		map_const ICEFALL_CAVE, 15, 18
+		map_const FOUR_ISLAND_HOUSE, 7, 4
 	end_indoor_group ROCKET_HQ
 
 	map_const SILPH_CO_2F,                   15,  9 ; $CF
@@ -374,7 +375,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const CERULEAN_BADGE_HOUSE,           4,  4 ; $E6
 	end_indoor_group CERULEAN_CITY_3
 
-	map_const UNUSED_MAP_E7,                  0,  0 ; $E7
+		map_const FIVE_ISLAND, 30, 30
 	map_const ROCK_TUNNEL_B1F,               20, 18 ; $E8
 	end_indoor_group ROCK_TUNNEL_2
 
@@ -384,14 +385,14 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const SILPH_CO_ELEVATOR,              2,  2 ; $EC
 	end_indoor_group SILPH_CO_2
 
-	map_const UNUSED_MAP_ED,                  0,  0 ; $ED
-	map_const UNUSED_MAP_EE,                  0,  0 ; $EE
-	map_const TRADE_CENTER,                   5,  4 ; $EF
-	map_const COLOSSEUM,                     10,  4 ; $F0
-	map_const UNUSED_MAP_F1,                  0,  0 ; $F1
-	map_const UNUSED_MAP_F2,                  0,  0 ; $F2
-	map_const UNUSED_MAP_F3,                  0,  0 ; $F3
-	map_const UNUSED_MAP_F4,                  0,  0 ; $F4
+		map_const SEVII_HOUSE_5, 7, 4
+		map_const LOST_CAVE, 34, 25
+	map_const SEVII_HOUSE_1, 24, 20 ; $EF
+	map_const SEVII_HOUSE_2, 24, 20 ; $F0
+		map_const ROCKET_WAREHOUSE, 10, 10
+		map_const SIX_ISLAND, 26, 22
+		map_const SEVII_HOUSE_6, 7, 4
+		map_const DOTTED_HOLE, 20, 24
 	map_const MISTYS_ROOM,                  5,  6 ; $F5
 	map_const BRUNOS_ROOM,                    5,  6 ; $F6
 	map_const AGATHAS_ROOM,                   5,  6 ; $F7
@@ -399,6 +400,12 @@ DEF FIRST_INDOOR_MAP EQU const_value
 
 	map_const SUMMER_BEACH_HOUSE,             7,  4 ; $F8
 	end_indoor_group ROUTE_19
+	map_const SEVEN_ISLAND, 16, 32
+	map_const SEVAULT_CANYON, 15, 50
+	map_const SEVII_HOUSE_7, 7, 4
+	map_const SEVII_POKECENTER, 7, 4
+	map_const SEVII_MART, 4, 4
+	map_const SEVII_HOUSE_3, 24, 20
 DEF NUM_MAPS EQU const_value
 
 ; Indoor maps, such as houses, use this as the Map ID in their exit warps

@@ -12,7 +12,7 @@ MapHeaderBanks::
 	db BANK(CinnabarIsland_h)
 	db BANK(IndigoPlateau_h)
 	db BANK(SaffronCity_h)
-	db $01 ; UNUSED_MAP_0B
+	db BANK(OneIsland_h) ; ONE_ISLAND
 	db BANK(Route1_h)
 	db BANK(Route2_h)
 	db BANK(Route3_h)
@@ -106,19 +106,19 @@ MapHeaderBanks::
 	db BANK(SSAnne1FRooms_h)
 	db BANK(SSAnne2FRooms_h)
 	db BANK(SSAnneB1FRooms_h)
-	db $1D ; UNUSED_MAP_69
-	db $1D ; UNUSED_MAP_6A
-	db $1D ; UNUSED_MAP_6B
-	db BANK(VictoryRoad1F_h)
-	db $1D ; UNUSED_MAP_6D
-	db $1D ; UNUSED_MAP_6E
-	db $1D ; UNUSED_MAP_6F
-	db $1D ; UNUSED_MAP_70
-	db BANK(LancesRoom_h)
-	db $1D ; UNUSED_MAP_72
-	db $1D ; UNUSED_MAP_73
-	db $1D ; UNUSED_MAP_74
-	db $1D ; UNUSED_MAP_75
+	db BANK(OneIslandPC_h) ; ONE_ISLAND_PC
+	db BANK(KindleRoad_h) ; KINDLE_ROAD
+	db BANK(OneIslandHouse2_h) ; MT_EMBER_EXTERIOR
+	db BANK(MtEmberInterior_h) ; MT_EMBER_INTERIOR
+	db BANK(TwoIsland_h) ; TWO_ISLAND
+	db BANK(TrainerTower_h) ; CAPE_BRINK
+	db BANK(TwoIslandHouse_h) ; TWO_ISLAND_HOUSE
+	db BANK(ThreeIsland_h) ; THREE_ISLAND
+	db BANK(ThreeIslandHouse1_h)
+	db BANK(SeviiHouse4_h) ; BOND_BRIDGE
+	db BANK(FourIsland_h) ; FOUR_ISLAND
+	db BANK(IcefallCave_h) ; ICEFALL_CAVE
+	db BANK(FourIslandHouse_h) ; FOUR_ISLAND_HOUSE
 	db BANK(HallOfFame_h)
 	db BANK(UndergroundPathNorthSouth_h)
 	db BANK(ChampionsRoom_h)
@@ -203,11 +203,11 @@ MapHeaderBanks::
 	db BANK(RocketHideoutB1F_h)
 	db BANK(RocketHideoutB2F_h)
 	db BANK(RocketHideoutB3F_h)
-	db BANK(RocketHideoutB4F_h)
+	db BANK(FourIslandHouse2_h)
 	db BANK(RocketHideoutElevator_h)
-	db $01 ; UNUSED_MAP_CC
-	db $01 ; UNUSED_MAP_CD
-	db $01 ; UNUSED_MAP_CE
+	db BANK(FiveIsland_h) ; FIVE_ISLAND
+	db BANK(SeviiHouse5_h) ; FIVE_ISLE_MEADOW
+	db BANK(LostCave_h) ; LOST_CAVE
 	db BANK(SilphCo2F_h)
 	db BANK(SilphCo3F_h)
 	db BANK(SilphCo4F_h)
@@ -232,17 +232,17 @@ MapHeaderBanks::
 	db BANK(CeruleanCave1F_h)
 	db BANK(NameRatersHouse_h)
 	db BANK(CeruleanBadgeHouse_h)
-	db $01 ; UNUSED_MAP_E7
+	db BANK(RocketWarehouse_h) ; ROCKET_WAREHOUSE
 	db BANK(RockTunnelB1F_h)
 	db BANK(SilphCo9F_h)
 	db BANK(SilphCo10F_h)
 	db BANK(SilphCo11F_h)
 	db BANK(SilphCoElevator_h)
-	db $11 ; UNUSED_MAP_ED
-	db $11 ; UNUSED_MAP_EE
-	db BANK(TradeCenter_h)
-	db BANK(Colosseum_h)
-	db $11 ; UNUSED_MAP_F1
+	db BANK(SixIsland_h) ; SIX_ISLAND
+	db BANK(SeviiHouse6_h) ; WATER_PATH
+	db BANK(SeviiHouse1_h)
+	db BANK(SeviiHouse2_h)
+	db BANK(DottedHole_h) ; DOTTED_HOLE
 	db $11 ; UNUSED_MAP_F2
 	db $11 ; UNUSED_MAP_F3
 	db $11 ; UNUSED_MAP_F4
@@ -250,4 +250,10 @@ MapHeaderBanks::
 	db BANK(BrunosRoom_h)
 	db BANK(AgathasRoom_h)
 	db BANK(SummerBeachHouse_h)
+	db BANK(SevenIsland_h)
+	db BANK(SevaultCanyon_h)
+	db BANK(SeviiHouse7_h)
+	db BANK(SeviiPokecenter_h)
+	db BANK(SeviiMart_h)
+	db BANK(SeviiHouse3_h)
 	assert_table_length NUM_MAPS

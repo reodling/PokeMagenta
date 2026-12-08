@@ -50,6 +50,13 @@ TrainerDataPointers:
 	dw BlueData
 	dw GreenData
 	dw RedData
+	dw CissyData
+	dw DannyData
+	dw RudyData
+	dw LuanaData
+	dw DrakeData
+	dw MagentaData
+	dw OrangeData
 	assert_table_length NUM_TRAINERS
 
 ; if first byte != $FF, then
@@ -483,8 +490,8 @@ BirdKeeperData:
 	db 28, SPEAROW, DODUO, FEAROW, 0
 
 BlackbeltData:
-; Fighting Dojo
-	db 37, HITMONLEE, HITMONCHAN, 0
+; Fighting Dojo (Mustard)
+	db 37, HITMONLEE, HITMONCHAN, MADAME, POLIWRATH, 0
 	db 31, MANKEY, MANKEY, PRIMEAPE, 0
 	db 32, MACHOP, MACHOKE, 0
 	db 36, PRIMEAPE, 0
@@ -495,6 +502,8 @@ BlackbeltData:
 	db 38, DUGTRIO, SANDSLASH, MAROWAK, 0
 ; Victory Road 2F
 	db 43, MACHOKE, MACHOP, MACHOKE, 0
+; Fighting Dojo Audience (Koichi)
+	db 44, HITMONLEE, HITMONCHAN, MACHAMP, 0
 
 Rival1Data:
 ; Oak's Lab
@@ -760,3 +769,20 @@ GreenData:
 	db 50, BLASTOISE, 0
 RedData:
 	db 50, CHARIZARD, 0
+
+CissyData:
+	db $FF, 58, SEADRA, 59, GOLDUCK, 60, VAPOREON, 62, BLASTOISE, 0
+DannyData:
+	db $FF, 60, NIDOQUEEN, 61, MACHAMP, 61, SCYTHER, 62, ELECTRODE, 63, GOLEM, 0
+RudyData:
+	db $FF, 62, ELECTABUZZ, 62, EXEGGUTOR, 63, STARMIE, 64, ALAKAZAM, 0
+LuanaData:
+	db $FF, 63, ALAKAZAM, 63, MAROWAK, 64, CLEFABLE, 64, KANGASKHAN, 65, RAPIDASH, 0
+DrakeData:
+	db $FF, 65, DITTO, 65, ONIX, 66, GENGAR, 66, VENUSAUR, 67, ELECTABUZZ, 70, DRAGONITE, 0
+
+MagentaData:
+	db $FF, 50, PIKACHU, 0
+
+OrangeData:
+	db $FF, 50, PIKACHU, 0

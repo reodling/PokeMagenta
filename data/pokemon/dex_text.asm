@@ -1519,3 +1519,4 @@ _ChampeonDexEntry::
 	next "bravery is"
 	next "legendary. "
 	dex
+

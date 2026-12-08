@@ -1,0 +1,19 @@
+	object_const_def
+	const_export ROCKET_WAREHOUSE_OBJ_1
+	const_export ROCKET_WAREHOUSE_OBJ_2
+	const_export ROCKET_WAREHOUSE_OBJ_3
+
+RocketWarehouse_Object:
+	db $00 ; border block
+
+	def_warp_events
+	warp_event 17, 18, FIVE_ISLAND, 1
+
+	def_bg_events
+
+	def_object_events
+	object_event  4,  4, SPRITE_ROCKET, STAY, DOWN, TEXT_ROCKET_WAREHOUSE_OBJ_1
+	object_event  0,  5, SPRITE_ROCKET, STAY, DOWN, TEXT_ROCKET_WAREHOUSE_OBJ_2
+	object_event  7,  4, SPRITE_ROCKET, STAY, DOWN, TEXT_ROCKET_WAREHOUSE_OBJ_3
+
+	def_warps_to ROCKET_WAREHOUSE

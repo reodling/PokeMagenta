@@ -196,4 +196,25 @@ CryData::
 	mon_cry SFX_CRY_21, $55, $01 ; Bellsprout
 	mon_cry SFX_CRY_25, $44, $20 ; Weepinbell
 	mon_cry SFX_CRY_25, $66, $CC ; Victreebel
+	mon_cry SFX_CRY_04, $00, $80 ; HONOGUMA
+	mon_cry SFX_CRY_04, $20, $A0 ; VOLBEAR
+	mon_cry SFX_CRY_04, $40, $FF ; DYNABEAR
+	mon_cry SFX_CRY_1D, $00, $80 ; KURUSU
+	mon_cry SFX_CRY_1D, $20, $A0 ; AQUA
+	mon_cry SFX_CRY_1D, $40, $FF ; AQUARIA
+	mon_cry SFX_CRY_0F, $20, $80 ; KOTORA
+	mon_cry SFX_CRY_0F, $40, $C0 ; RAITORA
+	mon_cry SFX_CRY_1C, $30, $90 ; NOROWARA
+	mon_cry SFX_CRY_1C, $50, $D0 ; KYONPAN
+	mon_cry SFX_CRY_1F, $10, $90 ; WOLFMAN
+	mon_cry SFX_CRY_1F, $30, $E0 ; WARWOLF
+	mon_cry SFX_CRY_06, $40, $B0 ; BOMBOON
+	mon_cry SFX_CRY_10, $30, $C0 ; MADAME
+	mon_cry SFX_CRY_14, $20, $E0 ; PLUX
+	mon_cry SFX_CRY_0E, $50, $B0 ; ANIMON
+	mon_cry SFX_CRY_25, $55, $D0 ; TSUBOMITTO
+	mon_cry SFX_CRY_19, $20, $C0 ; IKARI
+	mon_cry SFX_CRY_19, $40, $E0 ; GUROTESU
+	mon_cry SFX_CRY_18, $30, $C0 ; TURBANN
+	mon_cry SFX_CRY_1C, $20, $B0 ; TWINZ
 	assert_table_length NUM_POKEMON_INDEXES

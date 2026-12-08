@@ -841,9 +841,9 @@ LinkMenu:
 	ld [wWalkBikeSurfState], a ; start walking
 	ld a, [wCurrentMenuItem]
 	and a
-	ld a, COLOSSEUM
+	ld a, SEVII_HOUSE_2
 	jr nz, .next
-	ld a, TRADE_CENTER
+	ld a, SEVII_HOUSE_1
 .next
 	ld [wCableClubDestinationMap], a
 	ld hl, ColosseumPleaseWaitText
@@ -983,6 +983,6 @@ ColosseumClearText:
 
 TradeCenterText:
 	db   "TRADE CENTER"
-	next "COLOSSEUM"
-	next "COLOSSEUM2"
+	next "SEVII HOUSE 2"
+	next "SEVII HOUSE 22"
 	next "CANCEL@"

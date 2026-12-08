@@ -157,4 +157,26 @@
 	const DEX_MEW        ; 151
 	const DEX_CHAMPEON   ; 152
 
+	const DEX_HONOGUMA
+	const DEX_VOLBEAR
+	const DEX_DYNABEAR
+	const DEX_CRUISE
+	const DEX_AQUA
+	const DEX_AQUARIA
+	const DEX_KOTORA
+	const DEX_RAITORA
+	const DEX_NOROWARA
+	const DEX_KYONPAN
+	const DEX_WOLFMAN
+	const DEX_WARWOLF
+	const DEX_BOMBSEEKER
+	const DEX_MADAME
+	const DEX_PLUCKS
+	const DEX_ANIMON
+	const DEX_TSUBOMITTO
+	const DEX_IKARI
+	const DEX_GROTESQUE
+	const DEX_TURBAN
+	const DEX_TWINZ
+
 DEF NUM_POKEMON EQU const_value - 1

@@ -70,7 +70,6 @@ ROMX $8
 	"Music 2"
 ROMX $9
 	"Pics 1"
-	"Battle Engine 3"
 ROMX $A
 	"Pics 2"
 	"Battle Engine 4"
@@ -223,14 +222,29 @@ ROMX $3C
 ROMX $3D
 	"Battle Engine 8"
 	"Pics 7"
-	"Battle Engine 9"
 ROMX $3E
 	"Colosseum"
 	"Colosseum Sprites"
 	"PokecenterNetcafe Tileset"
+	"Title Oak Graphics"
 ROMX $3F
 	"Overworld Pikachu"
 	"NPC Sprites 3"
+ROMX $40
+	"Battle Engine 3"
+	"Orange Archipelago Maps"
+ROMX $41
+	"Music 5"
+ROMX $42
+	"Orange Archipelago Maps 2"
+ROMX $43
+	"Orange Archipelago Text"
+ROMX $44
+	"Orange Archipelago Maps 3"
+ROMX $45
+	"Battle Engine 9"
+ROMX $46
+	"Yellow Intro"
 WRAM0
 	"Audio RAM"
 	org $c100
@@ -244,7 +258,7 @@ WRAM0
 	"Main Data"
 	"Current Box Data"
 	"CGB Palette Data"
-	org $df15
+	org $df22
 	"Stack"
 VRAM $0
 	"VRAM"

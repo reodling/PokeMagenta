@@ -1,3 +1,4 @@
+
 # Bugs and Glitches
 
 These are sections of the original Pokémon Yellow game code that clearly do not work as intended or only work in limited circumstances.

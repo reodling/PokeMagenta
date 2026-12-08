@@ -1,4 +1,26 @@
-PlayIntroScene:
+PlayYellowPetsSegment::
+	ldh a, [rIE]
+	push af
+	xor a
+	ldh [rIF], a
+	ld a, $f
+	ldh [rIE], a
+	ld a, $8
+	ldh [rSTAT], a
+	call InitYellowIntroGFXAndMusic
+	call DelayFrame
+.petsLoop
+	ld a, [wYellowIntroCurrentScene]
+	cp $6
+	jp nc, PlayYellowIntroScene.go_to_title_screen
+	call DoIntroCutscene
+	xor a
+	ld [wCurrentAnimatedObjectOAMBufferOffset], a
+	call RunObjectAnimations
+	call DelayFrame
+	jr .petsLoop
+
+PlayYellowIntroScene::
 	ldh a, [rIE]
 	push af
 	xor a
@@ -128,6 +150,8 @@ YellowIntro_NextScene:
 	ret
 
 YellowIntroScene0:
+        xor a
+        call YellowIntro_PrepareNextScenePalette
 	xor a
 	ldh [hLCDCPointer], a
 	lb de, $58, $58
@@ -138,6 +162,10 @@ YellowIntroScene0:
 	ldh [hSCY], a
 	ld a, $90
 	ldh [hWY], a
+        ld a, $ff
+        ld [wLastBGP], a
+        ld [wLastOBP0], a
+        ld [wLastOBP1], a
 	ld a, $e4
 	ldh [rBGP], a
 	ldh [rOBP0], a
@@ -597,6 +625,10 @@ YellowIntroScene14:
 	call DelayFrame
 	xor a
 	ldh [hAutoBGTransferEnabled], a
+        ld a, $ff
+        ld [wLastBGP], a
+        ld [wLastOBP0], a
+        ld [wLastOBP1], a
 	ld a, $e4
 	ldh [rOBP0], a
 	ldh [rBGP], a
@@ -630,6 +662,10 @@ YellowIntroScene15:
 .expired
 	xor a
 	ldh [hLCDCPointer], a
+        ld a, $ff
+        ld [wLastBGP], a
+        ld [wLastOBP0], a
+        ld [wLastOBP1], a
 	ld a, $e4
 	ldh [rBGP], a
 	ldh [rOBP0], a
@@ -772,6 +808,10 @@ YellowIntro_PrepareNextScenePalette:
 	ldh [hWY], a
 	ld a, $e3
 	ldh [rLCDC], a
+        ld a, $ff
+        ld [wLastBGP], a
+        ld [wLastOBP0], a
+        ld [wLastOBP1], a
 	ld a, $e4
 	ldh [rBGP], a
 	ldh [rOBP0], a
@@ -818,6 +858,9 @@ Request7TileTransferFromC810ToC710:
 	ret
 
 InitYellowIntroGFXAndMusic:
+	ld a, LCDC_DEFAULT | LCDC_OBJ_ON
+	ldh [rLCDC], a
+	call GBPalNormal
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	ldh [hSCX], a

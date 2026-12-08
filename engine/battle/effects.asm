@@ -23,6 +23,24 @@ _JumpMoveEffect:
 
 INCLUDE "data/moves/effects_pointers.asm"
 
+
+SleepSideEffect:
+	call BattleRandom
+	cp 10 percent ; chance of sleep
+	ret nc
+	call CheckTargetSubstitute ; PokeMagenta (Stadium rule): Substitute blocks secondary status
+	ret nz
+	ld de, wEnemyMonStatus
+	ldh a, [hWhoseTurn]
+	and a
+	jr z, .checkStatus
+	ld de, wBattleMonStatus
+.checkStatus
+	ld a, [de]
+	and a
+	ret nz ; don't overwrite or print fail message if already statused
+	jr SleepEffect.setSleepCounter
+
 SleepEffect:
 	ld de, wEnemyMonStatus
 	ld bc, wEnemyBattleStatus2
@@ -60,16 +78,10 @@ SleepEffect:
 	call BattleRandom
 	and SLP_MASK
 	jr z, .setSleepCounter
-	ld b, a
-	ld a, [wChosenColosseum2Cup]
-	and a
-	jr z, .notColosseum2
-	; In Yellow's Colosseum 2 (and Stadium), sleep lasts 1-3 turns, not 1-7
-	ld a, b
+	; PokeMagenta (Stadium rule): sleep always lasts 1-3 turns instead of 1-7
 	and %11
 	jr z, .setSleepCounter
 	ld b, a
-.notColosseum2
 	ld a, b
 	ld [de], a
 	call PlayCurrentMoveAnimation2
@@ -224,12 +236,8 @@ FreezeBurnParalyzeEffect:
 	ld a, [wPlayerMoveEffect]
 	cp FREEZE_SIDE_EFFECT2
 	jr nz, .notBlizzard1
-	; In Yellow's Colosseum 2 (and Stadium), Blizzard has a 10% freeze chance, not 30%
-	ld a, [wChosenColosseum2Cup]
-	and a
+	; PokeMagenta (Stadium rule): Blizzard always has a 10% freeze chance instead of 30%
 	ld a, FREEZE_SIDE_EFFECT1
-	ld b, 30 percent + 1
-	jr z, .regular_effectiveness
 	ld b, 10 percent + 1
 	jr .regular_effectiveness
 .notBlizzard1
@@ -290,12 +298,8 @@ FreezeBurnParalyzeEffect:
 	ld a, [wEnemyMoveEffect]
 	cp FREEZE_SIDE_EFFECT2
 	jr nz, .notBlizzard2
-	; In Yellow's Colosseum 2 (and Stadium), Blizzard has a 10% freeze chance, not 30%
-	ld a, [wChosenColosseum2Cup]
-	and a
+	; PokeMagenta (Stadium rule): Blizzard always has a 10% freeze chance instead of 30%
 	ld a, FREEZE_SIDE_EFFECT1
-	ld b, 30 percent + 1
-	jr z, .regular_effectiveness2
 	ld b, 10 percent + 1
 	jr .regular_effectiveness2
 .notBlizzard2
@@ -1229,11 +1233,20 @@ SubstituteEffect:
 
 HyperBeamEffect:
 	ld hl, wPlayerBattleStatus2
+	ld de, wEnemyMonHP
 	ldh a, [hWhoseTurn]
 	and a
 	jr z, .hyperBeamEffect
 	ld hl, wEnemyBattleStatus2
+	ld de, wBattleMonHP
 .hyperBeamEffect
+	; PokeMagenta (Stadium rule): no recharge turn if target was KO'd
+	ld a, [de]
+	ld b, a
+	inc de
+	ld a, [de]
+	or b
+	ret z
 	set NEEDS_TO_RECHARGE, [hl] ; mon now needs to recharge
 	ret
 

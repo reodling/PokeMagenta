@@ -91,6 +91,8 @@ ENDM
 	toggle_consts_for OAKS_LAB
 	const TOGGLE_OAKS_LAB_RIVAL                ; 2B
 	const TOGGLE_STARTER_BALL_1                ; 2C
+	const TOGGLE_STARTER_BALL_2
+	const TOGGLE_STARTER_BALL_3
 	const TOGGLE_OAKS_LAB_OAK_1                ; 2D
 	const TOGGLE_POKEDEX_1                     ; 2E
 	const TOGGLE_POKEDEX_2                     ; 2F
@@ -322,8 +324,8 @@ ENDM
 	const TOGGLE_SILPH_CO_11F_2                ; BD
 	const TOGGLE_SILPH_CO_11F_JESSIE           ; BE
 
-	toggle_consts_for UNUSED_MAP_F4
-	const TOGGLE_UNUSED_MAP_F4_1               ; BF XXX sprite doesn't exist
+	toggle_consts_for DOTTED_HOLE
+	const TOGGLE_DOTTED_HOLE_1               ; BF XXX sprite doesn't exist
 
 	toggle_consts_for POKEMON_MANSION_2F
 	const TOGGLE_POKEMON_MANSION_2F_ITEM       ; C0 X

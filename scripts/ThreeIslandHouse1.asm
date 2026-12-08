@@ -1,0 +1,5 @@
+ThreeIslandHouse1_Script:
+	jp EnableAutoTextBoxDrawing
+
+ThreeIslandHouse1_TextPointers:
+	def_text_pointers

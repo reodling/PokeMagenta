@@ -1011,6 +1011,7 @@ wWereAnyMonsAsleep::
 wNumShakes::
 wWhichBadge::
 wUnusedTitleMonSpecies::
+wTitleScreenNoSave:: db
 wPlayerCharacterOAMTile::
 ; the number of small stars OAM entries to move down
 wMoveDownSmallStarsOAMCount::
@@ -1946,7 +1947,8 @@ wOptions:: db
 
 wObtainedBadges:: flag_array NUM_BADGES
 
-wUnusedObtainedBadges:: db
+; Reuses the old unused byte to keep the saved Main Data block size unchanged.
+wBackgroundPalette:: db
 
 wLetterPrintingDelayFlags:: db
 
@@ -2353,8 +2355,8 @@ wLastBlackoutMap:: db
 ; destination map (for certain types of special warps, not ordinary walking)
 wDestinationMap:: db
 
-; initialized to $ff, but nothing ever reads it
-wUnusedPlayerDataByte:: db
+; $00 = boy, $01 = girl; stored with the main save data
+wPlayerGender:: db
 
 ; used to store the tile in front of the boulder when trying to push a boulder
 ; also used to store the result of the collision check ($ff for a collision and $00 for no collision)
@@ -2530,7 +2532,7 @@ wBGPPalsBuffer:: ds NUM_ACTIVE_PALS * PAL_SIZE
 SECTION "Stack", WRAM0
 
 ; the stack grows downward
-	ds $eb - 1
+	ds $de - 1
 wStack:: db
 
 ENDSECTION

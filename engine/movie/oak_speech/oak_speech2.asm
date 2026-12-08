@@ -1,11 +1,34 @@
+; Choose a default name from the selected gender's list, or enter a custom name.
 ChoosePlayerName:
 	call OakSpeechSlidePicRight
-	ld de, DefaultNamesPlayer
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .greenNames
+	cp PLAYER_YELLOW
+	jr z, .yellowNames
+	cp PLAYER_CYAN
+	jr z, .cyanNames
+	ld de, DefaultNamesRed
+	ld hl, DefaultNamesRedList
+	jr .displayNames
+.greenNames
+	ld de, DefaultNamesGreen
+	ld hl, DefaultNamesGreenList
+	jr .displayNames
+.yellowNames
+	ld de, DefaultNamesYellow
+	ld hl, DefaultNamesYellowList
+	jr .displayNames
+.cyanNames
+	ld de, DefaultNamesCyan
+	ld hl, DefaultNamesCyanList
+.displayNames
+	push hl
 	call DisplayIntroNameTextBox
+	pop hl
 	ld a, [wCurrentMenuItem]
 	and a
 	jr z, .customName
-	ld hl, DefaultNamesPlayerList
 	call GetDefaultName
 	ld de, wPlayerName
 	call OakSpeechSlidePicLeft
@@ -20,8 +43,9 @@ ChoosePlayerName:
 	jr z, .customName
 	call ClearScreen
 	call Delay3
-	ld de, RedPicFront
-	ld b, BANK(RedPicFront)
+	call GetPlayerFrontPic
+	ld b, l
+	ld c, 0
 	call IntroDisplayPicCenteredOrUpperRight
 .done
 	ld hl, YourNameIsText
@@ -33,12 +57,34 @@ YourNameIsText:
 
 ChooseRivalName:
 	call OakSpeechSlidePicRight
-	ld de, DefaultNamesRival
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .daisyRival
+	cp PLAYER_YELLOW
+	jr z, .traceCyanRival
+	cp PLAYER_CYAN
+	jr z, .traceYellowRival
+	ld de, DefaultNamesRivalBlue
+	ld hl, DefaultNamesRivalBlueList
+	jr .showRivalNames
+.daisyRival
+	ld de, DefaultNamesRivalMagenta
+	ld hl, DefaultNamesRivalMagentaList
+	jr .showRivalNames
+.traceCyanRival
+	ld de, DefaultNamesRivalCyan
+	ld hl, DefaultNamesRivalCyanList
+	jr .showRivalNames
+.traceYellowRival
+	ld de, DefaultNamesRivalYellow
+	ld hl, DefaultNamesRivalYellowList
+.showRivalNames
+	push hl
 	call DisplayIntroNameTextBox
+	pop hl
 	ld a, [wCurrentMenuItem]
 	and a
 	jr z, .customName
-	ld hl, DefaultNamesRivalList
 	call GetDefaultName
 	ld de, wRivalName
 	call OakSpeechSlidePicLeft
@@ -53,8 +99,8 @@ ChooseRivalName:
 	jr z, .customName
 	call ClearScreen
 	call Delay3
-	ld de, Rival1Pic
-	ld b, BANK(Rival1Pic)
+	call GetRivalIntroPic
+	ld b, l
 	call IntroDisplayPicCenteredOrUpperRight
 .done
 	ld hl, HisNameIsText

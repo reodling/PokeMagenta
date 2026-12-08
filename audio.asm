@@ -468,6 +468,8 @@ INCLUDE "audio/music/routes3.asm"
 INCLUDE "audio/music/routes4.asm"
 INCLUDE "audio/music/indigoplateau.asm"
 INCLUDE "audio/music/pallettown.asm"
+
+SECTION "Music 5", ROMX
 INCLUDE "audio/music/unusedsong.asm"
 INCLUDE "audio/music/cities1.asm"
 INCLUDE "audio/sfx/get_item1_1.asm"
@@ -532,12 +534,14 @@ INCLUDE "audio/music/yellowintro.asm"
 
 SECTION "Music 4", ROMX
 
+
+
 INCLUDE "audio/music/surfingpikachu.asm"
 INCLUDE "audio/music/yellowunusedsong.asm"
 INCLUDE "audio/music/meetjessiejames.asm"
 
 IF !DEF(_DEBUG)
-	INCBIN "garbage/bank20.2bpp", 185
+	INCBIN "garbage/bank20.2bpp", 220
 ENDC
 
 
@@ -549,3 +553,7 @@ INCLUDE "audio/pikachu_cries_pointers.asm"
 
 ; Pikachu cries are in different banks
 INCLUDE "audio/pikachu_cries.asm"
+
+SECTION "SW Nidorino Music", ROMX
+INCLUDE "audio/music/sw_leaderbattle.asm"
+INCLUDE "audio/music/sw_nidorinointro.asm"

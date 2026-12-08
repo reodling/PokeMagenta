@@ -130,6 +130,15 @@ OaksLabFollowedOakScript:
 	ret
 
 OaksLabOakChooseMonSpeechScript:
+	CheckEvent EVENT_STANDARD_STARTER_MODE
+	jr nz, .keepThreeBalls
+	ld a, TOGGLE_STARTER_BALL_2
+	ld [wToggleableObjectIndex], a
+	predef HideObject
+	ld a, TOGGLE_STARTER_BALL_3
+	ld [wToggleableObjectIndex], a
+	predef HideObject
+.keepThreeBalls
 	SetEvent EVENT_OAK_ASKED_TO_CHOOSE_MON
 	ld a, PAD_SELECT | PAD_START | PAD_CTRL_PAD
 	ld [wJoyIgnore], a
@@ -710,6 +719,8 @@ OaksLab_TextPointers:
 	def_text_pointers
 	dw_const OaksLabRivalText,                          TEXT_OAKSLAB_RIVAL
 	dw_const OaksLabEeveePokeBallText,                  TEXT_OAKSLAB_EEVEE_POKE_BALL
+	dw_const OaksLabCharmanderPokeBallText,             TEXT_OAKSLAB_CHARMANDER_POKE_BALL
+	dw_const OaksLabBulbasaurPokeBallText,              TEXT_OAKSLAB_BULBASAUR_POKE_BALL
 	dw_const OaksLabOak1Text,                           TEXT_OAKSLAB_OAK1
 	dw_const OaksLabPokedexText,                        TEXT_OAKSLAB_POKEDEX1
 	dw_const OaksLabPokedexText,                        TEXT_OAKSLAB_POKEDEX2
@@ -739,6 +750,8 @@ OaksLab_TextPointers:
 OaksLab_TextPointers2:
 	dw OaksLabRivalText
 	dw OaksLabEeveePokeBallText
+	dw OaksLabCharmanderPokeBallText
+	dw OaksLabBulbasaurPokeBallText
 	dw OaksLabOak1Text
 	dw OaksLabPokedexText
 	dw OaksLabPokedexText
@@ -780,6 +793,8 @@ OaksLabRivalText:
 
 OaksLabEeveePokeBallText:
 	text_asm
+	CheckEvent EVENT_STANDARD_STARTER_MODE
+	jp nz, OaksLabSquirtlePokeBallTextInner
 	ld a, $1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	CheckEvent EVENT_OAK_ASKED_TO_CHOOSE_MON
@@ -921,6 +936,7 @@ OaksLabPokedexText:
 	text_asm
 	ld hl, .Text
 	call PrintText
+	predef StarterDex
 	jp TextScriptEnd
 
 .Text:
@@ -1151,3 +1167,69 @@ OaksLabScientistText:
 .Text:
 	text_far _OaksLabScientistText
 	text_end
+
+
+OaksLabCharmanderPokeBallText:
+	text_asm
+	ld a, CHARMANDER
+	ld [wCurPartySpecies], a
+	ld a, TOGGLE_STARTER_BALL_2
+	ld [wToggleableObjectIndex], a
+	ld hl, .PromptText
+	ld b, SQUIRTLE
+	jr OaksLabPickStandardStarterCommon
+.PromptText:
+	text_far _OaksLabYouWantCharmanderText
+	text_end
+
+OaksLabSquirtlePokeBallTextInner:
+	ld a, SQUIRTLE
+	ld [wCurPartySpecies], a
+	ld a, TOGGLE_STARTER_BALL_1
+	ld [wToggleableObjectIndex], a
+	ld hl, .PromptText
+	ld b, BULBASAUR
+	jr OaksLabPickStandardStarterCommon
+.PromptText:
+	text_far _OaksLabYouWantSquirtleText
+	text_end
+
+OaksLabBulbasaurPokeBallText:
+	text_asm
+	ld a, BULBASAUR
+	ld [wCurPartySpecies], a
+	ld a, TOGGLE_STARTER_BALL_3
+	ld [wToggleableObjectIndex], a
+	ld hl, .PromptText
+	ld b, CHARMANDER
+	jr OaksLabPickStandardStarterCommon
+.PromptText:
+	text_far _OaksLabYouWantBulbasaurText
+	text_end
+
+OaksLabPickStandardStarterCommon:
+	push bc
+	push hl
+	call PrintText
+	call YesNoChoice
+	pop hl
+	pop bc
+	ld a, [wCurrentMenuItem]
+	and a
+	jp nz, TextScriptEnd
+	ld a, [wCurPartySpecies]
+	ld [wPlayerStarter], a
+	ld [wNamedObjectIndex], a
+	call GetMonName
+	ld a, b
+	ld [wRivalStarter], a
+	predef HideObject
+	ld a, [wCurPartySpecies]
+	ld b, a
+	ld c, 5
+	call GivePokemon
+	SetEvent EVENT_GOT_STARTER
+	SetEvent EVENT_PALLET_AFTER_GETTING_POKEBALLS_2
+	ld a, SCRIPT_OAKSLAB_RIVAL_CHALLENGES_PLAYER
+	ld [wOaksLabCurScript], a
+	jp TextScriptEnd

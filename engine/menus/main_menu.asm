@@ -1,3 +1,12 @@
+BootCheckSave::
+	ld a, 1
+	ld [wSaveFileStatus], a
+	call CheckForPlayerNameInSRAM
+	ret nc
+	ld a, 2
+	ld [wSaveFileStatus], a
+	ret
+
 MainMenu:
 ; Check save file
 	call InitOptions
@@ -127,6 +136,8 @@ InitOptions:
 	ld [wLetterPrintingDelayFlags], a
 	ld a, TEXT_DELAY_MEDIUM
 	ld [wOptions], a
+	ld a, BG_PALETTE_RED
+	ld [wBackgroundPalette], a
 	ld a, 64 ; audio?
 	ld [wPrinterSettings], a
 	ret

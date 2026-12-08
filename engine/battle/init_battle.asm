@@ -149,6 +149,11 @@ _LoadTrainerPic:
 	ld a, [wTrainerPicPointer + 1]
 	ld d, a ; de contains pointer to trainer pic
 	ld a, [wTrainerClass]
+	cp MAGENTA
+	jr c, .checkPics7
+	ld a, BANK("Pics 8")
+	jr .loadSprite
+.checkPics7
 	cp BLUE
 	jr c, .notNewCupChamp
 	ld a, BANK("Pics 7")
@@ -158,7 +163,7 @@ _LoadTrainerPic:
 	and a
 	ld a, BANK("Trainer Pics")
 	jr z, .loadSprite
-	ld a, BANK(RedPicFront)
+	ld a, BANK(YellowGirlPicFront)
 .loadSprite
 	call UncompressSpriteFromDE
 	ld de, vFrontPic

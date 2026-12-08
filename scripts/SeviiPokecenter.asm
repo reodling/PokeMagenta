@@ -1,0 +1,7 @@
+SeviiPokecenter_Script:
+	jp EnableAutoTextBoxDrawing
+SeviiPokecenter_TextPointers:
+	def_text_pointers
+	dw_const SeviiPokecenterN, TEXT_SEVII_POKECENTER_OBJ_1
+SeviiPokecenterN:
+	script_pokecenter_nurse

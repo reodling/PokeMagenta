@@ -168,3 +168,29 @@ _VermilionCityGymSignText::
 _VermilionCityHarborSignText::
 	text "VERMILION HARBOR"
 	done
+
+_VermilionCitySeagallopPromptText::
+	text "Ahoy, there! Are"
+	line "you <PLAYER>, the"
+	cont "CHAMPION?"
+
+	para "The SEAGALLOP"
+	line "high-speed ferry"
+	cont "is now in service!"
+
+	para "Set sail for"
+	line "MIKAN ISLAND?"
+	done
+
+_VermilionCitySeagallopSetSailText::
+	text "Aye, aye! All"
+	line "aboard the"
+	cont "SEAGALLOP!"
+	done
+
+_VermilionCitySeagallopDeclineText::
+	text "Whenever you wish"
+	line "to visit the"
+	cont "ORANGE ISLANDS,"
+	cont "just say the word!"
+	done

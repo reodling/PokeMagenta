@@ -6478,11 +6478,12 @@ LoadPlayerBackPic:
 	ld de, ProfOakPicBack
 	cp BATTLE_TYPE_CLEFAIRY ; is it the pikachu battle at the beginning of the game?
 	jr z, .next
-	ld de, RedPicBack
+	farcall GetPlayerBackPic
 .next
-	ld a, BANK(RedPicBack)
-	ASSERT BANK(RedPicBack) == BANK(OldManPicBack)
-	ASSERT BANK(RedPicBack) == BANK(ProfOakPicBack)
+	ld a, BANK(YellowGirlPicBack)
+	ASSERT BANK(YellowGirlPicBack) == BANK(OldManPicBack)
+	ASSERT BANK(YellowGirlPicBack) == BANK(ProfOakPicBack)
+	ASSERT BANK(YellowGirlPicBack) == BANK(YellowPlayerPicBack)
 	call UncompressSpriteFromDE
 	predef ScaleSpriteByTwo
 	ld hl, wShadowOAM

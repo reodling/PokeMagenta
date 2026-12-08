@@ -9,8 +9,8 @@ InitPlayerData2:
 	ldh a, [hRandomAdd]
 	ld [wPlayerID + 1], a
 
-	ld a, $ff
-	ld [wUnusedPlayerDataByte], a
+	ld a, PLAYER_RED
+	ld [wPlayerGender], a
 
 	ld a, 90 ; initialize happiness to 90
 	ld [wClefairyHappiness], a
@@ -39,8 +39,7 @@ DEF START_MONEY EQU $3000
 
 	ld hl, wObtainedBadges
 	ld [hli], a
-	ASSERT wObtainedBadges + 1 == wUnusedObtainedBadges
-	ld [hl], a
+	ASSERT wObtainedBadges + 1 == wBackgroundPalette
 
 	ld hl, wPlayerCoins
 	ld [hli], a

@@ -1,0 +1,12 @@
+FourIslandHouse_Script:
+	jp EnableAutoTextBoxDrawing
+FourIslandHouse_TextPointers:
+	def_text_pointers
+	dw_const FourIslandHouseT1, TEXT_FOUR_ISLAND_HOUSE_OBJ_1
+	dw_const FourIslandHouseT2, TEXT_FOUR_ISLAND_HOUSE_OBJ_2
+FourIslandHouseT1:
+	text_far _FourIslandHouseText1
+	text_end
+FourIslandHouseT2:
+	text_far _FourIslandHouseText2
+	text_end

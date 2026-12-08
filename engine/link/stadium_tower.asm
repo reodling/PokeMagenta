@@ -47,6 +47,92 @@ PrepareStadiumBattle::
 
 GetStadiumEntryPtr:
 	ld a, [wChosenColosseum2Cup]
+	cp 5
+	jr nz, .notPrimeBoss
+	ld a, [wStadiumRound]
+	cp 7
+	jp nz, .standardLookup
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .primeRed
+	cp PLAYER_YELLOW
+	jr z, .primeCyan
+	cp PLAYER_CYAN
+	jr z, .primeYellow
+	ld hl, PrimeBossGreen
+	ret
+.primeRed
+	ld hl, PrimeBossRed
+	ret
+.primeCyan
+	ld hl, PrimeBossCyan
+	ret
+.primeYellow
+	ld hl, PrimeBossYellow
+	ret
+.notPrimeBoss
+	cp 4
+	jr z, .standardLookup
+	ld a, [wStadiumRound]
+	cp 7
+	jp nz, .standardLookup
+	; Cups 1..3 Round 7 Boss: Magenta -> Cyan -> Blue, with active rival in highest slot (Cup 3)
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .greenRivalLadder
+	cp PLAYER_YELLOW
+	jr z, .cyanRivalLadder
+	cp PLAYER_CYAN
+	jr z, .yellowRivalLadder
+	; Red -> Rival is Blue: Cup 1 Magenta, Cup 2 Cyan, Cup 3 Blue
+	ld a, [wChosenColosseum2Cup]
+	cp 1
+	jr z, .bossMagenta18
+	cp 2
+	jr z, .bossCyan28
+	ld hl, PokeBossBlue
+	ret
+.greenRivalLadder
+	; Green -> Rival is Magenta (Daisy): Cup 1 Cyan, Cup 2 Blue, Cup 3 Magenta
+	ld a, [wChosenColosseum2Cup]
+	cp 1
+	jr z, .bossCyan18
+	cp 2
+	jr z, .bossBlue28
+	ld hl, PokeBossMagenta
+	ret
+.cyanRivalLadder
+	; Yellow -> Rival is Cyan (Trace): Cup 1 Magenta, Cup 2 Blue, Cup 3 Cyan
+	ld a, [wChosenColosseum2Cup]
+	cp 1
+	jr z, .bossMagenta18
+	cp 2
+	jr z, .bossBlue28
+	ld hl, PokeBossCyan
+	ret
+.yellowRivalLadder
+	; Cyan -> Rival is Yellow (Trace): Cup 1 Magenta, Cup 2 Blue, Cup 3 Yellow
+	ld a, [wChosenColosseum2Cup]
+	cp 1
+	jr z, .bossMagenta18
+	cp 2
+	jr z, .bossBlue28
+	ld hl, PokeBossYellow
+	ret
+.bossMagenta18
+	ld hl, CleffaBossMagenta
+	ret
+.bossCyan18
+	ld hl, CleffaBossCyan
+	ret
+.bossCyan28
+	ld hl, PetitBossCyan
+	ret
+.bossBlue28
+	ld hl, PetitBossBlue
+	ret
+.standardLookup
+	ld a, [wChosenColosseum2Cup]
 	dec a
 	add a
 	ld c, a
@@ -167,6 +253,33 @@ PokeT7:
 PokeBossGreen:
 	db GREEN, "GREEN@"
 	db $FF, 53, BLASTOISE, 51, CLEFABLE, 51, JOLTEON, 0
+PokeBossBlue:
+	db BLUE, "BLUE@"
+	db $FF, 53, PIDGEOT, 52, ALAKAZAM, 53, JOLTEON, 0
+PokeBossCyan:
+	db RIVAL2, "CYAN@"
+	db $FF, 53, CLEFABLE, 52, VILEPLUME, 53, VAPOREON, 0
+PokeBossMagenta:
+	db MAGENTA, "MAGENTA@"
+	db $FF, 53, RAICHU, 52, MAROWAK, 53, FLAREON, 0
+PokeBossYellow:
+	db RIVAL2, "YELLOW@"
+	db $FF, 53, CLEFABLE, 52, VILEPLUME, 53, VAPOREON, 0
+CleffaBossMagenta:
+	db MAGENTA, "MAGENTA@"
+	db $FF, 18, PIKACHU, 16, CUBONE, 16, ODDISH, 0
+PetitBossCyan:
+	db RIVAL2, "CYAN@"
+	db $FF, 28, CLEFAIRY, 27, GLOOM, 27, EEVEE, 0
+PrimeBossGreen:
+	db GREEN, "GREEN@"
+	db $FF, 100, BLASTOISE, 100, CLEFABLE, 100, MEWTWO, 0
+PrimeBossYellow:
+	db GREEN, "YELLOW@"
+	db $FF, 100, BUTTERFREE, 100, CLEFABLE, 100, ZAPDOS, 0
+PrimeBossCyan:
+	db ORANGE, "CYAN@"
+	db $FF, 100, RAICHU, 100, VAPOREON, 100, ARTICUNO, 0
 
 CleffaCupTrainers:
 	dw CleffaT1, CleffaT2, CleffaT3, CleffaT4, CleffaT5, CleffaT6, CleffaT7, CleffaBossCyan

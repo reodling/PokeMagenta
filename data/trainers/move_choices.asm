@@ -60,5 +60,12 @@ TrainerClassMoveChoiceModifications:
 	move_choices 1, 3    ; BLUE
 	move_choices 1, 3    ; GREEN
 	move_choices 1, 3    ; RED
+	move_choices 1, 3    ; CISSY
+	move_choices 1, 3    ; DANNY
+	move_choices 1, 3    ; RUDY
+	move_choices 1, 3    ; LUANA
+	move_choices 1, 3    ; DRAKE
+	move_choices 1, 3    ; MAGENTA
+	move_choices 1, 3    ; ORANGE
 	assert __move_choices__ == NUM_TRAINERS, \
 		"TrainerClassMoveChoiceModifications: expected {d:NUM_TRAINERS} entries, got {d:__move_choices__}"

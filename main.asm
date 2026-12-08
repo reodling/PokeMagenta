@@ -19,6 +19,7 @@ INCLUDE "engine/overworld/special_warps.asm"
 INCLUDE "engine/debug/debug_party.asm"
 INCLUDE "engine/menus/naming_screen.asm"
 INCLUDE "engine/movie/oak_speech/oak_speech2.asm"
+INCLUDE "engine/movie/oak_speech/player_gender.asm"
 INCLUDE "engine/items/subtract_paid_money.asm"
 INCLUDE "engine/menus/swap_items.asm"
 INCLUDE "engine/events/pokemart.asm"
@@ -164,7 +165,7 @@ INCLUDE "data/pokemon/base_stats.asm"
 INCLUDE "data/pokemon/cries.asm"
 INCLUDE "engine/battle/trainer_ai.asm"
 INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"
-INCLUDE "gfx/trade.asm"
+
 INCLUDE "engine/pokemon/evos_moves.asm"
 
 
@@ -405,6 +406,10 @@ INCLUDE "engine/battle/get_trainer_name.asm"
 INCLUDE "engine/math/random.asm"
 INCLUDE "engine/predefs.asm"
 
+SECTION "Title Oak Graphics", ROMX
+
+TitleTrainerOakGraphics: INCBIN "gfx/trainers/prof.oak.2bpp"
+
 
 SECTION "Colosseum", ROMX
 
@@ -557,3 +562,10 @@ TreeCanBeCutText:
 LikeToUseCutText:
 	text_far _LikeToUseCutText
 	text_end
+
+SECTION "Spaceworld Data", ROMX
+INCLUDE "gfx/trade.asm"
+INCLUDE "engine/minigames/sevii_prize_exchange.asm"
+
+SECTION "Yellow Intro", ROMX
+INCLUDE "engine/movie/intro_yellow.asm"

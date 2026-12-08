@@ -1744,11 +1744,10 @@ RunMapScript::
 	ret
 
 LoadWalkingPlayerSpriteGraphics::
-; new sprite copy stuff
 	xor a
 	ld [wPlayerState], a
-	ld b, BANK(MagentaSprite)
-	ld de, MagentaSprite
+	farcall GetPlayerOverworldSprite
+	ld b, l
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadSurfingPlayerSpriteGraphicsByState::
@@ -1778,19 +1777,14 @@ LoadSurfingPlayerSpriteGraphics::
 	jr LoadPlayerSpriteGraphicsCommon
 
 LoadBikePlayerSpriteGraphics::
-	ld b, BANK(MagentaBikeSprite)
-	ld de, MagentaBikeSprite
+	farcall GetPlayerBikeSprite
+	ld b, l
 	; fallthrough
 LoadPlayerSpriteGraphicsCommon::
 	ld hl, vNPCSprites
-	push de
-	push hl
-	push bc
+	; CopyVideoData preserves B, DE, and HL; C is reset before each copy.
 	ld c, $c
 	call CopyVideoData
-	pop bc
-	pop hl
-	pop de
 	ld a, $c0
 	add e
 	ld e, a
@@ -2120,7 +2114,7 @@ ResetUsingStrengthOutOfBattleBit:
 	ret
 
 ForceBikeOrSurf::
-	ld b, BANK(MagentaSprite)
+	ld b, BANK(YellowGirlSprite)
 	ld hl, LoadPlayerSpriteGraphics ; in bank 0
 	call Bankswitch
 	jp PlayDefaultMusic ; update map/player state?
@@ -2283,6 +2277,13 @@ LoadSprite::
 	ret
 
 CheckForUserInterruption::
+	ld a, [wSaveFileStatus]
+	cp 1
+	jr nz, .allowSkip
+	call DelayFrames
+	and a
+	ret
+.allowSkip
 ; Return carry if Up+Select+B, Start or A are pressed in c frames.
 ; Used only in the intro and title screen.
 	call DelayFrame

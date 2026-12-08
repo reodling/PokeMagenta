@@ -67,4 +67,13 @@ DEF SET_PAL_DEFAULT EQU $ff
 	const PAL_CLEFAIRY_PORTRAIT     ; $26
 	const PAL_PIKACHUS_BEACH_TITLE ; $27
 	const PAL_MAGENTAMON           ; $28
+	const PAL_ORANGEMON            ; $29
+	const PAL_VERSION_RED          ; $2A
+	const PAL_VERSION_BLUE         ; $2B
+	const PAL_VERSION_GREEN        ; $2C
+	const PAL_VERSION_YELLOW       ; $2D
+	const PAL_VERSION_MAGENTA      ; $2E
+	const PAL_VERSION_CYAN         ; $2F
+	const PAL_VERSION_ORANGE       ; $30
+	const PAL_CITRUS               ; $31
 DEF NUM_SGB_PALS EQU const_value

@@ -1,11 +1,11 @@
 _ViridianPokecenterGentlemanText::
-	text "Feel free to use"
-	line "any of the PCs"
-	cont "on the right!"
+	text "You can any of"
+	line "These PCs."
 
-	para "Ask the attendant"
-	line "at the counter if"
-	cont "you need PC help!"
+	para "The receptionist"
+	line "told me to ask"
+	cont "if I needed any"
+	cont "Help. So kind!"
 	done
 
 _ViridianPokecenterCooltrainerMText::

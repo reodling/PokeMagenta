@@ -53,6 +53,13 @@ TrainerNamePointers:
 	dw wTrainerName
 	dw wTrainerName
 	dw wTrainerName
+	dw wTrainerName
+	dw wTrainerName
+	dw wTrainerName
+	dw wTrainerName
+	dw wTrainerName
+	dw .MagentaName
+	dw .OrangeName
 	assert_table_length NUM_TRAINERS
 
 .YoungsterName:     db "YOUNGSTER@"
@@ -71,8 +78,15 @@ TrainerNamePointers:
 .JugglerName:       db "JUGGLER@"
 .BlackbeltName:     db "BLACKBELT@"
 .ProfOakName:       db "PROF.OAK@"
-.ChiefName:         db "CHIEF@"
+.ChiefName:         db "EXECUTIVE@"
 .ScientistName:     db "SCIENTIST@"
 .RocketName:        db "ROCKET@"
 .CooltrainerMName:  db "COOLTRAINER♂@"
 .CooltrainerFName:  db "COOLTRAINER♀@"
+.CissyName:         db "CISSY@"
+.DannyName:         db "DANNY@"
+.RudyName:          db "RUDY@"
+.LuanaName:         db "LUANA@"
+.DrakeName:         db "DRAKE@"
+.MagentaName:       db "TRACE@"
+.OrangeName:        db "CHASE@"

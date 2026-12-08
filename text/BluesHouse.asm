@@ -1,14 +1,29 @@
-_BluesHouseDaisyRivalAtLabText::
-	text "Hi <PLAYER>!"
-	line "<RIVAL> is out at"
-	cont "Gramps' lab."
+_BluesHouseCyanRivalAtLabText::
+	text "CYAN: Oh, hi,"
+	line "<PLAYER>. <RIVAL>"
+	cont "is out at Gramps'"
+	cont "lab, naturally."
 	done
 
-_BluesHouseDaisyOfferMapText::
-	text "Gramps asked you"
-	line "to run an errand?"
-	cont "Here, this will"
-	cont "help you!"
+_BluesHouseBlueRivalAtLabText::
+	text "BLUE: Yo <PLAYER>!"
+	line "<RIVAL> is over"
+	cont "at Gramps' lab."
+	done
+
+_BluesHouseCyanOfferMapText::
+	text "CYAN: Gramps sent"
+	line "you on an errand?"
+	cont "How sweet! Here,"
+	cont "try not to get"
+	cont "lost with this."
+	prompt
+
+_BluesHouseBlueOfferMapText::
+	text "BLUE: Gramps got"
+	line "you running an"
+	cont "errand? Here, take"
+	cont "this TOWN MAP!"
 	prompt
 
 _GotMapText::
@@ -23,20 +38,42 @@ _BluesHouseDaisyBagFullText::
 	line "stuff with you."
 	done
 
-_BluesHouseDaisyUseMapText::
-	text "Use the TOWN MAP"
-	line "to find out where"
+_BluesHouseCyanUseMapText::
+	text "CYAN: Use the TOWN"
+	line "MAP so you don't"
+	cont "wander in circles."
+
+	para "Do try to keep"
+	line "up, <PLAYER>!"
+	done
+
+_BluesHouseBlueUseMapText::
+	text "BLUE: Use the TOWN"
+	line "MAP to check where"
 	cont "you are."
 
-	para "Smell you later,"
+	para "Smell ya later,"
 	line "<PLAYER>!"
 	done
 
-_BluesHouseDaisyWalkingText::
-	text "Spending time"
-	line "with your #MON"
-	cont "makes them more"
-	cont "friendly to you."
+_BluesHouseMagentaWalkingText::
+	text "MAGENTA: Hi! I'm"
+	line "TRACE, BLUE and"
+	cont "CYAN's little bro!"
+
+	para "Spending time with"
+	line "your #MON makes"
+	cont "them trust you!"
+	done
+
+_BluesHouseBlueWalkingText::
+	text "BLUE: My little"
+	line "bro TRACE is off"
+	cont "challenging gyms."
+
+	para "Raise your #MON"
+	line "right if you want"
+	cont "to beat him!"
 	done
 
 _BluesHouseTownMapText::

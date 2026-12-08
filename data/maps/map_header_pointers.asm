@@ -12,7 +12,7 @@ MapHeaderPointers::
 	dw CinnabarIsland_h
 	dw IndigoPlateau_h
 	dw SaffronCity_h
-	dw SaffronCity_h ; UNUSED_MAP_0B
+	dw OneIsland_h ; ONE_ISLAND
 	dw Route1_h
 	dw Route2_h
 	dw Route3_h
@@ -70,16 +70,16 @@ MapHeaderPointers::
 	dw BikeShop_h
 	dw CeruleanMart_h
 	dw MtMoonPokecenter_h
-	dw CeruleanTrashedHouse_h ; CERULEAN_TRASHED_HOUSE_COPY
+	dw BerryForest_h
 	dw Route5Gate_h
 	dw UndergroundPathRoute5_h
 	dw Daycare_h
 	dw Route6Gate_h
 	dw UndergroundPathRoute6_h
-	dw UndergroundPathRoute6_h ; UNDERGROUND_PATH_ROUTE_6_COPY
+	dw PatternBush_h
 	dw Route7Gate_h
 	dw UndergroundPathRoute7_h
-	dw UndergroundPathRoute7Copy_h
+	dw OneIslandHouse1_h
 	dw Route8Gate_h
 	dw UndergroundPathRoute8_h
 	dw RockTunnelPokecenter_h
@@ -106,19 +106,19 @@ MapHeaderPointers::
 	dw SSAnne1FRooms_h
 	dw SSAnne2FRooms_h
 	dw SSAnneB1FRooms_h
-	dw LancesRoom_h ; UNUSED_MAP_69
-	dw LancesRoom_h ; UNUSED_MAP_6A
-	dw LancesRoom_h ; UNUSED_MAP_6B
-	dw VictoryRoad1F_h
-	dw LancesRoom_h ; UNUSED_MAP_6D
-	dw LancesRoom_h ; UNUSED_MAP_6E
-	dw LancesRoom_h ; UNUSED_MAP_6F
-	dw LancesRoom_h ; UNUSED_MAP_70
-	dw LancesRoom_h
-	dw LancesRoom_h ; UNUSED_MAP_72
-	dw LancesRoom_h ; UNUSED_MAP_73
-	dw LancesRoom_h ; UNUSED_MAP_74
-	dw LancesRoom_h ; UNUSED_MAP_75
+	dw OneIslandPC_h ; ONE_ISLAND_PC
+	dw KindleRoad_h ; KINDLE_ROAD
+	dw OneIslandHouse2_h ; MT_EMBER_EXTERIOR
+	dw MtEmberInterior_h ; MT_EMBER_INTERIOR
+	dw TwoIsland_h ; TWO_ISLAND
+	dw TrainerTower_h ; CAPE_BRINK
+	dw TwoIslandHouse_h ; TWO_ISLAND_HOUSE
+	dw ThreeIsland_h ; THREE_ISLAND
+	dw ThreeIslandHouse1_h
+	dw SeviiHouse4_h ; BOND_BRIDGE
+	dw FourIsland_h ; FOUR_ISLAND
+	dw IcefallCave_h ; ICEFALL_CAVE
+	dw FourIslandHouse_h ; FOUR_ISLAND_HOUSE
 	dw HallOfFame_h
 	dw UndergroundPathNorthSouth_h
 	dw ChampionsRoom_h
@@ -174,7 +174,7 @@ MapHeaderPointers::
 	dw CinnabarLabFossilRoom_h
 	dw CinnabarPokecenter_h
 	dw CinnabarMart_h
-	dw CinnabarMart_h ; CINNABAR_MART_COPY
+	dw ThreeIslandHouse2_h
 	dw IndigoPlateauLobby_h
 	dw CopycatsHouse1F_h
 	dw CopycatsHouse2F_h
@@ -203,11 +203,11 @@ MapHeaderPointers::
 	dw RocketHideoutB1F_h
 	dw RocketHideoutB2F_h
 	dw RocketHideoutB3F_h
-	dw RocketHideoutB4F_h
+	dw FourIslandHouse2_h
 	dw RocketHideoutElevator_h
-	dw RocketHideoutElevator_h ; UNUSED_MAP_CC
-	dw RocketHideoutElevator_h ; UNUSED_MAP_CD
-	dw RocketHideoutElevator_h ; UNUSED_MAP_CE
+	dw FiveIsland_h ; FIVE_ISLAND
+	dw SeviiHouse5_h ; FIVE_ISLE_MEADOW
+	dw LostCave_h ; LOST_CAVE
 	dw SilphCo2F_h
 	dw SilphCo3F_h
 	dw SilphCo4F_h
@@ -232,17 +232,17 @@ MapHeaderPointers::
 	dw CeruleanCave1F_h
 	dw NameRatersHouse_h
 	dw CeruleanBadgeHouse_h
-	dw Route16Gate1F_h ; UNUSED_MAP_E7
+	dw RocketWarehouse_h ; ROCKET_WAREHOUSE
 	dw RockTunnelB1F_h
 	dw SilphCo9F_h
 	dw SilphCo10F_h
 	dw SilphCo11F_h
 	dw SilphCoElevator_h
-	dw SilphCo2F_h ; UNUSED_MAP_ED
-	dw SilphCo2F_h ; UNUSED_MAP_EE
-	dw TradeCenter_h
-	dw Colosseum_h
-	dw SilphCo2F_h ; UNUSED_MAP_F1
+	dw SixIsland_h ; SIX_ISLAND
+	dw SeviiHouse6_h ; WATER_PATH
+	dw SeviiHouse1_h
+	dw SeviiHouse2_h
+	dw DottedHole_h ; DOTTED_HOLE
 	dw SilphCo2F_h ; UNUSED_MAP_F2
 	dw SilphCo2F_h ; UNUSED_MAP_F3
 	dw SilphCo2F_h ; UNUSED_MAP_F4
@@ -250,4 +250,10 @@ MapHeaderPointers::
 	dw BrunosRoom_h
 	dw AgathasRoom_h
 	dw SummerBeachHouse_h
+	dw SevenIsland_h
+	dw SevaultCanyon_h
+	dw SeviiHouse7_h
+	dw SeviiPokecenter_h
+	dw SeviiMart_h
+	dw SeviiHouse3_h
 	assert_table_length NUM_MAPS

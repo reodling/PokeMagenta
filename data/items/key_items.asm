@@ -85,4 +85,5 @@ KeyItemFlags:
 	dbit FALSE ; MAX_ELIXER
 	dbit FALSE ; LINK_CABLE
 	dbit TRUE ; CHAMPION_CUP
+	dbit FALSE ; SUN_STONE
 	end_bit_array NUM_ITEMS
