@@ -1,3 +1,4 @@
 _CeladonMansionRoofHouseSignText::
-	text "I KNOW EVERYTHING!"
+	text "REODLING's Office"
 	done
+

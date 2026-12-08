@@ -1,10 +1,29 @@
 _CeladonMansionRoofHouseHikerText::
-	text "I know everything"
-	line "about the world"
-	cont "of #MON in"
-	cont "your GAME BOY!"
+	text "Me? I made "
+	line "this ROMHACK!"
+	
+	para "To begin with"
+	line "I was just going"
+	cont "to change a few"
+	cont "TYPES... "
 
-	para "Get together with"
-	line "your friends and"
-	cont "trade #MON!"
+	para "Things may have"
+	line "got a bit out "
+	cont "of hand!"
+
+	para "Anyway, take "
+	line "this!"
+
+	done
+
+
+	
+_CeladonRoofPoryhackText::
+	text "That's the"
+	line "PORYHACK. "
+
+	para "Use it on "
+	line "PORYGON to "
+	cont "evolve!"
+
 	done

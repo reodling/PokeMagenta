@@ -1,7 +1,7 @@
 _BluesHouseCyanRivalAtLabText::
-	text "CYAN: Oh, hi,"
+	text "MAGENTA: Oh, "
 	line "<PLAYER>. <RIVAL>"
-	cont "is out at Gramps'"
+	cont "is at Grandpa's'"
 	cont "lab, naturally."
 	done
 
@@ -11,11 +11,11 @@ _BluesHouseBlueRivalAtLabText::
 	cont "at Gramps' lab."
 	done
 
-_BluesHouseCyanOfferMapText::
-	text "CYAN: Gramps sent"
-	line "you on an errand?"
-	cont "How sweet! Here,"
-	cont "try not to get"
+_BluesHouseMAGENTAOfferMapText::
+	text "MAGENTA: Grampa "
+	line "sent on an "
+	cont "Errand? Here,"
+	cont "you won't get"
 	cont "lost with this."
 	prompt
 
@@ -39,9 +39,10 @@ _BluesHouseDaisyBagFullText::
 	done
 
 _BluesHouseCyanUseMapText::
-	text "CYAN: Use the TOWN"
-	line "MAP so you don't"
-	cont "wander in circles."
+	text "MAGENTA: Use the "
+	line "TOWN MAP so you "
+	cont "don't" wander in"
+	para "circles."
 
 	para "Do try to keep"
 	line "up, <PLAYER>!"
@@ -56,10 +57,10 @@ _BluesHouseBlueUseMapText::
 	line "<PLAYER>!"
 	done
 
-_BluesHouseMagentaWalkingText::
-	text "MAGENTA: Hi! I'm"
-	line "TRACE, BLUE and"
-	cont "CYAN's little bro!"
+_BluesHouseCyanWalkingText::
+	text "Hi! I'm BLUE"
+	line "and MAGENTA's"
+	cont " little bro!"
 
 	para "Spending time with"
 	line "your #MON makes"
@@ -68,8 +69,9 @@ _BluesHouseMagentaWalkingText::
 
 _BluesHouseBlueWalkingText::
 	text "BLUE: My little"
-	line "bro TRACE is off"
-	cont "challenging gyms."
+	line "bro <RIVAL> is"
+	cont "off challenging 
+	para "gyms."
 
 	para "Raise your #MON"
 	line "right if you want"

@@ -9,8 +9,8 @@ _CeladonCityLittleGirlText::
 
 _CeladonCityGramps1Text::
 	text "Heheh! This GYM"
-	line "is great! It's"
-	cont "full of women!"
+	line "is crazy! It's"
+	cont "full of hippies."
 	done
 
 _CeladonCityGirlText::
@@ -50,10 +50,11 @@ _CeladonCityGramps3TM41ExplanationText::
 	text "TM41 teaches"
 	line "SOFTBOILED!"
 
-	para "Only one #MON"
-	line "can use it!"
+	para "Back in my day," 
+	line "only one #MON"
+	line "could use it!"
 
-	para "That #MON is"
+	para "That #MON was"
 	line "CHANSEY!"
 	done
 

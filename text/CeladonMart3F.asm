@@ -1,44 +1,47 @@
 _CeladonMart3FGameBoyKid1Text::
-	text "Captured #MON"
-	line "are registered"
-	cont "with an ID No."
-	cont "and OT, the name"
-	cont "of the Original"
-	cont "Trainer that"
-	cont "caught it!"
+	text "I heard that"
+	line "you used to "
+	cont "have to trade "
+	cont "to get all the"
+	cont "#MON... seems"
+	cont "a pain!"
 	done
 
 _CeladonMart3FGameBoyKid2Text::
-	text "All right!"
-
-	para "My buddy's going"
-	line "to trade me his"
-	cont "KANGASKHAN for my"
-	cont "GRAVELER!"
+	text "I gave my "
+	line "buddy a LINK "
+	cont "CABLE to evolve"
+	cont "his GRAVELER!"
 	done
 
 _CeladonMart3FGameBoyKid3Text::
-	text "Come on GRAVELER!"
+	text "So I use the "
+	line "LINK CABLE on"
+	cont "GRAVELER, and.."
 
-	para "I love GRAVELER!"
-	line "I collect them!"
-
-	para "Huh?"
-
-	para "GRAVELER turned"
-	line "into a different"
-	cont "#MON!"
+	para "GRAVELER "
+	line "evolved into"
+	cont "GOLEM!"
 	done
 
 _CeladonMart3FLittleBoyText::
-	text "You can identify"
-	line "#MON you got"
-	cont "in trades by"
-	cont "their ID Numbers!"
+	text "LINK CABLE?"
+	line "you can get it"
+	cont "from the CABLE "
+	cont "CLUB!"
+
+	para "Every #MON "
+	line "CENTER has one!"
 	done
 
 _CeladonMart3FSNESText::
-	text "It's an SNES!"
+	text "SUPER FAMICOM!"
+
+	para "In places like "
+	line "KALOS, they call"
+	cont "this the SNES!"
+
+
 	done
 
 _CeladonMart3FRPGText::
@@ -66,13 +69,15 @@ _CeladonMart3FCurrentFloorSignText::
 	done
 
 _CeladonMart3FPokemonPosterText::
-	text "Red and Blue!"
-	line "Both are #MON!"
+	text "DIGITAL LEAGUE!"
+	line "A new way to"
+	cont "BATTLE!"
 	done
 
 _CeladonMart3FClerkTM18PreReceiveText::
 	text "Oh, hi! I finally"
-	line "finished #MON!"
+	line "finished the "
+	cont "DIGITAL LEAGUE!"
 
 	para "Not done yet?"
 	line "This might be"

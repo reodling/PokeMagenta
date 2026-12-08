@@ -97,8 +97,11 @@ _CeladonMansion3FGameProgramPCText::
 	text "It's the game"
 	line "program! Messing"
 	cont "with it could bug"
-	cont "out the game!"
-	done
+	cont "out the game..."
+
+	para "That's part of "
+	line "the fun, though!"
+
 
 _CeladonMansion3FPlayingGamePCText::
 	text "Someone's playing"

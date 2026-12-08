@@ -23,11 +23,15 @@ _CeladonMansion1Text2::
 
 	para "MEOWTH even brings"
 	line "money home!"
+
+	para "Oh, MEOWTH finds"
+	line "it on the floor,"
+	cont "I'm sure!"
 	done
 
 _CeladonMansion1Text6::
 	text "Oh, you have an"
-	line "adorable PIKACHU"
+	line "adorable <PARTNER>"
 	cont "with you.@"
 	text_end
 
@@ -40,7 +44,7 @@ _CeladonMansion1Text7::
 _CeladonMansion1Text8::
 	text "Why don't you"
 	line "take more care"
-	cont "with PIKACHU?"
+	cont "with <PARTNER>?"
 	done
 
 _CeladonMansion1Text9::
@@ -50,12 +54,12 @@ _CeladonMansion1Text9::
 	done
 
 _CeladonMansion1Text10::
-	text "Your PIKACHU seems"
+	text "Your <PARTNER> seems"
 	line "tamed."
 	done
 
 _CeladonMansion1Text11::
-	text "Your PIKACHU looks"
+	text "Your <PARTNER> looks"
 	line "happy with you."
 	done
 

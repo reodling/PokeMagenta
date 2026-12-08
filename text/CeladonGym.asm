@@ -88,19 +88,21 @@ _CeladonGymTM21NoRoomText::
 _CeladonGymBattleText2::
 	text "Hey!"
 
-	para "You are not"
+	para "No bad vibes"
 	line "allowed in here!"
 	done
 
 _CeladonGymEndBattleText2::
-	text "You're"
-	line "too rough!"
+	text "Hey! Peace"
+	line "and love!"
+	
 	prompt
 
 _CeladonGymAfterBattleText2::
-	text "Bleaah!"
-	line "I hope ERIKA"
-	cont "wipes you out!"
+	text "What's so funny"
+	line "'bout peace, "
+	cont "love and "
+	para "understanding?
 	done
 
 _CeladonGymBattleText3::
@@ -124,8 +126,9 @@ _CeladonGymAfterBattleText3::
 	done
 
 _CeladonGymBattleText4::
-	text "Aren't you the"
-	line "peeping Tom?"
+	text "Your lack of "
+	line "style offends"
+	cont "me."
 	done
 
 _CeladonGymEndBattleText4::
@@ -134,9 +137,9 @@ _CeladonGymEndBattleText4::
 	prompt
 
 _CeladonGymAfterBattleText4::
-	text "Oh, you weren't"
-	line "peeping? We get a"
-	cont "lot of gawkers!"
+	text "You're more"
+	line "stylish than"
+	cont "I realised!"
 	done
 
 _CeladonGymBattleText5::
@@ -203,7 +206,7 @@ _CeladonGymBattleText8::
 
 	para "You better not"
 	line "underestimate"
-	cont "girl power!"
+	cont "flower power!"
 	done
 
 _CeladonGymEndBattleText8::
