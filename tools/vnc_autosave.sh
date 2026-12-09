@@ -23,3 +23,8 @@ while sleep 30; do
     *\**) xdotool windowactivate --sync "$W" key --clearmodifiers ctrl+s ;;
   esac
 done
+
+
+
+
+
