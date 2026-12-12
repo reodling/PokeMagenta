@@ -186,7 +186,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 		map_const TRAINER_TOWER, 8, 8
 		map_const TWO_ISLAND_HOUSE, 7, 4
 	map_const LANCES_ROOM,                   13, 13 ; $71
-	map_const THREE_ISLAND, 45, 28
+	map_const THREE_ISLAND, 28, 28
 	map_const THREE_ISLAND_HOUSE_1, 7, 4 ; $73
 	map_const FOUR_ISLAND, 24, 20
 	map_const HALL_OF_FAME,                   5,  4 ; $76
