@@ -1,6 +1,6 @@
 _ViridianPokecenterGentlemanText::
 	text "You can any of"
-	line "These PCs."
+	line "these PCs."
 
 	para "The receptionist"
 	line "told me to ask"

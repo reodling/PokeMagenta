@@ -26,7 +26,7 @@ _CinnabarPokecenterChannelerBeforeBlaineText::
 	cont "technique on this"
 	cont "network terminal."
 
-	para "Defeat BLAINE at"
+	para "Come back in a"
 	line "CINNABAR GYM, and"
 	cont "I'll entrust it"
 	cont "to you!"
