@@ -21,24 +21,22 @@ _CinnabarPokecenterGentlemanText::
 	done
 
 _CinnabarPokecenterChannelerBeforeBlaineText::
-	text "I'm studying a"
-	line "haunting GHOST"
-	cont "technique on this"
-	cont "network terminal."
+	text "I'm using this"
+	line "PC to record a"
+	cont "new GHOST move"
+	cont "onto a TM..."
 
-	para "Come back in a"
-	line "CINNABAR GYM, and"
-	cont "I'll entrust it"
-	cont "to you!"
-	done
+	para "I might need"
+	line "a volunteer"
+	cont "to test it"
+	cont "soon."
 
 _CinnabarPokecenterChannelerGiveTM28Text::
-	text "You conquered"
-	line "BLAINE's fiery"
-	cont "trials!"
+	text "I did it!"
+	line "My TM is done!" 
 
-	para "As promised, take"
-	line "this eerie TM!"
+	para "As promised, "
+	line "take a copy."
 	prompt
 
 _CinnabarPokecenterChannelerReceivedTM28Text::
@@ -50,9 +48,8 @@ _CinnabarPokecenterChannelerAfterTM28Text::
 	text "TM28 contains"
 	line "TOMBSTONER!"
 
-	para "It crushes foes"
-	line "with a heavy"
-	cont "gravestone and"
+	para "Use it on a"
+	line "foe and it "
 	cont "may knock them"
 	cont "out cold!"
 	done
