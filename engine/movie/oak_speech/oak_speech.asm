@@ -1,4 +1,29 @@
 BootOakSpeech::
+	xor a
+	ldh [hAutoBGTransferDest], a
+	ld a, HIGH(vBGMap1)
+	ldh [hAutoBGTransferDest + 1], a
+	ld a, 1
+	ldh [hAutoBGTransferEnabled], a
+	ld hl, rLCDC
+	set B_LCDC_BG_MAP, [hl]
+	farcall PlayShootingStar
+	call StopAllMusic
+	call ClearScreen
+	call LoadFontTilePatterns
+	xor a
+	ldh [hAutoBGTransferDest], a
+	ld a, HIGH(vBGMap0)
+	ldh [hAutoBGTransferDest + 1], a
+	ld a, $90
+	ldh [hWY], a
+	ldh [rWY], a
+	xor a
+	ldh [hSCX], a
+	ldh [hSCY], a
+	ld a, LCDC_DEFAULT
+	ldh [rLCDC], a
+	call Delay3
 	farcall BootCheckSave
 	xor a
 	ldh [hAutoBGTransferDest], a
@@ -16,7 +41,10 @@ BootOakSpeech::
 	call GBPalNormal
 	ld a, 1
 	ld [wUnusedFlag], a
-	jr OakSpeech
+	ld a, [wSaveFileStatus]
+	cp 2
+	jp nz, OakSpeech
+	farjp OakKnowAlreadyCutscene
 
 PrepareOakSpeech:
 	ld a, [wLetterPrintingDelayFlags]
@@ -96,33 +124,7 @@ OakSpeech:
 	ld a, [wStatusFlags6]
 	bit BIT_DEBUG_MODE, a
 	jp nz, .debugGenderSelection
-	; Normal new games show the full Oak introduction before gender selection.
-	ld de, ProfOakPic
-	lb bc, BANK(ProfOakPic), $00
-	call IntroDisplayPicCenteredOrUpperRight
-	call FadeInIntroPic
-	ld hl, OakSpeechText1
-	call PrintText
-	call GBFadeOutToWhite
-	call ClearScreen
-	ld a, SFX_BALL_POOF
-	call PlaySound
-	ld a, NIDORAN_M
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
-	call GetMonHeader
-	ld b, SET_PAL_POKEMON_WHOLE_SCREEN
-	call RunPaletteCommand
-	hlcoord 6, 4
-	call LoadFlippedFrontSpriteByMonIndex
-	call MovePicLeft
-	ld hl, OakSpeechText2
-	call PrintText
-	ld a, NIDORAN_M
-	call PlayCry
-	call OakDemoPetsAndFights
-	call GBFadeOutToWhite
-	call ClearScreen
+	farcall OakIntroCutscene
 	xor a
 	ld [wUnusedFlag], a
 	call ChoosePlayerGender
@@ -297,8 +299,10 @@ ChoosePlayerGender:
 	ld [wCurrentMenuItem], a
 	ld [wLastMenuItem], a
 	call DrawProtagonistSilhouettes
+	call SetAllProtagonistsMonochrome
 	ld hl, ChoosePlayerGenderText
 	call PrintText
+	call UpdateProtagonistHighlight
 .menuLoop
 	call JoypadLowSensitivity
 	ldh a, [hJoyPressed]
@@ -346,7 +350,7 @@ DrawProtagonistSilhouettes:
 .loop
 	ld a, [wNumHoFTeams]
 	cp 4
-	jr nc, .doneLoad
+	jp nc, .doneLoad
 	ld [wPlayerGender], a
 	call GetPlayerFrontPic
 	ld a, l
@@ -358,8 +362,11 @@ DrawProtagonistSilhouettes:
 	ld bc, 2 * SPRITEBUFFERSIZE
 	call CopyData
 	call CloseSRAM
-	ld de, sSpriteBuffer2
+	ld de, wOverworldMap
 	call InterlaceMergeSpriteBuffers
+	call DisableLCD
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
 	call FindFirstNonBlankColumn
 	push hl
 	ld a, [wNumHoFTeams]
@@ -372,8 +379,18 @@ DrawProtagonistSilhouettes:
 	inc hl
 	ld d, [hl]
 	pop hl
-	ld bc, 28 * 16
+	ld c, 4
+.copyCol4
+	push bc
+	ld bc, 6 * 16
 	call CopyData
+	ld bc, 16
+	add hl, bc
+	pop bc
+	dec c
+	jr nz, .copyCol4
+	call CloseSRAM
+	call EnableLCD
 	ld a, [wNumHoFTeams]
 	ld c, a
 	ld b, 0
@@ -388,27 +405,26 @@ DrawProtagonistSilhouettes:
 	ld a, [wNumHoFTeams]
 	add a
 	add a
+	add a
 	ld b, a
 	add a
-	add a
-	add a
-	sub b
+	add b
 	ld [wNamedObjectIndex], a
 	ld a, [wNumHoFTeams]
 	ld [wMiscFlags], a
 	call Blit4x7Portrait
 	ld hl, wNumHoFTeams
 	inc [hl]
-	jr .loop
+	jp .loop
 .doneLoad
 	xor a
 	ld [wPlayerGender], a
 	ld [wNumHoFTeams], a
-	call UpdateProtagonistHighlight
+	call SetAllProtagonistsMonochrome
 	jp GBPalNormal
 
 .VramOffsets:
-	dw vFrontPic + 0 * 28 * 16, vFrontPic + 1 * 28 * 16, vFrontPic + 2 * 28 * 16, vFrontPic + 3 * 28 * 16
+	dw vFrontPic + 0 * 24 * 16, vFrontPic + 1 * 24 * 16, vFrontPic + 2 * 24 * 16, vFrontPic + 3 * 24 * 16
 .ScreenCoords:
 	dwcoord 2, 4
 	dwcoord 6, 4
@@ -416,7 +432,7 @@ DrawProtagonistSilhouettes:
 	dwcoord 14, 4
 
 FindFirstNonBlankColumn:
-	ld hl, sSpriteBuffer2
+	ld hl, sSpriteBuffer1
 	ld d, 0
 .colCheck
 	push hl
@@ -446,7 +462,7 @@ Blit4x7Portrait:
 .colLoop
 	push bc
 	push hl
-	ld b, 7
+	ld b, 6
 .rowLoop
 	ld a, [wNamedObjectIndex]
 	ld [hl], a
@@ -469,7 +485,7 @@ Blit5x7Portrait:
 .colLoop
 	push bc
 	push hl
-	ld b, 7
+	ld b, 6
 .rowLoop
 	ld a, [wNamedObjectIndex]
 	ld [hl], a
@@ -570,6 +586,21 @@ UpdateProtagonistHighlight:
 	ld d, [hl]
 	ld a, '▼'
 	ld [de], a
+	hlcoord 1, 1
+	ld bc, 18
+	ld a, ' '
+	call FillMemory
+	ld a, [wPlayerGender]
+	ld c, a
+	ld b, 0
+	ld hl, .NamePtrs
+	add hl, bc
+	add hl, bc
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	hlcoord 7, 1
+	call PlaceString
 	ldh a, [hOnCGB]
 	and a
 	ret z
@@ -612,33 +643,63 @@ UpdateProtagonistHighlight:
 	dwcoord 7, 3
 	dwcoord 11, 3
 	dwcoord 15, 3
+.NamePtrs:
+	dw .NameRed, .NameGreen, .NameYellow, .NameCyan
+.NameRed:
+	db "  RED@"
+.NameGreen:
+	db " GREEN@"
+.NameYellow:
+	db "YELLOW@"
+.NameCyan:
+	db " CYAN@"
 .ActivePalPtrs:
 	dw .PalRed, .PalGreen, .PalYellow, .PalCyan
 .PalRed:
 	RGB 31, 31, 31
-	RGB 31, 18, 12
-	RGB 27, 05, 05
-	RGB 04, 04, 06
+	RGB 31, 19, 00
+	RGB 31, 07, 00
+	RGB 03, 03, 03
 .PalGreen:
 	RGB 31, 31, 31
-	RGB 31, 22, 16
-	RGB 06, 23, 09
-	RGB 03, 07, 04
+	RGB 17, 31, 11
+	RGB 01, 22, 06
+	RGB 03, 03, 03
 .PalYellow:
 	RGB 31, 31, 31
-	RGB 31, 24, 15
-	RGB 31, 24, 03
-	RGB 07, 05, 02
+	RGB 31, 31, 00
+	RGB 28, 14, 00
+	RGB 03, 03, 03
 .PalCyan:
 	RGB 31, 31, 31
-	RGB 28, 22, 16
-	RGB 04, 22, 29
-	RGB 02, 05, 09
+	RGB 16, 26, 31
+	RGB 00, 17, 31
+	RGB 03, 03, 03
+.MonochromePal:
+	RGB 31, 31, 31
+	RGB 21, 21, 21
+	RGB 11, 11, 11
+	RGB 00, 00, 00
 .SilhouettePal:
 	RGB 31, 31, 31
-	RGB 03, 03, 03
-	RGB 01, 01, 01
+	RGB 21, 21, 21
+	RGB 11, 11, 11
 	RGB 00, 00, 00
+
+SetAllProtagonistsMonochrome:
+	ldh a, [hOnCGB]
+	and a
+	ret z
+	xor a
+.loop
+	cp 4
+	ret nc
+	push af
+	ld de, UpdateProtagonistHighlight.MonochromePal
+	call WriteCGBBGPalette8Bytes
+	pop af
+	inc a
+	jr .loop
 
 LoadSilhouetteCGBPalette:
 	ld de, UpdateProtagonistHighlight.SilhouettePal
@@ -646,6 +707,20 @@ WriteCGBBGPalette8Bytes:
 	add a
 	add a
 	add a
+	push af
+	push de
+	ld c, a
+	ld b, 0
+	ld hl, wBGPPalsBuffer
+	add hl, bc
+	ld d, h
+	ld e, l
+	pop hl
+	push hl
+	ld bc, 8
+	call CopyData
+	pop de
+	pop af
 	or $80
 	ldh [rBGPI], a
 	ld c, 8
@@ -665,7 +740,7 @@ ShowRivalLineup:
 	call ResetOakSpeechOnCGBAttributes
 	ld de, BluePic
 	ld a, BANK(BluePic)
-	ld bc, vFrontPic + 0 * 35 * 16
+	ld bc, vFrontPic + 0 * 30 * 16
 	call Load5x7FrontPicToVRAM
 	hlcoord 2, 4
 	xor a
@@ -674,20 +749,20 @@ ShowRivalLineup:
 	call Blit5x7Portrait
 	ld de, Rival1Pic
 	ld a, BANK(Rival1Pic)
-	ld bc, vFrontPic + 1 * 35 * 16
+	ld bc, vFrontPic + 1 * 30 * 16
 	call Load5x7FrontPicToVRAM
 	hlcoord 8, 4
-	ld a, 35
+	ld a, 30
 	ld [wNamedObjectIndex], a
 	ld a, 1
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld de, TracePic
 	ld a, BANK(TracePic)
-	ld bc, vFrontPic + 2 * 35 * 16
+	ld bc, vFrontPic + 2 * 30 * 16
 	call Load5x7FrontPicToVRAM
 	hlcoord 14, 4
-	ld a, 70
+	ld a, 60
 	ld [wNamedObjectIndex], a
 	ld a, 2
 	ld [wMiscFlags], a
@@ -750,12 +825,25 @@ Load5x7FrontPicToVRAM:
 	ld bc, 2 * SPRITEBUFFERSIZE
 	call CopyData
 	call CloseSRAM
-	ld de, sSpriteBuffer2
+	ld de, wOverworldMap
 	call InterlaceMergeSpriteBuffers
+	call DisableLCD
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
 	pop de
-	ld hl, sSpriteBuffer2 + 7 * 16
-	ld bc, 35 * 16
-	jp CopyData
+	ld hl, sSpriteBuffer1 + 8 * 16
+	ld c, 5
+.copyCol5
+	push bc
+	ld bc, 6 * 16
+	call CopyData
+	ld bc, 16
+	add hl, bc
+	pop bc
+	dec c
+	jr nz, .copyCol5
+	call CloseSRAM
+	jp EnableLCD
 
 ChooseStarterOrPartnerMode:
 	call ResetOakSpeechOnCGBAttributes
@@ -799,7 +887,7 @@ DrawStarterSilhouettes:
 	call ClearScreen
 	call ResetOakSpeechOnCGBAttributes
 	ld a, BULBASAUR
-	ld bc, vFrontPic + 0 * 35 * 16
+	ld bc, vFrontPic + 0 * 30 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 2, 3
 	xor a
@@ -807,19 +895,19 @@ DrawStarterSilhouettes:
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld a, CHARMANDER
-	ld bc, vFrontPic + 1 * 35 * 16
+	ld bc, vFrontPic + 1 * 30 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 8, 3
-	ld a, 35
+	ld a, 30
 	ld [wNamedObjectIndex], a
 	ld a, 1
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld a, SQUIRTLE
-	ld bc, vFrontPic + 2 * 35 * 16
+	ld bc, vFrontPic + 2 * 30 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 14, 3
-	ld a, 70
+	ld a, 60
 	ld [wNamedObjectIndex], a
 	ld a, 2
 	ld [wMiscFlags], a
@@ -833,7 +921,7 @@ DrawPartnerSilhouettes:
 	call ClearScreen
 	call ResetOakSpeechOnCGBAttributes
 	ld a, PIKACHU
-	ld bc, vFrontPic + 0 * 35 * 16
+	ld bc, vFrontPic + 0 * 30 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 4, 3
 	xor a
@@ -841,10 +929,10 @@ DrawPartnerSilhouettes:
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld a, CLEFAIRY
-	ld bc, vFrontPic + 1 * 35 * 16
+	ld bc, vFrontPic + 1 * 30 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 11, 3
-	ld a, 35
+	ld a, 30
 	ld [wNamedObjectIndex], a
 	ld a, 1
 	ld [wMiscFlags], a
@@ -946,7 +1034,7 @@ IntroDisplayPicCenteredOrUpperRight:
 	ld bc, 2 * SPRITEBUFFERSIZE
 	call CopyData
 	call CloseSRAM
-	ld de, vFrontPic
+	ld de, wOverworldMap
 	call InterlaceMergeSpriteBuffers
 	pop bc
 	ld a, c
@@ -959,64 +1047,494 @@ IntroDisplayPicCenteredOrUpperRight:
 	ldh [hStartTileID], a
 	predef_jump CopyUncompressedPicToTilemap
 
-OakDemoPetsAndFights:
-	call GBFadeOutToWhite
-	call ClearScreen
-	xor a
-	ld [wUpdateSpritesEnabled], a
-	farcall PlayYellowPetsSegment
+SECTION "Oak Speech Cutscene", ROMX
+
+OakKnowAlreadyCutscene::
+	call StopAllMusic
 	ld a, BANK(Music_Routes2)
 	ld c, a
 	ld a, MUSIC_ROUTES2
 	call PlayMusic
-	call ClearScreen
-	ld a, 1
-	ld [wUpdateSpritesEnabled], a
-	ldh [hAutoBGTransferEnabled], a
-	call LoadFontTilePatterns
-	call LoadTextBoxTilePatterns
-	ld b, SET_PAL_GENERIC
-	call RunPaletteCommand
-	call GBPalNormal
-	ld hl, OakSpeechTextPets
-	call PrintText
-	call GBFadeOutToWhite
-	call ClearScreen
-	xor a
-	ld [wUpdateSpritesEnabled], a
-	farcall PlayYellowIntroScene
-	ld a, BANK(Music_Routes2)
-	ld c, a
-	ld a, MUSIC_ROUTES2
-	call PlayMusic
-	call ClearScreen
-	ld a, 1
-	ld [wUpdateSpritesEnabled], a
-	ldh [hAutoBGTransferEnabled], a
-	call LoadFontTilePatterns
-	call LoadTextBoxTilePatterns
-	ld b, SET_PAL_GENERIC
-	call RunPaletteCommand
-	call GBPalNormal
-	ld hl, OakSpeechTextFights
-	call PrintText
-	call GBFadeOutToWhite
-	call ClearScreen
+	call LbSetupBars
 	ld de, ProfOakPic
 	lb bc, BANK(ProfOakPic), $00
-	call IntroDisplayPicCenteredOrUpperRight
-	call FadeInIntroPic
-	ld hl, OakSpeechTextMyself
-	jp PrintText
+	call LbDisplayPic
+	call GBPalNormal
+	call LbApplyPal1
+	ld de, LbKnow_T1
+	call LbTop1
+	ld de, LbKnow_B1
+	call LbBot1Wait
+	call GBFadeOutToWhite
+	call LbResetCGB
+	jp ClearScreen
 
-OakSpeechTextPets:
-text_far _OakSpeechText2Pets
-text_end
+OakIntroCutscene::
+	; Step 1: Solid black bars first, then Oak fades in inside center frame
+	call GBFadeOutToWhite
+	call ClearScreen
+	call LbSetupBars
+	ld de, ProfOakPic
+	lb bc, BANK(ProfOakPic), $00
+	call LbDisplayPic
+	call GBFadeInFromWhite
+	call LbRefreshBars
+	ld de, LbOak1_T1
+	call LbTop1
+	ld de, LbOak1_B1
+	call LbBot1
+	ld de, LbOak1_B2
+	call LbBot2Wait
+	ld de, LbOak1_T3
+	call LbTop1
+	ld de, LbOak1_B3
+	call LbBot1
+	ld de, LbOak1_B4
+	call LbBot2Wait
+	; Step 2: Wild Nidorino + Oak back sprite + OAM Poke Ball throw & catch
+	call LbClearCenter
+	ld a, NIDORINO
+	ld [wCurSpecies], a
+	ld [wCurPartySpecies], a
+	call GetMonHeader
+	ld b, SET_PAL_POKEMON_WHOLE_SCREEN
+	call RunPaletteCommand
+	call LbSetupBars
+	hlcoord 11, 4
+	call LoadFlippedFrontSpriteByMonIndex
+	call LbDrawOakBack
+	ld a, NIDORINO
+	call PlayCry
+	ld de, LbOak2_T1
+	call LbTop1
+	ld de, LbOak2_T2
+	call LbTop2
+	ld de, LbOak2_B1
+	call LbBot1
+	ld de, LbOak2_B2
+	call LbBot2Wait
+	ld de, LbPets_T1
+	call LbTop1
+	ld de, LbPets_B1
+	call LbBot1
+	ld de, LbPets_B2
+	call LbBot2Wait
+	call LbThrowAndCatchAnim
+	ld a, SFX_CAUGHT_MON
+	call PlaySound
+	call WaitForSoundToFinish
+	ld c, 30
+	call DelayFrames
+	; Step 3: Nidorino vs. Gengar with flash + shake + move SFX
+	call LbClearCenter
+	ld a, GENGAR
+	ld [wCurSpecies], a
+	ld [wCurPartySpecies], a
+	call GetMonHeader
+	ld b, SET_PAL_POKEMON_WHOLE_SCREEN
+	call RunPaletteCommand
+	call LbSetupBars
+	hlcoord 11, 4
+	call LoadFlippedFrontSpriteByMonIndex
+	ld a, NIDORINO
+	ld [wCurSpecies], a
+	ld [wCurPartySpecies], a
+	ld [wBattleMonSpecies2], a
+	call GetMonHeader
+	predef LoadMonBackPic
+	hlcoord 2, 6
+	ld a, $31
+	ldh [hStartTileID], a
+	predef CopyUncompressedPicToTilemap
+	ld a, GENGAR
+	call PlayCry
+	ld de, LbFights_T1
+	call LbTop1
+	ld de, LbFights_B1
+	call LbBot1
+	ld de, LbFights_B2
+	call LbBot2Wait
+	; Gengar attacks Nidorino
+	ld a, SFX_DAMAGE
+	call PlaySound
+	call LbFlashLeft
+	call LbShake
+	call WaitForSoundToFinish
+	ld c, 15
+	call DelayFrames
+	; Nidorino strikes back at Gengar
+	ld a, NIDORINO
+	call PlayCry
+	call WaitForSoundToFinish
+	ld a, SFX_DAMAGE
+	call PlaySound
+	call LbFlashRight
+	call LbShake
+	call WaitForSoundToFinish
+	ld c, 25
+	call DelayFrames
+	; Step 4: Return to Oak with film bars still continuous
+	call LbClearCenter
+	ld de, ProfOakPic
+	lb bc, BANK(ProfOakPic), $00
+	call LbDisplayPic
+	call LbSetupBars
+	ld de, LbMyself_T1
+	call LbTop1
+	ld de, LbMyself_B1
+	call LbBot1
+	ld de, LbMyself_B2
+	call LbBot2Wait
+	ld de, LbAbout_T1
+	call LbTop1
+	ld de, LbAbout_B1
+	call LbBot1Wait
+	call GBFadeOutToWhite
+	call LbResetCGB
+	call ClearScreen
+	call LoadFontTilePatterns
+	call LoadTextBoxTilePatterns
+	ld b, SET_PAL_GENERIC
+	jp RunPaletteCommand
 
-OakSpeechTextFights:
-text_far _OakSpeechText2Fights
-text_end
+LbThrowAndCatchAnim:
+	; Load 8x8 Poke Ball sprite tile into vSprites tile 0
+	ld de, .ballGfx
+	ld hl, vSprites
+	lb bc, BANK(.ballGfx), 1
+	call CopyVideoData
+	ld a, SFX_BALL_TOSS
+	call PlaySound
+	ld hl, .arc
+.arcLp
+	ld a, [hli]
+	cp $ff
+	jr z, .landed
+	ld b, a ; Y
+	ld a, [hli]
+	ld c, a ; X
+	ld de, wShadowOAM
+	ld a, b
+	ld [de], a
+	inc de
+	ld a, c
+	ld [de], a
+	inc de
+	xor a
+	ld [de], a
+	inc de
+	ld [de], a
+	ld c, 2
+	call DelayFrames
+	jr .arcLp
+.landed
+	call ClearSprites
+	ld a, SFX_BALL_POOF
+	call PlaySound
+	hlcoord 11, 4
+	lb bc, 7, 7
+	call ClearScreenArea
+	ld de, .ballGfx
+	ld hl, vChars2 tile $68
+	lb bc, BANK(.ballGfx), 1
+	call CopyVideoData
+	hlcoord 14, 9
+	ld [hl], $68
+	call WaitForSoundToFinish
+	; 3 catch wiggle shakes on the Poke Ball
+	ld b, 3
+.shakeLp
+	push bc
+	ld c, 20
+	call DelayFrames
+	ld a, SFX_TINK
+	call PlaySound
+	hlcoord 14, 9
+	ld [hl], $7f
+	hlcoord 15, 9
+	ld [hl], $68
+	ld c, 4
+	call DelayFrames
+	hlcoord 15, 9
+	ld [hl], $7f
+	hlcoord 13, 9
+	ld [hl], $68
+	ld c, 4
+	call DelayFrames
+	hlcoord 13, 9
+	ld [hl], $7f
+	hlcoord 14, 9
+	ld [hl], $68
+	pop bc
+	dec b
+	jr nz, .shakeLp
+	ret
+.arc
+	db 88, 52, 80, 60, 72, 68, 64, 76, 58, 84, 54, 92, 52, 100
+	db 54, 108, 60, 114, 68, 118, 76, 120, 84, 120, $ff
+.ballGfx
+	db %00111100, %00111100
+	db %01111110, %01000010
+	db %11111111, %10000001
+	db %11100111, %11111111
+	db %11100111, %11111111
+	db %11111111, %11111111
+	db %01111110, %01111110
+	db %00111100, %00111100
 
-OakSpeechTextMyself:
-text_far _OakSpeechText2Myself
-text_end
+LbFlashLeft:
+	ld b, 3
+.lp
+	push bc
+	hlcoord 2, 6
+	lb bc, 7, 7
+	call ClearScreenArea
+	ld c, 3
+	call DelayFrames
+	hlcoord 2, 6
+	ld a, $31
+	ldh [hStartTileID], a
+	predef CopyUncompressedPicToTilemap
+	ld c, 3
+	call DelayFrames
+	pop bc
+	dec b
+	jr nz, .lp
+	ret
+
+LbFlashRight:
+	ld b, 3
+.lp
+	push bc
+	hlcoord 11, 4
+	lb bc, 7, 7
+	call ClearScreenArea
+	ld c, 3
+	call DelayFrames
+	hlcoord 11, 4
+	xor a
+	ldh [hStartTileID], a
+	predef CopyUncompressedPicToTilemap
+	ld c, 3
+	call DelayFrames
+	pop bc
+	dec b
+	jr nz, .lp
+	ret
+
+LbShake:
+	ld b, 4
+.lp
+	ld a, 4
+	ldh [hSCX], a
+	ld c, 3
+	call DelayFrames
+	ld a, -4
+	ldh [hSCX], a
+	ld c, 3
+	call DelayFrames
+	dec b
+	jr nz, .lp
+	xor a
+	ldh [hSCX], a
+	ret
+
+LbDrawFrontAt8000:
+	push hl
+	call LoadFlippedFrontSpriteByMonIndex
+	ld hl, vFrontPic
+	ld de, vChars0
+	lb bc, BANK(vFrontPic), 49
+	call CopyVideoData
+	pop hl
+	ld a, $80
+	ldh [hStartTileID], a
+	predef_jump CopyUncompressedPicToTilemap
+
+LbDisplayPic:
+	push bc
+	ld a, b
+	call UncompressSpriteFromDE
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld hl, sSpriteBuffer1
+	ld de, sSpriteBuffer0
+	ld bc, 2 * SPRITEBUFFERSIZE
+	call CopyData
+	call CloseSRAM
+	ld de, wOverworldMap
+	call InterlaceMergeSpriteBuffers
+	pop bc
+	hlcoord 6, 5
+	xor a
+	ldh [hStartTileID], a
+	predef_jump CopyUncompressedPicToTilemap
+
+LbDrawOakBack:
+	ld de, ProfOakPicBack
+	ld a, BANK(ProfOakPicBack)
+	call UncompressSpriteFromDE
+	predef ScaleSpriteByTwo
+	ld de, vBackPic
+	call InterlaceMergeSpriteBuffers
+	hlcoord 2, 6
+	ld a, $31
+	ldh [hStartTileID], a
+	predef_jump CopyUncompressedPicToTilemap
+
+LbRefreshBars:
+	call DelayFrame
+LbApplyPal1:
+	ldh a, [hOnCGB]
+	and a
+	ret z
+	ld hl, .pal
+	ld a, $88
+	ldh [rBGPI], a
+	ld b, 8
+.lp
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .lp
+	ld a, [hli]
+	ldh [rBGPD], a
+	dec b
+	jr nz, .lp
+	ret
+.pal
+	RGB 00, 00, 00
+	RGB 10, 10, 10
+	RGB 20, 20, 20
+	RGB 31, 31, 31
+
+LbSetupBars:
+	hlcoord 0, 0
+	ld bc, SCREEN_WIDTH * 4
+	ld a, $7f
+	call FillMemory
+	hlcoord 0, 14
+	ld bc, SCREEN_WIDTH * 4
+	ld a, $7f
+	call FillMemory
+	ldh a, [hOnCGB]
+	and a
+	ret z
+	call LbRefreshBars
+	ld a, 1
+	ldh [rVBK], a
+	ld hl, vBGMap0
+	ld bc, TILEMAP_WIDTH * 4
+	call .fill1
+	ld hl, vBGMap0 + TILEMAP_WIDTH * 14
+	ld bc, TILEMAP_WIDTH * 4
+	call .fill1
+	xor a
+	ldh [rVBK], a
+	ret
+.fill1
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .fill1
+	ld a, 1
+	ld [hli], a
+	dec bc
+	ld a, b
+	or c
+	jr nz, .fill1
+	ret
+
+LbResetCGB:
+	ldh a, [hOnCGB]
+	and a
+	ret z
+	ld a, 1
+	ldh [rVBK], a
+	ld hl, vBGMap0
+	ld bc, TILEMAP_WIDTH * 18
+.lp
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .lp
+	xor a
+	ld [hli], a
+	dec bc
+	ld a, b
+	or c
+	jr nz, .lp
+	xor a
+	ldh [rVBK], a
+	ret
+
+LbClearCenter:
+	hlcoord 0, 4
+	ld bc, SCREEN_WIDTH * 10
+	ld a, $7f
+	jp FillMemory
+
+LbTop1:
+	push de
+	hlcoord 0, 1
+	ld bc, SCREEN_WIDTH * 2
+	ld a, $7f
+	call FillMemory
+	hlcoord 0, 15
+	ld bc, SCREEN_WIDTH * 2
+	ld a, $7f
+	call FillMemory
+	pop de
+	hlcoord 1, 1
+	jp PlaceString
+
+LbTop2:
+	hlcoord 1, 2
+	jp PlaceString
+
+LbBot1:
+	hlcoord 1, 15
+	jp PlaceString
+
+LbBot1Wait:
+	hlcoord 1, 15
+	call PlaceString
+	jr LbWait
+
+LbBot2Wait:
+	hlcoord 1, 16
+	call PlaceString
+LbWait:
+	ld c, 135
+.w
+	call JoypadLowSensitivity
+	ldh a, [hJoyPressed]
+	and PAD_A | PAD_B
+	ret nz
+	call DelayFrame
+	dec c
+	jr nz, .w
+	ret
+
+LbOak1_T1:   db "   Hello there!@"
+LbOak1_B1:   db "  Welcome to the@"
+LbOak1_B2:   db "  world of #MON!@"
+LbOak1_T3:   db " My name is OAK!@"
+LbOak1_B3:   db "  People call me@"
+LbOak1_B4:   db " the #MON PROF!@"
+LbOak2_T1:   db "  This world is@"
+LbOak2_T2:   db "  inhabited by@"
+LbOak2_B1:   db "creatures called...@"
+LbOak2_B2:   db "     #MON!@"
+LbPets_T1:   db " For some people,@"
+LbPets_B1:   db "   #MON are@"
+LbPets_B2:   db "      pets.@"
+LbFights_T1: db "   Others use@"
+LbFights_B1: db "    them for@"
+LbFights_B2: db "     fights.@"
+LbMyself_T1: db "    Myself...@"
+LbMyself_B1: db "  I study #MON@"
+LbMyself_B2: db " as a profession.@"
+LbAbout_T1:  db "   But... what@"
+LbAbout_B1:  db "    about you?@"
+LbKnow_T1:   db " But... you know@"
+LbKnow_B1:   db "all that already!@"
+
+SECTION "bank1 Cont", ROMX

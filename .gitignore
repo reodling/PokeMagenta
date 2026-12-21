@@ -8,3 +8,5 @@
 *.exe
 bgb/
 pret_repos/
+pret_comparison/patches/
+tmp_frames/

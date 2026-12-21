@@ -330,7 +330,7 @@ LoadIntroGraphics:
 	ld a, $ff
 	jp FillMemory
 
-PlayShootingStar:
+PlayShootingStar::
 	ld b, SET_PAL_BATTLE_BLACK
 	call RunPaletteCommand
 	farcall LoadCopyrightAndTextBoxTiles

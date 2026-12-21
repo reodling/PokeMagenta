@@ -858,6 +858,9 @@ Request7TileTransferFromC810ToC710:
 	ret
 
 InitYellowIntroGFXAndMusic:
+	ld a, $90
+	ldh [rWY], a
+	ldh [hWY], a
 	ld a, LCDC_DEFAULT | LCDC_OBJ_ON
 	ldh [rLCDC], a
 	call GBPalNormal

@@ -72,13 +72,13 @@ AnimateShootingStar:
 	jr nz, .clearOAMLoop
 
 ; Make Gamefreak logo flash.
-	ld b, 3
+	ld b, 11
 .flashLogoLoop
 	ld hl, rOBP0
 	rrc [hl]
 	rrc [hl]
 	call UpdateCGBPal_OBP0
-	ld c, 10
+	ld c, 6
 	call CheckForUserInterruption
 	ret c
 	dec b

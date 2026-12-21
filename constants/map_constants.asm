@@ -114,7 +114,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const MT_MOON_POKECENTER,             7,  4 ; $44
 	end_indoor_group ROUTE_4
 
-	map_const BERRY_FOREST, 40, 28
+	map_const BERRY_FOREST, 30, 28
 	end_indoor_group CERULEAN_CITY_2
 
 	map_const ROUTE_5_GATE,                   4,  3 ; $46
