@@ -1101,7 +1101,7 @@ OakIntroCutscene::
 	call RunPaletteCommand
 	call LbSetupBars
 	hlcoord 11, 4
-	call LoadFlippedFrontSpriteByMonIndex
+	call LbDrawFrontAt8000
 	call LbDrawOakBack
 	ld a, NIDORINO
 	call PlayCry
@@ -1135,7 +1135,7 @@ OakIntroCutscene::
 	call RunPaletteCommand
 	call LbSetupBars
 	hlcoord 11, 4
-	call LoadFlippedFrontSpriteByMonIndex
+	call LbDrawFrontAt8000
 	ld a, NIDORINO
 	ld [wCurSpecies], a
 	ld [wCurPartySpecies], a
@@ -1341,9 +1341,11 @@ LbShake:
 
 LbDrawFrontAt8000:
 	push hl
+	call DisableLCD
 	call LoadFlippedFrontSpriteByMonIndex
-	ld hl, vFrontPic
-	ld de, vChars0
+	call EnableLCD
+	ld de, vFrontPic
+	ld hl, vChars0
 	lb bc, BANK(vFrontPic), 49
 	call CopyVideoData
 	pop hl
@@ -1353,17 +1355,18 @@ LbDrawFrontAt8000:
 
 LbDisplayPic:
 	push bc
+	xor a
+	ld [wSpriteFlipped], a
 	ld a, b
 	call UncompressSpriteFromDE
-	ld a, BANK("Sprite Buffers")
-	call OpenSRAM
-	ld hl, sSpriteBuffer1
-	ld de, sSpriteBuffer0
-	ld bc, 2 * SPRITEBUFFERSIZE
-	call CopyData
-	call CloseSRAM
 	ld de, wOverworldMap
-	call InterlaceMergeSpriteBuffers
+	ld a, $77
+	ld c, a
+	call LoadUncompressedSpriteData
+	ld hl, wOverworldMap
+	ld de, vFrontPic
+	lb bc, BANK(vFrontPic), 49
+	call CopyVideoData
 	pop bc
 	hlcoord 6, 5
 	xor a

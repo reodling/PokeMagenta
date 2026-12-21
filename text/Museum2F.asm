@@ -6,7 +6,7 @@ _Museum2FYoungsterText::
 	done
 
 _Museum2FGrampsText::
-	Text "The 1st lunar"
+	text "The 1st lunar"
 	line "landing!"
 
 	para "I bought a color"
