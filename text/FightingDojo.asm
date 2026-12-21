@@ -8,9 +8,9 @@ _FightingDojoKarateMasterText::
 	cont "LEAGUE, I set out"
 	cont "to see the world."
 	para "This DOJO asked me"
-	line "to help them chart"
-	cont "a new path outside"
-	cont "the GYM system!"
+	line "to help them find"
+	cont "a new path after"
+	cont "losing GYM status!"
 	para "Care to test your"
 	line "grit in our"
 	cont "seminar? Show me"
@@ -99,7 +99,8 @@ _FightingDojoBlackbelt4BattleText::
 	text "Hoohah!"
 
 	para "Hold it right"
-	line "there! We're in a"
+	line "there! You're"
+	cont "disturbing our"
 	cont "private seminar!"
 	done
 

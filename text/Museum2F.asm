@@ -6,9 +6,7 @@ _Museum2FYoungsterText::
 	done
 
 _Museum2FGrampsText::
-	text "July 20, 1969!"
-
-	para "The 1st lunar"
+	Text "The 1st lunar"
 	line "landing!"
 
 	para "I bought a color"
@@ -21,7 +19,7 @@ _Museum2FScientistText::
 	done
 
 _Museum2FBrunetteGirlText::
-	text "I want a PIKACHU!"
+	text "I want a CLEFAIRY!"
 	line "It's so cute!"
 
 	para "I asked my Daddy"
@@ -29,12 +27,12 @@ _Museum2FBrunetteGirlText::
 	done
 
 _Museum2FHikerText1::
-	text "Yeah, a PIKACHU"
+	text "Yeah, a CLEFAIRY"
 	line "soon, I promise!"
 	done
 
 _Museum2FHikerText2::
-	text "Your PIKACHU looks"
+	text "Your CLEFAIRY looks"
 	line "untamed."
 	cont "May I have it for"
 	cont "my daughter?"
@@ -42,14 +40,14 @@ _Museum2FHikerText2::
 
 _Museum2FHikerText3::
 	text "I'd like to get"
-	line "that PIKACHU off"
+	line "that CLEFAIRY off"
 	cont "you, but it's too"
 	cont "attached to you."
 	done
 
 _Museum2FSpaceShuttleSignText::
 	text "SPACE SHUTTLE"
-	line "COLUMBIA"
+	line "MISTRALTON"
 	done
 
 _Museum2FMoonStoneSignText::
