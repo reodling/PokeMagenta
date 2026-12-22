@@ -1340,18 +1340,9 @@ LbShake:
 	ret
 
 LbDrawFrontAt8000:
-	push hl
-	call DisableLCD
 	call LoadFlippedFrontSpriteByMonIndex
-	call EnableLCD
-	ld de, vFrontPic
-	ld hl, vChars0
-	lb bc, BANK(vFrontPic), 49
-	call CopyVideoData
-	pop hl
-	ld a, $80
-	ldh [hStartTileID], a
-	predef_jump CopyUncompressedPicToTilemap
+	ld c, 8
+	jp DelayFrames
 
 LbDisplayPic:
 	push bc
@@ -1363,15 +1354,33 @@ LbDisplayPic:
 	ld a, $77
 	ld c, a
 	call LoadUncompressedSpriteData
-	ld hl, wOverworldMap
-	ld de, vFrontPic
-	lb bc, BANK(vFrontPic), 49
-	call CopyVideoData
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld de, sSpriteBuffer1
+	ld hl, vFrontPic
+	ld bc, 49 * 16
+	call LbCopyVRAMSafe
+	call CloseSRAM
 	pop bc
 	hlcoord 6, 5
 	xor a
 	ldh [hStartTileID], a
 	predef_jump CopyUncompressedPicToTilemap
+
+; Copies bc bytes from de to VRAM hl safely during HBlank/VBlank
+LbCopyVRAMSafe:
+.lp
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .lp
+	ld a, [de]
+	ld [hli], a
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, .lp
+	ret
 
 LbDrawOakBack:
 	ld de, ProfOakPicBack
