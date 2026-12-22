@@ -3,13 +3,13 @@ _PokemonTowerJessieJamesText1::
 	text_end
 
 _PokemonTowerJessieJamesText2::
-	text "Grampa here wanted"
-	line "to complain, so"
+	text "Grampa here "
+	line "complained, so"
 	cont "we're setting him"
-	cont "straight."
+	cont "right."
 
-	para "So render yourself"
-	line "invisible, or"
+	para "Now make yourself"
+	line "scarce, or"
 	cont "prepare to fight!"
 	done
 

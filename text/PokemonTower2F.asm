@@ -6,9 +6,8 @@ _PokemonTower2FRivalWhatBringsYouHereText::
 	line "#MON are safe"
 	cont "with you..."
 
-	para "Let's see if"
-	line "they're !"
-	cont "Let's go, girl!"
+	para "Let's see "
+	line "them!"
 	done
 
 _PokemonTower2FRivalDefeatedText::
@@ -16,7 +15,7 @@ _PokemonTower2FRivalDefeatedText::
 	line "You cheater!"
 
 	para "I took it easy on"
-	line "you too!"
+	line "you, too!"
 	prompt
 
 _PokemonTower2FRivalVictoryText::

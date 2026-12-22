@@ -1,7 +1,8 @@
 _PokemonTower5FChanneler1Text::
 	text "Come, child! I"
 	line "sealed this space"
-	cont "with white magic!"
+	cont "with a CLENSE"
+	cont "TAG!"
 
 	para "You can rest here!"
 	done

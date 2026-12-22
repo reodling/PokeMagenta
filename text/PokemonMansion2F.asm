@@ -18,7 +18,6 @@ _PokemonMansion2FSuperNerdAfterBattleText::
 _PokemonMansion2FDiary1Text::
 	text "Diary: July 5"
 	line "Faraway Island"
-	cont "South of Unova"
 
 	para "A new #MON was"
 	line "discovered deep"

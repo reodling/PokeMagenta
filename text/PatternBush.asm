@@ -1,3 +1,5 @@
 _PatternBushText1::
-	text "BUG CATCHER: Rare bugs gather in these patterns!"
+	text "BUG CATCHER: Rare"
+	line " bugs gather in these"
+	cont " patterns!"
 	done

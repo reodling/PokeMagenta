@@ -4,6 +4,6 @@ _FiveIslandText1::
 	cont "VERMILION CITY?"
 	done
 _FiveIslandText2::
-	text "TEAM ROCKET built a"
+	text "SILPH CO. built a"
 	line "WAREHOUSE nearby!"
 	done

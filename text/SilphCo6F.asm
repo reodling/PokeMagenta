@@ -77,7 +77,7 @@ _SilphCo6FScientistBattleText::
 
 	para "He shouldn't have"
 	line "sent me to the"
-	cont "MOSSUI BRANCH!"
+	cont "SEVII VAULT!"
 	done
 
 _SilphCo6FScientistEndBattleText::
@@ -85,9 +85,9 @@ _SilphCo6FScientistEndBattleText::
 	prompt
 
 _SilphCo6FScientistAfterBattleText::
-	text "MOSSUI? It's"
-	line "a boondock town"
-	cont "in KITAKAMI"
+	text "SEVII? It's"
+	line "an archipelago"
+	cont "south of here."
 	done
 
 _SilphCo6FRocket2BattleText::

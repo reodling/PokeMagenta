@@ -145,6 +145,12 @@ _Route8CooltrainerF4AfterBattleText::
 	line "CLEFAIRY evolves"
 	cont "when it's exposed"
 	cont "to a MOON STONE."
+
+	para "Although, I also"
+	line "heard there are"
+	cont "special CLEFAIRY"
+	cont "that don't need "
+	cont "the STONE..."
 	done
 
 _Route8UndergroundSignText::
