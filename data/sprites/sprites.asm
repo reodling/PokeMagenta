@@ -8,13 +8,8 @@ SpriteSheetPointerTable:
 	table_width 4
 	; graphics, tile count
 	; The player slot is Yellow; the runtime replaces its graphics for boys.
-		overworld_sprite RedPlayerSprite, 12	; 
 	overworld_sprite YellowPlayerSprite, 12		;
-	overworld_sprite GreenPlayerSprite, 12		;
-	overworld_sprite CyanPlayerSprite, 12		; 
 
-
-	
 	overworld_sprite BlueSprite, 12             ; SPRITE_BLUE
 	overworld_sprite OakSprite, 12              ; SPRITE_OAK
 	overworld_sprite YoungsterSprite, 12        ; SPRITE_YOUNGSTER
@@ -44,7 +39,7 @@ SpriteSheetPointerTable:
 	overworld_sprite MiddleAgedWomanSprite, 12  ; SPRITE_MIDDLE_AGED_WOMAN
 	overworld_sprite BrunetteGirlSprite, 12     ; SPRITE_BRUNETTE_GIRL
 	overworld_sprite LanceSprite, 12            ; SPRITE_LANCE
-	overworld_sprite CyanPlayerSprite, 12           ; SPRITE_UNUSED_RED_1
+	overworld_sprite CyanPlayerSprite, 12        ; SPRITE_
 	overworld_sprite ScientistSprite, 12        ; SPRITE_SCIENTIST
 	overworld_sprite RockerSprite, 12           ; SPRITE_ROCKER
 	overworld_sprite SwimmerSprite, 12          ; SPRITE_SWIMMER
@@ -62,11 +57,13 @@ SpriteSheetPointerTable:
 	overworld_sprite CaptainSprite, 12          ; SPRITE_CAPTAIN
 	overworld_sprite FisherSprite, 12           ; SPRITE_FISHER
 	overworld_sprite KogaSprite, 12             ; SPRITE_KOGA
-	overworld_sprite GuardSprite, 12            ; SPRITE_GUARD
-	overworld_sprite MomSprite, 12              ; SPRITE_MOM
-	overworld_sprite BaldingGuySprite, 12       ; SPRITE_BALDING_GUY
-	overworld_sprite LittleBoySprite, 12        ; SPRITE_LITTLE_BOY
-	overworld_sprite GameboyKidSprite, 12       ; SPRITE_GAMEBOY_KID
+	overworld_sprite GuardSprite, 12            ; SPRITE_GUARD ($31)
+	overworld_sprite RedPlayerSprite, 12        ; SPRITE_UNUSED_RED_2 ($32)
+	overworld_sprite MomSprite, 12              ; SPRITE_MOM ($33)
+	overworld_sprite BaldingGuySprite, 12       ; SPRITE_BALDING_GUY ($34)
+	overworld_sprite LittleBoySprite, 12        ; SPRITE_LITTLE_BOY ($35)
+	overworld_sprite GreenPlayerSprite, 12      ; SPRITE_UNUSED_RED_3 ($36)
+	overworld_sprite GameboyKidSprite, 12       ; SPRITE_GAMEBOY_KID ($37)
 	overworld_sprite FairySprite, 12            ; SPRITE_FAIRY
 	overworld_sprite AgathaSprite, 12           ; SPRITE_AGATHA
 	overworld_sprite BrunoSprite, 12            ; SPRITE_BRUNO
