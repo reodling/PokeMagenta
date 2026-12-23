@@ -72,4 +72,5 @@ ENDM
 	trainer_const DRAKE          ; $37
 	trainer_const MAGENTA        ; $38
 	trainer_const ORANGE         ; $39
+	trainer_const OPP_SOLDIER    ; $3A
 DEF NUM_TRAINERS EQU const_value - 1
