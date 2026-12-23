@@ -32,8 +32,6 @@ SlideDownMonTiles_7x5:
 SlideDownMonTiles_7x3:
 	INCBIN "gfx/pokemon/slide_down_7x3.tilemap"
 
-
-
 GameBoyTiles:
 	INCBIN "gfx/trade/game_boy.tilemap"
 
