@@ -50,18 +50,16 @@ DisplayTitleScreen:
 	ld bc, 9 tiles
 	ld a, BANK(GameFreakLogoGraphics)
 	call FarCopyData
-	callfar LoadYellowTitleScreenGFX
+
 	ld hl, vBGMap0
 	ld bc, (vBGMap1 tile $40) - vBGMap0
 	ld a, ' '
 	call FillMemory
-	callfar TitleScreen_PlacePokemonLogo
 	call FillSpriteBuffer0WithAA
 	call .WriteCopyrightTiles
 	call SaveScreenTilesToBuffer2
 	call LoadScreenTilesFromBuffer2
 	call EnableLCD
-	callfar TitleScreen_PlaceTrainer
 	ld a, HIGH(vBGMap0 + $300)
 	call TitleScreenCopyTileMapToVRAM
 	call SaveScreenTilesToBuffer1
