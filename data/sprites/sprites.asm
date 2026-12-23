@@ -62,7 +62,7 @@ SpriteSheetPointerTable:
 	overworld_sprite MomSprite, 12              ; SPRITE_MOM ($33)
 	overworld_sprite BaldingGuySprite, 12       ; SPRITE_BALDING_GUY ($34)
 	overworld_sprite LittleBoySprite, 12        ; SPRITE_LITTLE_BOY ($35)
-	overworld_sprite GreenPlayerSprite, 12      ; SPRITE_UNUSED_RED_3 ($36)
+	overworld_sprite YellowPlayerSprite, 12      ; SPRITE_UNUSED_RED_3 ($36)
 	overworld_sprite GameboyKidSprite, 12       ; SPRITE_GAMEBOY_KID ($37)
 	overworld_sprite FairySprite, 12            ; SPRITE_FAIRY
 	overworld_sprite AgathaSprite, 12           ; SPRITE_AGATHA
