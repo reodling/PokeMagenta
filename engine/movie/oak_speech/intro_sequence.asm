@@ -1,3 +1,7 @@
+
+PlayIntro::
+	ret
+
 BootOakSpeech::
 	xor a
 	ldh [hAutoBGTransferDest], a

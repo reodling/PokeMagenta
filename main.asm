@@ -406,6 +406,7 @@ SECTION "Title Oak Graphics", ROMX
 TitleTrainerOakGraphics: INCBIN "gfx/trainers/prof.oak.2bpp"
 
 
+
 SECTION "Colosseum", ROMX
 
 SurfingClefairyMinigame::
