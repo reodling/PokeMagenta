@@ -249,6 +249,8 @@ DEF MAX_SFX_ID_2 EQUS "SFX_TRAINER_APPEARED"
 	music_const SFX_SLOTS_REWARD,       SFX_Slots_Reward
 	music_const SFX_SLOTS_NEW_SPIN,     SFX_Slots_New_Spin
 	music_const SFX_SHOOTING_STAR,      SFX_Shooting_Star
+	music_const SFX_POUND_3,          SFX_Pound_3
+	music_const SFX_DAMAGE_3,         SFX_Damage_3
 DEF MAX_SFX_ID_3 EQUS "SFX_SHOOTING_STAR"
 
 	; AUDIO_4

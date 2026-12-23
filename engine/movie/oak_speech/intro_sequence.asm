@@ -1494,20 +1494,23 @@ OakIntroCutscene::
 	call LbBot1
 	ld de, LbFights_B2
 	call LbBot2Wait
+<<<<<<< Updated upstream:engine/movie/oak_speech/intro_sequence.asm
 	ld a, SFX_DAMAGE
+=======
+	; Gengar attacks Nidorino
+	ld a, SFX_DAMAGE_3
+>>>>>>> Stashed changes:engine/movie/oak_speech/oak_speech.asm
 	call PlaySound
 	call LbFlashLeft
-	call LbShake
 	call WaitForSoundToFinish
 	ld c, 15
 	call DelayFrames
 	ld a, NIDORINO
 	call PlayCry
 	call WaitForSoundToFinish
-	ld a, SFX_DAMAGE
+	ld a, SFX_DAMAGE_3
 	call PlaySound
 	call LbFlashRight
-	call LbShake
 	call WaitForSoundToFinish
 	ld c, 25
 	call DelayFrames
@@ -1638,6 +1641,24 @@ LbFlashLeft:
 	ret
 
 LbFlashRight:
+	hlcoord 11, 4
+	ld de, wOverworldMap
+	lb bc, 7, 7
+.saveRow
+	push bc
+	push hl
+.saveCol
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .saveCol
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .saveRow
 	ld b, 3
 .lp
 	push bc
@@ -1647,9 +1668,23 @@ LbFlashRight:
 	ld c, 3
 	call DelayFrames
 	hlcoord 11, 4
-	xor a
-	ldh [hStartTileID], a
-	predef CopyUncompressedPicToTilemap
+	ld de, wOverworldMap
+	lb bc, 7, 7
+.restRow
+	push bc
+	push hl
+.restCol
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec c
+	jr nz, .restCol
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, .restRow
 	ld c, 3
 	call DelayFrames
 	pop bc

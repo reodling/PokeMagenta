@@ -503,3 +503,11 @@ SFX_Slots_New_Spin::
 SFX_Shooting_Star::
 	channel_count 1
 	channel 5, SFX_Shooting_Star_Ch5
+
+SFX_Pound_3::
+	channel_count 1
+	channel 8, SFX_Pound_3_Ch8
+
+SFX_Damage_3::
+	channel_count 1
+	channel 8, SFX_Damage_3_Ch8
