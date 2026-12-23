@@ -766,9 +766,9 @@ LanceData:
 	db $FF, 56, RHYDON, 58, GYARADOS, 56, CHARIZARD, 56, PORYGON, 60, AERODACTYL, 62, DRAGONITE, 0
 
 BlueData:
-	db 50, PIDGEOT, 0
-GreenData:
 	db 50, BLASTOISE, 0
+GreenData:
+	db 50, VENUSAUR, 0
 RedData:
 	db 50, CHARIZARD, 0
 
