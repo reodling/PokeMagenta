@@ -151,9 +151,9 @@ INCLUDE "engine/slots/game_corner_slots2.asm"
 SECTION "Slot Machines", ROMX
 
 
-ALIGN 8
-
+SECTION "Slot Machine", ROMX, ALIGN[8]
 INCLUDE "engine/slots/slot_machine.asm"
+
 INCLUDE "engine/slots/game_corner_slots.asm"
 
 
