@@ -1,3 +1,9 @@
+CopyTileIDsFromList_ZeroBaseTileID:
+	ld c, 0
+	jp CopyTileIDsFromList
+
+
+
 InternalClockTradeAnim:
 ; Do the trading animation with the player's gameboy on the left.
 ; In-game trades and internally clocked link cable trades use this.
