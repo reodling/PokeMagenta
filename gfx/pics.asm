@@ -395,7 +395,7 @@ BluePic::              INCBIN "gfx/trainers/blue.pic"
 GreenPic::
 GreenPlayerPicFront::  INCBIN "gfx/trainers/green.pic"
 
-RedPic::
+
 RedPlayerPicFront::    INCBIN "gfx/player/red.pic"
 
 
