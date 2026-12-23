@@ -2,7 +2,6 @@ SECTION "bank1", ROMX
 
 INCLUDE "data/sprites/facings.asm"
 INCLUDE "engine/battle/safari_zone.asm"
-INCLUDE "engine/movie/title_rb_full.asm"
 INCLUDE "engine/pokemon/load_mon_data.asm"
 INCLUDE "data/items/prices.asm"
 INCLUDE "data/items/names.asm"
@@ -151,7 +150,9 @@ INCLUDE "engine/slots/game_corner_slots2.asm"
 
 SECTION "Slot Machines", ROMX
 
-INCLUDE "engine/movie/title_rb.asm"
+
+ALIGN 8
+
 INCLUDE "engine/slots/slot_machine.asm"
 INCLUDE "engine/slots/game_corner_slots.asm"
 
@@ -378,7 +379,6 @@ INCLUDE "engine/events/pikachu_happiness.asm"
 
 SECTION "Battle Engine 9", ROMX
 
-INCLUDE "engine/movie/title_yellow.asm"
 INCLUDE "engine/menus/link_menu.asm"
 INCLUDE "engine/menus/unused_input.asm"
 INCLUDE "engine/overworld/field_move_messages.asm"
