@@ -57,4 +57,5 @@ TrainerNames::
 	li "DRAKE"
 	li "MAGENTA"
 	li "ORANGE"
+	li "SOLDIER"
 	assert_list_length NUM_TRAINERS

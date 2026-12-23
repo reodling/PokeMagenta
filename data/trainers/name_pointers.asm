@@ -90,3 +90,4 @@ TrainerNamePointers:
 .DrakeName:         db "DRAKE@"
 .MagentaName:       db "TRACE@"
 .OrangeName:        db "CHASE@"
+.SoldierName:       db "SOLDIER@"

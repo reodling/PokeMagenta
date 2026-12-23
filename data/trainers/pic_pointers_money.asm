@@ -64,4 +64,5 @@ TrainerPicAndMoneyPointers::
 	pic_money LancePic,        9900
 	pic_money TracePic,        9900
 	pic_money ChasePic,        9900
+	pic_money SoldierPic,      5000
 	assert_table_length NUM_TRAINERS

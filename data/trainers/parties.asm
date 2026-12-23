@@ -694,7 +694,7 @@ GentlemanData:
 ; SS Anne 1F Rooms
 	db 18, GROWLITHE, GROWLITHE, 0
 	db 19, NIDORAN_M, NIDORAN_F, 0
-; SS Anne 2F Rooms/Vermilion Gym
+; SS Anne 2F Rooms
 	db 22, VOLTORB, MAGNEMITE, 0
 ; Unused
 	db 48, PRIMEAPE, 0
@@ -786,3 +786,7 @@ MagentaData:
 
 OrangeData:
 	db $FF, 50, PIKACHU, 0
+
+SoldierData:
+;Vermilion Gym
+	db 22, VOLTORB, MAGNEMITE, 0
