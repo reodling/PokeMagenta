@@ -262,7 +262,6 @@ INCLUDE "engine/events/hidden_events/pokecenter_pc.asm"
 
 SECTION "Version Graphics", ROMX
 
-INCLUDE "gfx/version.asm"
 
 
 SECTION "bank1C", ROMX
