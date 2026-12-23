@@ -14,7 +14,7 @@ DefaultNamesYellowList:
 	db "NEW NAME@"
 	db "YELLOW@"
 	db "ELAINE@"
-	db "JACKIE@"
+	db "JEN@"
 
 DefaultNamesCyanList:
 	db "NEW NAME@"

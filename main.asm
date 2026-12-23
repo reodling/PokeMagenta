@@ -14,12 +14,10 @@ INCLUDE "engine/events/pick_up_item.asm"
 INCLUDE "engine/overworld/movement.asm"
 INCLUDE "engine/link/cable_club.asm"
 INCLUDE "engine/menus/main_menu.asm"
-INCLUDE "engine/movie/oak_speech/oak_speech.asm"
 INCLUDE "engine/overworld/special_warps.asm"
 INCLUDE "engine/debug/debug_party.asm"
 INCLUDE "engine/menus/naming_screen.asm"
-INCLUDE "engine/movie/oak_speech/oak_speech2.asm"
-INCLUDE "engine/movie/oak_speech/player_gender.asm"
+INCLUDE "engine/movie/oak_speech/intro_sequence.asm"
 INCLUDE "engine/items/subtract_paid_money.asm"
 INCLUDE "engine/menus/swap_items.asm"
 INCLUDE "engine/events/pokemart.asm"
@@ -180,7 +178,6 @@ SECTION "bank10", ROMX
 INCLUDE "engine/menus/pokedex.asm"
 INCLUDE "engine/overworld/emotion_bubbles.asm"
 INCLUDE "engine/movie/trade.asm"
-INCLUDE "engine/movie/intro.asm"
 INCLUDE "engine/movie/trade2.asm"
 INCLUDE "engine/menus/options.asm"
 
@@ -269,7 +266,6 @@ INCLUDE "gfx/version.asm"
 
 SECTION "bank1C", ROMX
 
-INCLUDE "engine/movie/splash.asm"
 INCLUDE "engine/movie/hall_of_fame.asm"
 INCLUDE "engine/overworld/healing_machine.asm"
 INCLUDE "engine/overworld/player_animations.asm"
@@ -569,5 +565,3 @@ SECTION "Spaceworld Data", ROMX
 INCLUDE "gfx/trade.asm"
 INCLUDE "engine/minigames/sevii_prize_exchange.asm"
 
-SECTION "Yellow Intro", ROMX
-INCLUDE "engine/movie/intro_yellow.asm"

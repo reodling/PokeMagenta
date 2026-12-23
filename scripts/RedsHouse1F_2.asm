@@ -3,13 +3,18 @@ RedsHouse1FPrintMomText::
 	bit BIT_GOT_STARTER, a
 	jp nz, RedsHouse1FMomHealScript
 	ld a, [wPlayerGender]
-	and a
+	cp PLAYER_GREEN
+	jr z, .wakeUpGirl
+	cp PLAYER_YELLOW
+	jr z, .wakeUpGirl
 	ld hl, .WakeUpBoyText
-	jr z, .printWakeUpText
+	jr .printWakeUpText
+.wakeUpGirl
 	ld hl, .WakeUpGirlText
 .printWakeUpText
 	call PrintText
 	ret
+
 
 .WakeUpBoyText:
 	text_far _RedsHouse1FMomWakeUpBoyText
@@ -51,22 +56,44 @@ RedsHouse1FPrintTVText::
 	ld hl, .WrongSideText
 	ld a, [wSpritePlayerStateData1FacingDirection]
 	cp SPRITE_FACING_UP
-	jp nz, .got_text
+	jr nz, .got_text
 	ld a, [wPlayerGender]
-	and a
-	ld hl, .BoyMovieText
-	jr z, .got_text
-	ld hl, .GirlMovieText
+	cp PLAYER_CYAN + 1
+	jr c, .valid_player
+	xor a
+.valid_player
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, .TVMovieTextTable
+	add hl, de
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 .got_text
 	call PrintText
 	ret
 
-.BoyMovieText:
-	text_far _RedsHouse1FTVBoyMovieText
+.TVMovieTextTable:
+	dw .RedMovieText
+	dw .GreenMovieText
+	dw .YellowMovieText
+	dw .CyanMovieText
+
+.RedMovieText:
+	text_far _RedsHouse1FTVRedMovieText
 	text_end
 
-.GirlMovieText:
-	text_far _RedsHouse1FTVGirlMovieText
+.GreenMovieText:
+	text_far _RedsHouse1FTVGreenMovieText
+	text_end
+
+.YellowMovieText:
+	text_far _RedsHouse1FTVYellowMovieText
+	text_end
+
+.CyanMovieText:
+	text_far _RedsHouse1FTVCyanMovieText
 	text_end
 
 .WrongSideText:

@@ -39,23 +39,41 @@ _RedsHouse1FMomLookingGreatText::
 	cont "Take care now!"
 	done
 
-_RedsHouse1FTVBoyMovieText::
+_RedsHouse1FTVRedMovieText::
 	text "There's a movie"
-	line "on TV. A boy"
-	cont "with a cap is"
-	cont "walking up a"
-	cont "brick road."
+	line "on TV. Four boys"
+	cont "are walking on"
+	cont "railroad tracks."
 
 	para "I better go too."
 	done
 
-_RedsHouse1FTVGirlMovieText::
+_RedsHouse1FTVGreenMovieText::
 	text "There's a movie"
 	line "on TV. A girl"
 	cont "with her hair"
 	cont "in pigtails is"
 	cont "walking up a"
 	cont "brick road."
+
+	para "I better go too."
+	done
+
+_RedsHouse1FTVYellowMovieText::
+	text "There's a movie"
+	line "on TV. A girl is"
+	cont "searching a huge"
+	cont "stone maze for"
+	cont "her brother."
+
+	para "I better go too."
+	done
+
+_RedsHouse1FTVCyanMovieText::
+	text "There's a movie"
+	line "on TV. A boy"
+	cont "rides his bike"
+	cont "across the moon."
 
 	para "I better go too."
 	done

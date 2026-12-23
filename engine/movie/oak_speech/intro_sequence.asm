@@ -29,10 +29,6 @@ BootOakSpeech::
 	ldh [hAutoBGTransferDest], a
 	ld a, HIGH(vBGMap0)
 	ldh [hAutoBGTransferDest + 1], a
-	xor a
-	ldh [hAutoBGTransferDest], a
-	ld a, HIGH(vBGMap0)
-	ldh [hAutoBGTransferDest + 1], a
 	ld a, 1
 	ldh [hAutoBGTransferEnabled], a
 	call LoadFontTilePatterns
@@ -53,11 +49,6 @@ PrepareOakSpeech:
 	push af
 	ld a, [wBackgroundPalette]
 	push af
-	; Retrieve BIT_DEBUG_MODE set in DebugMenu for StartNewGameDebug.
-	; BUG: StartNewGame carries over BIT_ALWAYS_ON_BIKE from previous save files,
-	; which causes CheckForceBikeOrSurf to not return.
-	; To fix this in debug builds, reset BIT_ALWAYS_ON_BIKE here or in StartNewGame.
-	; In non-debug builds, the instructions can be removed.
 	ld a, [wStatusFlags6]
 	push af
 	ld a, [wPrinterSettings]
@@ -87,9 +78,6 @@ PrepareOakSpeech:
 	ld a, [wOptionsInitialized]
 	and a
 	call z, InitOptions
-	; These debug names are used for StartNewGameDebug.
-	; FightDebugMenu uses the debug names from DebugMenu.
-	; A variant of this process is performed in PrepareTitleScreen.
 	ld hl, DebugNewGamePlayerName
 	ld de, wPlayerName
 	ld bc, NAME_LENGTH
@@ -97,7 +85,7 @@ PrepareOakSpeech:
 	ld hl, DebugNewGameRivalName
 	ld de, wRivalName
 	ld bc, NAME_LENGTH
-	call CopyData ; rip optimizations
+	call CopyData
 	ret
 
 OakSpeech:
@@ -153,8 +141,6 @@ OakSpeech:
 	ld hl, ChoosePlayerGenderText
 	call PrintText
 	call ChoosePlayerGender
-	ld a, [wCurrentMenuItem]
-	ld [wPlayerGender], a
 	jp .skipSpeech
 .skipSpeech
 	call GBFadeOutToWhite
@@ -165,7 +151,7 @@ OakSpeech:
 	call IntroDisplayPicCenteredOrUpperRight
 	call GBFadeInFromWhite
 	ld a, [wStatusFlags3]
-	and a ; ???
+	and a
 	jr nz, .next
 	ld hl, OakSpeechText3
 	call PrintText
@@ -175,9 +161,6 @@ OakSpeech:
 	ld a, SFX_SHRINK
 	call PlaySound
 	pop af
-; bug: switching ROM Bank should not happen outside of Home Bank
-; This code does nothing, as PlaySound does all necessary Bank switch
-; It looks like a leftover from an early development stage
 	call BankswitchCommon
 	ld c, 4
 	call DelayFrames
@@ -204,7 +187,6 @@ OakSpeech:
 	ld [wAudioFadeOutControl], a
 	call StopAllMusic
 	pop af
-; bug: switching ROM Bank should not happen outside of Home Bank
 	call BankswitchCommon
 	ld c, 20
 	call DelayFrames
@@ -293,6 +275,101 @@ GetRivalIntroPic::
 	ld l, BANK(TracePic)
 	ret
 
+GetPlayerFrontPic::
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .green
+	cp PLAYER_YELLOW
+	jr z, .yellow
+	cp PLAYER_CYAN
+	jr z, .cyan
+	ld de, YellowPlayerPicFront
+	ld l, BANK(YellowPlayerPicFront)
+	ret
+.green
+	ld de, GreenPlayerPicFront
+	ld l, BANK(GreenPlayerPicFront)
+	ret
+.yellow
+	ld de, YellowGirlPicFront
+	ld l, BANK(YellowGirlPicFront)
+	ret
+.cyan
+	ld de, CyanPlayerPicFront
+	ld l, BANK(CyanPlayerPicFront)
+	ret
+
+GetPlayerBackPic::
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .green
+	cp PLAYER_YELLOW
+	jr z, .yellow
+	cp PLAYER_CYAN
+	jr z, .cyan
+	ld de, YellowPlayerPicBack
+	ld l, BANK(YellowPlayerPicBack)
+	ret
+.green
+	ld de, GreenPlayerPicBack
+	ld l, BANK(GreenPlayerPicBack)
+	ret
+.yellow
+	ld de, YellowGirlPicBack
+	ld l, BANK(YellowGirlPicBack)
+	ret
+.cyan
+	ld de, CyanPlayerPicBack
+	ld l, BANK(CyanPlayerPicBack)
+	ret
+
+GetPlayerOverworldSprite::
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .green
+	cp PLAYER_YELLOW
+	jr z, .yellow
+	cp PLAYER_CYAN
+	jr z, .cyan
+	ld de, YellowPlayerSprite
+	ld l, BANK(YellowPlayerSprite)
+	ret
+.green
+	ld de, GreenSprite
+	ld l, BANK(GreenSprite)
+	ret
+.yellow
+	ld de, YellowGirlSprite
+	ld l, BANK(YellowGirlSprite)
+	ret
+.cyan
+	ld de, CyanPlayerSprite
+	ld l, BANK(CyanPlayerSprite)
+	ret
+
+GetPlayerBikeSprite::
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .green
+	cp PLAYER_YELLOW
+	jr z, .yellow
+	cp PLAYER_CYAN
+	jr z, .cyan
+	ld de, YellowPlayerBikeSprite
+	ld l, BANK(YellowPlayerBikeSprite)
+	ret
+.green
+	ld de, GreenBikeSprite
+	ld l, BANK(GreenBikeSprite)
+	ret
+.yellow
+	ld de, YellowGirlBikeSprite
+	ld l, BANK(YellowGirlBikeSprite)
+	ret
+.cyan
+	ld de, CyanPlayerBikeSprite
+	ld l, BANK(CyanPlayerBikeSprite)
+	ret
 ChoosePlayerGender:
 	xor a
 	ld [wPlayerGender], a
@@ -382,10 +459,8 @@ DrawProtagonistSilhouettes:
 	ld c, 4
 .copyCol4
 	push bc
-	ld bc, 6 * 16
+	ld bc, 7 * 16
 	call CopyData
-	ld bc, 16
-	add hl, bc
 	pop bc
 	dec c
 	jr nz, .copyCol4
@@ -405,10 +480,11 @@ DrawProtagonistSilhouettes:
 	ld a, [wNumHoFTeams]
 	add a
 	add a
-	add a
 	ld b, a
 	add a
-	add b
+	add a
+	add a
+	sub b
 	ld [wNamedObjectIndex], a
 	ld a, [wNumHoFTeams]
 	ld [wMiscFlags], a
@@ -424,7 +500,8 @@ DrawProtagonistSilhouettes:
 	jp GBPalNormal
 
 .VramOffsets:
-	dw vFrontPic + 0 * 24 * 16, vFrontPic + 1 * 24 * 16, vFrontPic + 2 * 24 * 16, vFrontPic + 3 * 24 * 16
+	dw vFrontPic + 0 * 28 * 16, vFrontPic + 1 * 28 * 16
+	dw vFrontPic + 2 * 28 * 16, vFrontPic + 3 * 28 * 16
 .ScreenCoords:
 	dwcoord 2, 4
 	dwcoord 6, 4
@@ -462,7 +539,7 @@ Blit4x7Portrait:
 .colLoop
 	push bc
 	push hl
-	ld b, 6
+	ld b, 7
 .rowLoop
 	ld a, [wNamedObjectIndex]
 	ld [hl], a
@@ -923,7 +1000,7 @@ DrawPartnerSilhouettes:
 	ld a, PIKACHU
 	ld bc, vFrontPic + 0 * 30 * 16
 	call LoadMon5x7ToVRAM
-	hlcoord 4, 3
+	hlcoord 2, 3
 	xor a
 	ld [wNamedObjectIndex], a
 	ld [wMiscFlags], a
@@ -931,10 +1008,19 @@ DrawPartnerSilhouettes:
 	ld a, CLEFAIRY
 	ld bc, vFrontPic + 1 * 30 * 16
 	call LoadMon5x7ToVRAM
-	hlcoord 11, 3
+	hlcoord 8, 3
 	ld a, 30
 	ld [wNamedObjectIndex], a
 	ld a, 1
+	ld [wMiscFlags], a
+	call Blit5x7Portrait
+	ld a, EEVEE
+	ld bc, vFrontPic + 2 * 30 * 16
+	call LoadMon5x7ToVRAM
+	hlcoord 14, 3
+	ld a, 60
+	ld [wNamedObjectIndex], a
+	ld a, 2
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	hlcoord 3, 11
@@ -1005,7 +1091,6 @@ MovePicLeft:
 	ld a, 119
 	ldh [rWX], a
 	call DelayFrame
-
 	ld a, %11100100
 	ldh [rBGP], a
 	call UpdateCGBPal_BGP
@@ -1021,9 +1106,6 @@ MovePicLeft:
 DisplayPicCenteredOrUpperRight:
 	call GetPredefRegisters
 IntroDisplayPicCenteredOrUpperRight:
-; b = bank
-; de = address of compressed pic
-; c: 0 = centred, non-zero = upper-right
 	push bc
 	ld a, b
 	call UncompressSpriteFromDE
@@ -1047,9 +1129,266 @@ IntroDisplayPicCenteredOrUpperRight:
 	ldh [hStartTileID], a
 	predef_jump CopyUncompressedPicToTilemap
 
+ChoosePlayerName:
+	call OakSpeechSlidePicRight
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .greenNames
+	cp PLAYER_YELLOW
+	jr z, .yellowNames
+	cp PLAYER_CYAN
+	jr z, .cyanNames
+	ld de, DefaultNamesRed
+	ld hl, DefaultNamesRedList
+	jr .displayNames
+.greenNames
+	ld de, DefaultNamesGreen
+	ld hl, DefaultNamesGreenList
+	jr .displayNames
+.yellowNames
+	ld de, DefaultNamesYellow
+	ld hl, DefaultNamesYellowList
+	jr .displayNames
+.cyanNames
+	ld de, DefaultNamesCyan
+	ld hl, DefaultNamesCyanList
+.displayNames
+	push hl
+	call DisplayIntroNameTextBox
+	pop hl
+	ld a, [wCurrentMenuItem]
+	and a
+	jr z, .customName
+	call GetDefaultName
+	ld de, wPlayerName
+	call OakSpeechSlidePicLeft
+	jr .done
+.customName
+	ld hl, wPlayerName
+	xor a
+	ld [wNamingScreenType], a
+	call DisplayNamingScreen
+	ld a, [wStringBuffer]
+	cp '@'
+	jr z, .customName
+	call ClearScreen
+	call Delay3
+	call GetPlayerFrontPic
+	ld b, l
+	ld c, 0
+	call IntroDisplayPicCenteredOrUpperRight
+.done
+	ld hl, YourNameIsText
+	jp PrintText
+
+YourNameIsText:
+	text_far _YourNameIsText
+	text_end
+
+ChooseRivalName:
+	call OakSpeechSlidePicRight
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .daisyRival
+	cp PLAYER_YELLOW
+	jr z, .traceCyanRival
+	cp PLAYER_CYAN
+	jr z, .traceYellowRival
+	ld de, DefaultNamesRivalBlue
+	ld hl, DefaultNamesRivalBlueList
+	jr .showRivalNames
+.daisyRival
+	ld de, DefaultNamesRivalMagenta
+	ld hl, DefaultNamesRivalMagentaList
+	jr .showRivalNames
+.traceCyanRival
+	ld de, DefaultNamesRivalCyan
+	ld hl, DefaultNamesRivalCyanList
+	jr .showRivalNames
+.traceYellowRival
+	ld de, DefaultNamesRivalYellow
+	ld hl, DefaultNamesRivalYellowList
+.showRivalNames
+	push hl
+	call DisplayIntroNameTextBox
+	pop hl
+	ld a, [wCurrentMenuItem]
+	and a
+	jr z, .customName
+	call GetDefaultName
+	ld de, wRivalName
+	call OakSpeechSlidePicLeft
+	jr .done
+.customName
+	ld hl, wRivalName
+	ld a, NAME_RIVAL_SCREEN
+	ld [wNamingScreenType], a
+	call DisplayNamingScreen
+	ld a, [wStringBuffer]
+	cp '@'
+	jr z, .customName
+	call ClearScreen
+	call Delay3
+	call GetRivalIntroPic
+	ld b, l
+	ld c, 0
+	call IntroDisplayPicCenteredOrUpperRight
+.done
+	ld hl, HisNameIsText
+	jp PrintText
+
+HisNameIsText:
+	text_far _HisNameIsText
+	text_end
+
+OakSpeechSlidePicLeft:
+	push de
+	hlcoord 0, 0
+	lb bc, 12, 11
+	call ClearScreenArea
+	ld c, 10
+	call DelayFrames
+	pop de
+	ld hl, wNameBuffer
+	ld bc, NAME_LENGTH
+	call CopyData
+	call Delay3
+	hlcoord 12, 4
+	lb de, 6, 6 * SCREEN_WIDTH + 5
+	ld a, $ff
+	jr OakSpeechSlidePicCommon
+
+OakSpeechSlidePicRight:
+	hlcoord 5, 4
+	lb de, 6, 6 * SCREEN_WIDTH + 5
+	xor a
+
+OakSpeechSlidePicCommon:
+	push hl
+	push de
+	push bc
+	ldh [hSlideDirection], a
+	ld a, d
+	ldh [hSlideAmount], a
+	ld a, e
+	ldh [hSlidingRegionSize], a
+	ld c, a
+	ldh a, [hSlideDirection]
+	and a
+	jr nz, .next
+	ld d, 0
+	add hl, de
+.next
+	ld d, h
+	ld e, l
+.loop
+	xor a
+	ldh [hAutoBGTransferEnabled], a
+	ldh [hAutoBGTransferPortion], a
+	ldh a, [hSlideDirection]
+	and a
+	jr nz, .slideLeft
+	ld a, [hli]
+	ld [hld], a
+	dec hl
+	jr .next2
+.slideLeft
+	ld a, [hld]
+	ld [hli], a
+	inc hl
+.next2
+	dec c
+	jr nz, .loop
+	ldh a, [hSlideDirection]
+	and a
+	jr z, .next3
+	dec hl
+	xor a
+	ld [hl], a
+.next3
+	ld a, 1
+	ldh [hAutoBGTransferEnabled], a
+	call Delay3
+	ldh a, [hSlidingRegionSize]
+	ld c, a
+	ld h, d
+	ld l, e
+	ldh a, [hSlideDirection]
+	and a
+	jr nz, .slideLeft2
+	inc hl
+	jr .next4
+.slideLeft2
+	dec hl
+.next4
+	ld d, h
+	ld e, l
+	ldh a, [hSlideAmount]
+	dec a
+	ldh [hSlideAmount], a
+	jr nz, .loop
+	pop bc
+	pop de
+	pop hl
+	ret
+
+DisplayIntroNameTextBox:
+	push de
+	hlcoord 0, 0
+	lb bc, 10, 9
+	call TextBoxBorder
+	hlcoord 3, 0
+	ld de, .namestring
+	call PlaceString
+	pop de
+	hlcoord 2, 2
+	call PlaceString
+	call UpdateSprites
+	xor a
+	ld [wCurrentMenuItem], a
+	ld [wLastMenuItem], a
+	inc a
+	ld [wTopMenuItemX], a
+	ld [wMenuWatchedKeys], a
+	inc a
+	ld [wTopMenuItemY], a
+	inc a
+	ld [wMaxMenuItem], a
+	jp HandleMenuInput
+
+.namestring
+	db "NAME@"
+
+INCLUDE "data/player/names.asm"
+
+GetDefaultName:
+	ld b, a
+	ld c, 0
+.loop
+	ld d, h
+	ld e, l
+.innerLoop
+	ld a, [hli]
+	cp '@'
+	jr nz, .innerLoop
+	ld a, b
+	cp c
+	jr z, .foundName
+	inc c
+	jr .loop
+.foundName
+	ld h, d
+	ld l, e
+	ld de, wNameBuffer
+	ld bc, NAME_BUFFER_LENGTH
+	jp CopyData
+
+INCLUDE "data/player/names_list.asm"
 SECTION "Oak Speech Cutscene", ROMX
 
 OakKnowAlreadyCutscene::
+	ld hl, rLCDC
+	res B_LCDC_BG_MAP, [hl]
 	call StopAllMusic
 	ld a, BANK(Music_Routes2)
 	ld c, a
@@ -1070,7 +1409,6 @@ OakKnowAlreadyCutscene::
 	jp ClearScreen
 
 OakIntroCutscene::
-	; Step 1: Solid black bars first, then Oak fades in inside center frame
 	call GBFadeOutToWhite
 	call ClearScreen
 	call LbSetupBars
@@ -1091,7 +1429,6 @@ OakIntroCutscene::
 	call LbBot1
 	ld de, LbOak1_B4
 	call LbBot2Wait
-	; Step 2: Wild Nidorino + Oak back sprite + OAM Poke Ball throw & catch
 	call LbClearCenter
 	ld a, NIDORINO
 	ld [wCurSpecies], a
@@ -1125,7 +1462,6 @@ OakIntroCutscene::
 	call WaitForSoundToFinish
 	ld c, 30
 	call DelayFrames
-	; Step 3: Nidorino vs. Gengar with flash + shake + move SFX
 	call LbClearCenter
 	ld a, GENGAR
 	ld [wCurSpecies], a
@@ -1154,7 +1490,6 @@ OakIntroCutscene::
 	call LbBot1
 	ld de, LbFights_B2
 	call LbBot2Wait
-	; Gengar attacks Nidorino
 	ld a, SFX_DAMAGE
 	call PlaySound
 	call LbFlashLeft
@@ -1162,7 +1497,6 @@ OakIntroCutscene::
 	call WaitForSoundToFinish
 	ld c, 15
 	call DelayFrames
-	; Nidorino strikes back at Gengar
 	ld a, NIDORINO
 	call PlayCry
 	call WaitForSoundToFinish
@@ -1173,7 +1507,6 @@ OakIntroCutscene::
 	call WaitForSoundToFinish
 	ld c, 25
 	call DelayFrames
-	; Step 4: Return to Oak with film bars still continuous
 	call LbClearCenter
 	ld de, ProfOakPic
 	lb bc, BANK(ProfOakPic), $00
@@ -1198,7 +1531,6 @@ OakIntroCutscene::
 	jp RunPaletteCommand
 
 LbThrowAndCatchAnim:
-	; Load 8x8 Poke Ball sprite tile into vSprites tile 0
 	ld de, .ballGfx
 	ld hl, vSprites
 	lb bc, BANK(.ballGfx), 1
@@ -1210,9 +1542,9 @@ LbThrowAndCatchAnim:
 	ld a, [hli]
 	cp $ff
 	jr z, .landed
-	ld b, a ; Y
+	ld b, a
 	ld a, [hli]
-	ld c, a ; X
+	ld c, a
 	ld de, wShadowOAM
 	ld a, b
 	ld [de], a
@@ -1241,7 +1573,6 @@ LbThrowAndCatchAnim:
 	hlcoord 14, 9
 	ld [hl], $68
 	call WaitForSoundToFinish
-	; 3 catch wiggle shakes on the Poke Ball
 	ld b, 3
 .shakeLp
 	push bc
@@ -1367,7 +1698,6 @@ LbDisplayPic:
 	ldh [hStartTileID], a
 	predef_jump CopyUncompressedPicToTilemap
 
-; Copies bc bytes from de to VRAM hl safely during HBlank/VBlank
 LbCopyVRAMSafe:
 .lp
 	ldh a, [rSTAT]
@@ -1549,4 +1879,348 @@ LbAbout_B1:  db "    about you?@"
 LbKnow_T1:   db " But... you know@"
 LbKnow_B1:   db "all that already!@"
 
-SECTION "bank1 Cont", ROMX
+SECTION "bank10", ROMX
+
+PlayShootingStar::
+	ld b, SET_PAL_BATTLE_BLACK
+	call RunPaletteCommand
+	farcall LoadCopyrightAndTextBoxTiles
+	ldpal a, SHADE_BLACK, SHADE_DARK, SHADE_LIGHT, SHADE_WHITE
+	ldh [rBGP], a
+	call UpdateCGBPal_BGP
+	ld c, 180
+	call DelayFrames
+	call ClearScreen
+	ld b, SET_PAL_GAME_FREAK_INTRO
+	call RunPaletteCommand
+	call DisableLCD
+	xor a
+	ld [wCurOpponent], a
+	call IntroDrawBlackBars
+	call LoadIntroGraphics
+	call EnableLCD
+	ld hl, rLCDC
+	res B_LCDC_WINDOW, [hl]
+	set B_LCDC_BG_MAP, [hl]
+	ld c, 64
+	call DelayFrames
+	farcall AnimateShootingStar
+	push af
+	pop af
+	jr c, .next
+	ld c, 40
+	call DelayFrames
+.next
+	ld a, BANK(Music_WildBattle)
+	ld [wAudioROMBank], a
+	ld [wAudioSavedROMBank], a
+	ld a, MUSIC_WILD_BATTLE
+	ld [wNewSoundID], a
+	call PlaySound
+	call IntroClearMiddleOfScreen
+	call ClearSprites
+	jp Delay3
+
+LoadIntroGraphics:
+	ld hl, GameFreakIntro
+	ld de, vChars2
+	ld bc, GameFreakIntroEnd - GameFreakIntro
+	ld a, BANK(GameFreakIntro)
+	call FarCopyData
+	ld hl, GameFreakIntro
+	ld de, vChars1
+	ld bc, GameFreakIntroEnd - GameFreakIntro
+	ld a, BANK(GameFreakIntro)
+	call FarCopyData
+	ld hl, vChars2 + $7f0
+	ld bc, $10
+	ld a, $ff
+	jp FillMemory
+
+IntroDrawBlackBars:
+	call IntroClearScreen
+	hlcoord 0, 0
+	ld c, SCREEN_WIDTH * 4
+	call IntroPlaceBlackTiles
+	hlcoord 0, 14
+	ld c, SCREEN_WIDTH * 4
+	call IntroPlaceBlackTiles
+	ld hl, vBGMap1
+	ld c, TILEMAP_WIDTH * 4
+	call IntroPlaceBlackTiles
+	hlbgcoord 0, 14, vBGMap1
+	ld c, TILEMAP_WIDTH * 4
+	jp IntroPlaceBlackTiles
+
+IntroClearScreen:
+	ld hl, vBGMap1
+	ld bc, TILEMAP_WIDTH * SCREEN_HEIGHT
+	jr IntroClearCommon
+
+IntroClearMiddleOfScreen:
+	hlcoord 0, 4
+	ld bc, SCREEN_WIDTH * 10
+
+IntroClearCommon:
+	ld [hl], 0
+	inc hl
+	dec bc
+	ld a, b
+	or c
+	jr nz, IntroClearCommon
+	ret
+
+IntroPlaceBlackTiles:
+	ld a, $7f
+.loop
+	ld [hli], a
+	dec c
+	jr nz, .loop
+	ret
+
+GameFreakIntro:
+	INCBIN "gfx/splash/gamefreak_presents.2bpp"
+	INCBIN "gfx/splash/gamefreak_logo.2bpp"
+	ds TILE_SIZE, $00
+GameFreakIntroEnd:
+
+LoadShootingStarGraphics:
+	ld a, $f9
+	ldh [rOBP0], a
+	ld a, $a4
+	ldh [rOBP1], a
+	call UpdateCGBPal_OBP0
+	call UpdateCGBPal_OBP1
+	ld de, MoveAnimationTiles1 tile 3
+	ld hl, vChars1 tile $20
+	lb bc, BANK(MoveAnimationTiles1), 1
+	call CopyVideoData
+	ld de, MoveAnimationTiles1 tile 19
+	ld hl, vChars1 tile $21
+	lb bc, BANK(MoveAnimationTiles1), 1
+	call CopyVideoData
+	ld de, FallingStar
+	ld hl, vChars1 tile $22
+	lb bc, BANK(FallingStar), (FallingStarEnd - FallingStar) / TILE_SIZE
+	call CopyVideoData
+	ld hl, GameFreakLogoOAMData
+	ld de, wShadowOAMSprite24
+	ld bc, GameFreakLogoOAMDataEnd - GameFreakLogoOAMData
+	call CopyData
+	ld hl, GameFreakShootingStarOAMData
+	ld de, wShadowOAM
+	ld bc, GameFreakShootingStarOAMDataEnd - GameFreakShootingStarOAMData
+	jp CopyData
+
+AnimateShootingStar:
+	call LoadShootingStarGraphics
+	ld a, SFX_SHOOTING_STAR
+	call PlaySound
+	ld hl, wShadowOAM
+	lb bc, $a0, $4
+.bigStarLoop
+	push hl
+	push bc
+.bigStarInnerLoop
+	ld a, [hl]
+	add 4
+	ld [hli], a
+	ld a, [hl]
+	add -4
+	ld [hli], a
+	inc hl
+	inc hl
+	dec c
+	jr nz, .bigStarInnerLoop
+	ld c, 1
+	call CheckForUserInterruption
+	pop bc
+	pop hl
+	ret c
+	ld a, [hl]
+	cp 80
+	jr nz, .next
+	jr .bigStarLoop
+.next
+	cp b
+	jr nz, .bigStarLoop
+	ld hl, wShadowOAMSprite00YCoord
+	ld c, 4
+	ld de, OBJ_SIZE
+.clearOAMLoop
+	ld [hl], SCREEN_HEIGHT_PX + OAM_Y_OFS
+	add hl, de
+	dec c
+	jr nz, .clearOAMLoop
+	ld b, 11
+.flashLogoLoop
+	ld hl, rOBP0
+	rrc [hl]
+	rrc [hl]
+	call UpdateCGBPal_OBP0
+	ld c, 6
+	call CheckForUserInterruption
+	ret c
+	dec b
+	jr nz, .flashLogoLoop
+	ld de, wShadowOAM
+	ld a, 24
+.initSmallStarsOAMLoop
+	push af
+	ld hl, SmallStarsOAM
+	ld bc, SmallStarsOAMEnd - SmallStarsOAM
+	call CopyData
+	pop af
+	dec a
+	jr nz, .initSmallStarsOAMLoop
+	xor a
+	ld [wMoveDownSmallStarsOAMCount], a
+	ld hl, SmallStarsWaveCoordsPointerTable
+	ld c, 6
+.smallStarsLoop
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	push bc
+	push hl
+	ld hl, wShadowOAMSprite20
+	ld c, 4
+.smallStarsInnerLoop
+	ld a, [de]
+	cp -1
+	jr z, .next2
+	ld [hli], a
+	inc de
+	ld a, [de]
+	ld [hli], a
+	inc de
+	inc hl
+	push bc
+	ld a, [de]
+	ld b, a
+	ld a, [hl]
+	and $f0
+	or b
+	ld [hl], a
+	inc de
+	pop bc
+	inc hl
+	dec c
+	jr nz, .smallStarsInnerLoop
+	ld a, [wMoveDownSmallStarsOAMCount]
+	cp 24
+	jr z, .next2
+	add 6
+	ld [wMoveDownSmallStarsOAMCount], a
+.next2
+	call MoveDownSmallStars
+	push af
+	ld hl, wShadowOAMSprite04
+	ld de, wShadowOAM
+	ld bc, OBJ_SIZE * 20
+	call CopyData
+	pop af
+	pop hl
+	pop bc
+	ret c
+	dec c
+	jr nz, .smallStarsLoop
+	and a
+	ret
+
+SmallStarsOAM:
+	dbsprite  0,  0,  0,  0, $A2, OAM_PRIO | OAM_PAL1
+SmallStarsOAMEnd:
+
+SmallStarsWaveCoordsPointerTable:
+	dw SmallStarsWave1Coords
+	dw SmallStarsWave2Coords
+	dw SmallStarsWave3Coords
+	dw SmallStarsWave4Coords
+	dw SmallStarsEmptyWave
+	dw SmallStarsEmptyWave
+
+SmallStarsWave1Coords:
+	db $68, $30
+	db $05, $68
+	db $40, $05
+	db $68, $58
+	db $04, $68
+	db $78, $07
+SmallStarsWave2Coords:
+	db $68, $38
+	db $05, $68
+	db $48, $06
+	db $68, $60
+	db $04, $68
+	db $70, $07
+SmallStarsWave3Coords:
+	db $68, $34
+	db $05, $68
+	db $4c, $06
+	db $68, $54
+	db $06, $68
+	db $64, $07
+SmallStarsWave4Coords:
+	db $68, $3c
+	db $05, $68
+	db $5c, $04
+	db $68, $6c
+	db $07, $68
+	db $74, $07
+SmallStarsEmptyWave:
+	db -1
+
+MoveDownSmallStars:
+	ld b, 8
+.loop
+	ld hl, wShadowOAMSprite23
+	ld a, [wMoveDownSmallStarsOAMCount]
+	ld de, -4
+	ld c, a
+.innerLoop
+	inc [hl]
+	add hl, de
+	dec c
+	jr nz, .innerLoop
+	ldh a, [rOBP1]
+	xor %10100000
+	ldh [rOBP1], a
+	call UpdateCGBPal_OBP1
+	ld c, 3
+	call CheckForUserInterruption
+	ret c
+	dec b
+	jr nz, .loop
+	ret
+
+GameFreakLogoOAMData:
+	dbsprite 10,  9,  0,  0, $8d, 0
+	dbsprite 11,  9,  0,  0, $8e, 0
+	dbsprite 10, 10,  0,  0, $8f, 0
+	dbsprite 11, 10,  0,  0, $90, 0
+	dbsprite 10, 11,  0,  0, $91, 0
+	dbsprite 11, 11,  0,  0, $92, 0
+	dbsprite  6, 12,  0,  0, $80, 0
+	dbsprite  7, 12,  0,  0, $81, 0
+	dbsprite  8, 12,  0,  0, $82, 0
+	dbsprite  9, 12,  0,  0, $83, 0
+	dbsprite 10, 12,  0,  0, $93, 0
+	dbsprite 11, 12,  0,  0, $84, 0
+	dbsprite 12, 12,  0,  0, $85, 0
+	dbsprite 13, 12,  0,  0, $83, 0
+	dbsprite 14, 12,  0,  0, $81, 0
+	dbsprite 15, 12,  0,  0, $86, 0
+GameFreakLogoOAMDataEnd:
+
+GameFreakShootingStarOAMData:
+	dbsprite 20,  0,  0,  0, $a0, OAM_PAL1 | OAM_HIGH_PALS
+	dbsprite 21,  0,  0,  0, $a0, OAM_PAL1 | OAM_HIGH_PALS | OAM_XFLIP
+	dbsprite 20,  1,  0,  0, $a1, OAM_PAL1 | OAM_HIGH_PALS
+	dbsprite 21,  1,  0,  0, $a1, OAM_PAL1 | OAM_HIGH_PALS | OAM_XFLIP
+GameFreakShootingStarOAMDataEnd:
+
+FallingStar:
+	INCBIN "gfx/splash/falling_star.2bpp"
+FallingStarEnd:
