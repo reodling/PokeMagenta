@@ -37,3 +37,11 @@ GameBoyTiles:
 
 LinkCableTiles:
 	INCBIN "gfx/trade/link_cable.tilemap"
+GengarIntroTiles1::
+	db $ff
+
+GengarIntroTiles2::
+	db $ff
+
+GengarIntroTiles3::
+	db $ff
