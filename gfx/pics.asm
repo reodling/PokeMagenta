@@ -380,7 +380,6 @@ AgathaPic::        INCBIN "gfx/trainers/agatha.pic"
 LancePic::         INCBIN "gfx/trainers/lance.pic"
 JessieJamesPic::   INCBIN "gfx/trainers/jessiejames.pic"
 
-
 SECTION "Pics 7", ROMX
 
 YellowPlayerPicBack::  INCBIN "gfx/player/yellowb.pic"
@@ -391,12 +390,8 @@ OldManPicBack::        INCBIN "gfx/battle/oldmanb.pic"
 ProfOakPicBack::       INCBIN "gfx/battle/prof.oakb.pic"
 
 BluePic::              INCBIN "gfx/trainers/blue.pic"
-
-GreenPic::
-GreenPlayerPicFront::  INCBIN "gfx/trainers/green.pic"
-
-
-RedPlayerPicFront::    INCBIN "gfx/player/red.pic"
+GreenPic::             INCBIN "gfx/trainers/green.pic"
+RedPic::               INCBIN "gfx/player/red.pic"
 
 
 
