@@ -1879,7 +1879,7 @@ LbAbout_B1:  db "    about you?@"
 LbKnow_T1:   db " But... you know@"
 LbKnow_B1:   db "all that already!@"
 
-SECTION "bank10", ROMX
+SECTION "Intro Shooting Star", ROMX[$4000], BANK[$10]
 
 PlayShootingStar::
 	ld b, SET_PAL_BATTLE_BLACK
