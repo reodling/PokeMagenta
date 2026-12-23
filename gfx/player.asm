@@ -1,6 +1,6 @@
 YellowPlayerPicFront::   INCBIN "gfx/player/yellow.pic"
 RedPlayerPicFront:: INCBIN "gfx/player/red.pic"
 GreenPlayerPicFront::  INCBIN "gfx/trainers/green.pic"
-CyanPlayerPicFront:: INCBIN "gfx/trainers/Cyan.pic"
+CyanPlayerPicFront:: INCBIN "gfx/trainers/cyan.pic"
 ShrinkPic1::           INCBIN "gfx/player/shrink1.pic"
 ShrinkPic2::           INCBIN "gfx/player/shrink2.pic"
