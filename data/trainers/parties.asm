@@ -57,7 +57,9 @@ TrainerDataPointers:
 	dw DrakeData
 	dw MagentaData
 	dw OrangeData
+	dw SoldierData
 	assert_table_length NUM_TRAINERS
+
 
 ; if first byte != $FF, then
 	; first byte is level (of all pokemon on this team)

@@ -60,7 +60,9 @@ TrainerNamePointers:
 	dw wTrainerName
 	dw .MagentaName
 	dw .OrangeName
-	assert_table_length NUM_TRAINERS
+		dw .SoldierName
+
+assert_table_length NUM_TRAINERS
 
 .YoungsterName:     db "YOUNGSTER@"
 .BugCatcherName:    db "BUG CATCHER@"
@@ -88,6 +90,6 @@ TrainerNamePointers:
 .RudyName:          db "RUDY@"
 .LuanaName:         db "LUANA@"
 .DrakeName:         db "DRAKE@"
-.MagentaName:       db "TRACE@"
+.MagentaName:       db "DAISY@"
 .OrangeName:        db "CHASE@"
 .SoldierName:       db "SOLDIER@"
