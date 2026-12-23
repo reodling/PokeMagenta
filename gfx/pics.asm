@@ -393,6 +393,18 @@ BluePlayePic::          INCBIN "gfx/trainers/blue.pic"
 GreenPlayePic::         INCBIN "gfx/trainers/green.pic"
 RedPlayePic::           INCBIN "gfx/trainers/red.pic"
 
+
+BluePic::
+; (existing label/INCBIN for Blue's front pic)
+
+GreenPic::
+GreenPlayerPicFront::  INCBIN "gfx/trainers/green.pic"
+
+RedPic::
+RedPlayerPicFront::    INCBIN "gfx/player/red.pic"
+
+
+
 SECTION "Pics 8", ROMX
 HonogumaPicFront:: INCBIN "gfx/pokemon/front/honoguma.pic"
 HonogumaPicBack:: INCBIN "gfx/pokemon/back/honogumab.pic"
