@@ -383,25 +383,21 @@ JessieJamesPic::   INCBIN "gfx/trainers/jessiejames.pic"
 
 SECTION "Pics 7", ROMX
 
-YellowPlayerPicBack:: INCBIN "gfx/player/yellowb.pic"
-GreenPlayerPicBack:: INCBIN "gfx/player/greenb.pic"
-RedPlayerPicBack:: INCBIN "gfx/player/redb.pic"
-OldManPicBack::    INCBIN "gfx/battle/oldmanb.pic"
-CyanPlayerPicBack::       INCBIN "gfx/player/cyanb.pic"
-ProfOakPicBack::   INCBIN "gfx/battle/prof.oakb.pic"
-BluePlayePic::          INCBIN "gfx/trainers/blue.pic"
-GreenPlayePic::         INCBIN "gfx/trainers/green.pic"
-RedPlayePic::           INCBIN "gfx/trainers/red.pic"
+YellowPlayerPicBack::  INCBIN "gfx/player/yellowb.pic"
+GreenPlayerPicBack::   INCBIN "gfx/player/greenb.pic"
+RedPlayerPicBack::     INCBIN "gfx/player/redb.pic"
+CyanPlayerPicBack::    INCBIN "gfx/player/cyanb.pic"
+OldManPicBack::        INCBIN "gfx/battle/oldmanb.pic"
+ProfOakPicBack::       INCBIN "gfx/battle/prof.oakb.pic"
 
-
-BluePic::
-; (existing label/INCBIN for Blue's front pic)
+BluePic::              INCBIN "gfx/trainers/blue.pic"
 
 GreenPic::
 GreenPlayerPicFront::  INCBIN "gfx/trainers/green.pic"
 
 RedPic::
 RedPlayerPicFront::    INCBIN "gfx/player/red.pic"
+
 
 
 

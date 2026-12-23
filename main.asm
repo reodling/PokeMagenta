@@ -34,7 +34,6 @@ INCLUDE "engine/pokemon/remove_mon.asm"
 INCLUDE "engine/events/display_pokedex.asm"
 INCLUDE "engine/movie/title.asm"
 INCLUDE "engine/movie/intro.asm"
-INCLUDE "engine/debug/debug_party.asm"
 
 SECTION "bank3", ROMX
 
