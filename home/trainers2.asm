@@ -26,7 +26,7 @@ GetTrainerInformation::
 	jp BankswitchBack
 .linkBattle
 	ld hl, wTrainerPicPointer
-	ld de, YellowGirlPicFront
+	ld de, YellowPlayerPicFront
 	ld [hl], e
 	inc hl
 	ld [hl], d

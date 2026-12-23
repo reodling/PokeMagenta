@@ -163,7 +163,7 @@ _LoadTrainerPic:
 	and a
 	ld a, BANK("Trainer Pics")
 	jr z, .loadSprite
-	ld a, BANK(YellowGirlPicFront)
+	ld a, BANK(YellowPlayerPicFront)
 .loadSprite
 	call UncompressSpriteFromDE
 	ld de, vFrontPic

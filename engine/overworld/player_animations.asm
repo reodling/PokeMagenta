@@ -397,7 +397,7 @@ FishingAnim:
 	and a
 	ld hl, RedFishingTiles
 	jr z, .loadFishingTiles
-	ld hl, YellowGirlFishingTiles
+	ld hl, YellowPlayerFishingTiles
 .loadFishingTiles
 	ld a, $4
 	call LoadAnimSpriteGfx
@@ -502,10 +502,10 @@ RedFishingTiles:
 	fishing_gfx RedFishingTilesSide,  2, $0a
 	fishing_gfx RedFishingRodTiles,   2, $fd
 
-YellowGirlFishingTiles:
-	fishing_gfx YellowGirlFishingTilesFront, 2, $02
-	fishing_gfx YellowGirlFishingTilesBack,  2, $06
-	fishing_gfx YellowGirlFishingTilesSide,  2, $0a
+YellowPlayerFishingTiles:
+	fishing_gfx YellowPlayerFishingTilesFront, 2, $02
+	fishing_gfx YellowPlayerFishingTilesBack,  2, $06
+	fishing_gfx YellowPlayerFishingTilesSide,  2, $0a
 	fishing_gfx RedFishingRodTiles,      2, $fd
 
 SECTION "Green Fishing GFX Data", ROMX

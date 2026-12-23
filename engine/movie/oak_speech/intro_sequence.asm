@@ -291,8 +291,8 @@ GetPlayerFrontPic::
 	ld l, BANK(GreenPlayerPicFront)
 	ret
 .yellow
-	ld de, YellowGirlPicFront
-	ld l, BANK(YellowGirlPicFront)
+	ld de, YellowPlayerPicFront
+	ld l, BANK(YellowPlayerPicFront)
 	ret
 .cyan
 	ld de, CyanPlayerPicFront
@@ -315,8 +315,8 @@ GetPlayerBackPic::
 	ld l, BANK(GreenPlayerPicBack)
 	ret
 .yellow
-	ld de, YellowGirlPicBack
-	ld l, BANK(YellowGirlPicBack)
+	ld de, YellowPlayerPicBack
+	ld l, BANK(YellowPlayerPicBack)
 	ret
 .cyan
 	ld de, CyanPlayerPicBack
@@ -339,8 +339,8 @@ GetPlayerOverworldSprite::
 	ld l, BANK(GreenSprite)
 	ret
 .yellow
-	ld de, YellowGirlSprite
-	ld l, BANK(YellowGirlSprite)
+	ld de, YellowPlayerSprite
+	ld l, BANK(YellowPlayerSprite)
 	ret
 .cyan
 	ld de, CyanPlayerSprite
@@ -363,8 +363,8 @@ GetPlayerBikeSprite::
 	ld l, BANK(GreenBikeSprite)
 	ret
 .yellow
-	ld de, YellowGirlBikeSprite
-	ld l, BANK(YellowGirlBikeSprite)
+	ld de, YellowPlayerBikeSprite
+	ld l, BANK(YellowPlayerBikeSprite)
 	ret
 .cyan
 	ld de, CyanPlayerBikeSprite

@@ -1,9 +1,9 @@
 RedFishingTilesFront: INCBIN "gfx/overworld/red_fish_front.2bpp"
 RedFishingTilesBack:  INCBIN "gfx/overworld/red_fish_back.2bpp"
 RedFishingTilesSide:  INCBIN "gfx/overworld/red_fish_side.2bpp"
-YellowGirlFishingTilesFront: INCBIN "gfx/overworld/yellow_fish_front.2bpp"
-YellowGirlFishingTilesBack:  INCBIN "gfx/overworld/yellow_fish_back.2bpp"
-YellowGirlFishingTilesSide:  INCBIN "gfx/overworld/yellow_fish_side.2bpp"
+YellowPlayerFishingTilesFront: INCBIN "gfx/overworld/yellow_fish_front.2bpp"
+YellowPlayerFishingTilesBack:  INCBIN "gfx/overworld/yellow_fish_back.2bpp"
+YellowPlayerFishingTilesSide:  INCBIN "gfx/overworld/yellow_fish_side.2bpp"
 
 SECTION "Green Fishing GFX", ROMX
 
