@@ -35,7 +35,6 @@ ROM0
 	"Home"
 ROMX $1
 	"bank1"
-	"bank1 Cont"
 ROMX $2
 	"Sound Effect Headers 1"
 	"Music Headers 1"
@@ -245,7 +244,6 @@ ROMX $44
 ROMX $45
 	"Battle Engine 9"
 ROMX $46
-	"Yellow Intro"
         "Oak Speech Cutscene"
 WRAM0
 	"Audio RAM"
