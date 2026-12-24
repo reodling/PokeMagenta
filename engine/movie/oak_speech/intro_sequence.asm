@@ -1019,19 +1019,19 @@ DrawStarterSilhouettes:
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld a, CHARMANDER
-	ld bc, vFrontPic + 1 * 30 * 16
+	ld bc, vFrontPic + 1 * 35 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 8, 3
-	ld a, 30
+	ld a, 35
 	ld [wNamedObjectIndex], a
 	ld a, 1
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld a, SQUIRTLE
-	ld bc, vFrontPic + 2 * 30 * 16
+	ld bc, vFrontPic + 2 * 35 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 14, 3
-	ld a, 60
+	ld a, 70
 	ld [wNamedObjectIndex], a
 	ld a, 2
 	ld [wMiscFlags], a
@@ -1053,19 +1053,19 @@ DrawPartnerSilhouettes:
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld a, CLEFAIRY
-	ld bc, vFrontPic + 1 * 30 * 16
+	ld bc, vFrontPic + 1 * 35 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 8, 3
-	ld a, 30
+	ld a, 35
 	ld [wNamedObjectIndex], a
 	ld a, 1
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld a, EEVEE
-	ld bc, vFrontPic + 2 * 30 * 16
+	ld bc, vFrontPic + 2 * 35 * 16
 	call LoadMon5x7ToVRAM
 	hlcoord 14, 3
-	ld a, 60
+	ld a, 70
 	ld [wNamedObjectIndex], a
 	ld a, 2
 	ld [wMiscFlags], a
@@ -1096,10 +1096,15 @@ LoadMon5x7ToVRAM:
 	call GetMonHeader
 	ld hl, wMonHFrontSprite - wMonHeader
 	call UncompressMonSprite
+	call DisableLCD
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
 	pop de
 	ld hl, sSpriteBuffer2 + 7 * 16
 	ld bc, 35 * 16
-	jp CopyData
+	call CopyData
+	call CloseSRAM
+	jp EnableLCD
 
 ChooseJourneyStyleText:
 	text "OAK: <PLAYER>!"
