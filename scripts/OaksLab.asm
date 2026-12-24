@@ -1034,8 +1034,7 @@ OaksLabRivalTakesText5:
 
 OaksLabPlayerReceivedMonText:
 	text_asm
-	ld a, STARTER
-	ld [wPlayerStarter], a
+	ld a, [wPlayerStarter]
 	ld [wNamedObjectIndex], a
 	call GetMonName
 	ld a, $1
@@ -1048,7 +1047,7 @@ OaksLabPlayerReceivedMonText:
 	ld [wMonDataLocation], a
 	ld a, 5
 	ld [wCurEnemyLevel], a
-	ld a, STARTER
+	ld a, [wPlayerStarter]
 	ld [wPokedexNum], a
 	ld [wCurPartySpecies], a
 	call AddPartyMon

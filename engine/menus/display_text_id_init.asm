@@ -72,6 +72,10 @@ DisplayTextIDInit::
 	xor a
 	ldh [hWY], a ; put the window on the screen
 	call LoadFontTilePatterns
+	xor a
+	ldh [hAutoBGTransferDest], a
+	ld a, HIGH(vBGMap1)
+	ldh [hAutoBGTransferDest + 1], a
 	ld a, $01
 	ldh [hAutoBGTransferEnabled], a ; enable continuous WRAM to VRAM transfer each V-blank
 	ret

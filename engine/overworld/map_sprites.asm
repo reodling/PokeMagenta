@@ -154,7 +154,7 @@ LoadMapSpriteTilePatterns:
 	jr nz, .loop
 	ret
 
-ReloadWalkingTilePatterns:
+ReloadWalkingTilePatterns::
 	xor a
 .loop
 	ldh [hVRAMSlot], a

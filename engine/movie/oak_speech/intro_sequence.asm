@@ -125,14 +125,11 @@ OakSpeech:
 	ld a, 1
 	ld [wItemQuantity], a
 	call AddItemToInventory
-	ld a, REDS_HOUSE_2F
-	ld [wDestinationMap], a
-	call PrepareForSpecialWarp
 	xor a
 	ldh [hTileAnimations], a
 	ld a, [wStatusFlags6]
 	bit BIT_DEBUG_MODE, a
-	jp nz, .debugGenderSelection
+	jp nz, .skipSpeech
 	farcall OakIntroCutscene
 	xor a
 	ld [wUnusedFlag], a
@@ -222,13 +219,24 @@ OakSpeech:
 	lb bc, 7, 7
 	call ClearScreenArea
 	call LoadTextBoxTilePatterns
-	ld a, 1
-	ld [wUpdateSpritesEnabled], a
 	ld c, 50
 	call DelayFrames
 	call GBFadeOutToWhite
 	call ClearScreen
-	ret
+	call DelayFrame
+	xor a
+	ld [wMiscFlags], a
+	ld [wFontLoaded], a
+	call DelayFrame
+	xor a
+	ld [wMiscFlags], a
+	ld [wFontLoaded], a
+	ld a, REDS_HOUSE_2F
+	ld [wDestinationMap], a
+	call PrepareForSpecialWarp
+	ld a, 1
+	ld [wUpdateSpritesEnabled], a
+	farjp SpecialEnterMap
 
 OakSpeechText1:
 	text_far _OakSpeechText1
@@ -973,9 +981,19 @@ Load5x7FrontPicToVRAM:
 	jp EnableLCD
 
 ChooseStarterOrPartnerMode:
+	call ClearScreen
 	call ResetOakSpeechOnCGBAttributes
-	ResetEvent EVENT_STANDARD_STARTER_MODE
-	call DrawPartnerSilhouettes
+	hlcoord 1, 1
+	ld b, 10
+	ld c, 17
+	call TextBoxBorder
+	hlcoord 3, 2
+	ld de, StarterMenuOptionsText
+	call PlaceString
+	xor a
+	ld [wCurrentMenuItem], a
+	call DrawStarterMenuCursor
+	call GBFadeInFromWhite
 	ld hl, ChooseJourneyStyleText
 	call PrintText
 .loop
@@ -983,143 +1001,111 @@ ChooseStarterOrPartnerMode:
 	ldh a, [hJoyPressed]
 	bit B_PAD_A, a
 	jr nz, .done
-	bit B_PAD_LEFT, a
-	jr nz, .toggle
-	bit B_PAD_RIGHT, a
-	jr nz, .toggle
 	bit B_PAD_UP, a
-	jr nz, .toggle
+	jr nz, .up
 	bit B_PAD_DOWN, a
-	jr nz, .toggle
+	jr nz, .down
 	call DelayFrame
 	jr .loop
-.toggle
+.up
+	ld a, [wCurrentMenuItem]
+	and a
+	jr z, .wrapDown
+	dec a
+	jr .moved
+.wrapDown
+	ld a, 4
+	jr .moved
+.down
+	ld a, [wCurrentMenuItem]
+	cp 4
+	jr z, .wrapUp
+	inc a
+	jr .moved
+.wrapUp
+	xor a
+.moved
+	ld [wCurrentMenuItem], a
 	ld a, SFX_PRESS_AB
 	call PlaySound
-	CheckEvent EVENT_STANDARD_STARTER_MODE
-	jr nz, .setPartner
-	SetEvent EVENT_STANDARD_STARTER_MODE
-	call DrawStarterSilhouettes
-	jr .loop
-.setPartner
-	ResetEvent EVENT_STANDARD_STARTER_MODE
-	call DrawPartnerSilhouettes
+	call DrawStarterMenuCursor
 	jr .loop
 .done
 	ld a, SFX_PRESS_AB
 	call PlaySound
-	jp ResetOakSpeechOnCGBAttributes
-
-DrawStarterSilhouettes:
-	call ClearScreen
-	call ResetOakSpeechOnCGBAttributes
-	ld a, BULBASAUR
-	ld bc, vFrontPic + 0 * 30 * 16
-	call LoadMon5x7ToVRAM
-	hlcoord 2, 3
-	xor a
-	ld [wNamedObjectIndex], a
-	ld [wMiscFlags], a
-	call Blit5x7Portrait
-	ld a, CHARMANDER
-	ld bc, vFrontPic + 1 * 35 * 16
-	call LoadMon5x7ToVRAM
-	hlcoord 8, 3
-	ld a, 35
-	ld [wNamedObjectIndex], a
-	ld a, 1
-	ld [wMiscFlags], a
-	call Blit5x7Portrait
-	ld a, SQUIRTLE
-	ld bc, vFrontPic + 2 * 35 * 16
-	call LoadMon5x7ToVRAM
-	hlcoord 14, 3
-	ld a, 70
-	ld [wNamedObjectIndex], a
-	ld a, 2
-	ld [wMiscFlags], a
-	call Blit5x7Portrait
-	hlcoord 2, 11
-	ld de, StarterModeLabelText
-	call PlaceString
-	jr ApplySilhouettePalettes012
-
-DrawPartnerSilhouettes:
-	call ClearScreen
-	call ResetOakSpeechOnCGBAttributes
-	ld a, PIKACHU
-	ld bc, vFrontPic + 0 * 30 * 16
-	call LoadMon5x7ToVRAM
-	hlcoord 2, 3
-	xor a
-	ld [wNamedObjectIndex], a
-	ld [wMiscFlags], a
-	call Blit5x7Portrait
-	ld a, CLEFAIRY
-	ld bc, vFrontPic + 1 * 35 * 16
-	call LoadMon5x7ToVRAM
-	hlcoord 8, 3
-	ld a, 35
-	ld [wNamedObjectIndex], a
-	ld a, 1
-	ld [wMiscFlags], a
-	call Blit5x7Portrait
-	ld a, EEVEE
-	ld bc, vFrontPic + 2 * 35 * 16
-	call LoadMon5x7ToVRAM
-	hlcoord 14, 3
-	ld a, 70
-	ld [wNamedObjectIndex], a
-	ld a, 2
-	ld [wMiscFlags], a
-	call Blit5x7Portrait
-	hlcoord 3, 11
-	ld de, PartnerModeLabelText
-	call PlaceString
-ApplySilhouettePalettes012:
-	ldh a, [hOnCGB]
+	ld a, [wCurrentMenuItem]
+	cp 4
+	jr z, .threeStarters
+	ResetEvent EVENT_STANDARD_STARTER_MODE
+	ld a, [wCurrentMenuItem]
 	and a
-	jr z, .dmg
-	xor a
-	call LoadSilhouetteCGBPalette
-	ld a, 1
-	call LoadSilhouetteCGBPalette
-	ld a, 2
-	call LoadSilhouetteCGBPalette
-	ret
-.dmg
-	ld a, %11111100
-	ldh [rBGP], a
+	jr z, .randomPartner
+	cp 1
+	jr z, .pikachu
+	cp 2
+	jr z, .clefairy
+	ld a, EEVEE
+	jr .storePartner
+.randomPartner
+.reroll
+	call Random
+	and $3
+	cp 3
+	jr z, .reroll
+	ld hl, RandomPartnerPool
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	jr .storePartner
+.pikachu
+	ld a, PIKACHU
+	jr .storePartner
+.clefairy
+	ld a, CLEFAIRY
+.storePartner
+	ld [wPlayerStarter], a
+	jp ClearScreen
+.threeStarters
+	SetEvent EVENT_STANDARD_STARTER_MODE
+	jp ClearScreen
+
+DrawStarterMenuCursor:
+	hlcoord 2, 2
+	ld bc, SCREEN_WIDTH * 2
+	ld d, 5
+.clearLoop
+	ld [hl], ' '
+	add hl, bc
+	dec d
+	jr nz, .clearLoop
+	hlcoord 2, 2
+	ld a, [wCurrentMenuItem]
+	and a
+	jr z, .place
+.step
+	add hl, bc
+	dec a
+	jr nz, .step
+.place
+	ld [hl], '▶'
 	ret
 
-LoadMon5x7ToVRAM:
-	push bc
-	ld [wCurSpecies], a
-	ld [wCurPartySpecies], a
-	call GetMonHeader
-	ld hl, wMonHFrontSprite - wMonHeader
-	call UncompressMonSprite
-	call DisableLCD
-	ld a, BANK("Sprite Buffers")
-	call OpenSRAM
-	pop de
-	ld hl, sSpriteBuffer2 + 7 * 16
-	ld bc, 35 * 16
-	call CopyData
-	call CloseSRAM
-	jp EnableLCD
+RandomPartnerPool:
+	db PIKACHU, CLEFAIRY, EEVEE
+
+StarterMenuOptionsText:
+	db   "RANDOM PARTNER"
+	next "PARTNER PIKACHU"
+	next "PARTNER CLEFAIRY"
+	next "PARTNER EEVEE"
+	next "3 STARTERS@"
 
 ChooseJourneyStyleText:
 	text "OAK: <PLAYER>!"
 	line "Choose a STARTER"
 	cont "or find a PARTNER?"
 	prompt
-
-StarterModeLabelText:
-	db "3-STARTER MODE@"
-
-PartnerModeLabelText:
-	db "PARTNER MODE@"
 
 FadeInIntroPic:
 	ld hl, IntroFadePalettes
