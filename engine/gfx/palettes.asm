@@ -848,7 +848,7 @@ GetBackgroundPaletteID:
 
 BackgroundPaletteIDs:
 	db PAL_VERSION_RED, PAL_VERSION_BLUE, PAL_VERSION_GREEN
-	db PAL_VERSION_YELLOW, PAL_VERSION_MAGENTA, PAL_VERSION_CYAN
+	db PAL_VERSION_YELLOW, PAL_VERSION_MAGENTA, PAL_VERSION_CYAN, PAL_BROWNMON
 
 DMGPalToCGBPal::
 ; Populate wCGBPal with colors from a base palette, selected using one of the
@@ -862,8 +862,16 @@ DMGPalToCGBPal::
 	ldh a, [rBGP]
 	ld [wLastBGP], a
 	push af
+	ld a, [wUnusedFlag]
+	and a
+	jr z, .useBgPal
+	ld a, [wCurPartySpecies]
+	and a
+	jr nz, .skipBgPal
+.useBgPal
 	call GetBackgroundPaletteID
 	call GetCGBBasePalAddress
+.skipBgPal
 	pop af
 	jr .convert
 .notBGP

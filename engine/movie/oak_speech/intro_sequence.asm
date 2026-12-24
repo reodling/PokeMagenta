@@ -13,20 +13,30 @@ BootOakSpeech::
 	set B_LCDC_BG_MAP, [hl]
 	farcall PlayShootingStar
 	call StopAllMusic
-	call ClearScreen
-	call LoadFontTilePatterns
+	call DisableLCD
+	ld hl, vChars2
+	ld bc, $10
+	xor a
+	call FillMemory
+	ld hl, vBGMap0
+	ld bc, $800
+	ld a, $7f
+	call FillMemory
+	call EnableLCD
+	ld a, LCDC_DEFAULT
+	ldh [rLCDC], a
 	xor a
 	ldh [hAutoBGTransferDest], a
 	ld a, HIGH(vBGMap0)
 	ldh [hAutoBGTransferDest + 1], a
+	call ClearScreen
+	call LoadFontTilePatterns
 	ld a, $90
 	ldh [hWY], a
 	ldh [rWY], a
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
-	ld a, LCDC_DEFAULT
-	ldh [rLCDC], a
 	call Delay3
 	farcall BootCheckSave
 	xor a
@@ -36,9 +46,14 @@ BootOakSpeech::
 	ld a, 1
 	ldh [hAutoBGTransferEnabled], a
 	call LoadFontTilePatterns
-	ld b, SET_PAL_GENERIC
+	xor a
+	ldh [hLCDCPointer], a
+	ld [wLastBGP], a
+	ld b, SET_PAL_BATTLE_BLACK
 	call RunPaletteCommand
-	call GBPalNormal
+	ld a, %11111111
+	ldh [rBGP], a
+	call UpdateCGBPal_BGP
 	ld a, 1
 	ld [wUnusedFlag], a
 	ld a, [wSaveFileStatus]
@@ -101,6 +116,8 @@ OakSpeech:
 	call ClearScreen
 	call LoadTextBoxTilePatterns
 	call PrepareOakSpeech
+	ld a, BG_PALETTE_BROWNMON
+	ld [wBackgroundPalette], a
 	predef InitPlayerData2
 	ld hl, wNumBoxItems
 	ld a, POTION
@@ -122,13 +139,17 @@ OakSpeech:
 	call ChoosePlayerGender
 	call GBFadeOutToWhite
 	call ClearScreen
+	ld a, 1
+	ldh [hAutoBGTransferEnabled], a
+	call LoadFontTilePatterns
+	call LoadTextBoxTilePatterns
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
 	call GetPlayerFrontPic
 	ld b, l
-	ld c, 0
+	ld c, 2
 	call IntroDisplayPicCenteredOrUpperRight
-	call MovePicLeft
-	ld hl, IntroducePlayerText
-	call PrintText
+	call GBFadeInFromWhite
 	call ChoosePlayerName
 	call GBFadeOutToWhite
 	call ClearScreen
@@ -267,8 +288,8 @@ GetRivalIntroPic::
 	jr z, .trace
 	cp PLAYER_CYAN
 	jr z, .trace
-	ld de, BluePic
-	ld l, BANK(BluePic)
+	ld de, RivalBlue1Pic
+	ld l, BANK(RivalBlue1Pic)
 	ret
 .daisy
 	ld de, Rival1Pic
@@ -287,8 +308,8 @@ GetPlayerFrontPic::
 	jr z, .yellow
 	cp PLAYER_CYAN
 	jr z, .cyan
-	ld de, YellowPlayerPicFront
-	ld l, BANK(YellowPlayerPicFront)
+	ld de, RedPlayerPicFront
+	ld l, BANK(RedPlayerPicFront)
 	ret
 .green
 	ld de, GreenPlayerPicFront
@@ -414,15 +435,21 @@ ChoosePlayerGender:
 	call UpdateProtagonistHighlight
 	jr .menuLoop
 .confirmed
+	call ClearSprites
+	ld a, [wPlayerGender]
+	ld c, a
+	ld b, 0
+	ld hl, UpdateProtagonistHighlight.GenderBgPals
+	add hl, bc
+	ld a, [hl]
+	ld [wBackgroundPalette], a
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
+	call GBPalNormal
 	ld a, SFX_PRESS_AB
 	call PlaySound
 	call ResetOakSpeechOnCGBAttributes
-	call ClearScreen
-	call Delay3
-	call GetPlayerFrontPic
-	ld b, l
-	ld c, 0
-	jp IntroDisplayPicCenteredOrUpperRight
+	jp ClearScreen
 
 DrawProtagonistSilhouettes:
 	call ClearScreen
@@ -566,7 +593,7 @@ Blit5x7Portrait:
 .colLoop
 	push bc
 	push hl
-	ld b, 6
+	ld b, 7
 .rowLoop
 	ld a, [wNamedObjectIndex]
 	ld [hl], a
@@ -648,25 +675,18 @@ ResetOakSpeechOnCGBAttributes:
 	ret
 
 UpdateProtagonistHighlight:
-	hlcoord 3, 3
-	ld [hl], ' '
-	hlcoord 7, 3
-	ld [hl], ' '
-	hlcoord 11, 3
-	ld [hl], ' '
-	hlcoord 15, 3
-	ld [hl], ' '
 	ld a, [wPlayerGender]
-	ld c, a
-	ld b, 0
-	ld hl, .ArrowCoords
-	add hl, bc
-	add hl, bc
-	ld e, [hl]
+	swap a
+	add a
+	add 36
+	ld hl, wShadowOAMSprite00
+	ld [hl], 40
 	inc hl
-	ld d, [hl]
+	ld [hli], a
 	ld a, '▼'
-	ld [de], a
+	ld [hli], a
+	xor a
+	ld [hl], a
 	hlcoord 1, 1
 	ld bc, 18
 	ld a, ' '
@@ -719,6 +739,8 @@ UpdateProtagonistHighlight:
 	ld [wNumHoFTeams], a
 	ret
 
+.GenderBgPals:
+	db BG_PALETTE_RED, BG_PALETTE_GREEN, BG_PALETTE_YELLOW, BG_PALETTE_CYAN
 .ArrowCoords:
 	dwcoord 3, 3
 	dwcoord 7, 3
@@ -819,44 +841,50 @@ WriteCGBBGPalette8Bytes:
 ShowRivalLineup:
 	call ClearScreen
 	call ResetOakSpeechOnCGBAttributes
-	ld de, BluePic
-	ld a, BANK(BluePic)
-	ld bc, vFrontPic + 0 * 30 * 16
+	ld de, RivalBlue1Pic
+	ld a, BANK(RivalBlue1Pic)
+	ld bc, vFrontPic + 0 * 35 * 16
 	call Load5x7FrontPicToVRAM
-	hlcoord 2, 4
+	hlcoord 2, 3
 	xor a
 	ld [wNamedObjectIndex], a
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld de, Rival1Pic
 	ld a, BANK(Rival1Pic)
-	ld bc, vFrontPic + 1 * 30 * 16
+	ld bc, vFrontPic + 1 * 35 * 16
 	call Load5x7FrontPicToVRAM
-	hlcoord 8, 4
-	ld a, 30
+	hlcoord 8, 3
+	ld a, 35
 	ld [wNamedObjectIndex], a
 	ld a, 1
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
 	ld de, TracePic
 	ld a, BANK(TracePic)
-	ld bc, vFrontPic + 2 * 30 * 16
+	ld bc, vFrontPic + 2 * 35 * 16
 	call Load5x7FrontPicToVRAM
-	hlcoord 14, 4
-	ld a, 60
+	hlcoord 14, 3
+	ld a, 70
 	ld [wNamedObjectIndex], a
 	ld a, 2
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
+	ld a, [wBackgroundPalette]
+	push af
+	ld a, BG_PALETTE_BROWNMON
+	ld [wBackgroundPalette], a
+	call FadeInIntroPic
+	call SetAllProtagonistsMonochrome
+	call LightUpMatchingRival
+	pop af
+	ld [wBackgroundPalette], a
+	ret
+
+LightUpMatchingRival:
 	ldh a, [hOnCGB]
 	and a
-	jr z, .fadeIn
-	xor a
-	call LoadSilhouetteCGBPalette
-	ld a, 1
-	call LoadSilhouetteCGBPalette
-	ld a, 2
-	call LoadSilhouetteCGBPalette
+	ret z
 	ld a, [wPlayerGender]
 	cp PLAYER_GREEN
 	jr z, .litDaisy
@@ -864,22 +892,39 @@ ShowRivalLineup:
 	jr z, .litTrace
 	cp PLAYER_CYAN
 	jr z, .litTrace
-	ld de, .PalBlue
+	ld de, LightUpSingleRivalPal0.PalBlue
 	xor a
-	call WriteCGBBGPalette8Bytes
-	jr .fadeIn
+	jp WriteCGBBGPalette8Bytes
 .litDaisy
-	ld de, .PalDaisy
+	ld de, LightUpSingleRivalPal0.PalDaisy
 	ld a, 1
-	call WriteCGBBGPalette8Bytes
-	jr .fadeIn
+	jp WriteCGBBGPalette8Bytes
 .litTrace
-	ld de, .PalTrace
+	ld de, LightUpSingleRivalPal0.PalTrace
 	ld a, 2
-	call WriteCGBBGPalette8Bytes
-.fadeIn
-	jp FadeInIntroPic
+	jp WriteCGBBGPalette8Bytes
 
+LightUpSingleRivalPal0:
+	ldh a, [hOnCGB]
+	and a
+	ret z
+	ld a, [wPlayerGender]
+	cp PLAYER_GREEN
+	jr z, .litDaisy
+	cp PLAYER_YELLOW
+	jr z, .litTrace
+	cp PLAYER_CYAN
+	jr z, .litTrace
+	ld de, LightUpSingleRivalPal0.PalBlue
+	jr .apply
+.litDaisy
+	ld de, LightUpSingleRivalPal0.PalDaisy
+	jr .apply
+.litTrace
+	ld de, LightUpSingleRivalPal0.PalTrace
+.apply
+	xor a
+	jp WriteCGBBGPalette8Bytes
 .PalBlue:
 	RGB 31, 31, 31
 	RGB 30, 21, 14
@@ -912,14 +957,12 @@ Load5x7FrontPicToVRAM:
 	ld a, BANK("Sprite Buffers")
 	call OpenSRAM
 	pop de
-	ld hl, sSpriteBuffer1 + 8 * 16
+	ld hl, sSpriteBuffer1 + 7 * 16
 	ld c, 5
 .copyCol5
 	push bc
-	ld bc, 6 * 16
+	ld bc, 7 * 16
 	call CopyData
-	ld bc, 16
-	add hl, bc
 	pop bc
 	dec c
 	jr nz, .copyCol5
@@ -1122,8 +1165,28 @@ IntroDisplayPicCenteredOrUpperRight:
 	call CloseSRAM
 	ld de, wOverworldMap
 	call InterlaceMergeSpriteBuffers
+	ld a, BANK("Sprite Buffers")
+	call OpenSRAM
+	ld de, sSpriteBuffer1
+	ld hl, vChars2
+	ld bc, 49 * 16
+.copyPic
+	ldh a, [rSTAT]
+	and STAT_BUSY
+	jr nz, .copyPic
+	ld a, [de]
+	ld [hli], a
+	inc de
+	dec bc
+	ld a, b
+	or c
+	jr nz, .copyPic
+	call CloseSRAM
 	pop bc
 	ld a, c
+	cp 2
+	hlcoord 12, 4
+	jr z, .next
 	and a
 	hlcoord 15, 1
 	jr nz, .next
@@ -1134,7 +1197,6 @@ IntroDisplayPicCenteredOrUpperRight:
 	predef_jump CopyUncompressedPicToTilemap
 
 ChoosePlayerName:
-	call OakSpeechSlidePicRight
 	ld a, [wPlayerGender]
 	cp PLAYER_GREEN
 	jr z, .greenNames
@@ -1190,7 +1252,15 @@ YourNameIsText:
 	text_end
 
 ChooseRivalName:
-	call OakSpeechSlidePicRight
+	call GBFadeOutToWhite
+	call ClearScreen
+	call ResetOakSpeechOnCGBAttributes
+	call GetRivalIntroPic
+	ld b, l
+	ld c, 2
+	call IntroDisplayPicCenteredOrUpperRight
+	call GBFadeInFromWhite
+	call LightUpSingleRivalPal0
 	ld a, [wPlayerGender]
 	cp PLAYER_GREEN
 	jr z, .daisyRival
@@ -1413,13 +1483,14 @@ OakKnowAlreadyCutscene::
 	jp ClearScreen
 
 OakIntroCutscene::
-	call GBFadeOutToWhite
 	call ClearScreen
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
 	call LbSetupBars
 	ld de, ProfOakPic
 	lb bc, BANK(ProfOakPic), $00
 	call LbDisplayPic
-	call GBFadeInFromWhite
+	call GBFadeInFromBlack
 	call LbRefreshBars
 	ld de, LbOak1_T1
 	call LbTop1
@@ -1494,12 +1565,8 @@ OakIntroCutscene::
 	call LbBot1
 	ld de, LbFights_B2
 	call LbBot2Wait
-<<<<<<< Updated upstream:engine/movie/oak_speech/intro_sequence.asm
-	ld a, SFX_DAMAGE
-=======
 	; Gengar attacks Nidorino
 	ld a, SFX_DAMAGE_3
->>>>>>> Stashed changes:engine/movie/oak_speech/oak_speech.asm
 	call PlaySound
 	call LbFlashLeft
 	call WaitForSoundToFinish
@@ -1515,6 +1582,8 @@ OakIntroCutscene::
 	ld c, 25
 	call DelayFrames
 	call LbClearCenter
+	xor a
+	ld [wCurPartySpecies], a
 	ld de, ProfOakPic
 	lb bc, BANK(ProfOakPic), $00
 	call LbDisplayPic
@@ -1854,6 +1923,7 @@ LbClearCenter:
 
 LbTop1:
 	push de
+	call LbApplyPal1
 	hlcoord 0, 1
 	ld bc, SCREEN_WIDTH * 2
 	ld a, $7f
@@ -2001,7 +2071,7 @@ IntroClearMiddleOfScreen:
 	ld bc, SCREEN_WIDTH * 10
 
 IntroClearCommon:
-	ld [hl], 0
+	ld [hl], $7f
 	inc hl
 	dec bc
 	ld a, b

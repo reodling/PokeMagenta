@@ -389,6 +389,7 @@ CyanPlayerPicBack::    INCBIN "gfx/player/cyanb.pic"
 OldManPicBack::        INCBIN "gfx/battle/oldmanb.pic"
 ProfOakPicBack::       INCBIN "gfx/battle/prof.oakb.pic"
 
+RivalBlue1Pic::    INCBIN "gfx/trainers/rivalblue1.pic"
 BluePic::              INCBIN "gfx/trainers/blue.pic"
 GreenPic::             INCBIN "gfx/trainers/green.pic"
 RedPic::               INCBIN "gfx/player/red.pic"
