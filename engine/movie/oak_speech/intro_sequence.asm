@@ -125,7 +125,7 @@ OakSpeech:
 	ld a, 1
 	ld [wItemQuantity], a
 	call AddItemToInventory
-	ld a, [wDefaultMap]
+	ld a, REDS_HOUSE_2F
 	ld [wDestinationMap], a
 	call PrepareForSpecialWarp
 	xor a
@@ -194,6 +194,9 @@ OakSpeech:
 	ld hl, vSprites
 	ld c, $0C
 	call CopyVideoData
+	ld a, $ff
+	ld [wLastBGP], a
+	call UpdateCGBPal_BGP
 	ld de, ShrinkPic1
 	lb bc, BANK(ShrinkPic1), $00
 	call IntroDisplayPicCenteredOrUpperRight
@@ -288,16 +291,16 @@ GetRivalIntroPic::
 	jr z, .trace
 	cp PLAYER_CYAN
 	jr z, .trace
-	ld de, RivalBlue1Pic
-	ld l, BANK(RivalBlue1Pic)
+	ld de, Blue1Pic
+	ld l, BANK(Blue1Pic)
 	ret
 .daisy
-	ld de, Rival1Pic
-	ld l, BANK(Rival1Pic)
+	ld de, Daisy1Pic
+	ld l, BANK(Daisy1Pic)
 	ret
 .trace
-	ld de, TracePic
-	ld l, BANK(TracePic)
+	ld de, Trace1Pic
+	ld l, BANK(Trace1Pic)
 	ret
 
 GetPlayerFrontPic::
@@ -841,8 +844,8 @@ WriteCGBBGPalette8Bytes:
 ShowRivalLineup:
 	call ClearScreen
 	call ResetOakSpeechOnCGBAttributes
-	ld de, RivalBlue1Pic
-	ld a, BANK(RivalBlue1Pic)
+	ld de, Blue1Pic
+	ld a, BANK(Blue1Pic)
 	ld bc, vFrontPic + 0 * 35 * 16
 	call Load5x7FrontPicToVRAM
 	hlcoord 2, 3
@@ -850,8 +853,8 @@ ShowRivalLineup:
 	ld [wNamedObjectIndex], a
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
-	ld de, Rival1Pic
-	ld a, BANK(Rival1Pic)
+	ld de, Daisy1Pic
+	ld a, BANK(Daisy1Pic)
 	ld bc, vFrontPic + 1 * 35 * 16
 	call Load5x7FrontPicToVRAM
 	hlcoord 8, 3
@@ -860,8 +863,8 @@ ShowRivalLineup:
 	ld a, 1
 	ld [wMiscFlags], a
 	call Blit5x7Portrait
-	ld de, TracePic
-	ld a, BANK(TracePic)
+	ld de, Trace1Pic
+	ld a, BANK(Trace1Pic)
 	ld bc, vFrontPic + 2 * 35 * 16
 	call Load5x7FrontPicToVRAM
 	hlcoord 14, 3

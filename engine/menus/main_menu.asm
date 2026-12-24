@@ -163,6 +163,8 @@ StartNewGame:
 	; fallthrough
 StartNewGameDebug:
 	call OakSpeech
+	ld a, $ff
+	ld [wLastBGP], a
 	ld a, PLAYER_DIR_UP
 	ld [wPlayerMovingDirection], a
 	ld c, 20

@@ -52,3 +52,4 @@ IsFightingJessieJames::
 
 GetTrainerName::
 	farjp GetTrainerName_
+

@@ -149,7 +149,25 @@ _LoadTrainerPic:
 	ld a, [wTrainerPicPointer + 1]
 	ld d, a ; de contains pointer to trainer pic
 	ld a, [wTrainerClass]
+	cp RIVAL1
+	jr z, .rivalPicBank
+	cp RIVAL2
+	jr z, .rivalPicBank
+	cp RIVAL3
+	jr z, .rivalPicBank
 	cp MAGENTA
+	jr .afterRivalBank
+.rivalPicBank
+	ld a, [wPlayerGender]
+	cp PLAYER_YELLOW
+	ld a, BANK(Daisy1Pic)
+	jr z, .loadSprite
+	cp PLAYER_CYAN
+	ld a, BANK(Trace1Pic)
+	jr z, .loadSprite
+	ld a, BANK(Blue1Pic)
+	jr .loadSprite
+.afterRivalBank
 	jr c, .checkPics7
 	ld a, BANK("Pics 8")
 	jr .loadSprite
@@ -284,3 +302,49 @@ CopyUncompressedPicToHL::
 	dec b
 	jr nz, .flippedLoop
 	ret
+
+SetRivalTrainerPic_::
+	ld a, [wTrainerClass]
+	cp RIVAL1
+	jr z, .rival1
+	cp RIVAL2
+	jr z, .rival2
+	cp RIVAL3
+	ret nz
+	ld b, 2
+	jr .pickByGender
+.rival1
+	ld b, 0
+	jr .pickByGender
+.rival2
+	ld b, 1
+.pickByGender
+	ld a, [wPlayerGender]
+	cp PLAYER_YELLOW
+	jr z, .daisy
+	cp PLAYER_CYAN
+	jr z, .trace
+	ld hl, .BluePics
+	jr .load
+.daisy
+	ld hl, .DaisyPics
+	jr .load
+.trace
+	ld hl, .TracePics
+.load
+	ld a, b
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hli]
+	ld [wTrainerPicPointer], a
+	ld a, [hl]
+	ld [wTrainerPicPointer + 1], a
+	ret
+.BluePics:
+	dw Blue1Pic, Blue2Pic, Blue3Pic
+.DaisyPics:
+	dw Daisy1Pic, Daisy2Pic, Daisy3Pic
+.TracePics:
+	dw Trace1Pic, Trace2Pic, Trace3Pic
