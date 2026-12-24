@@ -1,7 +1,3 @@
-PokemonText:: ; unreferenced
-	text_far _PokemonText
-	text_end
-
 ; this function is used to display sign messages, sprite dialog, etc.
 ; INPUT: [hSpriteIndex] = sprite ID or [hTextID] = text ID
 DisplayTextID::
@@ -12,9 +8,14 @@ DisplayTextID::
 	ld hl, wTextPredefFlag
 	bit BIT_TEXT_PREDEF, [hl]
 	res BIT_TEXT_PREDEF, [hl]
-	jr nz, .skipSwitchToMapBank
+	jr nz, .restorePredefBank
 	ld a, [wCurMap]
 	call SwitchToMapRomBank
+	jr .skipSwitchToMapBank
+.restorePredefBank
+	ld hl, sp+1
+	ld a, [hl]
+	call BankswitchCommon
 .skipSwitchToMapBank
 	ld a, 30 ; half a second
 	ldh [hFrameCounter], a ; used as joypad poll timer
