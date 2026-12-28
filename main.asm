@@ -405,6 +405,8 @@ SECTION "Title Oak Graphics", ROMX
 
 TitleTrainerOakGraphics: INCBIN "gfx/trainers/prof.oak.2bpp"
 
+INCLUDE "engine/movie/title_yellow.asm"
+
 
 SECTION "Colosseum", ROMX
 
