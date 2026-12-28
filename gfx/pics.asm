@@ -6,8 +6,6 @@ KangaskhanPicFront::  INCBIN "gfx/pokemon/front/kangaskhan.pic"
 KangaskhanPicBack::   INCBIN "gfx/pokemon/back/kangaskhanb.pic"
 NidoranMPicFront::    INCBIN "gfx/pokemon/front/nidoranm.pic"
 NidoranMPicBack::     INCBIN "gfx/pokemon/back/nidoranmb.pic"
-PikachuPicFront::    INCBIN "gfx/pokemon/front/pikachu.pic"
-PikachuPicBack::     INCBIN "gfx/pokemon/back/pikachub.pic"
 SpearowPicFront::     INCBIN "gfx/pokemon/front/spearow.pic"
 SpearowPicBack::      INCBIN "gfx/pokemon/back/spearowb.pic"
 VoltorbPicFront::     INCBIN "gfx/pokemon/front/voltorb.pic"
@@ -133,6 +131,8 @@ JynxPicBack::         INCBIN "gfx/pokemon/back/jynxb.pic"
 
 
 SECTION "Pics 3", ROMX
+PikachuPicFront::    INCBIN "gfx/pokemon/front/pikachu.pic"
+PikachuPicBack::     INCBIN "gfx/pokemon/back/pikachub.pic"
 MoltresPicFront::     INCBIN "gfx/pokemon/front/moltres.pic"
 MoltresPicBack::      INCBIN "gfx/pokemon/back/moltresb.pic"
 ArticunoPicFront::    INCBIN "gfx/pokemon/front/articuno.pic"

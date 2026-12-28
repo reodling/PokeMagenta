@@ -56,12 +56,11 @@ BootOakSpeech::
 	call UpdateCGBPal_BGP
 	ld a, 1
 	ld [wUnusedFlag], a
-	ld a, [wSaveFileStatus]
-	cp 2
-	jp nz, OakSpeech
-	farjp OakKnowAlreadyCutscene
+	jp OakSpeech
 
 PrepareOakSpeech:
+	ld a, [wSaveFileStatus]
+	push af
 	ld a, [wLetterPrintingDelayFlags]
 	push af
 	ld a, [wOptions]
@@ -94,6 +93,8 @@ PrepareOakSpeech:
 	ld [wBackgroundPalette], a
 	pop af
 	ld [wLetterPrintingDelayFlags], a
+	pop af
+	ld [wSaveFileStatus], a
 	ld a, [wOptionsInitialized]
 	and a
 	call z, InitOptions
@@ -1457,6 +1458,9 @@ SECTION "Oak Speech Cutscene", ROMX
 OakKnowAlreadyCutscene::
 	ld hl, rLCDC
 	res B_LCDC_BG_MAP, [hl]
+	call ClearScreen
+	ld b, SET_PAL_GENERIC
+	call RunPaletteCommand
 	call StopAllMusic
 	ld a, BANK(Music_Routes2)
 	ld c, a
@@ -1466,15 +1470,17 @@ OakKnowAlreadyCutscene::
 	ld de, ProfOakPic
 	lb bc, BANK(ProfOakPic), $00
 	call LbDisplayPic
-	call GBPalNormal
-	call LbApplyPal1
+	call GBFadeInFromBlack
+	call LbRefreshBars
 	ld de, LbKnow_T1
 	call LbTop1
 	ld de, LbKnow_B1
 	call LbBot1Wait
+OakIntroSkipToTitle::
 	call GBFadeOutToWhite
 	call LbResetCGB
-	jp ClearScreen
+	call ClearScreen
+	farjp PrepareTitleScreen
 
 OakIntroCutscene::
 	call ClearScreen
@@ -1588,6 +1594,9 @@ OakIntroCutscene::
 	call LbBot1
 	ld de, LbMyself_B2
 	call LbBot2Wait
+	ld a, [wSaveFileStatus]
+	cp 2
+	jr z, .knowAllThatAlready
 	ld de, LbAbout_T1
 	call LbTop1
 	ld de, LbAbout_B1
@@ -1599,6 +1608,17 @@ OakIntroCutscene::
 	call LoadTextBoxTilePatterns
 	ld b, SET_PAL_GENERIC
 	jp RunPaletteCommand
+.knowAllThatAlready
+	ld de, LbKnow_T1
+	call LbTop1
+	ld de, LbKnow_B1
+	call LbBot1Wait
+	call GBFadeOutToWhite
+	call LbResetCGB
+	call ClearScreen
+	ld hl, rLCDC
+	res B_LCDC_BG_MAP, [hl]
+	farjp PrepareTitleScreen
 
 LbThrowAndCatchAnim:
 	ld de, .ballGfx
@@ -1951,12 +1971,18 @@ LbWait:
 .w
 	call JoypadLowSensitivity
 	ldh a, [hJoyPressed]
-	and PAD_A | PAD_B
-	ret nz
+	and PAD_A | PAD_B | PAD_START
+	jr nz, .pressed
 	call DelayFrame
 	dec c
 	jr nz, .w
 	ret
+.pressed
+	ld a, [wSaveFileStatus]
+	cp 2
+	ret nz
+	pop af
+	jp OakIntroSkipToTitle
 
 LbOak1_T1:   db "   Hello there!@"
 LbOak1_B1:   db "  Welcome to the@"

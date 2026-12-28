@@ -1,10 +1,41 @@
 BootCheckSave::
 	ld a, 1
 	ld [wSaveFileStatus], a
-	call CheckForPlayerNameInSRAM
-	ret nc
+	ld [wTitleScreenNoSave], a
+	ld a, BMODE_ADVANCED
+	ld [rBMODE], a
+	ld a, RAMG_SRAM_ENABLE
+	ld [rRAMG], a
+	ld a, BANK("Save Data")
+	ld [rRAMB], a
+	ld b, NAME_LENGTH
+	ld hl, sPlayerName
+.checkLoop
+	ld a, [hli]
+	cp "@"
+	jr z, .hasSave
+	dec b
+	jr nz, .checkLoop
+	xor a
+	ld [rRAMG], a
+	ret
+.hasSave
 	ld a, 2
 	ld [wSaveFileStatus], a
+	xor a
+	ld [wTitleScreenNoSave], a
+	ld a, BMODE_ADVANCED
+	ld [rBMODE], a
+	ld a, RAMG_SRAM_ENABLE
+	ld [rRAMG], a
+	ld a, BANK("Save Data")
+	ld [rRAMB], a
+	ld a, [sMainData + (wBackgroundPalette - wMainDataStart)]
+	ld [wBackgroundPalette], a
+	ld a, [sMainData + (wPlayerGender - wMainDataStart)]
+	ld [wPlayerGender], a
+	xor a
+	ld [rRAMG], a
 	ret
 
 MainMenu:
@@ -302,12 +333,10 @@ CheckForPlayerNameInSRAM:
 	jr nz, .loop
 	xor a
 	ld [rRAMG], a
-	ld [rBMODE], a
 	and a
 	ret
 .found
 	xor a
 	ld [rRAMG], a
-	ld [rBMODE], a
 	scf
 	ret

@@ -3,7 +3,7 @@ TitleMons:
 	db BULBASAUR
 	db CHARMANDER
 	db SQUIRTLE
-	db CHAMPEON
+	db PIKACHU
 	db PIDGEOT
 	db ARCANINE
 	db GYARADOS
@@ -14,4 +14,4 @@ TitleMons:
 	db JOLTEON
 	db VAPOREON
 	db FLAREON
-	db MEW
+	db EEVEE

@@ -1966,9 +1966,9 @@ LoadMapData::
 	call ResetMapVariables
 	call LoadTextBoxTilePatterns
 	call LoadMapHeader
+	call LoadFontTilePatterns
 	call InitMapSprites ; load tile pattern data for sprites
 	call LoadScreenRelatedData
-	call LoadFontTilePatterns
 	call CopyMapViewToVRAM
 	ld a, $01
 	ld [wUpdateSpritesEnabled], a
