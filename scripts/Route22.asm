@@ -25,15 +25,15 @@ Route22NoopScript:
 Route22GetRival1TrainerNoScript:
 	ld a, OPP_RIVAL1
 	ld [wCurOpponent], a
-	ld a, $2
-	ld [wTrainerNo], a
+	ld a, 6
+	callfar GetRivalTrainerNo
 	ret
 
 Route22GetRival2TrainerNoScript:
 	ld a, OPP_RIVAL2
 	ld [wCurOpponent], a
-	ld a, 4
-	ld [wTrainerNo], a
+	ld a, 16
+	callfar GetRivalTrainerNo
 	ret
 
 Route22MoveRivalRightScript:

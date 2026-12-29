@@ -69,7 +69,7 @@ ChampionsRoomRivalReadyToBattleScript:
 	ld a, OPP_RIVAL3
 	ld [wCurOpponent], a
 	ld a, 1
-	ld [wTrainerNo], a
+	callfar GetRivalTrainerNo
 
 	xor a
 	ldh [hJoyHeld], a

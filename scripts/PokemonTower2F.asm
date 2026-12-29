@@ -147,8 +147,8 @@ PokemonTower2FRivalText:
 	call SaveEndBattleTextPointers
 	ld a, OPP_RIVAL2
 	ld [wCurOpponent], a
-	ld a, 2
-	ld [wTrainerNo], a
+	ld a, 6
+	callfar GetRivalTrainerNo
 
 	ld a, SCRIPT_POKEMONTOWER2F_DEFEATED_RIVAL
 	ld [wPokemonTower2FCurScript], a

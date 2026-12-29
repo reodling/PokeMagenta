@@ -139,8 +139,8 @@ CeruleanCityRivalBattleScript:
 	call SaveEndBattleTextPointers
 	ld a, OPP_RIVAL1
 	ld [wCurOpponent], a
-	ld a, 3
-	ld [wTrainerNo], a
+	ld a, 11
+	callfar GetRivalTrainerNo
 	xor a
 	ldh [hJoyHeld], a
 	call CeruleanCityFaceRivalScript

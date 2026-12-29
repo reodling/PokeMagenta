@@ -365,8 +365,8 @@ OaksLabRivalStartBattleScript:
 	call GetSpritePosition1
 	ld a, OPP_RIVAL1
 	ld [wCurOpponent], a
-	ld a, $1
-	ld [wTrainerNo], a
+	ld a, 1
+	callfar GetRivalTrainerNo
 	ld hl, OaksLabRivalIPickedTheWrongPokemonText
 	ld de, OaksLabRivalAmIGreatOrWhatText
 	call SaveEndBattleTextPointers
