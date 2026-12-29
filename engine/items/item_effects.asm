@@ -161,8 +161,11 @@ ItemUseBall:
 	cp BATTLE_TYPE_OLD_MAN
 	jr z, .oldManBattle
 	cp BATTLE_TYPE_CLEFAIRY
-	jr z, .oldManBattle ; pikachu battle technically old man battle
+	jr z, .clefairyBattle
 	jr .notOldManBattle
+
+.clefairyBattle
+	jp .captured
 
 .oldManBattle
 	ld hl, wGrassRate
