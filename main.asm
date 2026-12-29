@@ -163,7 +163,6 @@ INCLUDE "data/moves/moves.asm"
 INCLUDE "data/pokemon/base_stats.asm"
 INCLUDE "data/pokemon/cries.asm"
 INCLUDE "engine/battle/trainer_ai.asm"
-INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"
 
 INCLUDE "engine/pokemon/evos_moves.asm"
 
@@ -567,6 +566,39 @@ INCLUDE "gfx/trade.asm"
 INCLUDE "engine/minigames/sevii_prize_exchange.asm"
 
 SECTION "Partner Helpers", ROMX
+
+INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"
+
+GetRivalTrainerNo::
+	push bc
+	ld b, a
+	ld a, [wRivalStarter]
+	cp RIVAL_STARTER_CHAMPEON
+	jr z, .pika
+	cp BULBASAUR
+	jr z, .bulba
+	cp CHARMANDER
+	jr z, .charm
+	cp SQUIRTLE
+	jr z, .squirt
+	xor a
+	jr .done
+.pika
+	ld a, 1
+	jr .done
+.bulba
+	ld a, 2
+	jr .done
+.charm
+	ld a, 3
+	jr .done
+.squirt
+	ld a, 4
+.done
+	add b
+	ld [wTrainerNo], a
+	pop bc
+	ret
 
 GetPartnerName::
 ; Loads the partner species name into wNameBuffer and returns de = wNameBuffer.

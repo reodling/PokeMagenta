@@ -147,12 +147,6 @@ Route22Rival1AfterBattleScript:
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, Route22SetDefaultScript
-	ld a, [wRivalStarter]
-	cp RIVAL_STARTER_CHAMPEON
-	jr nz, .keep_rival_starter
-	ld a, RIVAL_STARTER_JOLTEON
-	ld [wRivalStarter], a
-.keep_rival_starter
 	ld a, [wSpritePlayerStateData1FacingDirection]
 	and a ; cp SPRITE_FACING_DOWN
 	jr nz, .not_facing_down
