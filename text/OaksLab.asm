@@ -307,7 +307,7 @@ _OaksLabClefairyDislikesPokeballsText2::
 
 	para "It's odd, but it"
 	line "appears that your"
-	cont "CLEFAIRY dislikes"
+	cont "<PARTNER> dislikes"
 	cont "# BALLs."
 
 	para "You should just"

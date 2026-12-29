@@ -142,7 +142,7 @@ PalletTownClefairyBattleScript:
 	ld [wListScrollOffset], a
 	ld a, BATTLE_TYPE_CLEFAIRY
 	ld [wBattleType], a
-	ld a, STARTER
+	callfar GetPartnerSpecies
 	ld [wCurOpponent], a
 	ld a, 5
 	ld [wCurEnemyLevel], a

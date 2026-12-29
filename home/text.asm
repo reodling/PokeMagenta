@@ -90,6 +90,7 @@ PlaceNextChar::
 	dict '<PAGE>',    PageChar
 	dict '<PLAYER>',  PrintPlayerName
 	dict '<RIVAL>',   PrintRivalName
+	dict '<PARTNER>', PrintPartnerName
 	dict '#',         PlacePOKe
 	dict '<PC>',      PCChar
 	dict '<ROCKET>',  RocketChar
@@ -135,6 +136,13 @@ ENDM
 
 PrintPlayerName:: print_name wPlayerName
 PrintRivalName::  print_name wRivalName
+
+PrintPartnerName::
+	push de
+	push hl
+	farcall GetPartnerName
+	pop hl
+	jr PlaceCommandCharacter
 
 TrainerChar:: print_name TrainerCharText
 TMChar::      print_name TMCharText
@@ -528,7 +536,7 @@ TextCommand_SOUND::
 
 .play
 	cp TX_SOUND_CRY_PIKACHU
-	jr z, .pokemonCry
+	jr z, .partnerCry
 	cp TX_SOUND_CRY_PIDGEOT
 	jr z, .pokemonCry
 	cp TX_SOUND_CRY_DEWGONG
@@ -536,6 +544,19 @@ TextCommand_SOUND::
 	ld a, [hl]
 	call PlaySound
 	call WaitForSoundToFinish
+	pop hl
+	pop bc
+	jp NextTextCommand
+
+.partnerCry
+	push de
+	ld a, [wPlayerStarter]
+	and a
+	jr nz, .gotPartnerCry
+	ld a, [hl]
+.gotPartnerCry
+	call PlayCry
+	pop de
 	pop hl
 	pop bc
 	jp NextTextCommand

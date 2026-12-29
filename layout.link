@@ -245,6 +245,37 @@ ROMX $45
 	"Battle Engine 9"
 ROMX $46
         "Oak Speech Cutscene"
+ROMX $47
+	"Pikachu Graphics 1"
+ROMX $48
+	"Pikachu Graphics 2"
+	"Partner Helpers"
+ROMX $49
+	"Pikachu Voice Cries 1"
+ROMX $4A
+	"Pikachu Voice Cries 2"
+ROMX $4B
+	"Pikachu Voice Cries 3"
+ROMX $4C
+	"Pikachu Voice Cries 4"
+ROMX $4D
+	"Pikachu Voice Cries 5"
+ROMX $4E
+	"Pikachu Voice Cries 6"
+ROMX $4F
+	"Pikachu Voice Cries 7"
+ROMX $50
+	"Pikachu Voice Cries 8"
+ROMX $51
+	"Pikachu Voice Cries 9"
+ROMX $52
+	"Pikachu Voice Cries 10"
+ROMX $53
+	"Pikachu Voice Cries 11"
+ROMX $54
+	"Pikachu Voice Cries 12"
+ROMX $55
+	"Pikachu Voice Cries 13"
 WRAM0
 	"Audio RAM"
 	org $c100

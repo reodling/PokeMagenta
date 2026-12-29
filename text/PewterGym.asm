@@ -176,7 +176,7 @@ _PewterGymGuyClefairyText::
 	line "get happening!"
 
 	para "It will be tough"
-	line "for your PIKACHU"
+	line "for your <PARTNER>"
 	cont "at this GYM!"
 
 	para "Electric attacks"

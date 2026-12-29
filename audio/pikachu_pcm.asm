@@ -1,9 +1,18 @@
 PlayPikachuSoundClip::
 	vc_hook Unknown_PlayPikachuSoundClip_start
+	ld a, [wPlayerStarter]
+	cp EEVEE
+	jr nz, .notEevee
+	jp PlayCry
+.notEevee
+	cp PIKACHU
+	ld hl, PikachuVoiceCriesPointerTable
+	jr z, .gotCryTable
+	ld hl, ClefairyCriesPointerTable
+.gotCryTable
 	ld a, e
 	ld e, a
 	ld d, $0
-	ld hl, ClefairyCriesPointerTable
 	add hl, de
 	add hl, de
 	add hl, de

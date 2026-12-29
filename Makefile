@@ -13,6 +13,7 @@ rom_obj := \
 	text.o \
 	gfx/pics.o \
 	gfx/clefairy.o \
+	gfx/pikachu.o \
 	gfx/sprites.o \
 	gfx/surfing_pikachu.o \
 	gfx/tilesets.o
@@ -69,7 +70,7 @@ clean: tidy
 	        -o -iname '*.2bpp' \
 	        -o -iname '*.pic' \) \
 	     -delete
-	find audio/pikachu_cries \
+	find audio/pikachu_cries audio/pikachu_voice_cries \
 	     \( -iname '*.pcm' \) \
 	     -delete
 

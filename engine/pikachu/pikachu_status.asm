@@ -1,3 +1,11 @@
+GetPartnerSpecies::
+; Returns wPlayerStarter in a (falls back to STARTER if unset). Preserves bc, de, hl.
+	ld a, [wPlayerStarter]
+	and a
+	ret nz
+	ld a, STARTER
+	ret
+
 IsStarterClefairyAliveInOurParty::
 	ld hl, wPartySpecies
 	ld de, wPartyMon1OTID
@@ -9,7 +17,12 @@ IsStarterClefairyAliveInOurParty::
 	push hl
 	inc a
 	jr z, .noPlayerClefairy
-	cp STARTER + 1
+	dec a
+	push bc
+	ld b, a
+	call GetPartnerSpecies
+	cp b
+	pop bc
 	jr nz, .curMonNotPlayerClefairy
 	ld h, d
 	ld l, e
@@ -80,7 +93,11 @@ IsThisMonStarterClefairy:
 	ld a, [wWhichPokemon]
 	call AddNTimes
 	ld a, [hl]
-	cp STARTER
+	push bc
+	ld b, a
+	call GetPartnerSpecies
+	cp b
+	pop bc
 	jr nz, .notPlayerClefairy
 	ld bc, wPartyMon1OTID - wPartyMon1
 	add hl, bc
@@ -191,7 +208,12 @@ IsSurfingStarterClefairyInParty::
 	push hl
 	inc a
 	jr z, .noSurfingPlayerClefairy
-	cp STARTER + 1
+	dec a
+	push bc
+	ld b, a
+	call GetPartnerSpecies
+	cp b
+	pop bc
 	jr nz, .curMonNotSurfingPlayerClefairy
 	ld h, d
 	ld l, e

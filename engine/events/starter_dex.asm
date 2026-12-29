@@ -2,7 +2,7 @@
 StarterDex:
 	ld a, [wPokedexNum]
 	push af
-	ld a, STARTER
+	callfar GetPartnerSpecies
 	ld [wPokedexNum], a
 	predef IndexToPokedex
 	ld a, [wPokedexNum]
@@ -19,13 +19,13 @@ StarterDex:
 	ld b, FLAG_SET
 	ld hl, wPokedexOwned
 	predef FlagActionPredef
-	ld a, STARTER
+	callfar GetPartnerSpecies
 	ld [wPokedexNum], a
 	predef ShowPokedexData
 	pop af
 	and a
 	jr nz, .restorePokedexNum
-	ld a, STARTER
+	callfar GetPartnerSpecies
 	ld [wPokedexNum], a
 	predef IndexToPokedex
 	ld a, [wPokedexNum]

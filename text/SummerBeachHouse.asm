@@ -1,9 +1,10 @@
 _SummerBeachHouseSurfinDudeText1::
 	text "Whoa!"
 
-	para "Your PIKACHU knows"
-	line "how to SURF! So,"
-	cont "I'm not alone..."
+	para "Your <PARTNER>"
+	line "knows how to SURF!"
+	cont "So, I'm not alone"
+	cont "after all..."
 
 	para "Great! You earned"
 	line "the right to SURF"

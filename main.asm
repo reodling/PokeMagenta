@@ -566,3 +566,246 @@ SECTION "Spaceworld Data", ROMX
 INCLUDE "gfx/trade.asm"
 INCLUDE "engine/minigames/sevii_prize_exchange.asm"
 
+SECTION "Partner Helpers", ROMX
+
+GetPartnerName::
+; Loads the partner species name into wNameBuffer and returns de = wNameBuffer.
+; Preserves wNamedObjectIndex and hl.
+	ld a, [wNamedObjectIndex]
+	push af
+	ld a, [wPlayerStarter]
+	and a
+	jr nz, .gotPartner
+	ld a, STARTER
+.gotPartner
+	ld [wNamedObjectIndex], a
+	call GetMonName
+	pop af
+	ld [wNamedObjectIndex], a
+	ret
+
+_IsSurfingClefairyInParty::
+	ld a, [wClefairySpawnStateFlags]
+	and ~((1 << BIT_CLEFAIRY_SPAWN_STARTER) | (1 << BIT_CLEFAIRY_SPAWN_SURFING))
+	ld [wClefairySpawnStateFlags], a
+	ld hl, wPartyMon1
+	ld c, PARTY_LENGTH
+	ld b, SURF
+.loop
+	ld a, [wPlayerStarter]
+	and a
+	jr nz, .gotPartner
+	ld a, STARTER
+.gotPartner
+	cp [hl]
+	jr nz, .notPartner
+	push hl
+	ld de, $8
+	add hl, de
+	ld a, [hli]
+	cp b
+	jr z, .hasSurf
+	ld a, [hli]
+	cp b
+	jr z, .hasSurf
+	ld a, [hli]
+	cp b
+	jr z, .hasSurf
+	ld a, [hli]
+	cp b
+	jr nz, .noSurf
+.hasSurf
+	ld a, [wClefairySpawnStateFlags]
+	set BIT_CLEFAIRY_SPAWN_SURFING, a
+	ld [wClefairySpawnStateFlags], a
+.noSurf
+	pop hl
+.notPartner
+	ld de, wPartyMon2 - wPartyMon1
+	add hl, de
+	dec c
+	jr nz, .loop
+	push hl
+	push bc
+	callfar IsStarterClefairyAliveInOurParty
+	pop bc
+	pop hl
+	ret nc
+	ld a, [wClefairySpawnStateFlags]
+	set BIT_CLEFAIRY_SPAWN_STARTER, a
+	ld [wClefairySpawnStateFlags], a
+	ret
+
+_LoadPartnerSpriteIntoVRAM::
+	ASSERT BANK(PikachuSprite) == BANK(ClefairySprite)
+	ld a, [wPlayerStarter]
+	cp PIKACHU
+	ld de, PikachuSprite
+	jr z, .gotSprite
+	ld de, ClefairySprite
+.gotSprite
+	push de
+	lb bc, BANK(ClefairySprite), 6 ; both partner sprites are 12 tiles (6 double-tiles)
+	ld hl, vNPCSprites + $c * $10
+	push bc
+	call CopyVideoDataAlternate
+	pop bc
+	pop de
+	ld hl, $c * $10
+	add hl, de
+	ld d, h
+	ld e, l
+	ld hl, vNPCSprites2 + $c * $10
+	ldh a, [hClefairySpriteVRAMOffset]
+	and a
+	jr z, .load
+	ld hl, vNPCSprites2 + $4c * $10
+.load
+	jp CopyVideoDataAlternate
+
+_LoadPikaPicAnimGFXHeader_Pikachu::
+; Input: de = graphic id
+; Output: c = size, b = bank, de = address
+	ld hl, PikaPicAnimGFXHeaders_Pikachu
+	add hl, de
+	add hl, de
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ret
+
+PikaPicAnimGFXHeaders_Pikachu:
+	db  1, $39
+	dw NULL                                   ; 00
+	db -1
+	dba PikachuRealBlink1Pic                  ; 01
+	db  5
+	dba PikachuRealBlink2GFX                  ; 02
+	db -1
+	dba PikachuRealExcited1Pic                ; 03
+	db 10
+	dba PikachuRealExcited2GFX                ; 04
+	db -1
+	dba PikachuRealEarTwitch1Pic              ; 05
+	db  6
+	dba PikachuRealEarTwitch2GFX              ; 06
+	db -1
+	dba PikachuRealHappy1Pic                  ; 07
+	db 20
+	dba PikachuRealHappy2GFX                  ; 08
+	db -1
+	dba PikachuRealSad1Pic                    ; 09
+	db  4
+	dba PikachuRealSad2GFX                    ; 0a
+	db -1
+	dba PikachuRealSideBlink1Pic              ; 0b
+	db  4
+	dba PikachuRealSideBlink2GFX              ; 0c
+	db -1
+	dba PikachuRealJump1Pic                   ; 0d
+	db 25
+	dba PikachuRealJump2GFX                   ; 0e
+	db -1
+	dba PikachuRealSmile1Pic                  ; 0f
+	db 10
+	dba PikachuRealSmile2GFX                  ; 10
+	db -1
+	dba PikachuRealBackTurn1Pic               ; 11
+	db  6
+	dba PikachuRealBackTurn2GFX               ; 12
+	db -1
+	dba PikachuRealJoy1Pic                    ; 13
+	db 25
+	dba PikachuRealJoy2GFX                    ; 14
+	db 25
+	dba PikachuRealJoy3GFX                    ; 15
+	db -1
+	dba PikachuRealSleep1Pic                  ; 16
+	db 25
+	dba PikachuRealSleep2GFX                  ; 17
+	db -1
+	dba PikachuRealBored1Pic                  ; 18
+	db 25
+	dba PikachuRealBored2GFX                  ; 19
+	db -1
+	dba PikachuRealSide1Pic                   ; 1a
+	db 25
+	dba PikachuRealSide2GFX                   ; 1b
+	db -1
+	dba PikachuRealAngryBolt1Pic              ; 1c
+	db 25
+	dba PikachuRealAngryBolt2GFX              ; 1d
+	db -1
+	dba PikachuRealFistPump1Pic               ; 1e
+	db 25
+	dba PikachuRealFistPump2GFX               ; 1f
+	db -1
+	dba PikachuRealHeart1Pic                  ; 20
+	db 25
+	dba PikachuRealHeart2GFX                  ; 21
+	db -1
+	dba PikachuRealMad1Pic                    ; 22
+	db 25
+	dba PikachuRealMad2GFX                    ; 23
+	db 25
+	dba PikachuRealWink1GFX                   ; 24
+	db 25
+	dba PikachuRealWink2GFX                   ; 25
+	db -1
+	dba PikachuReal2Hearts1Pic                ; 26
+	db 25
+	dba PikachuReal2Hearts2GFX                ; 27
+	db -1
+	dba PikachuRealLove1Pic                   ; 28
+	db 25
+	dba PikachuRealLove2GFX                   ; 29
+	db -1
+	dba PikachuRealBucket1Pic                 ; 2a
+	db 25
+	dba PikachuRealBucket2GFX                 ; 2b
+	db 25
+	dba PikachuRealBucket3GFX                 ; 2c
+	db 25
+	dba PikachuRealBucket4GFX                 ; 2d
+	db 25
+	dba PikachuRealBucket5GFX                 ; 2e
+	db 25
+	dba PikachuRealScared1GFX                 ; 2f
+	db 25
+	dba PikachuRealScared2GFX                 ; 30
+	db 25
+	dba PikachuRealConfused1GFX               ; 31
+	db 25
+	dba PikachuRealConfused2GFX               ; 32
+	db 25
+	dba PikachuRealHeadShake1GFX              ; 33
+	db 25
+	dba PikachuRealHeadShake2GFX              ; 34
+	db -1
+	dba PikachuRealLightning1Pic              ; 35
+	db 25
+	dba PikachuRealLightning2GFX              ; 36
+	db 25
+	dba PikachuRealLightning3GFX              ; 37
+	db 25
+	dba PikachuRealWakeUp1GFX                 ; 38
+	db 25
+	dba PikachuRealWakeUp2GFX                 ; 39
+	db -1
+	dba PikachuRealSurprised1Pic              ; 3a
+	db 25
+	dba PikachuRealSurprised2GFX              ; 3b
+	db -1
+	dba PikachuRealCry1Pic                    ; 3c
+	db 25
+	dba PikachuRealCry2GFX                    ; 3d
+	db 24
+	dba PikachuSprite                         ; 3e
+

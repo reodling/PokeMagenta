@@ -380,7 +380,9 @@ IsPlayerClefairyAsleepInParty:
 	ld a, [hl]
 	cp $ff
 	jr z, .done
-	cp STARTER
+	ld b, a
+	call GetPartnerSpecies
+	cp b
 	jr nz, .curMonNotStarterClefairy
 	callfar IsThisPartyMonStarterClefairy
 	jr nc, .curMonNotStarterClefairy

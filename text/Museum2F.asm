@@ -32,15 +32,15 @@ _Museum2FHikerText1::
 	done
 
 _Museum2FHikerText2::
-	text "Your CLEFAIRY looks"
-	line "untamed."
+	text "Your <PARTNER>"
+	line "looks untamed."
 	cont "May I have it for"
 	cont "my daughter?"
 	done
 
 _Museum2FHikerText3::
 	text "I'd like to get"
-	line "that CLEFAIRY off"
+	line "that <PARTNER> off"
 	cont "you, but it's too"
 	cont "attached to you."
 	done

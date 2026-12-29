@@ -480,6 +480,13 @@ LoadPikaPicAnimGFXHeader:
 	push hl
 	ld e, a
 	ld d, 0
+	call GetPartnerSpecies
+	cp PIKACHU
+	jr nz, .clefairy
+	callfar _LoadPikaPicAnimGFXHeader_Pikachu
+	pop hl
+	ret
+.clefairy
 	ld hl, PikaPicAnimGFXHeaders
 	add hl, de
 	add hl, de

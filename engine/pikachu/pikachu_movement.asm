@@ -951,21 +951,7 @@ OverworldClefairyBallGFX:
 INCBIN "gfx/overworld/pikachu_ball.2bpp"
 
 LoadClefairySpriteIntoVRAM:
-	ld de, ClefairySprite
-	lb bc, BANK(ClefairySprite), 6 ; ClefairySprite is 12 tiles (6 double-tiles)
-	ld hl, vNPCSprites + $c * $10
-	push bc
-	call CopyVideoDataAlternate
-	ld de, ClefairySprite + $c * $10
-	ld hl, vNPCSprites2 + $c * $10
-	ldh a, [hClefairySpriteVRAMOffset]
-	and a
-	jr z, .load
-	ld de, ClefairySprite + $c * $10
-	ld hl, vNPCSprites2 + $4c * $10
-.load
-	pop bc
-	call CopyVideoDataAlternate
+	callfar _LoadPartnerSpriteIntoVRAM
 	call LoadPikachuShadowIntoVRAM
 	call LoadClefairyBallIconIntoVRAM
 	ret

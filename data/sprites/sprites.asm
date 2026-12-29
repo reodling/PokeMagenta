@@ -69,7 +69,7 @@ SpriteSheetPointerTable:
 	overworld_sprite BrunoSprite, 12            ; SPRITE_BRUNO
 	overworld_sprite LoreleiSprite, 12          ; SPRITE_LORELEI
 	overworld_sprite SeelSprite, 12             ; SPRITE_SEEL
-	overworld_sprite ClefairySprite, 12          ; SPRITE_PIKACHU
+	overworld_sprite PikachuSprite, 12          ; SPRITE_PIKACHU
 	overworld_sprite OfficerJennySprite, 12     ; SPRITE_OFFICER_JENNY
 	overworld_sprite SandshrewSprite, 12        ; SPRITE_SANDSHREW
 	overworld_sprite OddishSprite, 12           ; SPRITE_ODDISH

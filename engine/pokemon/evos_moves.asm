@@ -103,15 +103,16 @@ Evolution_PartyMonLoop: ; loop over party mons
 	cp b ; was the evolution item in this entry used?
 	jp nz, .nextEvoEntry1 ; if not, go to the next evolution entry
 .checkLevel
-  ld [hl], c
-  ld a, [wEvoOldSpecies]
-	cp PIKACHU
-  jr nz, .CheckL
-  ;160 is happiness level you have when you get to arms raised pikachu. I think?
-  ld a, [wClefairyHappiness]
-  cp 160
-  jp c, .nextEvoEntry2
-  jp c, .doEvolution
+	push hl
+	push bc
+	callfar IsThisPartyMonStarterClefairy
+	pop bc
+	pop hl
+	jr nc, .CheckL
+	; 160 is happiness level required for starter partner to evolve
+	ld a, [wClefairyHappiness]
+	cp 160
+	jp c, .nextEvoEntry2
 .CheckL
 	ld a, [hli] ; level requirement
 	ld b, a

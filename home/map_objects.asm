@@ -69,59 +69,9 @@ IsItemInBag::
 	ret
 
 IsSurfingClefairyInParty::
-; set bit 6 of wClefairySpawnStateFlags if any Clefairy with Surf is in party
-; set bit 7 of wClefairySpawnStateFlags if Starter Clefairy is in party (with or without Surf)
-; also performs a bankswitch to IsStarterClefairyAliveInOurParty
-	ld a, [wClefairySpawnStateFlags]
-	and ~((1 << BIT_CLEFAIRY_SPAWN_STARTER) | (1 << BIT_CLEFAIRY_SPAWN_SURFING))
-	ld [wClefairySpawnStateFlags], a
-	ld hl, wPartyMon1
-	ld c, PARTY_LENGTH
-	ld b, SURF
-.loop
-	ld a, [hl]
-	cp STARTER
-	jr nz, .notClefairy
-	push hl
-	ld de, $8
-	add hl, de
-	ld a, [hli]
-	cp b ; does pikachu have surf as one of its moves
-	jr z, .hasSurf
-	ld a, [hli]
-	cp b
-	jr z, .hasSurf
-	ld a, [hli]
-	cp b
-	jr z, .hasSurf
-	ld a, [hli]
-	cp b
-	jr nz, .noSurf
-.hasSurf
-	ld a, [wClefairySpawnStateFlags]
-	set BIT_CLEFAIRY_SPAWN_SURFING, a
-	ld [wClefairySpawnStateFlags], a
-.noSurf
-	pop hl
-.notClefairy
-	ld de, wPartyMon2 - wPartyMon1
-	add hl, de
-	dec c
-	jr nz, .loop
-	call .checkForStarter
-	ret
-
-.checkForStarter
-	push hl
-	push bc
-	callfar IsStarterClefairyAliveInOurParty
-	pop bc
-	pop hl
-	ret nc
-	ld a, [wClefairySpawnStateFlags]
-	set BIT_CLEFAIRY_SPAWN_STARTER, a
-	ld [wClefairySpawnStateFlags], a
-	ret
+; set bit 6 of wClefairySpawnStateFlags if any partner species with Surf is in party
+; set bit 7 of wClefairySpawnStateFlags if Starter partner is in party (with or without Surf)
+	farjp _IsSurfingClefairyInParty
 
 DisplayPokedex::
 	ld [wPokedexNum], a
