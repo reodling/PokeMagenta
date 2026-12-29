@@ -1,10 +1,10 @@
+PlayPartnerSoundClip::
 PlayPikachuSoundClip::
 	vc_hook Unknown_PlayPikachuSoundClip_start
 	ld a, [wPlayerStarter]
 	cp EEVEE
-	jr nz, .notEevee
-	jp PlayCry
-.notEevee
+	ld hl, EeveeCriesPointerTable
+	jr z, .gotCryTable
 	cp PIKACHU
 	ld hl, PikachuVoiceCriesPointerTable
 	jr z, .gotCryTable

@@ -166,5 +166,11 @@ MoveNames::
 	li "SLASH"
 	li "SUBSTITUTE"
 	li "TOMBSTONER"
+	li "BLACK HOLE"
+	li "BELL CHIME"
+	li "SPARK"
+	li "FLAME WHEEL"
+	li "MEGAHORN"
+	li "VITAL THROW"
 	li "STRUGGLE"
 	assert_list_length NUM_ATTACKS

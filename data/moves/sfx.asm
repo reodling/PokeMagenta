@@ -166,6 +166,12 @@ MoveSoundTable:
 	db SFX_NOT_VERY_EFFECTIVE, $01, $ff ; SLASH
 	db SFX_BATTLE_2C,          $d8, $04 ; SUBSTITUTE
 	db SFX_BATTLE_36,          $00, $80 ; TOMBSTONER
+	db SFX_BATTLE_36,          $00, $80 ; BLACK_HOLE
+	db SFX_BATTLE_32,          $00, $80 ; BELL_CHIME
+	db SFX_BATTLE_2F,          $00, $80 ; SPARK
+	db SFX_BATTLE_2A,          $00, $80 ; FLAME_WHEEL
+	db SFX_BATTLE_1E,          $00, $80 ; MEGAHORN
+	db SFX_BATTLE_24,          $00, $80 ; VITAL_THROW
 	db SFX_BATTLE_0B,          $00, $80 ; STRUGGLE
 	assert_table_length NUM_ATTACKS
 	db SFX_BATTLE_0B,          $00, $80

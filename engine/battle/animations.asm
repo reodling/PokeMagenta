@@ -400,13 +400,14 @@ ENDM
 
 MoveAnimationTilesPointers:
 	; number of tiles, gfx pointer
-	anim_tileset 79, MoveAnimationTiles0
+	anim_tileset 83, MoveAnimationTiles0
 	anim_tileset 79, MoveAnimationTiles1
 	anim_tileset 64, MoveAnimationTiles2
 
 MoveAnimationTiles0:
 MoveAnimationTiles2:
 	INCBIN "gfx/battle/move_anim_0.2bpp"
+	INCBIN "gfx/battle/tombstone.2bpp"
 
 MoveAnimationTiles1:
 	INCBIN "gfx/battle/move_anim_1.2bpp"

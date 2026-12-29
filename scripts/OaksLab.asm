@@ -236,9 +236,18 @@ OaksLabRivalTakesPokeballScript:
 	ld a, SPRITE_FACING_UP
 	ldh [hSpriteFacingDirection], a
 	call SetSpriteFacingDirectionAndDelay
+	callfar GetPartnerSpecies
+	cp EEVEE
+	jr nz, .rivalGetsEevee
+	ld a, RIVAL_STARTER_CHAMPEON
+	ld [wRivalStarter], a
+	ld a, PIKACHU
+	jr .storeRivalMonName
+.rivalGetsEevee
 	ld a, RIVAL_STARTER_JOLTEON
 	ld [wRivalStarter], a
 	ld a, EEVEE
+.storeRivalMonName
 	ld [wNamedObjectIndex], a
 	call GetMonName
 	ld a, PAD_SELECT | PAD_START | PAD_CTRL_PAD
@@ -380,6 +389,11 @@ OaksLabRivalEndBattleScript:
 	; Jolteon if you beat him on Route 22, or Flareon if you
 	; skip or lose that battle.
 	; Otherwise, it will evolve into Vaporeon.
+	CheckEvent EVENT_STANDARD_STARTER_MODE
+	jr nz, .skip_eevee_evo
+	callfar GetPartnerSpecies
+	cp EEVEE
+	jr z, .skip_eevee_evo
 	ld a, [wBattleResult]
 	and a
 	ld b, RIVAL_STARTER_VAPOREON
@@ -388,6 +402,7 @@ OaksLabRivalEndBattleScript:
 .got_rival_starter
 	ld a, b
 	ld [wRivalStarter], a
+.skip_eevee_evo
 
 	ld a, PAD_SELECT | PAD_START | PAD_CTRL_PAD
 	ld [wJoyIgnore], a
@@ -1051,8 +1066,11 @@ OaksLabPlayerReceivedMonText:
 	ld [wPokedexNum], a
 	ld [wCurPartySpecies], a
 	call AddPartyMon
+	cp PIKACHU
+	jr nz, .noLightBall
 	ld a, LIGHT_BALL_GSC
 	ld [wPartyMon1CatchRate], a
+.noLightBall
 	call DisableClefairyOverworldSpriteDrawing
 	SetEvent EVENT_GOT_STARTER
 	ld hl, wStatusFlags4
@@ -1108,8 +1126,15 @@ OaksLabRivalCatchYouLaterText:
 
 OaksLabClefairyDislikesPokeballsText1:
 	text_asm
+	callfar GetPartnerSpecies
+	cp PIKACHU
+	jr nz, .nonPikaCry
 	ldpikacry e, PikachuCry2
 	callfar PlayPikachuSoundClip
+	jr .printDislikeText
+.nonPikaCry
+	call PlayCry
+.printDislikeText
 	ld hl, .Text
 	call PrintText
 	jp TextScriptEnd

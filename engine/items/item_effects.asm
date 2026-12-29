@@ -1045,7 +1045,7 @@ ItemUseMedicine:
 	push hl
 	push de
 	push bc
-	callfar RespawnOverworldClefairy
+	callfar RespawnOverworldPartner
 	pop bc
 	pop de
 	pop hl
@@ -1550,7 +1550,7 @@ ItemUseMedicine:
 	push af
 	ld a, [wUsedItemOnWhichPokemon]
 	ld [wWhichPokemon], a
-	callfar RespawnOverworldClefairy
+	callfar RespawnOverworldPartner
 	pop af
 	ld [wWhichPokemon], a
 

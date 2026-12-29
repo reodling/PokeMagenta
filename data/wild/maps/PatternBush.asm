@@ -4,7 +4,7 @@ PatternBushWildMons:
 	db 42, METAPOD
 	db 40, WEEDLE
 	db 42, KAKUNA
-	db 44, VENONAT
+	db 44, PORYGON
 	db 44, PARAS
 	db 46, PINSIR
 	db 46, SCYTHER

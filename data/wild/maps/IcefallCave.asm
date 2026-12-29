@@ -2,8 +2,8 @@ IcefallCaveWildMons:
 	def_grass_wildmons 20
 	db 43, SEEL
 	db 44, WOLFMAN
-	db 45, ZUBAT
-	db 46, GOLBAT
+	db 45, JYNX
+	db 46, JYNX
 	db 47, WOLFMAN
 	db 48, DEWGONG
 	db 49, WARWOLF

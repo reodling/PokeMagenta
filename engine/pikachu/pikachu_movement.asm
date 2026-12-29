@@ -950,7 +950,7 @@ LoadOverworldClefairyBallGFX: ; unreferenced
 OverworldClefairyBallGFX:
 INCBIN "gfx/overworld/pikachu_ball.2bpp"
 
-LoadClefairySpriteIntoVRAM:
+LoadPartnerSpriteIntoVRAM:
 	callfar _LoadPartnerSpriteIntoVRAM
 	call LoadPikachuShadowIntoVRAM
 	call LoadClefairyBallIconIntoVRAM

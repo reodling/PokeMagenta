@@ -11,7 +11,7 @@ WildDataPointers:
 	dw NothingWildMons         ; CINNABAR_ISLAND
 	dw NothingWildMons         ; INDIGO_PLATEAU
 	dw NothingWildMons         ; SAFFRON_CITY
-	dw NothingWildMons ; ONE_ISLAND
+	dw OneIslandWildMons
 	dw Route1WildMons          ; ROUTE_1
 	dw Route2WildMons          ; ROUTE_2
 	dw Route3WildMons          ; ROUTE_3
@@ -69,13 +69,13 @@ WildDataPointers:
 	dw Nothing ; BIKE_SHOP
 	dw Nothing ; CERULEAN_MART
 	dw Nothing ; MT_MOON_POKECENTER
-	dw Nothing ; BERRY_FOREST
+	dw BerryForestWildMons
 	dw Nothing ; ROUTE_5_GATE
 	dw Nothing ; UNDERGROUND_PATH_ROUTE_5
 	dw Nothing ; DAYCARE
 	dw Nothing ; ROUTE_6_GATE
 	dw Nothing ; UNDERGROUND_PATH_ROUTE_6
-	dw Nothing ; PATTERN_BUSH
+	dw PatternBushWildMons
 	dw Nothing ; ROUTE_7_GATE
 	dw Nothing ; UNDERGROUND_PATH_ROUTE_7
 	dw Nothing ; ONE_ISLAND_HOUSE_1
@@ -116,7 +116,7 @@ WildDataPointers:
 	dw Nothing ; LANCES_ROOM
 	dw Nothing ; THREE_ISLAND
 	dw Nothing ; THREE_ISLAND_HOUSE_1
-	dw Nothing ; FOUR_ISLAND
+	dw FourIslandWildMons
 	dw Nothing ; HALL_OF_FAME
 	dw Nothing ; UNDERGROUND_PATH_NORTH_SOUTH
 	dw Nothing ; CHAMPIONS_ROOM
@@ -230,7 +230,7 @@ WildDataPointers:
 	dw Nothing ; CERULEAN_CAVE_1F
 	dw Nothing ; NAME_RATERS_HOUSE
 	dw Nothing ; CERULEAN_BADGE_HOUSE
-	dw Nothing ; FIVE_ISLAND
+	dw FiveIslandWildMons
 	dw Nothing ; ROCK_TUNNEL_B1F
 	dw Nothing ; SILPH_CO_9F
 	dw Nothing ; SILPH_CO_10F
@@ -238,17 +238,17 @@ WildDataPointers:
 	dw Nothing ; SILPH_CO_ELEVATOR
 	dw LostCaveWildMons        ; LOST_CAVE
 	dw Nothing ; ROCKET_WAREHOUSE
-	dw Nothing ; SIX_ISLAND
+	dw SixIslandWildMons
 	dw DottedHoleWildMons      ; DOTTED_HOLE
 	dw Nothing ; MISTYS_ROOM
 	dw Nothing ; BRUNOS_ROOM
 	dw Nothing ; AGATHAS_ROOM
 	dw Nothing ; SUMMER_BEACH_HOUSE
-	dw Nothing ; SEVEN_ISLAND
-	dw Nothing ; SEVAULT_CANYON
-	dw Nothing ; WATER_LABYRINTH
-	dw Nothing ; OUTCAST_ISLAND
-	dw Nothing ; RUIN_VALLEY
+	dw SevenIslandWildMons
+	dw SevaultCanyonWildMons
+	dw WaterLabyrinthWildMons
+	dw OutcastIslandWildMons
+	dw RuinValleyWildMons
 	assert_table_length NUM_MAPS
 	dw -1 ; end
 
@@ -342,6 +342,14 @@ INCLUDE "data/wild/maps/FiveIsleMeadow.asm"
 INCLUDE "data/wild/maps/LostCave.asm"
 INCLUDE "data/wild/maps/WaterPath.asm"
 INCLUDE "data/wild/maps/DottedHole.asm"
+
+INCLUDE "data/wild/maps/OneIsland.asm"
+INCLUDE "data/wild/maps/FourIsland.asm"
+INCLUDE "data/wild/maps/FiveIsland.asm"
+INCLUDE "data/wild/maps/SixIsland.asm"
+INCLUDE "data/wild/maps/WaterLabyrinth.asm"
+INCLUDE "data/wild/maps/OutcastIsland.asm"
+INCLUDE "data/wild/maps/RuinValley.asm"
 
 Nothing::
 	db $00, $00

@@ -5466,17 +5466,6 @@ AIGetTypeEffectiveness:
 	inc hl
 	jr .loop
 .done
-	; 40% chance for Lorelei's Dewgong to ignore type effectiveness?
-	ld a, [wTrainerClass]
-	cp LORELEI
-	jr nz, .ok
-	ld a, [wEnemyMonSpecies]
-	cp DEWGONG
-	jr nz, .ok
-	call BattleRandom
-	cp $66 ; 40 percent
-	ret c
-.ok
 	ld a, [hl]
 	ld [wTypeEffectiveness], a ; store damage multiplier
 	ret

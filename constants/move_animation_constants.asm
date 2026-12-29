@@ -134,6 +134,7 @@ DEF FIRST_SE_ID EQU const_value
 	const SUBANIM_0_COIN_BOUNCE
 	const SUBANIM_0_SAFARI_ROCK
 	const SUBANIM_0_SAFARI_BAIT
+	const SUBANIM_0_TOMBSTONE_DROP
 	const SUBANIM_0_STAR_HIGH
 DEF NUM_SUBANIMS EQU const_value
 
@@ -271,6 +272,7 @@ DEF NUM_SUBANIMS EQU const_value
 	const FRAMEBLOCK_77
 	const FRAMEBLOCK_78
 	const FRAMEBLOCK_79
+	const FRAMEBLOCK_80
 DEF NUM_FRAMEBLOCKS EQU const_value
 
 ; base coordinates that are part of subanimations

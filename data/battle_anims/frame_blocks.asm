@@ -122,6 +122,7 @@ FrameBlockPointers:
 	dw FrameBlock77
 	dw FrameBlock78
 	dw FrameBlock79
+	dw FrameBlock80
 	assert_table_length NUM_FRAMEBLOCKS
 
 FrameBlock01:
@@ -1231,6 +1232,13 @@ FrameBlock78:
 FrameBlock79:
 	db 1 ; #
 	dbsprite  0,  0,  0,  0, $4e, 0
+
+FrameBlock80:
+	db 4 ; #
+	dbsprite  0,  0,  0,  0, $4f, 0
+	dbsprite  1,  0,  0,  0, $50, 0
+	dbsprite  0,  1,  0,  0, $51, 0
+	dbsprite  1,  1,  0,  0, $52, 0
 
 INCLUDE "data/battle_anims/base_coords.asm"
 

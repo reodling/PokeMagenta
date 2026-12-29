@@ -193,7 +193,7 @@ CeruleanGymGymGuideText:
 	call PrintText
 	jr .done
 .afterBeat
-	ld hl, .BeatMistyText
+	ld hl, .BeatLoreleiText
 	call PrintText
 .done
 	jp TextScriptEnd
@@ -202,6 +202,6 @@ CeruleanGymGymGuideText:
 	text_far _CeruleanGymGymGuideChampInMakingText
 	text_end
 
-.BeatMistyText:
+.BeatLoreleiText:
 	text_far _CeruleanGymGymGuideBeatLoreleiText
 	text_end

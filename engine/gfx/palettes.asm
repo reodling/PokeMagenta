@@ -180,8 +180,10 @@ SetPal_Overworld:
 	jr c, .normalDungeonOrBuilding
 	cp CERULEAN_CAVE_1F + 1
 	jr c, .caveOrBruno
-	cp MISTYS_ROOM
+	cp CERULEAN_GYM
 	jr z, .Lorelei
+	cp MISTYS_ROOM
+	jr z, .MistyRoom
 	cp BRUNOS_ROOM
 	jr z, .caveOrBruno
 	cp $FE
@@ -210,6 +212,9 @@ SetPal_Overworld:
 	jr .town
 .Lorelei
 	xor a
+	jr .town
+.MistyRoom
+	ld a, PAL_CERULEAN - 1
 	jr .town
 .trade_center_colosseum
 	ld a, PAL_GRAYMON - 1
@@ -427,8 +432,10 @@ GetPal_Clefairy::
 	jr c, .normalDungeonOrBuilding
 	cp NAME_RATERS_HOUSE
 	jr c, .caveOrBruno
-	cp MISTYS_ROOM
+	cp CERULEAN_GYM
 	jr z, .Lorelei
+	cp MISTYS_ROOM
+	jr z, .MistyRoom
 	cp BRUNOS_ROOM
 	jr z, .caveOrBruno
 .normalDungeonOrBuilding
@@ -469,6 +476,9 @@ GetPal_Clefairy::
 
 .Lorelei
 	xor a ; PAL_PALLET - 1
+	jr .town
+.MistyRoom
+	ld a, PAL_CERULEAN - 1
 	jr .town
 
 .battleOrTradeCenter

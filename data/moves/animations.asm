@@ -165,6 +165,12 @@ AttackAnimationPointers:
 	dw SlashAnim
 	dw SubstituteAnim
 	dw RockSlideAnim ; TOMBSTONER
+	dw NightShadeAnim ; BLACK_HOLE
+	dw SupersonicAnim ; BELL_CHIME
+	dw ThunderPunchAnim ; SPARK
+	dw FireSpinAnim ; FLAME_WHEEL
+	dw HornAttackAnim ; MEGAHORN
+	dw SeismicTossAnim ; VITAL_THROW
 	dw StruggleAnim
 	assert_table_length NUM_ATTACKS
 	dw ShowPicAnim
@@ -1094,6 +1100,12 @@ RestAnim:
 	db -1 ; end
 
 TombstonerAnim:
+	battle_anim TOMBSTONER, SE_DARK_SCREEN_PALETTE
+	battle_anim TOMBSTONER, SUBANIM_0_TOMBSTONE_DROP, 0, 4
+	battle_anim NO_MOVE, SE_SHAKE_SCREEN
+	battle_anim NO_MOVE, SE_RESET_SCREEN_PALETTE
+	db -1 ; end
+
 RockSlideAnim:
 	battle_anim ROCK_SLIDE, SUBANIM_0_ROCKS_LIFT, 0, 4
 	battle_anim ROCK_SLIDE, SUBANIM_0_ROCKS_TOSS, 0, 3

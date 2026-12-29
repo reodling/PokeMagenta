@@ -639,13 +639,20 @@ _IsSurfingClefairyInParty::
 _LoadPartnerSpriteIntoVRAM::
 	ASSERT BANK(PikachuSprite) == BANK(ClefairySprite)
 	ld a, [wPlayerStarter]
+	cp EEVEE
+	jr nz, .notEevee
+	ld de, EeveeSprite
+	lb bc, BANK(EeveeSprite), 6
+	jr .gotSprite
+.notEevee
 	cp PIKACHU
 	ld de, PikachuSprite
-	jr z, .gotSprite
+	jr z, .gotPikaOrClef
 	ld de, ClefairySprite
+.gotPikaOrClef
+	lb bc, BANK(ClefairySprite), 6
 .gotSprite
 	push de
-	lb bc, BANK(ClefairySprite), 6 ; both partner sprites are 12 tiles (6 double-tiles)
 	ld hl, vNPCSprites + $c * $10
 	push bc
 	call CopyVideoDataAlternate
@@ -808,4 +815,150 @@ PikaPicAnimGFXHeaders_Pikachu:
 	dba PikachuRealCry2GFX                    ; 3d
 	db 24
 	dba PikachuSprite                         ; 3e
+
+_LoadPartnerPicAnimGFXHeader_Eevee::
+; Input: de = graphic id
+; Output: c = size, b = bank, de = address
+	ld hl, PikaPicAnimGFXHeaders_Eevee
+	add hl, de
+	add hl, de
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ret
+
+PikaPicAnimGFXHeaders_Eevee:
+	db  1, $39
+	dw NULL                                   ; 00
+	db -1
+	dba EeveeBlink1Pic                  ; 01
+	db  5
+	dba EeveeBlink2GFX                  ; 02
+	db -1
+	dba EeveeExcited1Pic                ; 03
+	db 10
+	dba EeveeExcited2GFX                ; 04
+	db -1
+	dba EeveeEarTwitch1Pic              ; 05
+	db  6
+	dba EeveeEarTwitch2GFX              ; 06
+	db -1
+	dba EeveeHappy1Pic                  ; 07
+	db 20
+	dba EeveeHappy2GFX                  ; 08
+	db -1
+	dba EeveeSad1Pic                    ; 09
+	db  4
+	dba EeveeSad2GFX                    ; 0a
+	db -1
+	dba EeveeSideBlink1Pic              ; 0b
+	db  4
+	dba EeveeSideBlink2GFX              ; 0c
+	db -1
+	dba EeveeJump1Pic                   ; 0d
+	db 25
+	dba EeveeJump2GFX                   ; 0e
+	db -1
+	dba EeveeSmile1Pic                  ; 0f
+	db 10
+	dba EeveeSmile2GFX                  ; 10
+	db -1
+	dba EeveeBackTurn1Pic               ; 11
+	db  6
+	dba EeveeBackTurn2GFX               ; 12
+	db -1
+	dba EeveeJoy1Pic                    ; 13
+	db 25
+	dba EeveeJoy2GFX                    ; 14
+	db 25
+	dba EeveeJoy3GFX                    ; 15
+	db -1
+	dba EeveeSleep1Pic                  ; 16
+	db 25
+	dba EeveeSleep2GFX                  ; 17
+	db -1
+	dba EeveeBored1Pic                  ; 18
+	db 25
+	dba EeveeBored2GFX                  ; 19
+	db -1
+	dba EeveeSide1Pic                   ; 1a
+	db 25
+	dba EeveeSide2GFX                   ; 1b
+	db -1
+	dba EeveeAngryBolt1Pic              ; 1c
+	db 25
+	dba EeveeAngryBolt2GFX              ; 1d
+	db -1
+	dba EeveeFistPump1Pic               ; 1e
+	db 25
+	dba EeveeFistPump2GFX               ; 1f
+	db -1
+	dba EeveeHeart1Pic                  ; 20
+	db 25
+	dba EeveeHeart2GFX                  ; 21
+	db -1
+	dba EeveeMad1Pic                    ; 22
+	db 25
+	dba EeveeMad2GFX                    ; 23
+	db 25
+	dba EeveeWink1GFX                   ; 24
+	db 25
+	dba EeveeWink2GFX                   ; 25
+	db -1
+	dba Eevee2Hearts1Pic                ; 26
+	db 25
+	dba Eevee2Hearts2GFX                ; 27
+	db -1
+	dba EeveeLove1Pic                   ; 28
+	db 25
+	dba EeveeLove2GFX                   ; 29
+	db -1
+	dba EeveeBucket1Pic                 ; 2a
+	db 25
+	dba EeveeBucket2GFX                 ; 2b
+	db 25
+	dba EeveeBucket3GFX                 ; 2c
+	db 25
+	dba EeveeBucket4GFX                 ; 2d
+	db 25
+	dba EeveeBucket5GFX                 ; 2e
+	db 25
+	dba EeveeScared1GFX                 ; 2f
+	db 25
+	dba EeveeScared2GFX                 ; 30
+	db 25
+	dba EeveeConfused1GFX               ; 31
+	db 25
+	dba EeveeConfused2GFX               ; 32
+	db 25
+	dba EeveeHeadShake1GFX              ; 33
+	db 25
+	dba EeveeHeadShake2GFX              ; 34
+	db -1
+	dba EeveeLightning1Pic              ; 35
+	db 25
+	dba EeveeLightning2GFX              ; 36
+	db 25
+	dba EeveeLightning3GFX              ; 37
+	db 25
+	dba EeveeWakeUp1GFX                 ; 38
+	db 25
+	dba EeveeWakeUp2GFX                 ; 39
+	db -1
+	dba EeveeSurprised1Pic              ; 3a
+	db 25
+	dba EeveeSurprised2GFX              ; 3b
+	db -1
+	dba EeveeCry1Pic                    ; 3c
+	db 25
+	dba EeveeCry2GFX                    ; 3d
+	db 24
+	dba EeveeSprite                         ; 3e
 

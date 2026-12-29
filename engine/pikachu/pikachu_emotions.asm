@@ -155,7 +155,7 @@ StarterClefairyEmotionCommand_subcmd:
 	ret
 
 .Subcommands:
-	dw LoadClefairySpriteIntoVRAM
+	dw LoadPartnerSpriteIntoVRAM
 	dw LoadFontTilePatterns
 	dw Clefairy_LoadCurrentMapViewUpdateSpritesAndDelay3
 	dw WaitForTextScrollButtonPress
@@ -416,7 +416,7 @@ INCLUDE "data/pikachu/pikachu_emotions.asm"
 ClefairyWalksToNurseJoy:
 	ld a, $40
 	ldh [hClefairySpriteVRAMOffset], a
-	call LoadClefairySpriteIntoVRAM
+	call LoadPartnerSpriteIntoVRAM
 	call .GetMovementData
 	and a
 	jr z, .skip

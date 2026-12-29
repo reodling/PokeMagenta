@@ -551,11 +551,13 @@ SECTION "Pikachu PCM", ROMX
 INCLUDE "audio/pikachu_pcm.asm"
 INCLUDE "audio/pikachu_cries_pointers.asm"
 INCLUDE "audio/pikachu_voice_cries_pointers.asm"
+INCLUDE "audio/eevee_cries_pointers.asm"
 
 
 ; Pikachu/Clefairy cries are in different banks
 INCLUDE "audio/pikachu_cries.asm"
 INCLUDE "audio/pikachu_voice_cries.asm"
+INCLUDE "audio/eevee_cries.asm"
 
 SECTION "SW Nidorino Music", ROMX
 INCLUDE "audio/music/sw_leaderbattle.asm"

@@ -276,6 +276,37 @@ ROMX $54
 	"Pikachu Voice Cries 12"
 ROMX $55
 	"Pikachu Voice Cries 13"
+ROMX $56
+	"Eevee Graphics 1"
+ROMX $57
+	"Eevee Graphics 2"
+	"Surfing Eevee Graphics"
+ROMX $58
+	"Eevee Voice Cries 1"
+ROMX $59
+	"Eevee Voice Cries 2"
+ROMX $5A
+	"Eevee Voice Cries 3"
+ROMX $5B
+	"Eevee Voice Cries 4"
+ROMX $5C
+	"Eevee Voice Cries 5"
+ROMX $5D
+	"Eevee Voice Cries 6"
+ROMX $5E
+	"Eevee Voice Cries 7"
+ROMX $5F
+	"Eevee Voice Cries 8"
+ROMX $60
+	"Eevee Voice Cries 9"
+ROMX $61
+	"Eevee Voice Cries 10"
+ROMX $62
+	"Eevee Voice Cries 11"
+ROMX $63
+	"Eevee Voice Cries 12"
+ROMX $64
+	"Eevee Voice Cries 13"
 WRAM0
 	"Audio RAM"
 	org $c100

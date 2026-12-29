@@ -3,11 +3,11 @@ FiveIsleMeadowWildMons:
 	db 44, TSUBOMITTO
 	db 45, ANIMON
 	db 46, MADAME
-	db 47, PIDGEOTTO
+	db 47, KOFFING
 	db 48, TSUBOMITTO
 	db 49, PLUCKS
 	db 50, ANIMON
-	db 51, MADAME
+	db 51, WEEZING
 	db 52, PLUCKS
 	db 53, ANIMON
 	end_grass_wildmons

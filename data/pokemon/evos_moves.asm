@@ -319,6 +319,7 @@ IvysaurEvosMoves:
 	db 7, LEECH_SEED
 	db 13, VINE_WHIP
 	db 22, POISONPOWDER
+	db 26, SPARK
 	db 30, RAZOR_LEAF
 	db 38, GROWTH
 	db 46, SLEEP_POWDER
@@ -380,6 +381,7 @@ GengarEvosMoves:
 	db 0
 ; Learnset
 	db 29, HYPNOSIS
+	db 35, BLACK_HOLE
 	db 38, DREAM_EATER
 	db 0
 
@@ -471,6 +473,7 @@ GyaradosEvosMoves:
 	db 0
 ; Learnset
 	db 20, BITE
+	db 28, SPARK
 	db 25, DRAGON_RAGE
 	db 32, LEER
 	db 41, HYDRO_PUMP
@@ -568,6 +571,7 @@ PinsirEvosMoves:
 	db 36, FOCUS_ENERGY
 	db 43, HARDEN
 	db 49, SLASH
+	db 54, MEGAHORN
 	db 54, SWORDS_DANCE
 	db 0
 
@@ -613,6 +617,8 @@ GrowlitheEvosMoves:
 	db 0
 ; Learnset
 	db 18, EMBER
+	db 26, FLAME_WHEEL
+	db 34, PSYBEAM
 	db 23, LEER
 	db 30, TAKE_DOWN
 	db 39, AGILITY
@@ -827,6 +833,7 @@ MagmarEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 34, VITAL_THROW
 	db 36, LEER
 	db 39, CONFUSE_RAY
 	db 43, FIRE_PUNCH
@@ -1137,6 +1144,8 @@ VulpixEvosMoves:
 	db 0
 ; Learnset
 	db 16, QUICK_ATTACK
+	db 24, CONFUSION
+	db 31, PSYBEAM
 	db 21, ROAR
 	db 28, CONFUSE_RAY
 	db 35, FLAMETHROWER
@@ -1636,6 +1645,7 @@ MachampEvosMoves:
 	db 20, LOW_KICK
 	db 25, LEER
 	db 36, FOCUS_ENERGY
+	db 42, VITAL_THROW
 	db 44, SEISMIC_TOSS
 	db 52, SUBMISSION
 	db 0
@@ -1939,6 +1949,7 @@ VenusaurEvosMoves:
 	db 7, LEECH_SEED
 	db 13, VINE_WHIP
 	db 22, POISONPOWDER
+	db 26, SPARK
 	db 30, RAZOR_LEAF
 	db 43, GROWTH
 	db 55, SLEEP_POWDER
@@ -2325,6 +2336,7 @@ HonogumaEvosMoves:
 	db EVOLVE_LEVEL, 16, VOLBEAR
 	db 0
 ; Learnset
+	db 20, FLAME_WHEEL
 	db 25, REST
 	db 31, FIRE_PUNCH
 	db 38, LEER
@@ -2387,6 +2399,7 @@ KotoraEvosMoves:
 	db 0
 ; Learnset
 	db 23, BITE
+	db 28, SPARK
 	db 37, LEER
 	db 45, THUNDER
 	db 0
@@ -2402,11 +2415,12 @@ RaitoraEvosMoves:
 
 NorowaraEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 1, KYONPAN
+	db EVOLVE_LEVEL, 28, KYONPAN
 	db 0
 ; Learnset
 	db 16, NIGHT_SHADE
 	db 25, NIGHT_SHADE
+	db 36, BLACK_HOLE
 	db 58, SUBSTITUTE
 	db 85, SUPER_FANG
 	db 0
@@ -2455,6 +2469,7 @@ MadameEvosMoves:
 ; Learnset
 	db 31, SWORDS_DANCE
 	db 37, SLASH
+	db 44, BELL_CHIME
 	db 55, CUT
 	db 0
 
@@ -2464,6 +2479,7 @@ PlucksEvosMoves:
 ; Learnset
 	db 25, SEISMIC_TOSS
 	db 36, DIG
+	db 44, MEGAHORN
 	db 48, SWORDS_DANCE
 	db 54, EARTHQUAKE
 	db 0
@@ -2472,12 +2488,20 @@ AnimonEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 15, MIMIC
+	db 25, METRONOME
+	db 35, RECOVER
 	db 0
 
 TsubomittoEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 13, VINE_WHIP
+	db 21, GROWTH
+	db 29, ACID
+	db 38, RAZOR_LEAF
+	db 46, SLAM
 	db 0
 
 IkariEvosMoves:
@@ -2507,10 +2531,19 @@ TurbanEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 18, WITHDRAW
+	db 26, CLAMP
+	db 34, SPIKE_CANNON
+	db 42, BLACK_HOLE
 	db 0
 
 TwinzEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
+	db 14, CONFUSION
+	db 22, BITE
+	db 30, PSYBEAM
+	db 38, BELL_CHIME
+	db 45, PSYCHIC_M
 	db 0

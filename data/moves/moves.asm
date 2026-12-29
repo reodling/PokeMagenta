@@ -159,7 +159,7 @@ Moves:
 	move DIZZY_PUNCH,  CONFUSION_SIDE_EFFECT,        70, FIGHTING,       100, 10
 	move SPORE,        SLEEP_EFFECT,                 0, GRASS,        100, 15
 	move FLASH,        ACCURACY_DOWN1_EFFECT,        0, ELECTRIC,        70, 20
-	move PSYWAVE,      SPECIAL_DAMAGE_EFFECT,        1, PSYCHIC_TYPE,  80, 15
+	move PSYWAVE,      NO_ADDITIONAL_EFFECT,        65, PSYCHIC_TYPE, 100, 15
 	move SPLASH,       SPLASH_EFFECT,                0, DRAGON,       100, 40
 	move ACID_ARMOR,   DEFENSE_UP2_EFFECT,           0, POISON,       100, 40
 	move CRABHAMMER,   NO_ADDITIONAL_EFFECT,        90, BUG,         85, 10
@@ -176,5 +176,11 @@ Moves:
 	move SLASH,        NO_ADDITIONAL_EFFECT,        70, GROUND,       100, 20
 	move SUBSTITUTE,   SUBSTITUTE_EFFECT,            0, NORMAL,       100, 10
 	move TOMBSTONER,   SLEEP_SIDE_EFFECT1,          90, GHOST,         85, 15
+	move BLACK_HOLE,   SPECIAL_DOWN_SIDE_EFFECT,    80, GHOST,        100, 15
+	move BELL_CHIME,   CONFUSION_SIDE_EFFECT,       75, GHOST,        100, 15
+	move SPARK,        PARALYZE_SIDE_EFFECT1,       65, ELECTRIC,     100, 20
+	move FLAME_WHEEL,  BURN_SIDE_EFFECT1,           60, FIRE,         100, 25
+	move MEGAHORN,     NO_ADDITIONAL_EFFECT,       120, BUG,           85, 10
+	move VITAL_THROW,  SWIFT_EFFECT,                70, FIGHTING,     100, 10
 	move STRUGGLE,     RECOIL_EFFECT,               50, NORMAL,       100, 10
 	assert_table_length NUM_ATTACKS

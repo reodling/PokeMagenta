@@ -1760,13 +1760,20 @@ LoadSurfingPlayerSpriteGraphicsByState::
 	jr z, LoadSurfingPlayerSpriteGraphics
 	ASSERT PLAYER_SURF_PIKA == 2
 	dec a ; PLAYER_SURF_PIKA?
-	jr z, LoadSurfingClefairySpriteGraphics
+	jr z, LoadSurfingPartnerSpriteGraphics
 .normal
 	ld a, [wClefairySpawnStateFlags]
 	bit BIT_CLEFAIRY_SPAWN_SURFING, a
 	jr z, LoadSurfingPlayerSpriteGraphics
 	; fallthrough
-LoadSurfingClefairySpriteGraphics::
+LoadSurfingPartnerSpriteGraphics::
+	ld a, [wPlayerStarter]
+	cp EEVEE
+	jr nz, .notEevee
+	ld b, BANK(SurfingEeveeSprite)
+	ld de, SurfingEeveeSprite
+	jr LoadPlayerSpriteGraphicsCommon
+.notEevee
 	ld b, BANK(SurfingClefairySprite)
 	ld de, SurfingClefairySprite
 	jr LoadPlayerSpriteGraphicsCommon

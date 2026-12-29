@@ -482,8 +482,14 @@ LoadPikaPicAnimGFXHeader:
 	ld d, 0
 	call GetPartnerSpecies
 	cp PIKACHU
-	jr nz, .clefairy
+	jr nz, .not_pikachu
 	callfar _LoadPikaPicAnimGFXHeader_Pikachu
+	pop hl
+	ret
+.not_pikachu
+	cp EEVEE
+	jr nz, .clefairy
+	callfar _LoadPartnerPicAnimGFXHeader_Eevee
 	pop hl
 	ret
 .clefairy

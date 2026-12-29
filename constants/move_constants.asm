@@ -171,7 +171,13 @@
 	const SLASH        ; a3
 	const SUBSTITUTE   ; a4
 	const TOMBSTONER   ; a5
-	const STRUGGLE     ; a6
+	const BLACK_HOLE   ; a6
+	const BELL_CHIME   ; a7
+	const SPARK        ; a8
+	const FLAME_WHEEL  ; a9
+	const MEGAHORN     ; aa
+	const VITAL_THROW  ; ab
+	const STRUGGLE     ; ac
 DEF NUM_ATTACKS EQU const_value - 1
 
 DEF CANNOT_MOVE EQU $ff

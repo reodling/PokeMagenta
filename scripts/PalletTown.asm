@@ -129,6 +129,12 @@ PalletTownOakGreetsPlayerScript:
 .atLeftExit
 	ld [wSprite01StateData1FacingDirection], a
 
+	CheckEvent EVENT_STANDARD_STARTER_MODE
+	jr z, .partnerBattle
+	ld a, SCRIPT_PALLETTOWN_OAK_NOT_SAFE_COME_WITH_ME
+	ld [wPalletTownCurScript], a
+	ret
+.partnerBattle
 	; trigger the next script
 	ld a, SCRIPT_PALLETTOWN_CLEFAIRY_BATTLE
 	ld [wPalletTownCurScript], a

@@ -1,4 +1,4 @@
-RespawnOverworldClefairy:
+RespawnOverworldPartner:
 	callfar IsThisPartyMonStarterClefairy
 	ret nc
 	ld a, CLEFAIRY_SPAWN_DELAYED

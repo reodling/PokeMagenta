@@ -14,6 +14,7 @@ rom_obj := \
 	gfx/pics.o \
 	gfx/clefairy.o \
 	gfx/pikachu.o \
+	gfx/eevee.o \
 	gfx/sprites.o \
 	gfx/surfing_pikachu.o \
 	gfx/tilesets.o
@@ -70,7 +71,7 @@ clean: tidy
 	        -o -iname '*.2bpp' \
 	        -o -iname '*.pic' \) \
 	     -delete
-	find audio/pikachu_cries audio/pikachu_voice_cries \
+	find audio/pikachu_cries audio/pikachu_voice_cries audio/eevee_cries \
 	     \( -iname '*.pcm' \) \
 	     -delete
 
@@ -173,6 +174,7 @@ gfx/trade/game_boy.2bpp: tools/gfx += --remove-duplicates
 gfx/sgb/border.2bpp: tools/gfx += --trim-whitespace
 
 gfx/surfing_pikachu/surfing_pikachu_1c.2bpp: tools/gfx += --trim-whitespace
+gfx/surfing_eevee/surfing_eevee_1c.2bpp: tools/gfx += --trim-whitespace
 
 
 ### Catch-all graphics rules

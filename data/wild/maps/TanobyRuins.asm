@@ -4,10 +4,10 @@ TanobyRuinsWildMons:
 	db 46, TWINZ
 	db 48, NOROWARA
 	db 48, KYONPAN
-	db 50, NOROWARA
+	db 50, OMANYTE
 	db 50, ANIMON
 	db 52, KYONPAN
-	db 52, NOROWARA
+	db 52, KABUTO
 	db 54, KYONPAN
 	db 55, KYONPAN
 	end_grass_wildmons
