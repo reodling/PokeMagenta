@@ -9,7 +9,7 @@ This document provides the comprehensive project findings, test results across t
 PokeMagenta is a 2MB (`CGB=0x80`, MBC5+RAM+BATTERY) Game Boy Color ROM hack based on the `pret/pokeyellow` disassembly. It features:
 - **Competitive Gen 1 / Stadium battle mechanics**, fixed Gen 1 bugs (1/256 miss glitch, Focus Energy critical hit division bug, Toxic/Leech Seed counter separation).
 - **Physical/Special split adjustments** (`DRAGON=8` Physical, `GHOST=26` Special, `SPECIAL=20`), and Ice resisting Fire.
-- **Spaceworld '97 beta roster & mechanics**, Link Cable evolution items, Eevee's Dragon evolution **Champeon**, and pure Ice-type **Clefairy/Clefable** scaled to Pikachu/Raichu BST parity (`260` / `395`).
+- **Spaceworld '97 beta roster & mechanics**, Link Cable evolution items, Eevee's FIGHTING evolution **Champeon**, and pure Ice-type **Clefairy/Clefable** scaled to Pikachu/Raichu BST parity (`260` / `395`).
 - **Multi-protagonist** (Red, Green, Elaine) and **Multi-rival** (Blue, Daisy, Trace) systems, Partner starter options (`PIKACHU`, `EEVEE`, `CLEFAIRY`), and 6 base color palettes in the Options menu.
 - **Post-Game Expansion**: Digital League (PC Terminal with 5 Stadium Cups), Sevii Islands archipelago (10 map constants, 140 `.blk` grids, wild encounter tables, Faraway Island Mew), and Orange Islands regional stubs.
 
@@ -47,10 +47,10 @@ To achieve 100% completion of PokeMagenta, execute the following phased developm
    - **Navel Rock & Birth Island:** Wire MysticTicket / AuroraTicket checks for Lugia, Ho-Oh, and Deoxys puzzle.
    - **Celio Network:** Complete Ruby & Sapphire delivery state machine in `OneIslandPokemonCenter.asm`.
 
-### Phase 2: Orange Archipelago & Gym Roster Integration (Goals 066–085)
-1. **Map Constants & Block Grids:** Expand `constants/map_constants.asm` to include Valencia, Mikan, Navel, Trovita, Kumquat, and Pummelo Stadium. Generate corresponding `.blk` map layouts.
+### Phase 2: Orange Archipelago conversion
+1. **Map Constants & Block Grids:** Expand `constants/map_constants.asm` rename ONE_ISLAND -> SEVEN_ISLAND to suitable Orange island names. 
 2. **Orange Crew Gym Leaders:**
-   - **Cissy (Mikan Island):** Water-type team + Water Gun target minigame score gate.
+   - **Cissy (Mikan Island):** Water-type team + Water Gun target minigame score gate. 
    - **Danny (Navel Island):** Ice/Mountain team + Spaceworld snowboarding sledding minigame score gate.
    - **Rudy (Trovita Island):** Target shooting minigame + Spike Shell badge.
    - **Luana (Kumquat Island):** Obstacle/maze trial + Jade Star badge.
