@@ -4,7 +4,7 @@ This document lists the known sources for the base code, assets, and tutorial ro
 
 ## Project authorship
 
-* **reodling** ([`reodling/PokeMagenta`](https://github.com/reodling/PokeMagenta)) — Pokémon Magenta Version adaptation, feature integration, ROM builds, and documentation (project history: 190 commits, December 1–30, 2026).
+* **reodling** ([`reodling/PokeMagenta`](https://github.com/reodling/PokeMagenta)) — Pokémon Magenta Version adaptation, feature integration, ROM builds, and documentation (project history: December 1–30, 2026).
 
 ## Base disassembly and tooling
 
@@ -20,7 +20,7 @@ This document lists the known sources for the base code, assets, and tutorial ro
 
 * **Nintendo / Creatures Inc. / GAME FREAK inc.** — Original Pokémon Yellow & Red/Blue engine, sprites, music, and *Pokémon Channel*, *Pokémon Stadium*, and *Super Smash Bros.* Clefairy/Cleffa voice clips.
 * **Nintendo / Creatures Inc. / GAME FREAK inc.** — Pokémon FireRed-derived map/game data used for the Orange Islands expansion, Seagallop Ferry, and Faraway Island content.
-* **Nintendo / Creatures Inc. / GAME FREAK inc.** — Unreleased Pokémon designs and game data from the 1997 *Pokémon Gold and Silver* Spaceworld demo, adapted for this project (22 beta species, Pokédex #153–174, plus staged snow/boarding graphics in `gfx/spaceworld_snow/`).
+* **Nintendo / Creatures Inc. / GAME FREAK inc.** — Unreleased Pokémon designs and game data from the 1997 *Pokémon Gold and Silver* Spaceworld demo, adapted for this project (21 beta species, Pokédex #154–174, plus staged snow/boarding graphics in `gfx/spaceworld_snow/`).
 * **pret/pokegold-spaceworld** — Source of the staged Spaceworld '97 snow/skateboard/particle graphics documented in `gfx/spaceworld_snow/README.md`.
 
 ## Custom trainer sprites
@@ -46,7 +46,7 @@ This document lists the known sources for the base code, assets, and tutorial ro
 
 ## Note on the in-game credits sequence
 
-The ending staff roll in `data/credits/credits_order.asm` and `data/credits/credits_text.asm` opens with `"MAGENTA VERSION"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, and labels the Clefairy voice credit as `"CLEFAIRY VOICE"` (the `CRED_CLEFAIRY_VOICE` constant). The original Pokémon Yellow staff names and localisation credits are preserved below that, since this project builds on their engine, audio, and graphics. A fully custom Magenta-only credits sequence (and title logo) has not been produced yet; this file is the authoritative attribution for the hack's own sources and contributors.
+The ending staff roll in `data/credits/credits_order.asm` and `data/credits/credits_text.asm` opens with `"MAGENTA VERSION"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, and labels the Clefairy voice credit as `"CLEFAIRY VOICE"` (the `CRED_CLEFAIRY_VOICE` constant). The original Pokémon Yellow staff names and localisation credits are preserved below that, since this project builds on their engine, audio, and graphics. The credits sequence has been adapted with Magenta attribution lines; the title logo artwork is still inherited from Pokémon Yellow. This file is the authoritative attribution for the hack's own sources and contributors.
 
 ## Attribution limits
 

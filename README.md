@@ -11,35 +11,35 @@ Pokémon Magenta Version is an in-development Game Boy / Game Boy Color ROM hack
 - Pokémon Stadium battle rules integrated into the Gen 1 battle engine (`engine/battle/core.asm`, `engine/battle/effects.asm`, `engine/link/stadium_tower.asm`): 1–3 turn sleep, 10% Blizzard freeze chance, Substitute blocking secondary status, and no recharge turn when the target is KO'd.
 - Fixes for several Gen 1 bugs: the 1/256 move-miss glitch, the Focus Energy critical-hit division bug, and Toxic/Leech Seed counter stacking.
 - Physical/Special split adjustments (`DRAGON` physical, `GHOST` special) and a type-matchup update where Ice resists Fire.
-- New move `TOMBSTONER`.
+- Ghost-type TM move **TOMBSTONER** (90 power, 85% accuracy, 15 PP, sleep side effect; `data/moves/moves.asm`, `constants/item_constants.asm`).
 
 ### Roster and species
 
-- **174 Pokédex entries**: the original 151 species, Eevee's Fighting-type evolution **Champeon** (#152), and **22 unreleased 1997 Spaceworld Gold/Silver demo species** (#153–174, e.g. `TWINZ`, `HONOGUMA`, `WARWOLF`, `WOLFMAN`, `ANIMON`) with base stats, Pokédex entries, evolutions, learnsets, sprites, and cries.
+- **174 species in the Pokédex data**: the 151 Kanto species, Porygon's `PORYHACK` evolution **Omnigon** (#138), Eevee's `CHAMPION_CUP` Fighting-type evolution **Champeon** (#153), and **21 Spaceworld '97 demo species** (#154–174, e.g. `TWINZ`, `WARWULF`, `ANIMON`), with base stats, Pokédex entries, evolutions, learnsets, sprites, and cries. Omnigon reuses Porygon's sprite.
 - **Clefairy and Clefable** reworked as pure Ice-types, balanced to Pikachu/Raichu base-stat totals (260 / 395), with new Clefairy emotion portraits.
-- **Link Cable** evolution stone support for Haunter, Kadabra, Machoke, and Graveler.
+- **Link Cable** evolution support for Haunter, Kadabra, Machoke, and Graveler. **Champion Cup** is a reusable key item awarded for clearing all five Digital League cups and evolves Eevee into Champeon.
 - Custom trainer sprites, protagonist/rival portraits, and unique party-menu mini-icons.
 
 ### Characters and Kanto changes
 
-- Four selectable protagonists — **Red, Green, Yellow, and Cyan** — with paired rival routes (**Blue, Daisy/Magenta, and Trace**) and default name presets including `ELAINE` (`engine/movie/oak_speech/intro_sequence.asm`, `data/player/names.asm`).
-- Three partner starter choices in Oak's Lab: **Pikachu, Eevee, and Clefairy**, plus a standard three-starter toggle (work in progress).
-- Six selectable background palettes in the Options menu.
-- Kanto roster changes: **Misty** takes an Elite Four slot, **Lorelei** moves to Cerulean Gym, and the **Orange Crew** trainer classes (Cissy, Danny, Rudy, Luana, Drake) are defined in `constants/trainer_constants.asm`.
+- Four selectable protagonists — **Red, Green, Yellow, and Cyan** — chosen during Oak's intro, with default name presets including `ELAINE` for Yellow. Rivals are paired to the protagonist choice: Blue (Red), Daisy/Magenta (Green), and Trace (Yellow and Cyan) (`engine/movie/oak_speech/intro_sequence.asm`, `data/player/names.asm`).
+- Oak's intro offers two journey styles: **Classic Starters** (choose Bulbasaur, Charmander, or Squirtle in Oak's Lab) and **Partner Pokémon** (choose Pikachu, Clefairy, Eevee, or a random partner).
+- Background palette option with six named palettes in the Options menu (Red, Blue, Green, Yellow, Magenta, Cyan). The source defines a seventh internal constant, `BG_PALETTE_BROWNMON`, used during intro/default palette setup (`constants/ram_constants.asm`).
+- Kanto roster changes: **Misty** takes an Elite Four slot, **Lorelei** moves to Cerulean Gym, and the **Orange Crew** trainer classes (Cissy, Danny, Rudy, Luana, Drake) have names and parties defined in `constants/trainer_constants.asm` and `data/trainers/parties.asm`; dedicated Orange gym scripts and Sevii integration are not yet wired.
 
 ### Post-game and expansions (in progress)
 
-- **Digital League** PC terminal with five Stadium modes (`engine/link/stadium_tower.asm`, `engine/events/hidden_events/pokecenter_pc.asm`): Cleffa Cup, Petit Cup, Poke Cup, Gym Leader Castle, and Prime Cup.
-- **Sevii Islands** map constants, block grids, and wild encounter tables, including Faraway Island Mew and the Orange Crew links.
-- **Spaceworld '97** snow/boarding graphics (`gfx/spaceworld_snow/`) and minigame sources (`engine/minigames/spaceworld/`) are staged for the Orange Islands content; most of these files are not yet included in the ROM build.
+- **Digital League** PC terminal / Colosseum menu with five Stadium modes (`engine/link/stadium_tower.asm`, `engine/menus/link_menu.asm`, `engine/events/hidden_events/pokecenter_pc.asm`): Cleffa Cup, Petit Cup, Poke Cup, Gym Leader Castle, and Prime Cup, with 8/8/8/13/8 rounds, BP rewards, trophy bits, and the Champion Cup reward for clearing all five.
+- **Sevii Islands / Orange Islands data** is partially staged. `constants/map_constants.asm` defines 249 maps and `maps/` contains 264 `.blk` grids, while `maps.asm` includes 250 of the 271 map-header files (with 250 matching `_Blocks` labels). Twenty-one headers (including Faraway Island, Navel Rock, Birth Island, Cape Brink, Bond Bridge, Water Path, Tanoby Ruins, and several Sevii houses) are not included in the build, and most Sevii scripts are basic text scripts. The Vermilion City sailor offers a Seagallop trip to One Island (the dialogue calls it Mikan Island), and Sevii town ferries return to Vermilion City, but there is no multi-island route menu. Summer Beach House (Surfing minigame) is included in `maps.asm` but has no overworld warp to it, and Orange Crew parties exist without gym scripts; legendary events, gym scripts, and minigame gates remain incomplete.
+- **Spaceworld '97** snow/boarding assets (`gfx/spaceworld_snow/`) and minigame sources (`engine/minigames/spaceworld/`) are staged for the Orange Islands content. The Spaceworld minigame sources are not included in the ROM build; only `engine/minigames/sevii_prize_exchange.asm` is included from `engine/minigames/`.
 
 ## Current status
 
-This is a work in progress, not a finished ROM. As of **December 30, 2026** (190 commits, Dec 1–30 2026):
+This is a work in progress, not a finished ROM. As of **December 30, 2026** (project history December 1–30, 2026):
 
-- The 105-goal audit in [`PokeMagenta_progress_105_goals.csv`](PokeMagenta_progress_105_goals.csv) records **53 PASS, 42 PENDING, 10 OPEN**. See [`PokeMagenta_Project_Summary.md`](PokeMagenta_Project_Summary.md) for the expansion roadmap and remaining work (ferry/warp scripting, legendary encounters, Orange Islands minigame score gates, QA audits).
-- The in-game title screen graphics are still inherited from Pokémon Yellow (`engine/movie/title.asm` calls `LoadYellowTitleScreenGFX`); a Magenta title logo has not been finished yet. The ending staff roll now opens with `"MAGENTA VERSION"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, labels the Clefairy voice credit as `"CLEFAIRY VOICE"`, and retains the original Yellow staff credits below (`data/credits/credits_order.asm`, `data/credits/credits_text.asm`).
-- Some notes in the goal CSV lag behind the current source; for example, CSV goal 040 names "Pika/Master Cups" while `engine/link/stadium_tower.asm` currently defines Cleffa Cup, Petit Cup, Poke Cup, Gym Leader Castle, and Prime Cup. Source files are authoritative.
+- The 105-goal tracker in [`PokeMagenta_progress_105_goals.csv`](PokeMagenta_progress_105_goals.csv) records **35 PASS, 61 PENDING, 9 OPEN**, with entries that overclaimed unfinished Sevii/Orange wiring or referenced removed helper scripts corrected to match the current source. See [`PokeMagenta_Project_Summary.md`](PokeMagenta_Project_Summary.md) for the expansion roadmap and remaining work (multi-island ferry/warp scripting, legendary encounters, Orange Islands minigame score gates, QA audits).
+- The title screen still uses the Yellow Pokémon logo artwork (`gfx/title/pokemon_logo.2bpp`, loaded by `LoadYellowTitleScreenGFX`), but the title flow has been adapted: `engine/movie/title_yellow.asm` reads the save file to select the Red/Green/Yellow/Cyan player portrait (or Professor Oak when no save exists) and displays the matching version subtitle (`RED VERSION`, etc., or `MAGENTA VERSION` with no save). `gfx/title/magenta_placeholder.png` exists but is not wired in; finished custom Magenta logo art is still pending. The ending staff roll opens with `"MAGENTA VERSION"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, labels the Clefairy voice credit as `"CLEFAIRY VOICE"`, and retains the original Yellow staff credits below (`data/credits/credits_order.asm`, `data/credits/credits_text.asm`).
+- Some entries in the goal CSV describe planned or partially implemented work; source files are authoritative where they differ.
 
 ## Building
 
@@ -53,7 +53,7 @@ make
 
 This produces two 2 MiB ROMs:
 
-| File | Description | SHA-1 (current local build) |
+| File | Description | SHA-1 (current local build, December 30, 2026) |
 | --- | --- | --- |
 | `pokemagenta.gbc` | Standard build | `fb50edf5d5c79dbdc75a499ce80f422b7ab8753c` |
 | `pokemagenta_debug.gbc` | Debug build (`-D _DEBUG`) | `066b9c19fecd7f141d2118719266a71a5f86d388` |
@@ -78,7 +78,7 @@ Note: `roms.sha1` still contains the upstream `pret/pokeyellow` checksums (`poke
 - [**PokeMagenta_Project_Summary.md**](PokeMagenta_Project_Summary.md) — findings, fixes, and phased expansion plan (December 2026).
 - [**PokeMagenta_progress_105_goals.csv**](PokeMagenta_progress_105_goals.csv) — 105-goal implementation tracker.
 - [**gfx/spaceworld_snow/README.md**](gfx/spaceworld_snow/README.md) — staged Spaceworld '97 winter/boarding assets.
-- [**repo_tree_appendix.md**](repo_tree_appendix.md) — generated repository tree snapshot.
+- [**repo_tree_appendix.md**](repo_tree_appendix.md) — partial generated snapshot of selected tracked repository files.
 
 ## Credits and legal notice
 

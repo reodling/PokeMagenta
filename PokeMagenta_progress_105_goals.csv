@@ -1,7 +1,7 @@
 Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 001,Hardware ROM Size & Header,Hardware & Engine,PASS,"2097152B, CGB=0x80",Verify ROM binary size is 2MB and byte 0x0143 equals 0x80 for CGB support
 002,ROM Header Checksum & Complement,Hardware & Engine,PASS,Valid header & global checksum,Run rgbfix -v check or Python struct unpack on ROM bytes 0x014D-0x014F
-003,Bank Overflow & Free Space Audit,Hardware & Engine,PENDING,Not yet audited across 128 banks,Parse pokeyellow.map to verify every ROMX bank usage <= 16384 bytes
+003,Bank Overflow & Free Space Audit,Hardware & Engine,PENDING,Not yet audited across 128 banks,Parse pokemagenta.map to verify every ROMX bank usage <= 16384 bytes
 004,PokeStadium Battle Rules Integration,Battle Mechanics,PASS,"1114 LOC, 3 battle files hooked",Inspect engine/battle/core.asm for Stadium sleep/freeze/explosion rules
 005,Gen 1 1/256 Miss Glitch Fix,Battle Mechanics,PASS,Accuracy check capped at 255,Verify MoveHitTest in engine/battle/core.asm removes 255 < 255 miss bug
 006,Focus Energy Critical Hit Fix,Battle Mechanics,PASS,Multiplies crit rate instead of dividing,Inspect CriticalHitTest in engine/battle/core.asm for shift-left logic
@@ -15,65 +15,65 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 014,Pikachu & Raichu Baseline Stat Sync,Moves & Species,PASS,Restored to pokeyellow baseline,Diff data/pokemon/base_stats/pikachu.asm and raichu.asm against upstream
 015,Link Cable Evolution Stone Support,Moves & Species,PASS,LINK_CABLE evos=4/4,"Check EvosMoves for Haunter, Kadabra, Machoke, Graveler using LINK_CABLE"
 016,Champeon Species & Evolution,Moves & Species,PASS,Champeon=True,"Verify CHAMPEON constant, base stats, sprites, and Eevee evolution branch"
-017,Spaceworld 97 Species Pokedex Integration,Moves & Species,PASS,12/12 sampled species in Pokedex,Run sync_sw_base_stats.py --verify against Pokedex order and names
-018,Spaceworld 97 Base Stats Sync,Moves & Species,PASS,Synced via sync_sw_base_stats.py,Validate all Spaceworld entries in data/pokemon/base_stats/ match sw_config.py
-019,Spaceworld 97 Evolutions & Movesets,Moves & Species,PASS,Synced via sync_sw_evos_moves.py,Verify EvosMovesPointers and level-up learnsets for Spaceworld species
-020,Spaceworld 97 Front & Back Sprites,Moves & Species,PASS,Synced in commit eeadcf9,Check 2bpp sprite dimensions and bank pointers in gfx/pokemon/
+017,Spaceworld 97 Species Pokedex Integration,Moves & Species,PASS,21 Spaceworld species present in Pokedex data,Run sync_sw_base_stats.py --verify against Pokedex order and names
+018,Spaceworld 97 Base Stats Sync,Moves & Species,PASS,Base stats present for all 21 Spaceworld species; sync script not in current tree,Validate all Spaceworld entries in data/pokemon/base_stats/ match sw_config.py
+019,Spaceworld 97 Evolutions & Movesets,Moves & Species,PASS,Evolutions/learnsets present for Spaceworld species; sync script not in current tree,Verify EvosMovesPointers and level-up learnsets for Spaceworld species
+020,Spaceworld 97 Front & Back Sprites,Moves & Species,PASS,Spaceworld sprites present (commit eeadcf9); Omnigon reuses Porygon sprite,Check 2bpp sprite dimensions and bank pointers in gfx/pokemon/
 021,Spaceworld 97 Pokemon Cries,Moves & Species,PASS,Synced in commit eeadcf9,Verify CryData entries in data/pokemon/cries.asm for all new species
 022,Pokedex 251+ Index Expansion,Moves & Species,PENDING,Confirm high-index Pokedex rendering,Check NUM_POKEMON constant and Pokedex scrolling bounds in engine/menus/pokedex.asm
 023,TM/HM Compatibility Bitfields,Moves & Species,PENDING,Verify bitfields for Spaceworld mons,Audit 7-byte tmhm bitmasks in data/pokemon/base_stats/ for valid move flags
 024,Wild Encounter Table Bounds Check,Moves & Species,PENDING,Ensure no invalid species IDs,Scan data/wild/maps/*.asm for zeroed or out-of-range species constants
 025,Trainer Party Move & Level Audit,Moves & Species,PENDING,Verify custom trainer rosters,Parse data/trainers/parties.asm to confirm valid species and level bounds
-026,3 Protagonists (Red/Green/Yellow),Characters & UI,PASS,8 PicFront branches (needs 3+),Check player gender/character selector in engine/movie/oak_speech/
+026,Four Protagonists (Red/Green/Yellow/Cyan),Characters & UI,PASS,Four protagonist constants and save-aware title portraits,Check player constants/selector in engine/movie/oak_speech/
 027,Default Girl Name Preset Elaine,Characters & UI,PASS,Replaced Ashley with Elaine (8e90c0c),Inspect constants/player_constants.asm or default name table for ELAINE
 028,3 Rivals (Blue/Daisy/Trace),Characters & UI,PASS,Daisy/Trace defined in 6 files,Verify wRivalChoice RAM variable branches dialogue across 6 map scripts
 029,Rival Daisy Dialogue Parity,Characters & UI,PENDING,Check all 48 Daisy scenes,Cross-check Rival_Daisy_PokeMagenta lines against text/OaksLab.asm & route scripts
 030,Rival Trace Verbatim LGPE Dialogue,Characters & UI,PENDING,Check all 56 Trace scenes,Compare Trace dialogue strings against upstream Let's Go verbatim text
-031,6 Base Palettes in Options Menu,Characters & UI,PASS,All 6 palette strings present,Check engine/menus/options.asm for 6 selectable base color palettes
-032,Title Screen Oak Default & Rival Sync,Characters & UI,PASS,Active title.asm uses ProfOak/Rival sync,Inspect engine/movie/title.asm for ProfOak sprite and rival sync routine
-033,Partner Starters (Pika/Eevee/Clef),Characters & UI,PASS,"Found ['PIKACHU', 'EEVEE', 'CLEFAIRY']",Verify starter selection script in scripts/OaksLab.asm supports all 3 partners
-034,Standard 3-Mon Starter Pick Mode,Characters & UI,OPEN,3-starter toggle in OaksLab,Test OaksLab table Pokeball toggle between Partner mode and Standard 3-mon mode
+031,Base Palette Option in Options Menu,Characters & UI,PASS,6 named palette labels; 7 internal BG_PALETTE constants incl. BROWNMON,Check engine/menus/options.asm for 6 selectable base color palettes
+032,Title Screen Oak Default & Rival Sync,Characters & UI,PENDING,No-save ProfOak fallback and save-aware protagonist portrait implemented; no rival sync routine found,Inspect engine/movie/title_yellow.asm for portrait and version subtitle logic
+033,Partner Starters (Pika/Eevee/Clef),Characters & UI,PASS,"Partner choices: Pikachu, Eevee, Clefairy, or random partner",Verify starter selection script in scripts/OaksLab.asm supports all 3 partners
+034,Standard 3-Mon Starter Pick Mode,Characters & UI,PENDING,Classic Starters vs Partner mode implemented in intro/OaksLab; emulator validation pending,Test intro journey-style choice and OaksLab starter Poké Balls
 035,Overworld Follower Pikachu/Eevee/Clefairy,Characters & UI,PENDING,Check follower sprite logic for Clefairy,Verify engine/overworld/pikachu_follow.asm handles Eevee and Clefairy IDs
 036,Starter Happiness & Emotion States,Characters & UI,PENDING,Verify happiness hooks for all 3 starters,Inspect engine/pikachu/pikachu_emotions.asm for generalized starter species check
-037,PC Digital League Terminal UI,Digital League,PASS,PC terminal + 5 cups wired,Check PC menu option in engine/menus/pc.asm for Digital League entry
-038,Digital League Pika Cup,Digital League,PASS,5 cups wired,Verify Pika Cup level cap (15-20) and trainer roster in Stadium data
-039,Digital League Petit Cup,Digital League,PASS,5 cups wired,Verify Petit Cup height/weight/level restrictions in Stadium cup validator
-040,"Digital League Poke, Prime & Master Cups",Digital League,PASS,5 cups wired,"Confirm Poke Cup, Prime Cup, and Master Cup trainer sets and reward flags"
-041,Sevii Islands Map Constants Wiring,Sevii Islands,PASS,10 Sevii island map_consts,Check constants/map_constants.asm for One through Seven Island + bonus islands
-042,Sevii Islands 140 Draft .blk Grids,Sevii Islands,PASS,140 draft .blk grids generated,Count .blk files in maps/ or pret_comparison/ matching Sevii map list
-043,Sevii Spatial Converter Script,Sevii Islands,PASS,convert_sevii_spatial.py active,Run python3 convert_sevii_spatial.py --dry-run and check exit code 0
-044,Sevii Tileset Compatibility Validation,Sevii Islands,PASS,validate_sevii_tiles.py in audit.py,Execute python3 audit.py sevii-tiles to confirm zero invalid tile IDs
-045,Sevii Block Collision Integrity Check,Sevii Islands,PASS,check_sevii_blocks.py in audit.py,Execute python3 audit.py sevii-blocks against kanto_reference_blocks.py
-046,Sevii Wild Encounters Population,Sevii Islands,PASS,populate_sevii_wilds.py committed,Verify generated wild encounter headers in data/wild/maps/ for Sevii maps
-047,Vermilion Seagallop Ferry Warp,Sevii Islands,PENDING,Connect Kanto port to One Island,Check VermilionDock.asm warp event and Sailor script for Sevii destination
-048,One Island Town & Treasure Beach,Sevii Islands,PENDING,"Finalize map headers, warps & wilds",Inspect maps/OneIsland.asm and TreasureBeach.asm for valid warp exits
+037,PC Digital League Terminal UI,Digital League,PASS,PC/Colosseum menu with 5 Stadium cups wired,Check PC menu option in engine/menus/pc.asm for Digital League entry
+038,Digital League Cleffa Cup,Digital League,PASS,"Cleffa Cup mode: 8 rounds, 10 BP",Verify Cleffa Cup rules and 8-round roster in engine/link/stadium_tower.asm
+039,Digital League Petit Cup,Digital League,PASS,"Petit Cup mode: 8 rounds, 15 BP",Verify Petit Cup rules and 8-round roster in engine/link/stadium_tower.asm
+040,"Digital League Poke Cup, Gym Leader Castle & Prime Cup",Digital League,PASS,"5 cups total: Cleffa, Petit, Poke (8 rounds/25 BP), Gym Leader Castle (13/40), Prime (8/30); Champion Cup for all 5","Confirm 5 cup modes, round counts, BP rewards, and CHAMPION_CUP reward in engine/link/stadium_tower.asm"
+041,Sevii Islands Map Constants Wiring,Sevii Islands,PASS,"Sevii/Orange map_consts present (One–Seven Island, Kindle Road, Mt. Ember, etc.)",Check constants/map_constants.asm for One through Seven Island + bonus islands
+042,Sevii Draft .blk Grids,Sevii Islands,PASS,264 .blk grids total in maps/ (Sevii drafts included; exceeds 140),Count .blk files in maps/
+043,Sevii Spatial Converter Script,Sevii Islands,PENDING,convert_sevii_spatial.py not present in current tree; converted grids exist,Run python3 convert_sevii_spatial.py --dry-run and check exit code 0
+044,Sevii Tileset Compatibility Validation,Sevii Islands,PENDING,validate_sevii_tiles.py/audit.py not present in current tree,Execute python3 audit.py sevii-tiles to confirm zero invalid tile IDs
+045,Sevii Block Collision Integrity Check,Sevii Islands,PENDING,check_sevii_blocks.py/audit.py not present in current tree,Execute python3 audit.py sevii-blocks against kanto_reference_blocks.py
+046,Sevii Wild Encounters Population,Sevii Islands,PENDING,"Several Sevii wild headers populated (e.g. BerryForest, LostCave, KindleRoad); populate script absent and some maps have no encounters",Verify generated wild encounter headers in data/wild/maps/ for Sevii maps
+047,Vermilion Seagallop Ferry Warp,Sevii Islands,PASS,VermilionCity sailor sets destination ONE_ISLAND; return ferry from Sevii towns goes to VERMILION_CITY; multi-island route menu not implemented,Inspect scripts/VermilionCity.asm sailor script for ONE_ISLAND warp
+048,One Island Town & Treasure Beach,Sevii Islands,PENDING,OneIsland map/scripts included and reachable by ferry; no TreasureBeach map/warp; SummerBeachHouse included in maps.asm but no overworld warp reaches it,Inspect maps/OneIsland.asm and TreasureBeach.asm for valid warp exits
 049,Kindle Road & Mt. Ember Exterior,Sevii Islands,PENDING,Verify Strength boulders & trainers,Check KindleRoad.asm and MtEmberExterior.asm object events and collision
 050,Mt. Ember Summit & Moltres Encounter,Sevii Islands,PENDING,Verify static Moltres level & flag,Inspect MtEmberSummit.asm for EVENT_BEAT_MT_EMBER_MOLTRES and sprite ID
 051,Two Island Town & Cape Brink,Sevii Islands,PENDING,Verify Cape Brink move tutor script,Check CapeBrink.asm for Frenzy Plant/Blast Burn/Hydro Cannon tutor
 052,"Three Island Port, Town & Bond Bridge",Sevii Islands,PENDING,Verify Biker gang event & bridge warps,Inspect ThreeIsland.asm and BondBridge.asm trainer triggers
-053,Berry Forest & Hypno Rescue Event,Sevii Islands,PENDING,Verify Lostelle rescue & Berry trees,Check BerryForest.asm for scripted Hypno encounter and item flags
+053,Berry Forest & Hypno Rescue Event,Sevii Islands,PENDING,BerryForest script is text-only; normal wild table still includes HYPNO/DROWZEE; no TWINZ adaptation,Check BerryForest.asm for scripted Hypno encounter and item flags
 054,Four Island Town & Icefall Cave,Sevii Islands,PENDING,Verify Lorelei cameo & HM07 Waterfall,Inspect FourIsland.asm and IcefallCave.asm warps and Lorelei dialogue
 055,"Five Island Town, Meadow & Memorial Pillar",Sevii Islands,PENDING,Verify Memorial Pillar Onix grave,Check MemorialPillar.asm for Lemonade offering and TM gift script
-056,Resort Gorgeous & Lost Cave,Sevii Islands,PENDING,Verify Selphy escort & Lost Cave loops,Inspect LostCave.asm room-direction warp logic and item rooms
+056,Resort Gorgeous & Lost Cave,Sevii Islands,PENDING,"LostCave map present with basic text scripts; no Resort Gorgeous map, Luana, or card/picross minigame wired",Inspect LostCave.asm room-direction warp logic and item rooms
 057,"Six Island Town, Water Path & Green Path",Sevii Islands,PENDING,Verify exterior map connections,Check map connection headers in data/maps/headers/ for Six Island routes
 058,Ruin Valley & Dotted Hole Braille/Cut Puzzle,Sevii Islands,PENDING,Verify Cut door & Sapphire theft event,Inspect DottedHole.asm warp sequence and Scientist Gideon script
 059,Pattern Bush & Altering Cave,Sevii Islands,PENDING,Verify wild bug tables & cave encounters,Check data/wild/maps/PatternBush.asm and AlteringCave.asm
 060,"Seven Island Town, Canyon & Tanoby Ruins",Sevii Islands,PENDING,Verify Sevault Canyon & Tanoby chambers,"Inspect SevenIsland.asm, SevaultCanyon.asm, and TanobyRuins.asm"
-061,Trainer Tower Exterior & Lobby,Sevii Islands,PENDING,Verify Trainer Tower warp & challenge,Check TrainerTower.asm map header and battle mode entry script
+061,Trainer Tower Exterior & Lobby,Sevii Islands,PENDING,TrainerTower map included; TrainerTower_Script is empty; no Drake Gym or battle mode,Check TrainerTower.asm map header and battle mode entry script
 062,Navel Rock Ho-Oh & Lugia Encounters,Sevii Islands,PENDING,Verify MysticTicket warp & static birds,Inspect NavelRock.asm for Lugia/Ho-Oh encounter scripts and event flags
 063,Birth Island Deoxys Triangle Puzzle,Sevii Islands,PENDING,Verify AuroraTicket & triangle step logic,Check BirthIsland.asm object movement and Deoxys battle trigger
-064,Faraway Island Mew Port,Sevii Islands,PASS,6 files wired,"Verify Old Sea Map item, FarawayIsland.asm hide-and-seek script, and Mew"
+064,Faraway Island Mew Port,Sevii Islands,PENDING,"Faraway Island scripts/text exist, but headers/map constants are not included in build; not reachable","Verify Old Sea Map item, FarawayIsland.asm hide-and-seek script, and Mew"
 065,Celio Network Machine Questline,Sevii Islands,PENDING,Verify Ruby & Sapphire plate hand-in,Check OneIslandPokemonCenter.asm for Celio Ruby/Sapphire state machine
-066,Orange Islands Map Constants,Orange Islands,OPEN,1 Orange map_consts,"Check constants/map_constants.asm for Valencia, Mikan, Navel, Trovita, Kumquat, Pummelo"
-067,Orange Crew Trainer Class & Sprites,Orange Islands,OPEN,4 Crew files staged,Inspect constants/trainer_constants.asm and gfx/trainers/ for Orange Crew
-068,Cissy (Mikan Island) Gym & Roster,Orange Islands,OPEN,Verify Water-type team & Coral-Eye Badge,Check Cissy trainer party in data/trainers/parties.asm and MikanGym.asm
-069,Danny (Navel Island) Gym & Roster,Orange Islands,OPEN,Verify Ice/Mountain team & Sea Ruby Badge,Check Danny trainer party and NavelGym.asm script
-070,Rudy (Trovita Island) Gym & Roster,Orange Islands,OPEN,Verify dance/target trial & Spike Shell Badge,Check Rudy trainer party and TrovitaGym.asm script
-071,Luana (Kumquat Island) Gym & Roster,Orange Islands,OPEN,Verify Alakazam/Marowak duo & Jade Star Badge,Check Luana trainer party and KumquatGym.asm script
-072,Supreme Gym Leader Drake (Pummelo Stadium),Orange Islands,OPEN,Verify Dragonite boss team & Winner's Trophy,Check Drake trainer party and PummeloStadium.asm championship script
+066,Orange Islands Map Constants,Orange Islands,OPEN,No Valencia/Mikan/Navel/Trovita/Kumquat/Pummelo map constants; only ONE_ISLAND is added in city maps,"Check constants/map_constants.asm for Valencia, Mikan, Navel, Trovita, Kumquat, Pummelo"
+067,Orange Crew Trainer Class & Sprites,Orange Islands,PENDING,Trainer classes/names/parties defined; dedicated sprites not wired (mikan.png staged; portraits reused),Inspect constants/trainer_constants.asm and gfx/trainers/ for Orange Crew
+068,Cissy (Mikan Island) Gym & Roster,Orange Islands,PENDING,Cissy party defined in data/trainers/parties.asm; no MikanGym map/script or Sevii link; reuses Misty portrait,Check Cissy trainer party in data/trainers/parties.asm and MikanGym.asm
+069,Danny (Navel Island) Gym & Roster,Orange Islands,PENDING,Danny party defined; no NavelGym map/script or Sevii link; reuses Bruno portrait,Check Danny trainer party and NavelGym.asm script
+070,Rudy (Trovita Island) Gym & Roster,Orange Islands,PENDING,Rudy party defined; no TrovitaGym map/script or Sevii link; reuses Sabrina portrait,Check Rudy trainer party and TrovitaGym.asm script
+071,Luana (Kumquat Island) Gym & Roster,Orange Islands,PENDING,Luana party defined; no KumquatGym map/script or Sevii link; reuses Erika portrait,Check Luana trainer party and KumquatGym.asm script
+072,Supreme Gym Leader Drake (Pummelo Stadium),Orange Islands,PENDING,Drake party defined; no PummeloStadium map/script or Sevii link; reuses Lance portrait,Check Drake trainer party and PummeloStadium.asm championship script
 073,Orange League 4-Badge Gate Check,Orange Islands,OPEN,Verify Pummelo Stadium entry requirement,Inspect PummeloStadium.asm guard check for all 4 Orange Crew event flags
-074,Spaceworld Snow & Boarding GFX Staging,Minigames,PASS,Staged in commit ec1517e,Verify 2bpp snow/sled tiles and OAM sprites in gfx/minigames/ or gfx/
-075,Spaceworld Snowboarding Minigame Engine,Minigames,OPEN,Staged in commit 7f5402f,"Inspect minigame assembly loop for downhill scroll, obstacle hitboxes, and timer"
+074,Spaceworld Snow & Boarding GFX Staging,Minigames,PASS,6 raw PNG assets + README staged in gfx/spaceworld_snow/ (commit ec1517e); not converted or wired,Verify 2bpp snow/sled tiles and OAM sprites in gfx/minigames/ or gfx/
+075,Spaceworld Snowboarding Minigame Engine,Minigames,OPEN,Spaceworld minigame sources staged under engine/minigames/spaceworld/ but not included in main.asm; no snowboarding engine,"Inspect minigame assembly loop for downhill scroll, obstacle hitboxes, and timer"
 076,Navel Island Sledding Score Gate,Minigames,OPEN,0 minigame files wired to gate,Verify wMinigameScore comparison against Navel Gym threshold before Danny battle
 077,Mikan Island Water Gun Target Minigame,Minigames,OPEN,Wave/target accuracy trial for Cissy,Check Mikan minigame script for target hit counter and pass flag
 078,Trovita Island Target Shooting Minigame,Minigames,OPEN,Moving target trial for Rudy,Check Trovita minigame script for score threshold and Spike Shell unlock
@@ -90,9 +90,9 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 089,Giovanni Viridian Gym & Silph Co Dialogue,Kanto & Cameos,PENDING,Verify consistency with Silver cameo,Check ViridianGym.asm and SilphCo11F.asm scripts for flag compatibility
 090,Upgraded Kanto Gym Leader Rematches,Kanto & Cameos,PENDING,Verify post-game rematch rosters,Inspect Gym scripts for EVENT_BEAT_ELITE_FOUR rematch party branches
 091,Cerulean Cave Mewtwo Post-Game Trigger,Kanto & Cameos,PENDING,Verify Trace/Rival race dialogue,Check CeruleanCaveB1F.asm and CeruleanCity.asm post-Champion flags
-092,Unified audit.py CLI Execution,QA & Build,PASS,Merged in commit ab7d2ab,Run python3 audit.py --all and verify zero unhandled exceptions
-093,Recursive Goal Validator v4,QA & Build,PASS,validate_goals_v4.py committed,Run python3 validate_goals_v4.py and confirm JSON state updates cleanly
-094,Upstream Pret Comparison Script,QA & Build,PASS,compare_pret.sh present,Execute ./compare_pret.sh to verify upstream pokeyellow diff cleanliness
+092,Unified audit.py CLI Execution,QA & Build,PENDING,"audit.py was added in historical commit ab7d2ab, but no audit scripts are present in current tree",Run python3 audit.py --all and verify zero unhandled exceptions
+093,Recursive Goal Validator v4,QA & Build,PENDING,validate_goals_v4.py not present in current tree,Run python3 validate_goals_v4.py and confirm JSON state updates cleanly
+094,Upstream Pret Comparison Script,QA & Build,PENDING,compare_pret.sh/pret_comparison scripts not present in current tree,Execute ./compare_pret.sh to verify upstream pokeyellow diff cleanliness
 095,Clean RGBDS Build From Scratch,QA & Build,PENDING,Verify zero assembler/linker warnings,Run make clean && make -j$(nproc) and check exit status 0
 096,Warp Pair Bi-Directional Audit,QA & Build,PENDING,Verify every warp has valid return,Scan all maps/*.asm warp_events to ensure destination map and warp ID exist
 097,Map Connection Symmetry Audit,QA & Build,PENDING,Verify north/south & east/west pairs,Validate data/maps/headers/*.asm connection offsets and reciprocal links
@@ -103,4 +103,4 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 102,CGB DMG-Fallback Palette Verification,QA & Build,PENDING,Ensure playable contrast on DMG & CGB,Inspect gfx/sgb/ and CGB palette tables for all 6 base palettes
 103,Headless Emulator Boot & Title Smoke Test,QA & Build,PENDING,Boot ROM to Oak speech without crash,Run PyBoy/SameBoy headless script for 600 frames and verify non-white VRAM
 104,Mobile Termux Build & Script Compatibility,QA & Build,PENDING,Verify $TMPDIR usage and POSIX shell,Grep Python/shell scripts for hardcoded /tmp paths and confirm clean Termux run
-105,Progress CSV Auto-Sync Verification,QA & Build,PENDING,Sync CSV with validate_goals_v4.py,Verify PokeMagenta_progress.csv schema matches audit output columns
+105,Progress CSV Auto-Sync Verification,QA & Build,PENDING,Sync PokeMagenta_progress_105_goals.csv with validation tooling (no validator present),Verify PokeMagenta_progress.csv schema matches audit output columns

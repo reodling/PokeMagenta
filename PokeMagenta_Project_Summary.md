@@ -9,28 +9,28 @@ This document provides the comprehensive project findings, test results across t
 PokeMagenta is a 2MB (`CGB=0x80`, MBC5+RAM+BATTERY) Game Boy Color ROM hack based on the `pret/pokeyellow` disassembly. It features:
 - **Competitive Gen 1 / Stadium battle mechanics**, fixed Gen 1 bugs (1/256 miss glitch, Focus Energy critical hit division bug, Toxic/Leech Seed counter separation).
 - **Physical/Special split adjustments** (`DRAGON=8` Physical, `GHOST=26` Special, `SPECIAL=20`), and Ice resisting Fire.
-- **Spaceworld '97 beta roster & mechanics**, Link Cable evolution items, Eevee's FIGHTING evolution **Champeon**, and pure Ice-type **Clefairy/Clefable** scaled to Pikachu/Raichu BST parity (`260` / `395`).
-- **Multi-protagonist** (Red, Green, Elaine) and **Multi-rival** (Blue, Daisy, Trace) systems, Partner starter options (`PIKACHU`, `EEVEE`, `CLEFAIRY`), and 6 base color palettes in the Options menu.
-- **Post-Game Expansion**: Digital League (PC Terminal with 5 Stadium Cups), Sevii Islands archipelago (10 map constants, 140 `.blk` grids, wild encounter tables, Faraway Island Mew), and Orange Islands regional stubs.
+- **Expanded species roster**: 174 species total, including the 151 Kanto species, Porygon's `PORYHACK` evolution **Omnigon** (#138), Eevee's `CHAMPION_CUP` Fighting-type evolution **Champeon** (#153), and 21 Spaceworld '97 demo species (#154–174). Includes Link Cable evolutions and pure Ice-type **Clefairy/Clefable** scaled to Pikachu/Raichu BST parity (`260` / `395`).
+- **Four protagonists** (Red, Green, Yellow, Cyan) and **rivals** (Blue, Daisy/Magenta, Trace), Classic Starters vs Partner Pokémon mode (`PIKACHU`, `CLEFAIRY`, `EEVEE`, or random partner), and six named background palettes in the Options menu (seven palette constants internally, including `BG_PALETTE_BROWNMON`).
+- **Post-Game Expansion (in progress)**: Digital League (PC terminal with five Stadium cups), plus partially staged Sevii/Orange Islands map, script, and wild-encounter data. 249 map constants and 264 `.blk` grids exist in the tree; 21 map headers (including Faraway Island, Navel Rock, Birth Island, Cape Brink, Bond Bridge, Water Path, Tanoby Ruins, and several Sevii houses) are not yet included in `maps.asm`, and Orange Islands gym/minigame content is not wired yet.
 
 ---
 
 ## 2. Goal Testing & Bug Fix Findings
 
-We audited and tested the 105 project goals against the current source code and compiled ROM binary (`pokemagenta.gbc`). 
+We audited and tested the 105 project goals against the current source code and compiled ROM binary (`pokemagenta.gbc`). The current tracker in `PokeMagenta_progress_105_goals.csv` records **35 PASS, 61 PENDING, and 9 OPEN**.
 
 ### Key Findings & Fixes Applied:
-1. **ROM Build & Assets (`PASS` / Fixed):**
-   - Fixed missing graphical assets (`tombstone.2bpp` and `blue.png` overworld sprite links) that previously caused build interruptions during `make clean && make`.
-   - Verified 2MB ROM size, correct CGB header (`0x80`), and valid header checksums.
+1. **ROM Build & Assets (`PASS`):**
+   - Current local build produces 2 MiB `pokemagenta.gbc` and `pokemagenta_debug.gbc` with CGB flag `0x80`, title `POKEMON MAGENTA`, and header checksums accepted by RGBDS 1.0.4.
+   - `make` currently reports the build is up to date; no full clean rebuild was run for this documentation update.
 2. **Battle Engine & Mechanics (`PASS`):**
    - Verified that `CriticalHitTest` correctly multiplies base speed instead of dividing (Focus Energy crit fix).
    - Verified MoveHitTest cap removal (1/256 miss glitch fix).
    - Verified Toxic/Leech Seed status separation and Type Matchup table (Ice resisting Fire, Ghost Special, Dragon Physical).
 3. **Open & Pending Priorities (The Expansion Roadmap):**
-   - **Sevii Islands (Goals 047–065):** Map constants, block grids (`.blk`), and wild encounters are generated and integrated. Indoor/outdoor warps, ferry scripts (Vermilion Seagallop), legendary encounters (Moltres, Ho-Oh, Lugia, Deoxys), and Celio network questline require final scripting in respective map assembly files.
-   - **Orange Islands & Minigames (Goals 066–085):** Valencia, Mikan, Navel, Trovita, Kumquat, and Pummelo Stadium maps need complete block grids and gym scripts. Spaceworld snow/boarding graphics (`ec1517e`) and minigames need WRAM score persistence (`wMinigameScore`) to gate Orange Crew Gym battles (Cissy, Danny, Rudy, Luana, Drake).
-   - **Starters & Cameos (Goals 034, 088):** Standard 3-Mon Starter Pick toggle in `OaksLab` and Silver (Young Giovanni) cameo event script/party need wiring.
+   - **Sevii Islands (Goals 047–065):** Map constants, `.blk` grids, and many wild encounter tables are present in the tree, but integration is partial. `maps.asm` includes 250 of the 271 map-header files (and 250 matching `_Blocks` labels); the remaining 21 headers (Faraway Island, Navel Rock, Birth Island, Cape Brink, Bond Bridge, Water Path, Tanoby Ruins, Sevii houses, and others) are not included. Most Sevii scripts are basic text/NPC scripts. The Vermilion City sailor already offers a Seagallop warp to One Island, and Sevii town ferries return to Vermilion City, but multi-island route selection, Treasure Beach/Summer Beach House access (the map/script is included but no overworld warp reaches it), legendary encounters (Moltres, Ho-Oh, Lugia, Deoxys), and the Celio network questline still need wiring.
+   - **Orange Islands & Minigames (Goals 066–085):** Orange Crew trainer classes, names, and parties are defined, but dedicated Orange gym maps/scripts, Sevii location links, dedicated sprites (only `gfx/trainers/mikan.png` is staged; portrait pointers reuse existing trainer graphics), and Spaceworld minigame score gates are not wired. Spaceworld snow/boarding PNGs (`ec1517e`) and minigame sources under `engine/minigames/spaceworld/` are staged but not included in the ROM build; minigame score persistence (`wMinigameScore`) and gym gating remain to be implemented.
+   - **Starters & Cameos (Goals 034, 088):** Classic Starters vs Partner Pokémon mode is implemented in `engine/movie/oak_speech/intro_sequence.asm` and `scripts/OaksLab.asm`, but goal 034 still needs emulator validation. The Silver (Young Giovanni) cameo event script/party is not implemented.
 
 ---
 
@@ -39,25 +39,24 @@ We audited and tested the 105 project goals against the current source code and 
 To achieve 100% completion of PokeMagenta, execute the following phased development plan:
 
 ### Phase 1: Core Map Warps & Sevii Island Event Scripting (Goals 047–065)
-1. **Vermilion Port & Seagallop Ferry:** Wire `VermilionDock.asm` warp event to One Island, activating the Sevii post-game transit.
+1. **Map Wiring & Seagallop Routes:** Include the remaining 21 map headers in `maps.asm`, finish Sevii block/script integration, add an overworld entrance for Summer Beach House, and expand the existing Vermilion City ⇄ One Island Seagallop warp into multi-island route selection. Note that the current Vermilion City sailor offers the trip unconditionally (its `wNumHoFTeams` branch falls through to the same label) and the dialogue calls the destination Mikan Island.
 2. **Legendary Encounters & Questlines:**
    - **Moltres:** Populate `MtEmberSummit.asm` with static level 50 Moltres and `EVENT_BEAT_MT_EMBER_MOLTRES`.
-   - **Berry Forest:** Finalize Lostelle rescue event and Hypno encounter in `BerryForest.asm`.
+   - **Berry Forest:** Currently a basic text-only script with a standard wild encounter table; finish the rescue event and plan the TWINZ adaptation described in Phase 2.
    - **Dotted Hole & Ruin Valley:** Implement Braille/Cut door puzzle and Scientist Gideon event in `DottedHole.asm`.
    - **Navel Rock & Birth Island:** Wire MysticTicket / AuroraTicket checks for Lugia, Ho-Oh, and Deoxys puzzle.
    - **Celio Network:** Complete Ruby & Sapphire delivery state machine in `OneIslandPokemonCenter.asm`.
 
-### Phase 2: Orange Archipelago conversion
-1. **Map Constants & Block Grids:** Expand `constants/map_constants.asm` rename ONE_ISLAND -> SEVEN_ISLAND to suitable Orange island names. 
-2. **Orange Crew Gym Leaders:**
-   - **Cissy (Mikan Island):** Water-type team + Water Gun target minigame score gate. 
-   - **Danny (Navel Island):** Ice/Mountain team + Spaceworld snowboarding sledding minigame score gate.
-   - **Rudy (Trovita Island):** Target shooting minigame + Spike Shell badge.
-   - **Luana (Kumquat Island):** Obstacle/maze trial + Jade Star badge.
-   - **Supreme Leader Drake (Pummelo Stadium):** Dragonite boss team gated by 4 Orange Crew badges.
-3. **Special Events:** Implement Prof. Ivy GS Ball event on Valencia Island, Pinkan Island pink Pokémon variants, and Sunburst Island Crystal Onix encounter.
+### Phase 2: Orange Archipelago Theming via Sevii Island Integration & Adaptation
+1. **Orange Islands Theming Framework:** Orange Islands locations and encounters will be implemented by adding to or adapting Sevii Island locations and encounters.
+2. **Exemplar Encounters & Locations:**
+   - **Summer Beach House & Surfing Minigame:** The existing `SummerBeachHouse` map and `SurfingClefairyMinigame` script are compiled but unreachable because no map warp enters it. Plan to connect it to the One Island beach area and use a high enough surfing score as the prerequisite for challenging **Cissy**, who prominently uses Spaceworld water Pokémon.
+   - **Orange Crew Leaders & Sevii Links:** Each Orange Crew leader will be linked to a Sevii location, with **Drake's Gym** replacing Trainer Tower. Dedicated Orange Crew sprites (including the staged `gfx/trainers/mikan.png`) will replace the currently reused trainer portraits.
+   - **Resort Gorgeous & Minigames:** **Resort Gorgeous** will include **Luana** and a Spaceworld card or picross minigame. The **Joyful Game Corner** will be similarly adapted as a minigame venue.
+   - **Spaceworld Pokémon Adaptations:** Plan to use suitable implemented Spaceworld Pokémon such as **TWINZ** for the Berry Forest event instead of the Lostelle Hypno encounter, and adapt other beta designs where data exists.
+3. **Special Events:** Implement Prof. Ivy GS Ball event on Valencia Island.
 
 ### Phase 3: Final Polish, Starters & QA Audit (Goals 034, 088, 095–105)
-1. **Standard Starter Toggle:** Add the toggle in `OaksLab` for choosing Bulbasaur/Charmander/Squirtle alongside Partner Pikachu/Eevee/Clefairy.
+1. **Classic Starter Mode QA (Goal 034):** Classic Starters (Bulbasaur/Charmander/Squirtle) and Partner Pokémon (Pikachu/Clefairy/Eevee/Random Partner) modes are already implemented; validate edge cases, rival starter selection, and Oak's Lab Poke Ball visibility in emulator testing.
 2. **Silver (Young Giovanni) Cameo:** Implement overworld sprite, dialogue, and trainer party in Viridian/Silph Co without flag conflicts.
-3. **Automated QA Validation:** Run full audit suite (`audit.py` / `validate_goals_v4.py`), verify bidirectional warp pairs, map connection symmetry, event flag uniqueness, and save file SRAM integrity.
+3. **Automated QA Validation:** Add or restore automated QA tooling (the `audit.py` and `validate_goals_v4.py` files referenced by older notes are not present in the current tree), then verify bidirectional warp pairs, map connection symmetry, event flag uniqueness, and save file SRAM integrity.

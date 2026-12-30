@@ -1,6 +1,6 @@
 # Repository Tree Appendix
 
-Generated snapshot of the repository tree (December 2026). This list is kept in sync with tracked source paths; see `README.md` for current documentation and build instructions.
+Generated snapshot of the repository tree (December 2026). This is a partial snapshot of selected tracked source and configuration paths, not an exhaustive list; run `git ls-files` for the full tracked tree, and see `README.md` for current documentation and build instructions.
 
 .gitattributes
 .github/ISSUE_TEMPLATE/blank_issue.md
