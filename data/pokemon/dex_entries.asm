@@ -171,6 +171,7 @@ PokedexEntryPointers:
 	dw GeodudeDexEntry
 	dw PorygonDexEntry
 	dw AerodactylDexEntry
+	dw OmnigonDexEntry
 	dw MissingNoDexEntry
 	dw MagnemiteDexEntry
 	dw MissingNoDexEntry
@@ -1175,6 +1176,13 @@ PorygonDexEntry:
 	db 2,7
 	dw 800
 	text_far _PorygonDexEntry
+	text_end
+
+OmnigonDexEntry:
+	db "VIRTUAL@"
+	db 2,4
+	dw 325
+	text_far _OmnigonDexEntry
 	text_end
 
 OmanyteDexEntry:

@@ -199,6 +199,7 @@ EvosMovesPointerTable:
 	dw BellsproutEvosMoves
 	dw WeepinbellEvosMoves
 	dw VictreebelEvosMoves
+	dw OmnigonEvosMoves
 	dw HonogumaEvosMoves
 	dw VolbearEvosMoves
 	dw DynabearEvosMoves
@@ -2115,12 +2116,24 @@ GeodudeEvosMoves:
 
 PorygonEvosMoves:
 ; Evolutions
+	db EVOLVE_ITEM, PORYHACK, OMNIGON
 	db 0
 ; Learnset
 	db 23, PSYBEAM
 	db 28, RECOVER
 	db 35, AGILITY
 	db 42, TRI_ATTACK
+	db 0
+
+OmnigonEvosMoves:
+; Evolutions
+	db 0
+; Learnset
+	db 23, PSYBEAM
+	db 28, RECOVER
+	db 35, AGILITY
+	db 42, TRI_ATTACK
+	db 49, DOUBLE_EDGE
 	db 0
 
 AerodactylEvosMoves:

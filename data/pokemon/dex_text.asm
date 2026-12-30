@@ -1367,6 +1367,16 @@ _PorygonDexEntry::
 	next "yet, however"
 	dex
 
+_OmnigonDexEntry::
+	text "An upgraded version"
+	next "of PORYGON designed"
+	next "for space travel."
+
+	page "It can survive in"
+	next "vacuum, but moves"
+	next "poorly in zero-g"
+	dex
+
 _OmanyteDexEntry::
 	text "An ancient #MON"
 	next "that was recovered"

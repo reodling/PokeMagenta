@@ -141,6 +141,7 @@
 	const DEX_JOLTEON    ; 135
 	const DEX_FLAREON    ; 136
 	const DEX_PORYGON    ; 137
+	const DEX_OMNIGON    ; 138
 	const DEX_OMANYTE    ; 138
 	const DEX_OMASTAR    ; 139
 	const DEX_KABUTO     ; 140

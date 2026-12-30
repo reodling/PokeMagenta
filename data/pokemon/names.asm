@@ -171,6 +171,7 @@ MonsterNames::
 	dname "GEODUDE"
 	dname "PORYGON"
 	dname "AERODACTYL"
+	dname "OMNIGON"
 	dname "MISSINGNO."
 	dname "MAGNEMITE"
 	dname "MISSINGNO."

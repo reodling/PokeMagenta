@@ -120,17 +120,11 @@ OakSpeech:
 	ld a, BG_PALETTE_BROWNMON
 	ld [wBackgroundPalette], a
 	predef InitPlayerData2
-	ld hl, wNumBoxItems
-	ld a, POTION
-	ld [wCurItem], a
-	ld a, 1
-	ld [wItemQuantity], a
-	call AddItemToInventory
 	xor a
 	ldh [hTileAnimations], a
 	ld a, [wStatusFlags6]
 	bit BIT_DEBUG_MODE, a
-	jp nz, .skipSpeech
+	jr nz, .skipSpeech
 	farcall OakIntroCutscene
 	xor a
 	ld [wUnusedFlag], a
@@ -984,16 +978,16 @@ Load5x7FrontPicToVRAM:
 ChooseStarterOrPartnerMode:
 	call ClearScreen
 	call ResetOakSpeechOnCGBAttributes
-	hlcoord 1, 1
-	ld b, 10
+	hlcoord 1, 4
+	ld b, 8
 	ld c, 17
 	call TextBoxBorder
-	hlcoord 3, 2
-	ld de, StarterMenuOptionsText
+	hlcoord 3, 6
+	ld de, JourneyStyleOptionsText
 	call PlaceString
 	xor a
 	ld [wCurrentMenuItem], a
-	call DrawStarterMenuCursor
+	call DrawJourneyStyleCursor
 	call GBFadeInFromWhite
 	ld hl, ChooseJourneyStyleText
 	call PrintText
@@ -1015,11 +1009,11 @@ ChooseStarterOrPartnerMode:
 	dec a
 	jr .moved
 .wrapDown
-	ld a, 4
+	ld a, 1
 	jr .moved
 .down
 	ld a, [wCurrentMenuItem]
-	cp 4
+	cp 1
 	jr z, .wrapUp
 	inc a
 	jr .moved
@@ -1029,58 +1023,141 @@ ChooseStarterOrPartnerMode:
 	ld [wCurrentMenuItem], a
 	ld a, SFX_PRESS_AB
 	call PlaySound
-	call DrawStarterMenuCursor
+	call DrawJourneyStyleCursor
 	jr .loop
 .done
 	ld a, SFX_PRESS_AB
 	call PlaySound
 	ld a, [wCurrentMenuItem]
-	cp 4
-	jr z, .threeStarters
+	and a
+	jr z, .classicStarters
+	; Partner mode chosen -> secondary step to choose specific partner
+	call GBFadeOutToWhite
+	call ChooseSpecificPartner
+	ret
+
+.classicStarters
+	SetEvent EVENT_STANDARD_STARTER_MODE
+	ld a, BULBASAUR
+	ld [wPlayerStarter], a
+	jp ClearScreen
+
+ChooseSpecificPartner:
+	call ClearScreen
+	call ResetOakSpeechOnCGBAttributes
+	hlcoord 1, 2
+	ld b, 10
+	ld c, 17
+	call TextBoxBorder
+	hlcoord 3, 4
+	ld de, PartnerMenuOptionsText
+	call PlaceString
+	xor a
+	ld [wCurrentMenuItem], a
+	call DrawPartnerMenuCursor
+	call GBFadeInFromWhite
+	ld hl, ChoosePartnerTypeText
+	call PrintText
+.partnerLoop
+	call JoypadLowSensitivity
+	ldh a, [hJoyPressed]
+	bit B_PAD_A, a
+	jr nz, .partnerDone
+	bit B_PAD_UP, a
+	jr nz, .partnerUp
+	bit B_PAD_DOWN, a
+	jr nz, .partnerDown
+	call DelayFrame
+	jr .partnerLoop
+.partnerUp
+	ld a, [wCurrentMenuItem]
+	and a
+	jr z, .partnerWrapDown
+	dec a
+	jr .partnerMoved
+.partnerWrapDown
+	ld a, 3
+	jr .partnerMoved
+.partnerDown
+	ld a, [wCurrentMenuItem]
+	cp 3
+	jr z, .partnerWrapUp
+	inc a
+	jr .partnerMoved
+.partnerWrapUp
+	xor a
+.partnerMoved
+	ld [wCurrentMenuItem], a
+	ld a, SFX_PRESS_AB
+	call PlaySound
+	call DrawPartnerMenuCursor
+	jr .partnerLoop
+.partnerDone
+	ld a, SFX_PRESS_AB
+	call PlaySound
 	ResetEvent EVENT_STANDARD_STARTER_MODE
 	ld a, [wCurrentMenuItem]
 	and a
-	jr z, .randomPartner
+	jr z, .storePikachu
 	cp 1
-	jr z, .pikachu
+	jr z, .storeClefairy
 	cp 2
-	jr z, .clefairy
-	ld a, EEVEE
-	jr .storePartner
-.randomPartner
-.reroll
+	jr z, .storeEevee
+	; Random partner
+.rerollPartner
 	call Random
 	and $3
 	cp 3
-	jr z, .reroll
+	jr z, .rerollPartner
 	ld hl, RandomPartnerPool
 	ld c, a
 	ld b, 0
 	add hl, bc
 	ld a, [hl]
-	jr .storePartner
-.pikachu
+	jr .storePartnerFinal
+.storePikachu
 	ld a, PIKACHU
-	jr .storePartner
-.clefairy
+	jr .storePartnerFinal
+.storeClefairy
 	ld a, CLEFAIRY
-.storePartner
+	jr .storePartnerFinal
+.storeEevee
+	ld a, EEVEE
+.storePartnerFinal
 	ld [wPlayerStarter], a
 	jp ClearScreen
-.threeStarters
-	SetEvent EVENT_STANDARD_STARTER_MODE
-	jp ClearScreen
 
-DrawStarterMenuCursor:
-	hlcoord 2, 2
+DrawJourneyStyleCursor:
+	hlcoord 2, 6
 	ld bc, SCREEN_WIDTH * 2
-	ld d, 5
+	ld d, 2
 .clearLoop
 	ld [hl], ' '
 	add hl, bc
 	dec d
 	jr nz, .clearLoop
-	hlcoord 2, 2
+	hlcoord 2, 6
+	ld a, [wCurrentMenuItem]
+	and a
+	jr z, .place
+.step
+	add hl, bc
+	dec a
+	jr nz, .step
+.place
+	ld [hl], '▶'
+	ret
+
+DrawPartnerMenuCursor:
+	hlcoord 2, 4
+	ld bc, SCREEN_WIDTH * 2
+	ld d, 4
+.clearLoop
+	ld [hl], ' '
+	add hl, bc
+	dec d
+	jr nz, .clearLoop
+	hlcoord 2, 4
 	ld a, [wCurrentMenuItem]
 	and a
 	jr z, .place
@@ -1095,17 +1172,26 @@ DrawStarterMenuCursor:
 RandomPartnerPool:
 	db PIKACHU, CLEFAIRY, EEVEE
 
-StarterMenuOptionsText:
-	db   "RANDOM PARTNER"
-	next "PARTNER PIKACHU"
-	next "PARTNER CLEFAIRY"
-	next "PARTNER EEVEE"
-	next "3 STARTERS@"
+JourneyStyleOptionsText:
+	db   "CLASSIC STARTERS"
+	next "PARTNER POKEMON@"
+
+PartnerMenuOptionsText:
+	db   "PIKACHU"
+	next "CLEFAIRY"
+	next "EEVEE"
+	next "RANDOM PARTNER@"
 
 ChooseJourneyStyleText:
-	text "OAK: <PLAYER>!"
-	line "Choose a STARTER"
-	cont "or find a PARTNER?"
+	text "OAK: How do you"
+	line "wish to begin your"
+	cont "journey?"
+	prompt
+
+ChoosePartnerTypeText:
+	text "OAK: Which partner"
+	line "shall we search"
+	cont "for?"
 	prompt
 
 FadeInIntroPic:

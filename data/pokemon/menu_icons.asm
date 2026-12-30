@@ -137,6 +137,7 @@ MonPartyData:
 	nybble ICON_QUADRUPED ; Jolteon
 	nybble ICON_QUADRUPED ; Flareon
 	nybble ICON_MON       ; Porygon
+	nybble ICON_MON       ; Omnigon
 	nybble ICON_HELIX     ; Omanyte
 	nybble ICON_HELIX     ; Omastar
 	nybble ICON_HELIX     ; Kabuto

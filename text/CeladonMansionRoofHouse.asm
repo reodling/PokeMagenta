@@ -25,5 +25,14 @@ _CeladonRoofPoryhackText::
 	para "Use it on "
 	line "PORYGON to "
 	cont "evolve!"
+	done
 
+_CeladonRoofPoryhackGotText::
+	text "<PLAYER> received"
+	line "the PORYHACK!@"
+	text_end
+
+_CeladonRoofPoryhackNoRoomText::
+	text "You have no room"
+	line "for more items!"
 	done

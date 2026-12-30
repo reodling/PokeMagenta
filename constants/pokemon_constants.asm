@@ -178,6 +178,7 @@
 	const GEODUDE            ; $A9
 	const PORYGON            ; $AA
 	const AERODACTYL         ; $AB
+	const OMNIGON            ; $AC
 	const_skip               ; $AC
 	const MAGNEMITE          ; $AD
 	const_skip               ; $AE
