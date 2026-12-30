@@ -87,10 +87,12 @@ CreditsTextPointers:
 	dw CreditsText_Nakamichi
 	dw CreditsText_Yoshimura
 	dw CreditsText_Yamazaki
+	dw CreditsText_MagentaAuthor
+	dw CreditsText_MagentaBase
 	assert_table_length NUM_CRED_STRINGS
 
 CreditsText_Version:
-	db -6, "YELLOW VERSION"
+	db -6, "MAGENTA VERSION"
 	next   "    STAFF@"
 CreditsText_Tajiri:
 	db -6, "SATOSHI TAJIRI@"
@@ -220,7 +222,7 @@ CreditsText_Shogakukan:
 CreditsText_Ootani:
 	db -5, "IKUE OOTANI@"
 CreditsTEXT_CLEFAIRYVoice:
-	db -6, "PIKACHU VOICE@"
+	db -7, "CLEFAIRY VOICE@"
 
 	db -3, "××××××××@"
 CreditsText_USStaff:
@@ -265,3 +267,9 @@ CreditsText_Yoshimura:
 	db -6, "KAMON YOSHIMURA@"
 CreditsText_Yamazaki:
 	db -6, "SAKAE YAMAZAKI@"
+
+CreditsText_MagentaAuthor:
+	db -7, "HACK BY REODLING@"
+
+CreditsText_MagentaBase:
+	db -9, "BASED ON POKEYELLOW@"

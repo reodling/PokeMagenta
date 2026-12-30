@@ -1,4 +1,4 @@
 ---
-name: Update to pokeyellow
-about: Suggest a possible change to pokeyellow itself.
+name: PokeMagenta change or bug report
+about: Suggest a change or report a bug in Pokémon Magenta Version.
 ---

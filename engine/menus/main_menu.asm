@@ -12,7 +12,7 @@ BootCheckSave::
 	ld hl, sPlayerName
 .checkLoop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr z, .hasSave
 	dec b
 	jr nz, .checkLoop

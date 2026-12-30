@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: pret Discord
+  - name: pret Discord (upstream disassemblies)
     url: https://discord.gg/d5dubZ3
-    about: If you need help with using pokeyellow, or just have general questions about it, ask in our Discord server!
+    about: For help with the upstream pret/pokeyellow disassembly this project is based on, ask in the pret Discord server. For PokeMagenta-specific bugs or feature requests, open an issue in this repository.

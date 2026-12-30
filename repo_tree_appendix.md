@@ -1,5 +1,7 @@
 # Repository Tree Appendix
 
+Generated snapshot of the repository tree (December 2026). This list is kept in sync with tracked source paths; see `README.md` for current documentation and build instructions.
+
 .gitattributes
 .github/ISSUE_TEMPLATE/blank_issue.md
 .github/ISSUE_TEMPLATE/config.yml
@@ -1111,17 +1113,9 @@ engine/minigames/spaceworld/slot_machine_game.asm
 engine/movie/credits.asm
 engine/movie/evolution.asm
 engine/movie/hall_of_fame.asm
-engine/movie/intro.asm
-engine/movie/intro_yellow.asm
 engine/movie/oak_speech/clear_save.asm
 engine/movie/oak_speech/init_player_data.asm
-engine/movie/oak_speech/oak_speech.asm
-engine/movie/oak_speech/oak_speech2.asm
-engine/movie/oak_speech/player_gender.asm
-engine/movie/splash.asm
 engine/movie/title.asm
-engine/movie/title_rb.asm
-engine/movie/title_rb_full.asm
 engine/movie/title_yellow.asm
 engine/movie/trade.asm
 engine/movie/trade2.asm
@@ -1277,17 +1271,6 @@ macros/scripts/text.asm
 macros/vc.asm
 main.asm
 maps.asm
-pret_comparison/docs/PokeMagenta_progress.csv
-pret_comparison/docs/equivalency_report.md
-pret_comparison/docs/kanto_training_log.md
-pret_comparison/docs/upstream_diff_summary.md
-pret_comparison/scripts/.audit_v4_state.json
-pret_comparison/scripts/audit.py
-pret_comparison/scripts/firered_to_gen1_dictionary.json
-pret_comparison/scripts/kanto_trainer.py
-pret_comparison/scripts/render_previews.py
-pret_comparison/scripts/sevii_convert.py
-pret_comparison/scripts/spaceworld_sync.py
 ram.asm
 ram/hram.asm
 ram/sram.asm
