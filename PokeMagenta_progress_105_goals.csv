@@ -9,7 +9,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 008,Ghost Type Special Split,Battle Mechanics,PASS,GHOST=26 in Special types,Verify GHOST constant >= SPECIAL in constants/type_constants.asm
 009,Dragon Type Physical Split,Battle Mechanics,PASS,DRAGON=8 in Physical types,Verify DRAGON constant < SPECIAL in constants/type_constants.asm
 010,Ice Resists Fire Type Matchup,Battle Mechanics,PASS,Ice->Fire resistance verified,Check TypeEffects table in data/types/type_matchups.asm for FIRE vs ICE
-011,Tombstoner Move Implementation,Moves & Species,PASS,TOMBSTONER verified in move list,Grep TOMBSTONER across constants/move_constants.asm and data/moves/
+011,Tombstoner Move Implementation,Moves & Species,PASS,TOMBSTONER verified in move list; Rock Slide-style animation drops Pokémon Tower tombstone tile (gfx/battle/tombstone.2bpp) instead of a rock,Grep TOMBSTONER across constants/move_constants.asm and data/moves/; inspect TombstonerAnim and Subanim_0TombstoneDrop
 012,Clefairy & Clefable Pure Ice Type,Moves & Species,PASS,Both pure ICE=True,Check Type1=ICE and Type2=ICE in data/pokemon/base_stats/clefairy.asm
 013,Clefairy & Clefable BST Parity,Moves & Species,PASS,"Clefairy=260/260, Clefable=395/395",Compare Clefairy/Clefable base stats against Pikachu/Raichu in data/pokemon/
 014,Pikachu & Raichu Baseline Stat Sync,Moves & Species,PASS,Restored to pokeyellow baseline,Diff data/pokemon/base_stats/pikachu.asm and raichu.asm against upstream
