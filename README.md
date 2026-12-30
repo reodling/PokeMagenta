@@ -11,7 +11,7 @@ Pokémon Magenta Version is an in-development Game Boy / Game Boy Color ROM hack
 - Pokémon Stadium battle rules integrated into the Gen 1 battle engine (`engine/battle/core.asm`, `engine/battle/effects.asm`, `engine/link/stadium_tower.asm`): 1–3 turn sleep, 10% Blizzard freeze chance, Substitute blocking secondary status, and no recharge turn when the target is KO'd.
 - Fixes for several Gen 1 bugs: the 1/256 move-miss glitch, the Focus Energy critical-hit division bug, and Toxic/Leech Seed counter stacking.
 - Physical/Special split adjustments (`DRAGON` physical, `GHOST` special) and a type-matchup update where Ice resists Fire.
-- Ghost-type TM move **TOMBSTONER** (90 power, 85% accuracy, 15 PP, sleep side effect; `data/moves/moves.asm`, `constants/item_constants.asm`). Its battle animation is intended to work like Rock Slide, dropping the Pokémon Tower tombstone tile (`gfx/battle/tombstone.2bpp`) instead of a rock (`TombstonerAnim` and `Subanim_0TombstoneDrop`; `data/moves/animations.asm`, `data/battle_anims/subanimations.asm`, `engine/battle/animations.asm`).
+- Ghost-type TM move **TOMBSTONER** (90 power, 85% accuracy, 15 PP, sleep side effect; `data/moves/moves.asm`, `constants/item_constants.asm`). Its battle animation works like Rock Slide, dropping the Pokémon Tower tombstone tile (`gfx/battle/tombstone.2bpp`) instead of a rock (`TombstonerAnim` and `Subanim_0TombstoneDrop`; `data/moves/animations.asm`, `data/battle_anims/subanimations.asm`, `engine/battle/animations.asm`).
 
 ### Roster and species
 

@@ -164,7 +164,7 @@ AttackAnimationPointers:
 	dw SuperFangAnim
 	dw SlashAnim
 	dw SubstituteAnim
-	dw RockSlideAnim ; TOMBSTONER
+	dw TombstonerAnim ; TOMBSTONER
 	dw NightShadeAnim ; BLACK_HOLE
 	dw SupersonicAnim ; BELL_CHIME
 	dw ThunderPunchAnim ; SPARK

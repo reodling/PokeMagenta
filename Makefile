@@ -70,6 +70,7 @@ clean: tidy
 	     \( -iname '*.1bpp' \
 	        -o -iname '*.2bpp' \
 	        -o -iname '*.pic' \) \
+	     -not -name 'tombstone.2bpp' \
 	     -delete
 	find audio/pikachu_cries audio/pikachu_voice_cries audio/eevee_cries \
 	     \( -iname '*.pcm' \) \
