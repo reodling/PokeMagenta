@@ -55,8 +55,8 @@ This produces two 2 MiB ROMs:
 
 | File | Description | SHA-1 (current local build, December 30, 2026) |
 | --- | --- | --- |
-| `pokemagenta.gbc` | Standard build | `fb50edf5d5c79dbdc75a499ce80f422b7ab8753c` |
-| `pokemagenta_debug.gbc` | Debug build (`-D _DEBUG`) | `066b9c19fecd7f141d2118719266a71a5f86d388` |
+| `pokemagenta.gbc` | Standard build | `dae72aac504a8c241279352ecef39704b9e4a3f1` |
+| `pokemagenta_debug.gbc` | Debug build (`-D _DEBUG`) | `2a1df875a220ce2e12622cc50722e800fed3eedb` |
 
 Useful commands:
 
