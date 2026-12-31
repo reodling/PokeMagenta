@@ -31,3 +31,19 @@ _ThreeIslandText7::
 	line "the grass with my"
 	cont "AXE."
 	done
+
+
+_BondBridgeText1::
+	text "LOSTELLE: Wah! A"
+	line "HYPNO chased me into"
+	cont "BERRY FOREST!"
+	done
+_BondBridgeText2::
+	text "BOND BRIDGE links"
+	line "to BERRY FOREST."
+	done
+_BondBridgeSignText::
+	text "BOND BRIDGE"
+	line "Links Berry Forest"
+	cont "and Three Island"
+	done

@@ -505,7 +505,7 @@ _IntroduceRivalTextTrace::
 	prompt
 
 	para "...Erm, what is"
-	line "her name again?"
+	line "his name again?"
 	prompt
 
 _ChoosePlayerGenderText::

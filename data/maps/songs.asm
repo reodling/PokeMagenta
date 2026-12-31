@@ -249,4 +249,5 @@ MapSongBanks::
 	db MUSIC_UNUSED_SONG, BANK(Music_UnusedSong) ; WATER_LABYRINTH
 	db MUSIC_UNUSED_SONG, BANK(Music_UnusedSong) ; OUTCAST_ISLAND
 	db MUSIC_UNUSED_SONG, BANK(Music_UnusedSong) ; RUIN_VALLEY
+	db MUSIC_POKECENTER, BANK(Music_Pokecenter) ; SEVII_POKECENTER
 	assert_table_length NUM_MAPS

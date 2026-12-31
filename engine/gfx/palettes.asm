@@ -117,7 +117,7 @@ SetPal_Slots:
 	ret
 
 SetPal_TitleScreen:
-; Use grayscale for Oak on a fresh game; otherwise follow the selected version.
+; Brand a fresh game as Magenta Version; otherwise follow the selected version.
 	ld hl, PalPacket_Empty
 	ld de, wPalPacket
 	ld bc, $10
@@ -125,7 +125,7 @@ SetPal_TitleScreen:
 	ld a, [wTitleScreenNoSave]
 	and a
 	jr z, .selectedPalette
-	ld a, PAL_GRAYMON
+	ld a, PAL_VERSION_MAGENTA
 	jr .setTitlePalette
 .selectedPalette
 	call GetBackgroundPaletteID

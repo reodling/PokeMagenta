@@ -11,3 +11,19 @@ _SixIslandText2::
 	cont "PATH... RUIN"
 	cont "VALLEY."
 	done
+
+
+_WaterPathText1::
+	text "RUIN VALLEY holds"
+	line "the mysterious"
+	cont "DOTTED HOLE."
+	done
+_WaterPathText2::
+	text "Rare bug POKEMON"
+	line "hide in the grass!"
+	done
+_WaterPathSignText::
+	text "WATER PATH"
+	line "A mysterious path"
+	cont "to Ruin Valley"
+	done

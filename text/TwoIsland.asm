@@ -70,3 +70,14 @@ TwoIslandFastCurrentSignText::
 	para "Fishing and surfing"
 	cont "prohibited!"
 	done
+
+
+_CapeBrinkText1::
+	text "CAPE BRINK draws"
+	line "out hidden power!"
+	done
+_CapeBrinkSignText::
+	text "CAPE BRINK"
+	line "A cape with"
+	cont "hidden power!"
+	done

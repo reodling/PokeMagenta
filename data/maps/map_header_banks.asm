@@ -250,4 +250,5 @@ MapHeaderBanks::
 	db BANK(WaterLabyrinth_h) ; WATER_LABYRINTH
 	db BANK(OutcastIsland_h) ; OUTCAST_ISLAND
 	db BANK(RuinValley_h) ; RUIN_VALLEY
+	db BANK(SeviiPokecenter_h) ; SEVII_POKECENTER
 	assert_table_length NUM_MAPS

@@ -8,7 +8,7 @@ const_export FOUR_ISLAND_OBJ_5
 FourIsland_Object:
 db $0f ; border block
 def_warp_events
-	warp_event  5, 13, ONE_ISLAND_PC, 1
+	warp_event  5, 13, SEVII_POKECENTER, 1
 def_object_events
 	object_event 16, 13, SPRITE_SUPER_NERD, STAY, DOWN, FOUR_ISLAND_OBJ_1 ; Daycare Man
 	object_event 26, 19, SPRITE_GIRL, STAY, LEFT, FOUR_ISLAND_OBJ_2 ; Old Woman (using Girl sprite)

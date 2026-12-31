@@ -6469,10 +6469,10 @@ LoadPlayerBackPic:
 	jr z, .next
 	farcall GetPlayerBackPic
 .next
-	ld a, BANK(YellowPlayerPicBack)
-	ASSERT BANK(YellowPlayerPicBack) == BANK(OldManPicBack)
-	ASSERT BANK(YellowPlayerPicBack) == BANK(ProfOakPicBack)
-	ASSERT BANK(YellowPlayerPicBack) == BANK(YellowPlayerPicBack)
+	ld a, BANK(RedPlayerPicBack)
+	ASSERT BANK(RedPlayerPicBack) == BANK(OldManPicBack)
+	ASSERT BANK(RedPlayerPicBack) == BANK(ProfOakPicBack)
+	ASSERT BANK(RedPlayerPicBack) == BANK(YellowPlayerPicBack)
 	call UncompressSpriteFromDE
 	predef ScaleSpriteByTwo
 	ld hl, wShadowOAM

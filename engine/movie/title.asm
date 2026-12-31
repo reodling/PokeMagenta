@@ -63,7 +63,7 @@ DisplayTitleScreen:
 
 	ld a, [wTitleScreenNoSave]
 	and a
-	ld a, PIKACHU
+	ld a, EEVEE
 	jr nz, .loadTitleMon
 	ld a, [wBackgroundPalette]
 	cp NUM_BACKGROUND_PALETTES
@@ -338,13 +338,17 @@ CopyrightTextString:
 
 INCLUDE "data/pokemon/title_mons.asm"
 
+; Indexed by BG_PALETTE_* (R/G/B/Y/M/C + brown fallback).
 TitlePaletteMons:
-	db CHARMANDER
-	db SQUIRTLE
-	db BULBASAUR
-	db PIKACHU
-	db CLEFAIRY
-	db CUBONE
+	db CHARMANDER ; BG_PALETTE_RED
+	db SQUIRTLE   ; BG_PALETTE_BLUE
+	db BULBASAUR  ; BG_PALETTE_GREEN
+	db PIKACHU    ; BG_PALETTE_YELLOW
+	db EEVEE      ; BG_PALETTE_MAGENTA
+	db CLEFAIRY   ; BG_PALETTE_CYAN
+	db CUBONE     ; BG_PALETTE_BROWNMON
+TitlePaletteMonsEnd:
+	ASSERT TitlePaletteMonsEnd - TitlePaletteMons == NUM_BACKGROUND_PALETTES
 
 CopyDebugName:
 	ld bc, NAME_LENGTH

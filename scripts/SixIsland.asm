@@ -4,6 +4,9 @@ SixIsland_TextPointers:
 	def_text_pointers
 	dw_const SixIslandT1, TEXT_SIX_ISLAND_OBJ_1
 	dw_const SixIslandT2, TEXT_SIX_ISLAND_OBJ_2
+	dw_const SixIslandT3, TEXT_SIX_ISLAND_OBJ_3
+	dw_const SixIslandT4, TEXT_SIX_ISLAND_OBJ_4
+	dw_const SixIslandSignText, TEXT_SIX_ISLAND_SIGN
 SixIslandT1:
 	text_asm
 	ld hl, _SixIslandText1
@@ -26,3 +29,11 @@ SixIslandT2:
 	text_far _SixIslandText2
 	text_end
 SixIslandT3:
+	text_far _WaterPathText1
+	text_end
+SixIslandT4:
+	text_far _WaterPathText2
+	text_end
+SixIslandSignText:
+	text_far _WaterPathSignText
+	text_end

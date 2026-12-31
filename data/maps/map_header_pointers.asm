@@ -250,4 +250,5 @@ MapHeaderPointers::
 	dw WaterLabyrinth_h ; WATER_LABYRINTH
 	dw OutcastIsland_h ; OUTCAST_ISLAND
 	dw RuinValley_h ; RUIN_VALLEY
+	dw SeviiPokecenter_h ; SEVII_POKECENTER
 	assert_table_length NUM_MAPS

@@ -249,6 +249,7 @@ WildDataPointers:
 	dw WaterLabyrinthWildMons
 	dw OutcastIslandWildMons
 	dw RuinValleyWildMons
+	dw Nothing ; SEVII_POKECENTER
 	assert_table_length NUM_MAPS
 	dw -1 ; end
 

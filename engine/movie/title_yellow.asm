@@ -66,6 +66,9 @@ TitleLoadSaveFromSRAM:
 	jr nz, .loop
 	xor a
 	ld [rRAMG], a
+	; No save yet: brand the title screen as Magenta Version.
+	ld a, BG_PALETTE_MAGENTA
+	ld [wBackgroundPalette], a
 	ret
 .found
 	xor a

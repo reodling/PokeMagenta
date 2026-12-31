@@ -338,8 +338,8 @@ GetPlayerBackPic::
 	jr z, .yellow
 	cp PLAYER_CYAN
 	jr z, .cyan
-	ld de, YellowPlayerPicBack
-	ld l, BANK(YellowPlayerPicBack)
+	ld de, RedPlayerPicBack
+	ld l, BANK(RedPlayerPicBack)
 	ret
 .green
 	ld de, GreenPlayerPicBack
@@ -362,8 +362,8 @@ GetPlayerOverworldSprite::
 	jr z, .yellow
 	cp PLAYER_CYAN
 	jr z, .cyan
-	ld de, YellowPlayerSprite
-	ld l, BANK(YellowPlayerSprite)
+	ld de, RedPlayerSprite
+	ld l, BANK(RedPlayerSprite)
 	ret
 .green
 	ld de, GreenSprite
@@ -386,8 +386,8 @@ GetPlayerBikeSprite::
 	jr z, .yellow
 	cp PLAYER_CYAN
 	jr z, .cyan
-	ld de, YellowPlayerBikeSprite
-	ld l, BANK(YellowPlayerBikeSprite)
+	ld de, RedPlayerBikeSprite
+	ld l, BANK(RedPlayerBikeSprite)
 	ret
 .green
 	ld de, GreenBikeSprite

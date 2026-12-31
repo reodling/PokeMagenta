@@ -11,9 +11,11 @@ TwoIsland_TextPointers:
 	dw_const TwoIslandT7, TEXT_TWO_ISLAND_OBJ_7
 	dw_const TwoIslandT8, TEXT_TWO_ISLAND_OBJ_8
 	dw_const TwoIslandT9, TEXT_TWO_ISLAND_OBJ_9
+	dw_const TwoIslandT10, TEXT_TWO_ISLAND_OBJ_10
 	dw_const TwoIslandSignText, TEXT_TWO_ISLAND_SIGN
 	dw_const TwoIslandJoyfulSignText, TEXT_TWO_ISLAND_JOYFUL_SIGN
 	dw_const TwoIslandFastCurrentSignText, TEXT_TWO_ISLAND_FAST_CURRENT_SIGN
+	dw_const TwoIslandCapeBrinkSignText, TEXT_TWO_ISLAND_CAPE_BRINK_SIGN
 TwoIslandT1:
 	text_asm
 	ld hl, _TwoIslandText1
@@ -55,4 +57,12 @@ TwoIslandT8:
 	text_end
 TwoIslandT9:
 	text_far _TwoIslandText9
+	text_end
+
+TwoIslandT10:
+	text_far _CapeBrinkText1
+	text_end
+
+TwoIslandCapeBrinkSignText:
+	text_far _CapeBrinkSignText
 	text_end

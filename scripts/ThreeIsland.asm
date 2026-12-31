@@ -9,6 +9,9 @@ ThreeIsland_TextPointers:
 	dw_const ThreeIslandT5, TEXT_THREE_ISLAND_OBJ_5
 	dw_const ThreeIslandT6, TEXT_THREE_ISLAND_OBJ_6
 	dw_const ThreeIslandT7, TEXT_THREE_ISLAND_OBJ_7
+	dw_const ThreeIslandT8, TEXT_THREE_ISLAND_OBJ_8
+	dw_const ThreeIslandT9, TEXT_THREE_ISLAND_OBJ_9
+	dw_const ThreeIslandSignText, TEXT_THREE_ISLAND_SIGN
 ThreeIslandT1:
 	text_asm
 	ld hl, _ThreeIslandText1
@@ -44,4 +47,16 @@ ThreeIslandT6:
 	text_end
 ThreeIslandT7:
 	text_far _ThreeIslandText7
+	text_end
+
+ThreeIslandT8:
+	text_far _BondBridgeText1
+	text_end
+
+ThreeIslandT9:
+	text_far _BondBridgeText2
+	text_end
+
+ThreeIslandSignText:
+	text_far _BondBridgeSignText
 	text_end

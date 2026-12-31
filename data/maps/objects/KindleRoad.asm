@@ -1,7 +1,7 @@
 KindleRoad_Object:
 db $2c ; border block
 def_warp_events
-	warp_event 13, 13, ONE_ISLAND_PC, 1
+	warp_event 13, 13, SEVII_POKECENTER, 1
 	def_object_events
 	object_event 11, 32, SPRITE_GIRL, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_1 ; Maria (using Girl sprite)
 	object_event 17, 13, SPRITE_GIRL, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_2 ; Abigail (using Girl sprite)
