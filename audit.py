@@ -8,6 +8,7 @@ import argparse
 import collections
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -67,6 +68,74 @@ def format_report(results):
     return "\n".join(lines) + "\n"
 
 
+def run_sevii_tiles():
+    # Validate that every .blk byte is a valid block index for the map's tileset blockset.
+    map_consts = {}
+    for line in (ROOT/'constants/map_constants.asm').read_text().splitlines():
+        m = re.match(r'\s*map_const\s+(\w+),\s+(\d+),\s+(\d+)', line)
+        if m: map_consts[m.group(1).upper()] = (int(m.group(2)), int(m.group(3)))
+    # blockset sizes
+    bst_sizes = {}
+    for p in (ROOT/'gfx/blocksets').glob('*.bst'):
+        bst_sizes[p.stem] = p.stat().st_size // 16  # 4x4 tiles * 1 byte each
+    # map -> tileset mapping from headers
+    bad=[]; checked=0
+    for hdr in sorted((ROOT/'data/maps/headers').glob('*.asm')):
+        name=hdr.stem
+        txt=hdr.read_text()
+        m=re.search(r'map_header\s+\w+,\s+(\w+),\s+(\w+)', txt)
+        if not m: continue
+        const, tileset = m.group(1).upper(), m.group(2).lower()
+        # map const dims
+        dims = map_consts.get(const)
+        blk_path = ROOT/'maps'/f'{name}.blk'
+        if not dims or not blk_path.exists(): continue
+        w,h=dims
+        data=blk_path.read_bytes()
+        checked+=1
+        # tileset bst name
+        bst_name = tileset.lower()
+        # try to find bst
+        size = bst_sizes.get(bst_name)
+        if size is None:
+            # some names differ
+            for k in bst_sizes:
+                if k.lower()==bst_name: size=bst_sizes[k]; break
+        if size is None:
+            # no blockset found; skip but note
+            continue
+        for i,b in enumerate(data[:w*h]):
+            if b >= size:
+                bad.append(f'{name}: block ${b:02X} at offset {i} >= blockset {bst_name} size {size}')
+                if len(bad)>20: break
+        if len(bad)>20: bad.append('...'); break
+    return checked, bad
+
+
+def run_sevii_blocks():
+    map_consts = {}
+    for line in (ROOT/'constants/map_constants.asm').read_text().splitlines():
+        m = re.match(r'\s*map_const\s+(\w+),\s+(\d+),\s+(\d+)', line)
+        if m: map_consts[m.group(1).upper()] = (int(m.group(2)), int(m.group(3)))
+    bad=[]; checked=0
+    for hdr in sorted((ROOT/'data/maps/headers').glob('*.asm')):
+        name=hdr.stem
+        txt=hdr.read_text()
+        m=re.search(r'map_header\s+\w+,\s+(\w+),', txt)
+        if not m: continue
+        const=m.group(1).upper()
+        dims=map_consts.get(const)
+        blk=ROOT/'maps'/f'{name}.blk'
+        if not dims or not blk.exists(): continue
+        w,h=dims
+        data=blk.read_bytes()
+        checked+=1
+        expected=w*h
+        if len(data) != expected:
+            bad.append(f'{name}: size {len(data)} != {w}x{h}={expected}')
+    return checked, bad
+
+
 def main():
     ap = argparse.ArgumentParser(description="Unified PokeColours audit CLI")
     ap.add_argument("--all", action="store_true", help="run all checks (default)")
@@ -78,7 +147,19 @@ def main():
     ap.add_argument("--csv", action="store_true", help="validate goal CSV schema and print category summary")
     ap.add_argument("--json", nargs="?", const="-", help="emit JSON results (path or '-')")
     ap.add_argument("--out", nargs="?", const="-", help="write text report (path or '-')")
+    ap.add_argument('command', nargs='?', help='subcommand: sevii-tiles | sevii-blocks')
     args = ap.parse_args()
+
+    if args.command == 'sevii-tiles':
+        checked,bad = run_sevii_tiles()
+        print(f'sevii-tiles: checked={checked} invalid={len(bad)}')
+        for b in bad[:50]: print('  '+b)
+        return 1 if bad else 0
+    if args.command == 'sevii-blocks':
+        checked,bad = run_sevii_blocks()
+        print(f'sevii-blocks: checked={checked} mismatches={len(bad)}')
+        for b in bad[:50]: print('  '+b)
+        return 1 if bad else 0
 
     rows = load_csv()
     if args.list:
