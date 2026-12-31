@@ -264,11 +264,15 @@ The OneIsland PC building stamp (`0c 0d 0e` roof over `10 3a 00` wall/door/facad
 ### Resulting block diversity (vs placeholder baseline)
 | Map | Before (placeholder) | After (stamped + shore/paths/trees) |
 |---|---|---|
-| FourIsland | 4 unique / 71.9% dominant | 31 unique / 31.2% dominant |
-| FiveIsland | 5 unique / 51.3% dominant | 33 unique / 43.3% dominant |
+| FourIsland | 4 unique / 71.9% dominant | **61 unique / 28.7% dominant** (hand-authored tile-by-tile: two buildings, central fenced plaza, sign, pond, varied tree groves, shorelines + exact dock stamp) |
+| FiveIsland | 5 unique / 51.3% dominant | **61 unique / 41.0% dominant** (hand-authored tile-by-tile: PC building, paths, pond, scattered groves, shorelines + exact dock stamp) |
 | SixIsland | 5 unique / 35.8% dominant | 30 unique / 39.0% dominant |
 | SevenIsland | 5 unique / 45.8% dominant | 33 unique / 44.0% dominant |
 | WaterLabyrinth | 4 unique / 40.2% dominant | 23 unique / 38.8% dominant |
 | OutcastIsland | 5 unique / 44.6% dominant | 22 unique / 44.3% dominant |
 | RuinValley | 4 unique / 61.3% dominant | 22 unique / 32.9% dominant |
 | PatternBush | 5 unique / 39.7% dominant | 23 unique / 44.6% dominant |
+
+### Additional hand-authored interiors
+- `TrainerTower` (8x8, LOBBY tileset): 1 unique / 100% dominant → **18 unique / 35.9% dominant** (walls, counters, tables, chairs, signage, walkable exit warp at tile (2,7)).
+- `IcefallCave` (15x18, CAVERN tileset): 14 unique / 73.3% dominant → **21 unique / 13.7% dominant** (varied ice/rock walls, crystalline floor, ice patches, verified walkable exit warp at tile (11,23) and NPC tile (4,5)).
