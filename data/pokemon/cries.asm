@@ -202,7 +202,7 @@ CryData::
 	mon_cry SFX_CRY_04, $40, $FF ; DYNABEAR
 	mon_cry SFX_CRY_1D, $00, $80 ; KURUSU
 	mon_cry SFX_CRY_1D, $20, $A0 ; KELPFIN
-	mon_cry SFX_CRY_1D, $40, $FF ; KELPESSIE
+	mon_cry SFX_CRY_1D, $40, $FF ; LEVIATHORN
 	mon_cry SFX_CRY_0F, $20, $80 ; KOTORA
 	mon_cry SFX_CRY_0F, $40, $C0 ; RAITORA
 	mon_cry SFX_CRY_1C, $30, $90 ; VOODOLL

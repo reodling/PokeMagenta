@@ -9,7 +9,7 @@ WaterLabyrinthWildMons:
 	db 49, ANCHORAGE
 	db 50, SEADRA
 	db 51, STARMIE
-	db 52, KELPESSIE
+	db 52, LEVIATHORN
 	db 53, LAPRAS
-	db 55, KELPESSIE
+	db 55, LEVIATHORN
 	end_water_wildmons

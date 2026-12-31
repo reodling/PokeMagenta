@@ -10,6 +10,6 @@ OneIslandWildMons:
 	db 45, KELPFIN
 	db 46, PLESSIE
 	db 47, STARMIE
-	db 48, KELPESSIE
-	db 50, KELPESSIE
+	db 48, LEVIATHORN
+	db 50, LEVIATHORN
 	end_water_wildmons

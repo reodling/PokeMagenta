@@ -21,5 +21,5 @@ KindleRoadWildMons:
 	db 45, TENTACRUEL
 	db 46, ANCHORAGE
 	db 47, ABYSSEEL
-	db 48, KELPESSIE
+	db 48, LEVIATHORN
 	end_water_wildmons

@@ -21,5 +21,5 @@ BondBridgeWildMons:
 	db 47, TENTACRUEL
 	db 48, KELPFIN
 	db 49, ABYSSEEL
-	db 50, KELPESSIE
+	db 50, LEVIATHORN
 	end_water_wildmons

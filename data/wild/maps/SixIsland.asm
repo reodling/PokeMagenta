@@ -10,6 +10,6 @@ SixIslandWildMons:
 	db 50, KELPFIN
 	db 51, PLESSIE
 	db 52, STARMIE
-	db 53, KELPESSIE
-	db 55, KELPESSIE
+	db 53, LEVIATHORN
+	db 55, LEVIATHORN
 	end_water_wildmons

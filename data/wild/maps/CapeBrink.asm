@@ -20,6 +20,6 @@ CapeBrinkWildMons:
 	db 45, SLOWBRO
 	db 46, KELPFIN
 	db 47, PLESSIE
-	db 48, KELPESSIE
-	db 50, KELPESSIE
+	db 48, LEVIATHORN
+	db 50, LEVIATHORN
 	end_water_wildmons

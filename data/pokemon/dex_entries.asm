@@ -196,7 +196,7 @@ PokedexEntryPointers:
 	dw DynabearDexEntry
 	dw PlessieDexEntry
 	dw KelpfinDexEntry
-	dw KelpessieDexEntry
+	dw LeviathornDexEntry
 	dw KotoraDexEntry
 	dw RaitoraDexEntry
 	dw VoodollDexEntry
@@ -1333,11 +1333,11 @@ KelpfinDexEntry:
 	text_far _KelpfinDexEntry
 	text_end
 
-KelpessieDexEntry:
+LeviathornDexEntry:
 	db "LEVIATHAN@"
 	db 6,11
 	dw 2100
-	text_far _KelpessieDexEntry
+	text_far _LeviathornDexEntry
 	text_end
 
 KotoraDexEntry:

@@ -19,7 +19,7 @@ OutcastIslandWildMons:
 	db 50, ABYSSEEL
 	db 51, STARMIE
 	db 52, CLOYSTER
-	db 53, KELPESSIE
-	db 54, KELPESSIE
-	db 55, KELPESSIE
+	db 53, LEVIATHORN
+	db 54, LEVIATHORN
+	db 55, LEVIATHORN
 	end_water_wildmons

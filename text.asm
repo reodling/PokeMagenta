@@ -328,7 +328,7 @@ _KelpfinDexEntry::
 	next "coral reefs."
 	dex
 
-_KelpessieDexEntry::
+_LeviathornDexEntry::
 	text "Ruler of deep ocean"
 	next "currents, it commands"
 	next "both waves and lush"

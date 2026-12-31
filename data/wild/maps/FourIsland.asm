@@ -9,7 +9,7 @@ FourIslandWildMons:
 	db 47, DEWGONG
 	db 48, CLOYSTER
 	db 49, SPIRESTER
-	db 50, KELPESSIE
+	db 50, LEVIATHORN
 	db 51, LAPRAS
-	db 52, KELPESSIE
+	db 52, LEVIATHORN
 	end_water_wildmons

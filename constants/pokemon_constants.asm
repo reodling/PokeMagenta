@@ -203,7 +203,7 @@
 	const DYNABEAR
 	const PLESSIE
 	const KELPFIN
-	const KELPESSIE
+	const LEVIATHORN
 	const KOTORA
 	const RAITORA
 	const VOODOLL

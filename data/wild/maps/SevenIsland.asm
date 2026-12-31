@@ -7,9 +7,9 @@ SevenIslandWildMons:
 	db 48, SPIRESTER
 	db 50, ABYSSEEL
 	db 50, ANCHORAGE
-	db 52, KELPESSIE
+	db 52, LEVIATHORN
 	db 52, SPIRESTER
 	db 54, ABYSSEEL
-	db 54, KELPESSIE
-	db 55, KELPESSIE
+	db 54, LEVIATHORN
+	db 55, LEVIATHORN
 	end_water_wildmons

@@ -638,7 +638,7 @@ data/pokemon/base_stats/aerodactyl.asm
 data/pokemon/base_stats/alakazam.asm
 data/pokemon/base_stats/animon.asm
 data/pokemon/base_stats/kelpfin.asm
-data/pokemon/base_stats/kelpessie.asm
+data/pokemon/base_stats/leviathorn.asm
 data/pokemon/base_stats/arbok.asm
 data/pokemon/base_stats/arcanine.asm
 data/pokemon/base_stats/articuno.asm

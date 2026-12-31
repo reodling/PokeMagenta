@@ -158,7 +158,7 @@ MonPartyData:
 	nybble ICON_MON      ; DYNABEAR
 	nybble ICON_WATER    ; PLESSIE
 	nybble ICON_WATER    ; KELPFIN
-	nybble ICON_WATER    ; KELPESSIE
+	nybble ICON_WATER    ; LEVIATHORN
 	nybble ICON_QUADRUPED; KOTORA
 	nybble ICON_QUADRUPED; RAITORA
 	nybble ICON_MON      ; VOODOLL

@@ -19,7 +19,7 @@ IcefallCaveWildMons:
 	db 47, DEWGONG
 	db 48, CLOYSTER
 	db 49, KELPFIN
-	db 50, KELPESSIE
-	db 51, KELPESSIE
-	db 52, KELPESSIE
+	db 50, LEVIATHORN
+	db 51, LEVIATHORN
+	db 52, LEVIATHORN
 	end_water_wildmons

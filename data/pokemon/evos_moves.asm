@@ -205,7 +205,7 @@ EvosMovesPointerTable:
 	dw DynabearEvosMoves
 	dw PlessieEvosMoves
 	dw KelpfinEvosMoves
-	dw KelpessieEvosMoves
+	dw LeviathornEvosMoves
 	dw KotoraEvosMoves
 	dw RaitoraEvosMoves
 	dw VoodollEvosMoves
@@ -2387,7 +2387,7 @@ PlessieEvosMoves:
 
 KelpfinEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 32, KELPESSIE
+	db EVOLVE_LEVEL, 32, LEVIATHORN
 	db 0
 ; Learnset
 	db 10, WATER_GUN
@@ -2396,7 +2396,7 @@ KelpfinEvosMoves:
 	db 50, BODY_SLAM
 	db 0
 
-KelpessieEvosMoves:
+LeviathornEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset

@@ -196,7 +196,7 @@ MonsterNames::
 	dname "DYNABEAR"
 	dname "PLESSIE"
 	dname "KELPFIN"
-	dname "KELPESSIE"
+	dname "LEVIATHORN"
 	dname "KOTORA"
 	dname "RAITORA"
 	dname "VOODOLL"

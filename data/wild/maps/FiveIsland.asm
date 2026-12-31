@@ -10,6 +10,6 @@ FiveIslandWildMons:
 	db 49, ANCHORAGE
 	db 50, SPIRESTER
 	db 51, ABYSSEEL
-	db 52, KELPESSIE
-	db 53, KELPESSIE
+	db 52, LEVIATHORN
+	db 53, LEVIATHORN
 	end_water_wildmons
