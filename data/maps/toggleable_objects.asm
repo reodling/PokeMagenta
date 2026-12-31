@@ -435,6 +435,9 @@ ToggleableObjectStates:
 	db BLUES_HOUSE, BLUESHOUSE_DAISY2,   OFF
 	db BLUES_HOUSE, BLUESHOUSE_TOWN_MAP, ON
 
+; Mt. Ember Ruby plate Poké Ball (goal 065/049)
+	db MT_EMBER_INTERIOR, 2, ON
+
 	assert_table_length NUM_TOGGLEABLE_OBJECTS
 
 	db -1, 1, ON ; end

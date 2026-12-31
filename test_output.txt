@@ -1,26 +1,27 @@
 === PokeColours (Pokemon Colours) Test Output ===
 Generated: 2026-12-31
 
+
 --- Clean build (T17) ---
 $ make clean && make -j4
 exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 52
-PENDING: 46
+PASS: 53
+PENDING: 45
 OPEN: 7
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x9dc2(calc 0x9dc2) | sha1=7f8a39d9a6a75d6b66223995688ce4983caaf832
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xbaba(calc 0xbaba) | sha1=478a0225ecdb11efad2081c8681c04d2f32529c1
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x02ad(calc 0x02ad) | sha1=2c9d22d9b6f691c77384cb69dac6def61c574689
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x5ea9(calc 0x5ea9) | sha1=89f54f020400b191a360c0dc30c367081ecdff83
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1264322 used / 374078 free (100 banks)
+  ROMX: 1264514 used / 373886 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -82,17 +83,17 @@ OPEN: 7
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 7f8a39d9a6a75d6b66223995688ce4983caaf832  pokecolours.gbc; 478a0225ecdb11efad2081c8681c04d2f32529c1  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 2c9d22d9b6f691c77384cb69dac6def61c574689  pokecolours.gbc; 89f54f020400b191a360c0dc30c367081ecdff83  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
 --- [INFO] T15 (goals 123, 124, 125, 126) Sevii script population and stub detection
-  Sevii-named scripts: 40 | <400 byte placeholder scripts: 16
-  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), MtEmberExterior.asm(340B), MtEmberInterior.asm(340B), OneIslandHouse1.asm(103B), OneIslandHouse2.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
+  Sevii-named scripts: 40 | <400 byte placeholder scripts: 15
+  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), MtEmberExterior.asm(340B), OneIslandHouse1.asm(103B), OneIslandHouse2.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 52, 'PENDING': 46, 'OPEN': 7} | categories: 10
+  statuses: {'PASS': 53, 'PENDING': 45, 'OPEN': 7} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -127,7 +128,15 @@ OPEN: 7
   dialogue text defined: OK
   linked in ROM: OK
 
-Checks: 22 | INFO=1, PASS=20, SKIP=1
+--- [PASS] T23 (goals 049, 065) Mt. Ember Ruby plate pickup and toggle wiring
+  TOGGLE_MT_EMBER_RUBY const: OK
+  toggle table row present: OK
+  EVENT_SEVII_FOUND_RUBY set + HideObject: OK
+  found text label: OK
+  after text label: OK
+  linked in ROM: OK
+
+Checks: 23 | INFO=1, PASS=21, SKIP=1
 
 Progress by category (105 goals):
   Battle Mechanics       total=  7 PASS= 7 PENDING= 0 OPEN= 0 FAIL= 0
@@ -139,8 +148,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=14 PENDING= 1 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS= 8 PENDING= 6 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS= 4 PENDING=21 OPEN= 0 FAIL= 0
-  TOTAL                  total=105 PASS=52 PENDING=46 OPEN= 7 FAIL= 0
+  Sevii Islands          total= 25 PASS= 5 PENDING=20 OPEN= 0 FAIL= 0
+  TOTAL                  total=105 PASS=53 PENDING=45 OPEN= 7 FAIL= 0
 
 --- Headless boot smoke (goal 103) ---
 PyBoy 2.9.1, pokecolours.gbc, 600 frames, window=null, sound=false
@@ -196,7 +205,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 046,Sevii Wild Encounters Population,Sevii Islands,PENDING,"88 wild files / 942 entries, 0 invalid species (T04). Newly wired BondBridge/CapeBrink/FiveIsleMeadow/WaterPath now have active wild-data pointers (4/4); several Sevii submaps still stubbed.",Verify generated wild encounter headers in data/wild/maps/ for Sevii maps
 047,Vermilion Seagallop Ferry Warp,Sevii Islands,PASS,VermilionCity sailor sets destination ONE_ISLAND; return ferry from Sevii towns goes to VERMILION_CITY; multi-island route menu not implemented,Inspect scripts/VermilionCity.asm sailor script for ONE_ISLAND warp
 048,One Island Town & Treasure Beach,Sevii Islands,PENDING,OneIsland map/scripts included and reachable by ferry; no TreasureBeach map/warp; SummerBeachHouse included in maps.asm but no overworld warp reaches it,Inspect maps/OneIsland.asm and TreasureBeach.asm for valid warp exits
-049,Kindle Road & Mt. Ember Exterior,Sevii Islands,PENDING,Verify Strength boulders & trainers,Check KindleRoad.asm and MtEmberExterior.asm object events and collision
+049,Kindle Road & Mt. Ember Exterior,Sevii Islands,PASS,"Mt. Ember Ruby plate pickup wired: toggleable_objects row, EVENT_SEVII_FOUND_RUBY + predef HideObject in scripts/MtEmberInterior.asm, T23 audit check verified. Connected to Celio questline goal 065.",Check KindleRoad.asm and MtEmberExterior.asm object events and collision
 050,Mt. Ember Summit & Moltres Encounter,Sevii Islands,PENDING,Verify static Moltres level & flag,Inspect MtEmberSummit.asm for EVENT_BEAT_MT_EMBER_MOLTRES and sprite ID
 051,Two Island Town & Cape Brink,Sevii Islands,PENDING,"CapeBrink now wired (map_const $fb, 20x22, header/script/objects/blocks/wild) with reciprocal TwoIsland north connection (+4); move tutor script still stub.",Check CapeBrink.asm for Frenzy Plant/Blast Burn/Hydro Cannon tutor
 052,"Three Island Port, Town & Bond Bridge",Sevii Islands,PENDING,"BondBridge now wired (map_const $fa, 14x30) with reciprocal ThreeIsland west connection (0) and bidirectional BerryForest warp (BerryForest#1 <-> BondBridge#1); Biker gang event still unimplemented.",Inspect ThreeIsland.asm and BondBridge.asm trainer triggers

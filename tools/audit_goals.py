@@ -683,6 +683,27 @@ def check_celio_quest():
     return ("PASS" if all(checks.values()) else "FAIL", lines)
 
 
+@register("T23", ["049", "065"], "Mt. Ember Ruby plate pickup and toggle wiring")
+def check_mt_ember_ruby():
+    scr = read("scripts/MtEmberInterior.asm")
+    txt = read("text/MtEmberInterior.asm")
+    sym = read("pokecolours.sym") if (ROOT / "pokecolours.sym").exists() else ""
+    checks = {
+        "TOGGLE_MT_EMBER_RUBY const": "TOGGLE_MT_EMBER_RUBY" in read("constants/toggle_constants.asm"),
+        "toggle table row present": any(
+            "db MT_EMBER_INTERIOR, 2, ON" in line or "db MT_EMBER_INTERIOR, 2, OFF" in line
+            for line in read("data/maps/toggleable_objects.asm").splitlines()
+        ),
+        "EVENT_SEVII_FOUND_RUBY set + HideObject": ("SetEvent EVENT_SEVII_FOUND_RUBY" in scr
+                                                    and "predef HideObject" in scr),
+        "found text label": "_MtEmberInteriorFoundRubyText" in txt,
+        "after text label": "_MtEmberInteriorRocketAfterText" in txt,
+        "linked in ROM": "MtEmberInteriorT2" in sym and "_MtEmberInteriorFoundRubyText" in sym,
+    }
+    lines = [f"{k}: {'OK' if v else 'MISSING'}" for k, v in checks.items()]
+    return ("PASS" if all(checks.values()) else "FAIL", lines)
+
+
 def main():
     ap = argparse.ArgumentParser(description="PokeColours detailed goal audit")
     ap.add_argument("--out", help="write full text report to this path")

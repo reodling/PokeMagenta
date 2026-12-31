@@ -407,4 +407,6 @@ ENDM
 	const TOGGLE_DAISY_WALKING_COPY            ; ED
 	const TOGGLE_TOWN_MAP_COPY                 ; EE
 
+	const TOGGLE_MT_EMBER_RUBY                     ; EF
+
 DEF NUM_TOGGLEABLE_OBJECTS EQU const_value
