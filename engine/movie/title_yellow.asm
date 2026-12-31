@@ -1,4 +1,6 @@
 LoadYellowTitleScreenGFX:
+; Loads the custom POKeMON MAGENTA wordmark (gfx/title/pokemon_logo.2bpp)
+; plus its corner accents and the 1bpp subtitle font.
 	ld hl, PokemonLogoGraphics
 	ld de, vTitleLogo
 	ld bc, PokemonLogoGraphicsEnd - PokemonLogoGraphics
