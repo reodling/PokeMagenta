@@ -1,7 +1,6 @@
 === PokeColours (Pokemon Colours) Test Output ===
 Generated: 2026-12-31
 
-
 --- Clean build (T17) ---
 $ make clean && make -j4
 exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
@@ -9,8 +8,8 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
 PASS: 53
-PENDING: 45
-OPEN: 7
+PENDING: 44
+OPEN: 8
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
@@ -35,7 +34,7 @@ OPEN: 7
 
 --- [PASS] T04 (goals 024) Wild encounter species-ID bounds check
   NUM_POKEMON=174 (DEX entries=174) | species ID ceiling=177 (178 constants) | beyond Pokédex: GROTESQUE, TURBAN, TWINZ
-  wild files=88 | encounter entries=942 | invalid species=0
+  wild files=89 | encounter entries=970 | invalid species=0
 
 --- [PASS] T05 (goals 025) Trainer party species and level bounds check
   trainer parties: 58 | party mon entries: 867 | species ceiling: 177 | invalid: 0
@@ -93,7 +92,7 @@ OPEN: 7
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 53, 'PENDING': 45, 'OPEN': 7} | categories: 10
+  statuses: {'PASS': 53, 'PENDING': 44, 'OPEN': 8} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -148,8 +147,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=14 PENDING= 1 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS= 8 PENDING= 6 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS= 5 PENDING=20 OPEN= 0 FAIL= 0
-  TOTAL                  total=105 PASS=53 PENDING=45 OPEN= 7 FAIL= 0
+  Sevii Islands          total= 25 PASS= 5 PENDING=19 OPEN= 1 FAIL= 0
+  TOTAL                  total=105 PASS=53 PENDING=44 OPEN= 8 FAIL= 0
 
 --- Headless boot smoke (goal 103) ---
 PyBoy 2.9.1, pokecolours.gbc, 600 frames, window=null, sound=false
@@ -215,7 +214,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 056,Resort Gorgeous & Lost Cave,Sevii Islands,PENDING,"LostCave map present with basic text scripts; Resort Gorgeous/Luana and card/picross minigame are planned Sevii events, not yet wired; no standalone Resort Gorgeous map",Inspect LostCave.asm room-direction warp logic and item rooms
 057,"Six Island Town, Water Path & Green Path",Sevii Islands,PENDING,"WaterPath now wired (map_const $fd, 30x40) with reciprocal SixIsland east connection (-10) and bidirectional PatternBush#1 / DottedHole#2 warps; Green Path still unwired.",Check map connection headers in data/maps/headers/ for Six Island routes
 058,Ruin Valley & Dotted Hole Braille/Cut Puzzle,Sevii Islands,PENDING,DottedHole exit now returns to WATER_PATH#2 (bidirectional) and WaterPath is wired; Braille/Cut/Sapphire script still stub.,Inspect DottedHole.asm warp sequence and Scientist Gideon script
-059,Pattern Bush & Altering Cave,Sevii Islands,PENDING,PatternBush exit now returns to WATER_PATH#1 (bidirectional) and WaterPath is wired; wild bug/cave tables present in data/wild/maps/.,Check data/wild/maps/PatternBush.asm and AlteringCave.asm
+059,Pattern Bush & Altering Cave,Sevii Islands,OPEN,De-scoped per user decision: Sevii micro-locations like Altering Cave not necessary (no Gen II/III mechanics dependency required). PatternBush remains wired with wild data; AlteringCave.asm kept as valid wild data for T04 compliance.,User decision: micro-location de-scoped; PatternBush/AlteringCave wild data files present and T04-valid.
 060,"Seven Island Town, Canyon & Tanoby Ruins",Sevii Islands,PENDING,Verify Sevault Canyon & Tanoby chambers,"Inspect SevenIsland.asm, SevaultCanyon.asm, and TanobyRuins.asm"
 061,Trainer Tower Exterior & Lobby,Sevii Islands,PENDING,TrainerTower map included; TrainerTower_Script is empty; no Drake Gym or battle mode,Check TrainerTower.asm map header and battle mode entry script
 062,Navel Rock Ho-Oh & Lugia Encounters,Sevii Islands,PENDING,Verify MysticTicket warp & static birds,Inspect NavelRock.asm for Lugia/Ho-Oh encounter scripts and event flags
