@@ -5,8 +5,8 @@ Colosseum_Object:
 	db $e ; border block
 
 	def_warp_events
-	warp_event  9,  7, INDIGO_PLATEAU_LOBBY, 4
-	warp_event 10,  7, INDIGO_PLATEAU_LOBBY, 4
+	warp_event  9,  7, INDIGO_PLATEAU_LOBBY, 3
+	warp_event 10,  7, INDIGO_PLATEAU_LOBBY, 3
 
 	def_bg_events
 	bg_event  4,  4, TEXT_SEVII_HOUSE_2_OPPONENT

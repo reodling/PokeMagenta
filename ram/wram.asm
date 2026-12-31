@@ -243,7 +243,9 @@ wSurfingMinigameJumpArcMagnitude:: db
 wSurfingMinigameJumpDescending:: db
 wSurfingMinigameJumpArcFraction:: db
 wSurfingMinigameBGMapReadBuffer:: ds 1 tiles
-	ds 24
+wMinigameScore::     dw ; generic minigame score (little-endian BCD)
+wMinigameHighScore:: dw ; generic minigame high score (little-endian BCD)
+	ds 20
 wSurfingMinigameSCX:: db
 wSurfingMinigameSCX2:: db
 wSurfingMinigameSCXHi:: db

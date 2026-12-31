@@ -12,7 +12,9 @@ sHallOfFame:: ds HOF_TEAM * HOF_TEAM_CAPACITY
 SECTION "Save Data", SRAM
 
 sColosseumPartyBackup:: ds wPartyDataEnd - wPartyDataStart
-	ds $598 - (wPartyDataEnd - wPartyDataStart)
+sMinigameScore::    dw
+sMinigameHighScore:: dw
+	ds $598 - (wPartyDataEnd - wPartyDataStart) - 4
 
 sGameData::
 sPlayerName::  ds NAME_LENGTH

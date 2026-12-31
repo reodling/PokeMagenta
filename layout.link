@@ -223,13 +223,14 @@ ROMX $3C
 ROMX $3D
 	"Battle Engine 8"
 	"Pics 7"
+	"NPC Sprites 3"
+	"Surfing Minigame"
 ROMX $3E
 	"Colosseum"
 	"Colosseum Sprites"
 	"PokecenterNetcafe Tileset"
 ROMX $3F
 	"Overworld Pikachu"
-	"NPC Sprites 3"
 ROMX $40
 	"Battle Engine 3"
 	"Orange Archipelago Maps"

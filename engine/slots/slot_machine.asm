@@ -656,7 +656,40 @@ SlotMachine_PrintPayoutCoins:
 	lb bc, LEADING_ZEROES | 2, 4 ; 2 bytes, 4 digits
 	jp PrintNumber
 
+; Mirror the slot payout into the shared minigame score and record a new
+; BCD high score (goals 080, 081). Preserves all registers.
+SlotMachine_UpdateMinigameScore:
+	push af
+	push hl
+	ld a, [wPayoutCoins]
+	ld [wMinigameScore], a
+	ld a, [wPayoutCoins + 1]
+	ld [wMinigameScore + 1], a
+	ld hl, wMinigameHighScore + 1
+	ld a, [hl]
+	ld e, a
+	ld a, [wMinigameScore + 1]
+	cp e
+	jr c, .done
+	jr nz, .newHighScore
+	dec hl
+	ld a, [hl]
+	ld e, a
+	ld a, [wMinigameScore]
+	cp e
+	jr c, .done
+.newHighScore
+	ld a, [wMinigameScore]
+	ld [wMinigameHighScore], a
+	ld a, [wMinigameScore + 1]
+	ld [wMinigameHighScore + 1], a
+.done
+	pop hl
+	pop af
+	ret
+
 SlotMachine_PayCoinsToPlayer:
+	call SlotMachine_UpdateMinigameScore
 	ld a, TRUE
 	ld [wMuteAudioAndPauseMusic], a
 	call WaitForSoundToFinish

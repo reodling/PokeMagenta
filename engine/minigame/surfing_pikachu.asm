@@ -1693,6 +1693,11 @@ SurfingMinigame_WriteTotal:
 .TotalEnd:
 
 DidPlayerGetAHighScore:
+	; Mirror the surfing score into the shared minigame score/high-score vars
+	ld a, [wSurfingMinigameTotalScore]
+	ld [wMinigameScore], a
+	ld a, [wSurfingMinigameTotalScore + 1]
+	ld [wMinigameScore + 1], a
 	ld hl, wSurfingMinigameHiScore + 1
 	ld a, [wSurfingMinigameTotalScore + 1]
 	cp [hl]
@@ -1713,8 +1718,10 @@ DidPlayerGetAHighScore:
 .highScore
 	ld a, [wSurfingMinigameTotalScore]
 	ld [wSurfingMinigameHiScore], a
+	ld [wMinigameHighScore], a
 	ld a, [wSurfingMinigameTotalScore + 1]
 	ld [wSurfingMinigameHiScore + 1], a
+	ld [wMinigameHighScore + 1], a
 	call WaitForSoundToFinish
 	ldpikacry e, PikachuCry34
 	call SurfingMinigame_PlayPikaCryIfSurfingPikaInParty

@@ -251,4 +251,8 @@ MapHeaderPointers::
 	dw OutcastIsland_h ; OUTCAST_ISLAND
 	dw RuinValley_h ; RUIN_VALLEY
 	dw SeviiPokecenter_h ; SEVII_POKECENTER
+	dw BondBridge_h ; BOND_BRIDGE
+	dw CapeBrink_h ; CAPE_BRINK
+	dw FiveIsleMeadow_h ; FIVE_ISLE_MEADOW
+	dw WaterPath_h ; WATER_PATH
 	assert_table_length NUM_MAPS

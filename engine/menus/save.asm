@@ -70,6 +70,11 @@ LoadMainData:
 	call CopyData
 	ld a, [sTileAnimations]
 	ldh [hTileAnimations], a
+; Restore persisted minigame high score (goal 080)
+	ld hl, sMinigameHighScore
+	ld de, wMinigameHighScore
+	ld bc, 2
+	call CopyData
 
 ; this part is redundant, LoadCurrentBoxData is always called next
 	ld hl, sCurBoxData
@@ -223,6 +228,11 @@ SaveMainData:
 
 	ldh a, [hTileAnimations]
 	ld [sTileAnimations], a
+; Persist minigame high score (goal 080)
+	ld hl, wMinigameHighScore
+	ld de, sMinigameHighScore
+	ld bc, 2
+	call CopyData
 	ld hl, sGameData
 	ld bc, sGameDataEnd - sGameData
 	call CalcCheckSum

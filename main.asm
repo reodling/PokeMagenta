@@ -407,9 +407,14 @@ TitleTrainerOakGraphics: INCBIN "gfx/trainers/prof.oak.2bpp"
 INCLUDE "engine/movie/title_yellow.asm"
 
 
+SECTION "Surfing Minigame", ROMX
+
+INCLUDE "engine/minigame/surfing_pikachu.asm"
+
+
 SECTION "Colosseum", ROMX
 
-SurfingClefairyMinigame::
+SurfingClefairyMinigame_Disabled::
 	ret
 INCLUDE "engine/gfx/animated_objects.asm"
 
