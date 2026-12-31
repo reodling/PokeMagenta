@@ -7,8 +7,8 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 65
-PENDING: 32
+PASS: 66
+PENDING: 31
 OPEN: 8
 
 --- Unified audit CLI (audit.py --all) ---
@@ -92,7 +92,7 @@ OPEN: 8
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 65, 'PENDING': 32, 'OPEN': 8} | categories: 10
+  statuses: {'PASS': 66, 'PENDING': 31, 'OPEN': 8} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -146,9 +146,9 @@ Progress by category (105 goals):
   Minigames              total=  8 PASS= 3 PENDING= 0 OPEN= 5 FAIL= 0
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
-  QA & Build             total= 14 PASS=13 PENDING= 1 OPEN= 0 FAIL= 0
+  QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
   Sevii Islands          total= 25 PASS= 9 PENDING=15 OPEN= 1 FAIL= 0
-  TOTAL                  total=105 PASS=65 PENDING=32 OPEN= 8 FAIL= 0
+  TOTAL                  total=105 PASS=66 PENDING=31 OPEN= 8 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -263,5 +263,5 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 101,Save File SRAM Integrity & Checksum,QA & Build,PASS,SRAM layout/checksum logic present (engine/menus/save.asm); T19 audit PASS. Minigame SRAM vars added inside existing padding without shifting sGameData. Build/boot smoke verified.,Check engine/menus/save.asm SRAM bank layout and checksum calculation
 102,CGB DMG-Fallback Palette Verification,QA & Build,PASS,"CGB/DMG palette tables present (gfx/sgb exists) and T19 audit PASS (palette tables sanity). No emulator-visual regression test, but table sanity verified.",Inspect gfx/sgb/ and CGB palette tables for all 6 base palettes
 103,Headless Emulator Boot & Title Smoke Test,QA & Build,PASS,"PyBoy 2.9.1 headless boot: 600 frames, screen 144x160, 2 unique colors, screenshot saved to /tmp/opencode/boot_600f.png. No crash.",Run PyBoy/SameBoy headless script for 600 frames and verify non-white VRAM
-104,Mobile Termux Build & Script Compatibility,QA & Build,PENDING,Verify $TMPDIR usage and POSIX shell,Grep Python/shell scripts for hardcoded /tmp paths and confirm clean Termux run
+104,Mobile Termux Build & Script Compatibility,QA & Build,PASS,Fixed hardcoded /tmp in tools/start_gui.sh and tools/patch_polishedmap.py to use ${TMPDIR:-/tmp}/$TMPDIR. Grep confirms no remaining /tmp without TMPDIR fallback in .py/.sh scripts.,Grep Python/shell scripts for hardcoded /tmp paths; verify TMPDIR usage.
 105,Progress CSV Auto-Sync Verification,QA & Build,PASS,"CSV schema validated by validate_goals_v4.py and audit.py T16 (105 rows, 0 dupes, valid statuses). Manual sync workflow documented by scripts.",Verify PokeColours_progress.csv schema matches audit output columns

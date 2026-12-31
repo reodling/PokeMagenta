@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-[ -z "$FLOCKED" ] && exec env FLOCKED=1 flock -n /tmp/start_gui.lock "$0" "$@"
+TMPDIR="${TMPDIR:-/tmp}"
+[ -z "$FLOCKED" ] && exec env FLOCKED=1 flock -n "$TMPDIR/start_gui.lock" "$0" "$@"
 set -e
 export PATH="$HOME/.local/bin:$HOME/.local/share/gb-asm-tools/tools:$PATH"
 mkdir -p "$HOME/.local/bin" "$HOME/.local/share" "$HOME/.fluxbox"
@@ -14,23 +15,23 @@ fi
 
 if [ ! -x "$HOME/.local/bin/fltk-config" ]; then
   R_FL=$(printf 'https://%s/%s/%s' github.com fltk fltk.git)
-  rm -rf /tmp/fltk
-  git clone --depth 1 --branch release-1.4.4 "$R_FL" /tmp/fltk
-  cmake -DFLTK_BUILD_GL=OFF -S /tmp/fltk -B /tmp/fltk/build \
+  rm -rf "$TMPDIR/fltk"
+  git clone --depth 1 --branch release-1.4.4 "$R_FL" "$TMPDIR/fltk"
+  cmake -DFLTK_BUILD_GL=OFF -S "$TMPDIR/fltk" -B "$TMPDIR/fltk/build" \
     -DCMAKE_INSTALL_PREFIX="$HOME/.local" \
     -DFLTK_BUILD_TEST=OFF -DFLTK_BUILD_EXAMPLES=OFF
-  cmake --build /tmp/fltk/build -j"$(nproc)"
-  cmake --install /tmp/fltk/build
+  cmake --build "$TMPDIR/fltk/build" -j"$(nproc)"
+  cmake --install "$TMPDIR/fltk/build"
 fi
 
 build_fltk() {
   local bin="$1" repo="$2"
   if [ ! -x "$HOME/.local/bin/$bin" ]; then
-    rm -rf "/tmp/$bin" && git clone --depth 1 "$repo" "/tmp/$bin"
+    rm -rf "$TMPDIR/$bin" && git clone --depth 1 "$repo" "$TMPDIR/$bin"
     [ "$bin" = "polishedmap" ] && python3 tools/patch_polishedmap.py
-    make -C "/tmp/$bin" -j"$(nproc)" \
+    make -C "$TMPDIR/$bin" -j"$(nproc)" \
       fltk-config="$HOME/.local/bin/fltk-config"
-    cp "/tmp/$bin/bin/$bin" "$HOME/.local/bin/$bin"
+    cp "$TMPDIR/$bin/bin/$bin" "$HOME/.local/bin/$bin"
   fi
 }
 
@@ -50,8 +51,8 @@ if [ ! -x "$HOME/.local/bin/pokemid" ]; then
   H_URL=$(printf 'http://%s/' hackage.haskell.org)
   printf 'repository hackage.haskell.org\n  url: %s\n  secure: False\n' \
     "$H_URL" > "$HOME/.cabal/config"
-  rm -rf /tmp/pokemid && git clone --depth 1 "$R_MD" /tmp/pokemid
-  (cd /tmp/pokemid && cabal update && \
+  rm -rf "$TMPDIR/pokemid" && git clone --depth 1 "$R_MD" "$TMPDIR/pokemid"
+  (cd "$TMPDIR/pokemid" && cabal update && \
     cabal install --installdir="$HOME/.local/bin" \
     --overwrite-policy=always)
 fi
@@ -87,4 +88,4 @@ fi
 
 pkill -x polishedmap || true
 DISPLAY=:1 polishedmap /workspaces/PokeColours/Makefile >/dev/null 2>&1 &
-nohup bash tools/vnc_autosave.sh >/tmp/autosave.log 2>&1 &
+nohup bash tools/vnc_autosave.sh >"$TMPDIR/autosave.log" 2>&1 &

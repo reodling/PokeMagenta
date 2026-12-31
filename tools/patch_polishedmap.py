@@ -1,6 +1,7 @@
-import pathlib
+import os, pathlib
 
-c_path = pathlib.Path("/tmp/polishedmap/src/colors.cpp")
+tmp = pathlib.Path(os.environ.get("TMPDIR", "/tmp"))
+c_path = tmp / "polishedmap/src/colors.cpp"
 c_src = c_path.read_text()
 hook = """
 extern "C" void pm_load_mono_pal(const char *pal_file) {
@@ -25,7 +26,7 @@ extern "C" void pm_load_mono_pal(const char *pal_file) {
 if "pm_load_mono_pal" not in c_src:
 	c_path.write_text(c_src + hook)
 
-m_path = pathlib.Path("/tmp/polishedmap/src/main-window.cpp")
+m_path = tmp / "polishedmap/src/main-window.cpp"
 m_src = m_path.read_text()
 decl = 'extern "C" void pm_load_mono_pal(const char *pal_file);\n'
 if "pm_load_mono_pal" not in m_src:
