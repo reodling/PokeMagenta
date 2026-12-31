@@ -35,10 +35,10 @@ Pokémon Magenta Version is an in-development Game Boy / Game Boy Color ROM hack
 
 ## Current status
 
-This is a work in progress, not a finished ROM. As of **December 30, 2026** (project history December 1–30, 2026):
+This is a work in progress, not a finished ROM. As of **December 31, 2026** (project history December 1–31, 2026):
 
 - The 105-goal tracker in [`PokeMagenta_progress_105_goals.csv`](PokeMagenta_progress_105_goals.csv) records **35 PASS, 61 PENDING, 9 OPEN**, with entries that overclaimed unfinished Sevii/Orange wiring or referenced removed helper scripts corrected to match the current source. See [`PokeMagenta_Project_Summary.md`](PokeMagenta_Project_Summary.md) for the expansion roadmap and remaining work (multi-island ferry/warp scripting, legendary encounters, Orange Islands minigame score gates, QA audits).
-- The title screen still uses the Yellow Pokémon logo artwork (`gfx/title/pokemon_logo.2bpp`, loaded by `LoadYellowTitleScreenGFX`), but the title flow has been adapted: `engine/movie/title_yellow.asm` reads the save file to select the Red/Green/Yellow/Cyan player portrait (or Professor Oak when no save exists) and displays the matching version subtitle (`RED VERSION`, etc., or `MAGENTA VERSION` with no save). `gfx/title/magenta_placeholder.png` exists but is not wired in; finished custom Magenta logo art is still pending. The ending staff roll opens with `"MAGENTA VERSION"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, labels the Clefairy voice credit as `"CLEFAIRY VOICE"`, and retains the original Yellow staff credits below (`data/credits/credits_order.asm`, `data/credits/credits_text.asm`).
+- The title screen uses the classic Pokémon logo graphics (`gfx/title/pokemon_logo.2bpp`, loaded by `LoadYellowTitleScreenGFX`) rendered in the Magenta palette (`PAL_VERSION_MAGENTA`) on a fresh game, paired with Eevee as the title mon and the `"MAGENTA VERSION"` subtitle. `engine/movie/title_yellow.asm` reads the save file to select the Red/Green/Yellow/Cyan player portrait (or Professor Oak when no save exists) and display the matching version subtitle; with a save, the selected background palette colors the title and `TitlePaletteMons` picks the matching RGBYMC mon (Charmander/Squirtle/Bulbasaur/Pikachu/Eevee/Clefairy, plus Cubone for the brown fallback). A custom "Magenta" wordmark logo is still pending; `gfx/title/magenta_placeholder.png` is an unwired prototype portrait, not logo art. Intro presentation fixes ensure the Red protagonist uses Red's back/overworld/bike sprites, the displayed Yellow default names match the names actually assigned, and Oak's Trace dialogue uses the correct pronoun. The ending staff roll opens with `"MAGENTA VERSION"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, labels the Clefairy voice credit as `"CLEFAIRY VOICE"`, and retains the original Yellow staff credits below (`data/credits/credits_order.asm`, `data/credits/credits_text.asm`).
 - Some entries in the goal CSV describe planned or partially implemented work; source files are authoritative where they differ.
 
 ## Building
@@ -53,10 +53,10 @@ make
 
 This produces two 2 MiB ROMs:
 
-| File | Description | SHA-1 (current local build, December 30, 2026) |
+| File | Description | SHA-1 (current local build, December 31, 2026) |
 | --- | --- | --- |
-| `pokemagenta.gbc` | Standard build | `dae72aac504a8c241279352ecef39704b9e4a3f1` |
-| `pokemagenta_debug.gbc` | Debug build (`-D _DEBUG`) | `2a1df875a220ce2e12622cc50722e800fed3eedb` |
+| `pokemagenta.gbc` | Standard build | `2f3b26f4b38d7c8a2c0ac59ec10e81f1c6a0e9a6` |
+| `pokemagenta_debug.gbc` | Debug build (`-D _DEBUG`) | `c35e7ad471ebc9fabf2017657a6d4247b67546c9` |
 
 Useful commands:
 
