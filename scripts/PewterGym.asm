@@ -41,6 +41,9 @@ PewterGymBrockPostBattle:
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, PewterGymResetScripts
+	; if this was a post-game rematch, skip TM/badge flow
+	CheckEvent EVENT_GOT_TM34
+	jp nz, PewterGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
 ; fallthrough
@@ -104,11 +107,42 @@ PewterGymBrockText:
 	jr nz, .afterBeat
 	call z, PewterGymScriptReceiveTM34
 	call DisableWaitingAfterTextDisplay
-	jr .done
+	jp .done
 .afterBeat
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .postBattleAdvice
+	ld hl, .RematchPreBattleText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .postBattleAdvice
+	ld hl, .RematchAcceptedText
+	call PrintText
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, PewterGymBrockRematchDefeatedText
+	ld de, PewterGymBrockRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	ld a, 2
+	ld [wTrainerNo], a
+	call InitBattleEnemyParameters
+	ld a, $1
+	ld [wGymLeaderNo], a
+	xor a
+	ldh [hJoyHeld], a
+	ld a, SCRIPT_PEWTERGYM_BROCK_POST_BATTLE
+	ld [wPewterGymCurScript], a
+	ld [wCurMapScript], a
+	jp .done
+.postBattleAdvice
 	ld hl, .PostBattleAdviceText
 	call PrintText
-	jr .done
+	jp .done
 .beforeBeat
 	ld hl, .PreBattleText
 	call PrintText
@@ -138,6 +172,18 @@ PewterGymBrockText:
 
 .PostBattleAdviceText:
 	text_far _PewterGymBrockPostBattleAdviceText
+	text_end
+
+.RematchPreBattleText:
+	text_far _PewterGymBrockRematchPreBattleText
+	text_end
+
+.RematchAcceptedText:
+	text_far _PewterGymBrockRematchAcceptedText
+	text_end
+
+PewterGymBrockRematchDefeatedText:
+	text_far _PewterGymBrockRematchDefeatedText
 	text_end
 
 PewterGymBrockWaitTakeThisText:

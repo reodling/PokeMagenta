@@ -38,6 +38,28 @@ _PewterGymBrockPostBattleAdviceText::
 	cont "your abilities!"
 	done
 
+_PewterGymBrockRematchPreBattleText::
+	text "BROCK: You're the"
+	line "CHAMPION now?"
+
+	para "My rock-hard"
+	line "#MON want a"
+	cont "rematch!"
+
+	para "Want to battle"
+	line "again?"
+	done
+
+_PewterGymBrockRematchAcceptedText::
+	text "Let's show our"
+	line "true strength!"
+	done
+
+_PewterGymBrockRematchDefeatedText::
+	text "So"
+	line "strong!"
+	prompt
+
 _PewterGymBrockWaitTakeThisText::
 	text "Wait! Take this"
 	line "with you!"

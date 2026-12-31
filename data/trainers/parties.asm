@@ -683,7 +683,10 @@ BrunoData:
 	db $FF, 53, SANDSLASH, 55, HITMONCHAN, 55, HITMONLEE, 56, KANGASKHAN, 58, MACHAMP, 0
 
 BrockData:
+; team 1
 	db $FF, 10, GEODUDE, 12, ONIX, 0
+; rematch (post-champion)
+	db $FF, 61, GOLEM, 63, RHYDON, 65, ONIX, 0
 
 MistyData:
 	db $FF, 54, SEADRA, 53, OMASTAR, 54, POLIWRATH, 56, GOLDUCK, 56, BLASTOISE, 0
