@@ -117,7 +117,8 @@ SetPal_Slots:
 	ret
 
 SetPal_TitleScreen:
-; Brand a fresh game as Magenta Version; otherwise follow the selected version.
+; Use the Magenta palette for the COLOURS working-title logo on a fresh game;
+; otherwise follow the selected background palette.
 	ld hl, PalPacket_Empty
 	ld de, wPalPacket
 	ld bc, $10

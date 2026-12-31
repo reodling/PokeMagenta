@@ -165,7 +165,7 @@ gfx/slots/slots_1.2bpp: tools/gfx += --trim-whitespace
 gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
 gfx/tilesets/reds_house.2bpp: tools/gfx += --preserve=0x48
 
-gfx/title/pokemon_logo.2bpp: tools/gfx += --trim-whitespace
+gfx/title/pokemon_logo_%.2bpp: tools/gfx += --trim-whitespace
 gfx/intro/red_nidorino_1.2bpp: RGBGFXFLAGS += --columns
 gfx/intro/red_nidorino_2.2bpp: RGBGFXFLAGS += --columns
 gfx/intro/red_nidorino_3.2bpp: RGBGFXFLAGS += --columns
