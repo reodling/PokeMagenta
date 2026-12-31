@@ -29,9 +29,19 @@ MewtwoTrainerHeader:
 
 CeruleanCaveB1FMewtwoText:
 	text_asm
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr nz, .canFight
+	ld hl, .TooStrongText
+	call PrintText
+	jp TextScriptEnd
+.canFight
 	ld hl, MewtwoTrainerHeader
 	call TalkToTrainer
 	jp TextScriptEnd
+
+.TooStrongText:
+	text_far _MewtwoTooStrongText
+	text_end
 
 MewtwoBattleText:
 	text_far _MewtwoBattleText
