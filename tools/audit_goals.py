@@ -630,6 +630,30 @@ def check_sevii_exteriors():
     return ("PASS" if not missing and not broken and len(wild_ptrs) == 4 else "FAIL", lines)
 
 
+@register("T21", ["088", "089"], "Silver (Young Giovanni) Rocket Warehouse cameo wiring")
+def check_silver_cameo():
+    ev = read("constants/event_constants.asm")
+    obj = read("data/maps/objects/RocketWarehouse.asm")
+    scr = read("scripts/RocketWarehouse.asm")
+    txt = read("text/RocketWarehouse.asm")
+    sym = read("pokecolours.sym") if (ROOT / "pokecolours.sym").exists() else ""
+    checks = {
+        "EVENT_SEVII_MET_SILVER flag": "const EVENT_SEVII_MET_SILVER" in ev,
+        "Silver object (SPRITE_COOLTRAINER_M)": "SPRITE_COOLTRAINER_M" in obj and "ROCKET_WAREHOUSE_OBJ_4" in obj,
+        "text pointer wired": "dw_const RocketWarehouseSilverText, TEXT_ROCKET_WAREHOUSE_OBJ_4" in scr,
+        "story gate EVENT_SEVII_BEAT_ROCKET_WAREHOUSE": "CheckEvent EVENT_SEVII_BEAT_ROCKET_WAREHOUSE" in scr,
+        "flag set + NUGGET reward": "SetEvent EVENT_SEVII_MET_SILVER" in scr and "lb bc, NUGGET, 1" in scr,
+        "dialogue text defined": all(f"_{n}::" in txt for n in [
+            "RocketWarehouseSilverBeforeText", "RocketWarehouseSilverText",
+            "RocketWarehouseSilverGaveNuggetText", "RocketWarehouseSilverBagFullText",
+            "RocketWarehouseSilverAfterText"]),
+        "linked in ROM": "RocketWarehouseSilverText" in sym and "_RocketWarehouseSilverText" in sym,
+    }
+    lines = [f"{k}: {'OK' if v else 'MISSING'}" for k, v in checks.items()]
+    ok = all(checks.values())
+    return ("PASS" if ok else "FAIL", lines)
+
+
 def main():
     ap = argparse.ArgumentParser(description="PokeColours detailed goal audit")
     ap.add_argument("--out", help="write full text report to this path")
