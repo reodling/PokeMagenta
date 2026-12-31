@@ -15,12 +15,12 @@ OPEN: 8
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x2367(calc 0x2367) | sha1=253b811481d473805032d2b0eb9fca900ba9918c
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x073f(calc 0x073f) | sha1=c3e205a1d6018ed106473e8ad88f6ad83eba7b62
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xdead(calc 0xdead) | sha1=de28ec9afd379a29f55ec713cfd31291711784d4
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x9d31(calc 0x9d31) | sha1=026504e40a03a533d4e60f7508170978f83b3874
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1261590 used / 376810 free (100 banks)
+  ROMX: 1260841 used / 377559 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -34,27 +34,25 @@ OPEN: 8
 
 --- [PASS] T04 (goals 024) Wild encounter species-ID bounds check
   NUM_POKEMON=174 (DEX entries=174) | species ID ceiling=177 (178 constants) | beyond Pokédex: ABYSSEEL, SPIRESTER, TWINZ
-  wild files=89 | encounter entries=970 | invalid species=0
+  wild files=82 | encounter entries=860 | invalid species=0
 
 --- [PASS] T05 (goals 025) Trainer party species and level bounds check
   trainer parties: 58 | party mon entries: 867 | species ceiling: 177 | invalid: 0
 
 --- [PASS] T06 (goals 041, 042, 118) Map headers, .blk grids and maps.asm wiring
-  map constants: 251 | headers: 272 | wired: 252 | unwired: 20
-  .blk grids: 270 | wired headers missing _Blocks label: 0
-  unwired headers: BirthIsland, BondBridge, CapeBrink, Colosseum, FarawayIslandExterior, FarawayIslandInterior, FiveIsleMeadow, NavelRock, OneIslandHouse2, SeviiHouse1, SeviiHouse2, SeviiHouse3, SeviiHouse4, SeviiHouse5, SeviiHouse6, SeviiHouse7, SeviiMart, TanobyRuins, TradeCenter, WaterPath
-  shared map IDs: UNDERGROUND_PATH_ROUTE_7 -> UndergroundPathRoute7, UndergroundPathRoute7Copy
+  map constants: 251 | headers: 253 | wired: 251 | unwired: 2
+  .blk grids: 256 | wired headers missing _Blocks label: 0
+  unwired headers: Colosseum, TradeCenter
+  shared map IDs: 
 
 --- [FAIL] T07 (goals 096, 130, 131) Warp-event validity and bidirectional pairing
-  map constants: 251 | object files: 272 | warp events: 880
-  unknown destinations: 3 | out-of-range warp IDs: 0
-  non-reciprocal links (excluding elevators/debug/copy maps): 8
-  UNKNOWN: FarawayIslandExterior.asm: unknown destination FARAWAY_ISLAND_INTERIOR; FarawayIslandInterior.asm: unknown destination FARAWAY_ISLAND_EXTERIOR; FarawayIslandInterior.asm: unknown destination FARAWAY_ISLAND_EXTERIOR
-  NON-RECIPROCAL: BERRY_FOREST(6,13) -> THREE_ISLAND#1 returns to THREE_ISLAND_HOUSE_1#1; BOND_BRIDGE(2,4) -> BERRY_FOREST#1 returns to THREE_ISLAND#1; DOTTED_HOLE(9,19) -> SIX_ISLAND#1 returns to SEVII_POKECENTER#1; FIVE_ISLE_MEADOW(18,19) -> ROCKET_WAREHOUSE#1 returns to FIVE_ISLAND#1; PATTERN_BUSH(6,13) -> SIX_ISLAND#1 returns to SEVII_POKECENTER#1; ROCKET_WAREHOUSE(17,18) -> FIVE_ISLAND#1 returns to SEVII_POKECENTER#1; WATER_PATH(5,4) -> PATTERN_BUSH#1 returns to SIX_ISLAND#1; WATER_PATH(7,11) -> DOTTED_HOLE#1 returns to SIX_ISLAND#1
+  map constants: 251 | object files: 253 | warp events: 849
+  unknown destinations: 0 | out-of-range warp IDs: 0
+  non-reciprocal links (excluding elevators/debug/copy maps): 4
+  NON-RECIPROCAL: BERRY_FOREST(6,13) -> THREE_ISLAND#1 returns to THREE_ISLAND_HOUSE_1#1; DOTTED_HOLE(9,19) -> SIX_ISLAND#1 returns to SEVII_POKECENTER#1; PATTERN_BUSH(6,13) -> SIX_ISLAND#1 returns to SEVII_POKECENTER#1; ROCKET_WAREHOUSE(17,18) -> FIVE_ISLAND#1 returns to SEVII_POKECENTER#1
 
 --- [PASS] T08 (goals 097) Map connection symmetry audit
-  headers scanned: 272 (wired: 252) | connections: 86 | active-build asymmetric: 0 | unwired/merged-header asymmetries: 4
-  UNWIRED/MERGED (informational): BOND_BRIDGE, CAPE_BRINK, FIVE_ISLE_MEADOW, WATER_PATH
+  headers scanned: 253 (wired: 251) | connections: 82 | active-build asymmetric: 0 | unwired/merged-header asymmetries: 0
 
 --- [PASS] T09 (goals 098) Event flag collision audit
   EVENT_* flags: 541 | range: $00..$9eb | duplicates: 0
@@ -84,13 +82,13 @@ OPEN: 8
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 253b811481d473805032d2b0eb9fca900ba9918c  pokecolours.gbc; c3e205a1d6018ed106473e8ad88f6ad83eba7b62  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> de28ec9afd379a29f55ec713cfd31291711784d4  pokecolours.gbc; 026504e40a03a533d4e60f7508170978f83b3874  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
 --- [INFO] T15 (goals 123, 124, 125, 126) Sevii script population and stub detection
-  Sevii-named scripts: 41 | <400 byte placeholder scripts: 15
-  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), MtEmberExterior.asm(340B), OneIslandHouse1.asm(103B), OneIslandHouse2.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
+  Sevii-named scripts: 37 | <400 byte placeholder scripts: 14
+  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), MtEmberExterior.asm(340B), OneIslandHouse1.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
@@ -101,7 +99,7 @@ OPEN: 8
   not run without --clean-build
 
 --- [PASS] T18 (goals 042, 118) Map .blk dimensions vs map_const width/height
-  checked: 251 | mismatches: 0 | missing .blk: 5
+  checked: 251 | mismatches: 0 | missing .blk: 0
 
 --- [PASS] T19 (goals 101, 102) Save/SRAM layout and CGB palette table sanity
   sram.asm sections: 4 | labels: 20 | save checksum logic present: True

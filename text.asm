@@ -75,7 +75,6 @@ INCLUDE "text/SaffronGates.asm"
 INCLUDE "text/Daycare.asm"
 INCLUDE "text/UndergroundPathRoute6.asm"
 INCLUDE "text/UndergroundPathRoute7.asm"
-INCLUDE "text/UndergroundPathRoute7Copy.asm"
 INCLUDE "text/UndergroundPathRoute8.asm"
 INCLUDE "text/RockTunnelPokecenter.asm"
 INCLUDE "text/RockTunnel1F.asm"
@@ -289,7 +288,6 @@ INCLUDE "text/SixIsland.asm"
 INCLUDE "text/DottedHole.asm"
 INCLUDE "text/SevenIsland.asm"
 INCLUDE "text/SevaultCanyon.asm"
-INCLUDE "text/SeviiMart.asm"
 INCLUDE "text/FarawayIsland.asm"
 
 _FlambearDexEntry::
@@ -442,5 +440,3 @@ _TwinzDexEntry::
 SECTION "FRLG Submaps Text", ROMX
 INCLUDE "text/BerryForest.asm"
 INCLUDE "text/PatternBush.asm"
-INCLUDE "text/NavelRock.asm"
-INCLUDE "text/BirthIsland.asm"
