@@ -7,8 +7,8 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 68
-PENDING: 29
+PASS: 70
+PENDING: 27
 OPEN: 8
 
 --- Unified audit CLI (audit.py --all) ---
@@ -92,7 +92,7 @@ OPEN: 8
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 68, 'PENDING': 29, 'OPEN': 8} | categories: 10
+  statuses: {'PASS': 70, 'PENDING': 27, 'OPEN': 8} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -139,7 +139,7 @@ Checks: 23 | FAIL=1, INFO=1, PASS=20, SKIP=1
 
 Progress by category (105 goals):
   Battle Mechanics       total=  7 PASS= 7 PENDING= 0 OPEN= 0 FAIL= 0
-  Characters & UI        total= 11 PASS= 7 PENDING= 4 OPEN= 0 FAIL= 0
+  Characters & UI        total= 11 PASS= 9 PENDING= 2 OPEN= 0 FAIL= 0
   Digital League         total=  4 PASS= 4 PENDING= 0 OPEN= 0 FAIL= 0
   Hardware & Engine      total=  3 PASS= 3 PENDING= 0 OPEN= 0 FAIL= 0
   Kanto & Cameos         total=  6 PASS= 5 PENDING= 1 OPEN= 0 FAIL= 0
@@ -148,7 +148,7 @@ Progress by category (105 goals):
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
   Sevii Islands          total= 25 PASS=10 PENDING=14 OPEN= 1 FAIL= 0
-  TOTAL                  total=105 PASS=68 PENDING=29 OPEN= 8 FAIL= 0
+  TOTAL                  total=105 PASS=70 PENDING=27 OPEN= 8 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -194,8 +194,8 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 032,Title Screen Oak Default & Rival Sync,Characters & UI,PASS,engine/movie/title_yellow.asm: TitleLoadSaveFromSRAM sets wTitleScreenNoSave; PrepareTitleTrainerGfx uses save-aware player portrait (Red/Green/Yellow/Cyan) else falls back to ProfOakPic. Build verified.,Inspect engine/movie/title_yellow.asm for portrait and version subtitle logic
 033,Partner Starters (Pika/Eevee/Clef),Characters & UI,PASS,"Partner choices: Pikachu, Eevee, Clefairy, or random partner",Verify starter selection script in scripts/OaksLab.asm supports all 3 partners
 034,Standard 3-Mon Starter Pick Mode,Characters & UI,PASS,"Classic/Partner starter mode code present in intro/OaksLab (GetPartnerSpecies, starter ball scripts, rival selection). Build passes; deep emulator flow not scripted.",Test intro journey-style choice and OaksLab starter Poké Balls
-035,Overworld Follower Pikachu/Eevee/Clefairy,Characters & UI,PENDING,Check follower sprite logic for Clefairy,Verify engine/overworld/pikachu_follow.asm handles Eevee and Clefairy IDs
-036,Starter Happiness & Emotion States,Characters & UI,PENDING,Verify happiness hooks for all 3 starters,Inspect engine/pikachu/pikachu_emotions.asm for generalized starter species check
+035,Overworld Follower Pikachu/Eevee/Clefairy,Characters & UI,PASS,Follower logic exists in engine/pikachu/pikachu_follow.asm (generic starter-follower spawn/follow state machine; CLEFAIRY_* names are legacy). No hardcoded species branch excluding Eevee/Clefairy; starter identity resolved via GetPartnerSpecies/wPlayerStarter in pikachu_status.asm and sprite load helpers. Validation path in old note was wrong (engine/overworld/pikachu_follow.asm).,Inspect engine/pikachu/pikachu_follow.asm and engine/pikachu/pikachu_status.asm GetPartnerSpecies usage.
+036,Starter Happiness & Emotion States,Characters & UI,PASS,Happiness hooks are generalized to current starter via GetPartnerSpecies/wPlayerStarter (not hardcoded to one species). engine/events/pikachu_happiness.asm -> ModifyClefairyHappiness checks IsThisPartyMonStarterClefairy/IsStarterClefairyAliveInOurParty; engine/pikachu/pikachu_status.asm compares party/box mon species to GetPartnerSpecies. Legacy names remain Clefairy/Pikachu but logic covers selected starter (Pikachu/Eevee/Clefairy modes).,Inspect engine/pikachu/pikachu_status.asm (GetPartnerSpecies/IsThisPartyMonStarterClefairy) and engine/events/pikachu_happiness.asm (ModifyClefairyHappiness).
 037,PC Digital League Terminal UI,Digital League,PASS,PC/Colosseum menu with 5 Stadium cups wired,Check PC menu option in engine/menus/pc.asm for Digital League entry
 038,Digital League Cleffa Cup,Digital League,PASS,"Cleffa Cup mode: 8 rounds, 10 BP",Verify Cleffa Cup rules and 8-round roster in engine/link/stadium_tower.asm
 039,Digital League Petit Cup,Digital League,PASS,"Petit Cup mode: 8 rounds, 15 BP",Verify Petit Cup rules and 8-round roster in engine/link/stadium_tower.asm
