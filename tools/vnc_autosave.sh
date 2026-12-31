@@ -13,7 +13,7 @@ while sleep 30; do
   pgrep -f "websockify.*6080" >/dev/null || \
     websockify --web=/usr/share/novnc 6080 localhost:5901 >/dev/null 2>&1 &
   pgrep -x polishedmap >/dev/null || \
-    polishedmap /workspaces/PokeMagenta/Makefile >/dev/null 2>&1 &
+    polishedmap /workspaces/PokeColours/Makefile >/dev/null 2>&1 &
   T=$((T+30))
   [ "$T" -lt 120 ] && continue
   T=0

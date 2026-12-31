@@ -1,7 +1,7 @@
-# PokeMagenta Sevii Islands Population Report
+# PokeColours Sevii Islands Population Report
 
 ## Objective
-Populate PokeMagenta's Sevii Islands maps with FireRed-equivalent NPCs and dialogue, and identify elements that cannot be built this way.
+Populate PokeColours's Sevii Islands maps with FireRed-equivalent NPCs and dialogue, and identify elements that cannot be built this way.
 
 ## Maps Populated
 
@@ -131,15 +131,15 @@ To conserve the 255-map-ID limit (`LAST_MAP EQU $ff` / `NUM_MAPS`), several Fire
 
 ## Missing/Unbuildable Elements
 
-### Maps without .blk/wiring in PokeMagenta
-These FireRed Sevii maps exist but have no corresponding PokeMagenta `.blk` file or map constant. Adding them as new IDs is blocked by the 255-map cap; they should be merged/repurposed into existing maps instead:
+### Maps without .blk/wiring in PokeColours
+These FireRed Sevii maps exist but have no corresponding PokeColours `.blk` file or map constant. Adding them as new IDs is blocked by the 255-map cap; they should be merged/repurposed into existing maps instead:
 
 - **NavelRock** - No .blk or map constant
 - **BirthIsland** - No .blk or map constant
 - **FarawayIslandExterior/Interior** - No .blk or map constant
 
 ### Maps with files/blk but excluded from maps.asm/constants
-These have FireRed data but are excluded from PokeMagenta's official map list. Adding them as new IDs is blocked by the 255-map cap; they should be merged/repurposed rather than added as standalone maps:
+These have FireRed data but are excluded from PokeColours's official map list. Adding them as new IDs is blocked by the 255-map cap; they should be merged/repurposed rather than added as standalone maps:
 
 - **SeviiHouse1-7** - Have files/blk but excluded from `maps.asm`/`constants`
 - **SeviiMart** - Has files/blk but excluded from `maps.asm`/`constants`
@@ -149,7 +149,7 @@ These have FireRed data but are excluded from PokeMagenta's official map list. A
 
 ### Missing mechanics/systems
 - **Trainer battle machinery**: Requires trainer constants/parties/events in `data/trainers` and `EVENT_BEAT_*` flags; dialogue-only conversion was preferred
-- **BILL/CELIO sprites**: FireRed-specific sprites not available in PokeMagenta sprite set; closest substitutes used
+- **BILL/CELIO sprites**: FireRed-specific sprites not available in PokeColours sprite set; closest substitutes used
 - **DODUO sprite**: FireRed-specific; used `SPRITE_BIRD` as substitute in FourIsland
 - **CRUSH_GIRL sprite**: FireRed-specific; handled via Cool Trainer F sprite in KindleRoad
 - **Trainer parties/events**: Not implemented; dialogue-only conversion chosen as sufficient for NPC/dialogue goal
@@ -163,7 +163,7 @@ These have FireRed data but are excluded from PokeMagenta's official map list. A
 ## Build Verification
 
 - **Command**: `make -j1` (after merge changes)
-- **Result**: `pokemagenta.gbc` and `pokemagenta_debug.gbc` built (2,097,152 bytes each). The previously-noted debug linker overflow is a known pre-existing issue; main ROM is the success criterion.
+- **Result**: `pokecolours.gbc` and `pokecolours_debug.gbc` built (2,097,152 bytes each). The previously-noted debug linker overflow is a known pre-existing issue; main ROM is the success criterion.
 
 ## Files Modified (this merge pass)
 
@@ -182,10 +182,10 @@ These have FireRed data but are excluded from PokeMagenta's official map list. A
 - FR story flags/systems (RUBY/SAPPHIRE key items, Celio network machine state, etc.) were not ported because equivalent event/flag systems do not exist in this codebase.
 - `git stash`/`git checkout` were not used to discard unrelated dirty files; a broken in-progress WIP stash was kept locally (`stash@{0}: broken-wip-sevii`) for reference.
 
-## Sevii dimension comparison: PokeMagenta vs FireRed (Kanto baseline)
+## Sevii dimension comparison: PokeColours vs FireRed (Kanto baseline)
 
 ### Baseline derived from shared Kanto
-Comparing the 34 shared Kanto town/city/route maps (PokeMagenta `constants/map_constants.asm` vs FireRed `data/layouts/layouts.json`) gives an almost exact linear compression factor:
+Comparing the 34 shared Kanto town/city/route maps (PokeColours `constants/map_constants.asm` vs FireRed `data/layouts/layouts.json`) gives an almost exact linear compression factor:
 
 | Axis | PM / FR (median) | Meaning |
 |---|---|---|
@@ -193,10 +193,10 @@ Comparing the 34 shared Kanto town/city/route maps (PokeMagenta `constants/map_c
 | Height | `9/20` = 0.450 | FR height × 9/20 |
 | Area | `3/16` = 0.1875 | FR tiles × 3/16 is the "should-be" size |
 
-32 of 34 Kanto maps hit exactly `0.417 × 0.450`; intentional outliers are `SaffronCity` (0.099), `Route5` (0.094) and `Route22` (0.156). So `expected_PM_tiles = FR_tiles × 0.1875` is the baseline for how big a Sevii area "should" be in PokeMagenta.
+32 of 34 Kanto maps hit exactly `0.417 × 0.450`; intentional outliers are `SaffronCity` (0.099), `Route5` (0.094) and `Route22` (0.156). So `expected_PC_tiles = FR_tiles × 0.1875` is the baseline for how big a Sevii area "should" be in PokeColours.
 
 ### Method: walkably connected wholes
-Maps joined by seamless walkable border connections (`connections` in FireRed `data/maps/*/map.json`, `connection` in PokeMagenta `data/maps/headers/*.asm`) are treated as **one larger whole** before comparing sizes. Dungeon interiors belonging to the same named cave are also summed as one whole. This avoids penalising FireRed for splitting a continuous stretch of land across several map IDs (and PokeMagenta for already merging some of it into a single `.blk`).
+Maps joined by seamless walkable border connections (`connections` in FireRed `data/maps/*/map.json`, `connection` in PokeColours `data/maps/headers/*.asm`) are treated as **one larger whole** before comparing sizes. Dungeon interiors belonging to the same named cave are also summed as one whole. This avoids penalising FireRed for splitting a continuous stretch of land across several map IDs (and PokeColours for already merging some of it into a single `.blk`).
 
 ### Exterior walkable wholes (tiles)
 
@@ -213,7 +213,7 @@ Maps joined by seamless walkable border connections (`connections` in FireRed `d
 | Seven Island + Trainer Tower + Canyon Entrance + Sevault Canyon + Tanoby Ruins → `SEVEN_ISLAND` + `SEVAULT_CANYON` | 480 + 4,800 + 960 + 1,920 + 2,880 = 11,040 | 2,070 | 1,287 + 1,290 = 2,577 | 0.233 | 1.24× |
 | **Total exterior wholes** | **45,357** | **8,504** | **13,017** | **0.287** | **1.53×** |
 
-FireRed has 10 border-connected exterior Sevii wholes (45,357 tiles); PokeMagenta's equivalent wholes occupy 13,017 tiles — 53% *larger* than the Kanto baseline predicts. In particular the Five Island cluster (2.31×), Two Island (2.00×) and Six Island cluster (1.87×) already have generous space to absorb merged sub-area NPCs/signs without any new map IDs. Only `PATTERN_BUSH` (0.62×) is noticeably tighter than baseline.
+FireRed has 10 border-connected exterior Sevii wholes (45,357 tiles); PokeColours's equivalent wholes occupy 13,017 tiles — 53% *larger* than the Kanto baseline predicts. In particular the Five Island cluster (2.31×), Two Island (2.00×) and Six Island cluster (1.87×) already have generous space to absorb merged sub-area NPCs/signs without any new map IDs. Only `PATTERN_BUSH` (0.62×) is noticeably tighter than baseline.
 
 ### Interior / dungeon wholes (tiles)
 
@@ -230,7 +230,7 @@ Interior totals match the Kanto baseline overall, but the budget is uneven: Mt E
 
 ## OneIsland dock exterior & building stamp (replicated on Sevii dock maps)
 
-Visual reference: `PokeMagenta_OneIsland_Comparison.pdf` (FireRed OneIsland dock: wooden pier flanked by water/whirlpools and sandy beach cove) and the PokeMagenta OneIsland `.blk` rendered with `gfx/blocksets/overworld.bst` + `gfx/tilesets/overworld.png`.
+Visual reference: `PokeColours_OneIsland_Comparison.pdf` (FireRed OneIsland dock: wooden pier flanked by water/whirlpools and sandy beach cove) and the PokeColours OneIsland `.blk` rendered with `gfx/blocksets/overworld.bst` + `gfx/tilesets/overworld.png`.
 
 ### Tile/block semantics (OVERWORLD; `WaterTile db $14` in `data/tilesets/water_tilesets.asm`)
 - `$43` = deep water (tile `$14` ×16), `$2c` = checkered grass (tile `$11` ×16), `$31` = light dotted grass/sand (tile `$39` ×16)

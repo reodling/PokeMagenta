@@ -1,6 +1,6 @@
 LoadYellowTitleScreenGFX:
 ; Loads the protagonist-specific POKeMON wordmark plus its corner accents.
-; No save shows the COLOURS working-title logo; a save selects RED/GREEN/YELLOW/CYAN.
+; No save shows the COLOURS logo; a save selects RED/GREEN/YELLOW/CYAN.
 	ld a, [wTitleScreenNoSave]
 	and a
 	jr nz, .coloursLogo
@@ -55,7 +55,7 @@ TitleLoadSaveFromSRAM:
 	jr nz, .loop
 	xor a
 	ld [rRAMG], a
-	; No save yet: show the COLOURS working-title logo with the Magenta palette.
+	; No save yet: show the COLOURS logo with the Magenta palette.
 	ld a, BG_PALETTE_MAGENTA
 	ld [wBackgroundPalette], a
 	ret

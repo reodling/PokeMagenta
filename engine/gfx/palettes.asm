@@ -117,7 +117,7 @@ SetPal_Slots:
 	ret
 
 SetPal_TitleScreen:
-; Use the Magenta palette for the COLOURS working-title logo on a fresh game;
+; Use the Magenta palette for the COLOURS logo on a fresh game;
 ; otherwise follow the selected background palette.
 	ld hl, PalPacket_Empty
 	ld de, wPalPacket

@@ -1,10 +1,10 @@
-# Credits & Attribution — Pokémon Magenta Version
+# Credits & Attribution — Pokémon Colours
 
-This document lists the known sources for the base code, assets, and tutorial routines used in Pokémon Magenta Version. For the licensing and rights notice, see [NOTICE](NOTICE).
+This document lists the known sources for the base code, assets, and tutorial routines used in Pokémon Colours. For the licensing and rights notice, see [NOTICE](NOTICE).
 
 ## Project authorship
 
-* **reodling** ([`reodling/PokeMagenta`](https://github.com/reodling/PokeMagenta)) — Pokémon Magenta Version adaptation, feature integration, ROM builds, and documentation (project history: December 1–30, 2026).
+* **reodling** ([`reodling/PokeColours`](https://github.com/reodling/PokeColours)) — Pokémon Colours adaptation, feature integration, ROM builds, and documentation (project history: December 1–30, 2026).
 
 ## Base disassembly and tooling
 
@@ -26,7 +26,7 @@ This document lists the known sources for the base code, assets, and tutorial ro
 ## Custom trainer sprites
 
 * **Brandon James Greer (`@brandonjamesgreer` / `bjgpixel`)** — Gen 1-style Officer Jenny battle sprite reference.
-* **alt** (`romhacking.net/hacks/4264`) — Base protagonist sprite assets (edited for Magenta).
+* **alt** (`romhacking.net/hacks/4264`) — Base protagonist sprite assets (edited for Colours).
 * **yesilovenachos** (The Spriters Resource `#228623`) — Protagonist hat sprite reference.
 
 ## Party menu sprite icons
@@ -46,7 +46,7 @@ This document lists the known sources for the base code, assets, and tutorial ro
 
 ## Note on the in-game credits sequence
 
-The ending staff roll in `data/credits/credits_order.asm` and `data/credits/credits_text.asm` opens with `"MAGENTA VERSION"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, and labels the Clefairy voice credit as `"CLEFAIRY VOICE"` (the `CRED_CLEFAIRY_VOICE` constant). The original Pokémon Yellow staff names and localisation credits are preserved below that, since this project builds on their engine, audio, and graphics. The credits sequence has been adapted with Magenta attribution lines; the title logo artwork is still inherited from Pokémon Yellow. This file is the authoritative attribution for the hack's own sources and contributors.
+The ending staff roll in `data/credits/credits_order.asm` and `data/credits/credits_text.asm` opens with `"POKéMON COLOURS"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, and labels the Clefairy voice credit as `"CLEFAIRY VOICE"` (the `CRED_CLEFAIRY_VOICE` constant). The original Pokémon Yellow staff names and localisation credits are preserved below that, since this project builds on their engine, audio, and graphics. The credits sequence has been adapted with Colours attribution lines; the title uses custom protagonist-specific wordmark logos (`gfx/title/pokemon_logo_*.png`). This file is the authoritative attribution for the hack's own sources and contributors.
 
 ## Attribution limits
 

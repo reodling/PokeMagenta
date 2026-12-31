@@ -1,7 +1,7 @@
 import sys, pathlib
 from pyboy import PyBoy
 
-rom = sys.argv[1] if len(sys.argv) > 1 else "pokemagenta.gbc"
+rom = sys.argv[1] if len(sys.argv) > 1 else "pokecolours.gbc"
 frames = int(sys.argv[2]) if len(sys.argv) > 2 else 360
 out = pathlib.Path("tmp_frames"); out.mkdir(exist_ok=True)
 pb = PyBoy(rom, window="null")

@@ -65,11 +65,11 @@ if [ ! -x "$HOME/.local/bin/mgbdis" ]; then
 fi
 
 cat << 'MENU' > "$HOME/.fluxbox/menu"
-[begin] (PokeMagenta)
-  [exec] (Polished Map) {polishedmap /workspaces/PokeMagenta/Makefile}
+[begin] (PokeColours)
+  [exec] (Polished Map) {polishedmap /workspaces/PokeColours/Makefile}
   [exec] (Tilemap Studio) {tilemapstudio}
   [exec] (mtPaint Pixel Editor) {mtpaint}
-  [exec] (mGBA) {mgba-qt /workspaces/PokeMagenta/pokemagenta_debug.gbc}
+  [exec] (mGBA) {mgba-qt /workspaces/PokeColours/pokecolours_debug.gbc}
   [exec] (Terminal) {xterm}
 [end]
 MENU
@@ -86,5 +86,5 @@ else
 fi
 
 pkill -x polishedmap || true
-DISPLAY=:1 polishedmap /workspaces/PokeMagenta/Makefile >/dev/null 2>&1 &
+DISPLAY=:1 polishedmap /workspaces/PokeColours/Makefile >/dev/null 2>&1 &
 nohup bash tools/vnc_autosave.sh >/tmp/autosave.log 2>&1 &

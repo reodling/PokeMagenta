@@ -87,12 +87,12 @@ CreditsTextPointers:
 	dw CreditsText_Nakamichi
 	dw CreditsText_Yoshimura
 	dw CreditsText_Yamazaki
-	dw CreditsText_MagentaAuthor
-	dw CreditsText_MagentaBase
+	dw CreditsText_ColoursAuthor
+	dw CreditsText_ColoursBase
 	assert_table_length NUM_CRED_STRINGS
 
 CreditsText_Version:
-	db -6, "MAGENTA VERSION"
+	db -6, "#MON COLOURS"
 	next   "    STAFF@"
 CreditsText_Tajiri:
 	db -6, "SATOSHI TAJIRI@"
@@ -268,8 +268,8 @@ CreditsText_Yoshimura:
 CreditsText_Yamazaki:
 	db -6, "SAKAE YAMAZAKI@"
 
-CreditsText_MagentaAuthor:
+CreditsText_ColoursAuthor:
 	db -7, "HACK BY REODLING@"
 
-CreditsText_MagentaBase:
+CreditsText_ColoursBase:
 	db -9, "BASED ON POKEYELLOW@"

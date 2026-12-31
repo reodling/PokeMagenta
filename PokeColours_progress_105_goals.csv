@@ -1,7 +1,7 @@
 Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 001,Hardware ROM Size & Header,Hardware & Engine,PASS,"2097152B, CGB=0x80",Verify ROM binary size is 2MB and byte 0x0143 equals 0x80 for CGB support
 002,ROM Header Checksum & Complement,Hardware & Engine,PASS,Valid header & global checksum,Run rgbfix -v check or Python struct unpack on ROM bytes 0x014D-0x014F
-003,Bank Overflow & Free Space Audit,Hardware & Engine,PENDING,Not yet audited across 128 banks,Parse pokemagenta.map to verify every ROMX bank usage <= 16384 bytes
+003,Bank Overflow & Free Space Audit,Hardware & Engine,PENDING,Not yet audited across 128 banks,Parse pokecolours.map to verify every ROMX bank usage <= 16384 bytes
 004,PokeStadium Battle Rules Integration,Battle Mechanics,PASS,"1114 LOC, 3 battle files hooked",Inspect engine/battle/core.asm for Stadium sleep/freeze/explosion rules
 005,Gen 1 1/256 Miss Glitch Fix,Battle Mechanics,PASS,Accuracy check capped at 255,Verify MoveHitTest in engine/battle/core.asm removes 255 < 255 miss bug
 006,Focus Energy Critical Hit Fix,Battle Mechanics,PASS,Multiplies crit rate instead of dividing,Inspect CriticalHitTest in engine/battle/core.asm for shift-left logic
@@ -27,7 +27,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 026,Four Protagonists (Red/Green/Yellow/Cyan),Characters & UI,PASS,Four protagonist constants and save-aware title portraits,Check player constants/selector in engine/movie/oak_speech/
 027,Default Girl Name Preset Elaine,Characters & UI,PASS,Replaced Ashley with Elaine (8e90c0c),Inspect constants/player_constants.asm or default name table for ELAINE
 028,3 Rivals (Blue/Daisy/Trace),Characters & UI,PASS,Daisy/Trace defined in 6 files,Verify wRivalChoice RAM variable branches dialogue across 6 map scripts
-029,Rival Daisy Dialogue Parity,Characters & UI,PENDING,Check all 48 Daisy scenes,Cross-check Rival_Daisy_PokeMagenta lines against text/OaksLab.asm & route scripts
+029,Rival Daisy Dialogue Parity,Characters & UI,PENDING,Check all 48 Daisy scenes,Cross-check Rival_Daisy_PokeColours lines against text/OaksLab.asm & route scripts
 030,Rival Trace Verbatim LGPE Dialogue,Characters & UI,PENDING,Check all 56 Trace scenes,Compare Trace dialogue strings against upstream Let's Go verbatim text
 031,Base Palette Option in Options Menu,Characters & UI,PASS,6 named palette labels; 7 internal BG_PALETTE constants incl. BROWNMON,Check engine/menus/options.asm for 6 selectable base color palettes
 032,Title Screen Oak Default & Rival Sync,Characters & UI,PENDING,No-save ProfOak fallback and save-aware protagonist portrait implemented; no rival sync routine found,Inspect engine/movie/title_yellow.asm for portrait and version subtitle logic
@@ -103,4 +103,4 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 102,CGB DMG-Fallback Palette Verification,QA & Build,PENDING,Ensure playable contrast on DMG & CGB,Inspect gfx/sgb/ and CGB palette tables for all 6 base palettes
 103,Headless Emulator Boot & Title Smoke Test,QA & Build,PENDING,Boot ROM to Oak speech without crash,Run PyBoy/SameBoy headless script for 600 frames and verify non-white VRAM
 104,Mobile Termux Build & Script Compatibility,QA & Build,PENDING,Verify $TMPDIR usage and POSIX shell,Grep Python/shell scripts for hardcoded /tmp paths and confirm clean Termux run
-105,Progress CSV Auto-Sync Verification,QA & Build,PENDING,Sync PokeMagenta_progress_105_goals.csv with validation tooling (no validator present),Verify PokeMagenta_progress.csv schema matches audit output columns
+105,Progress CSV Auto-Sync Verification,QA & Build,PENDING,Sync PokeColours_progress_105_goals.csv with validation tooling (no validator present),Verify PokeColours_progress.csv schema matches audit output columns

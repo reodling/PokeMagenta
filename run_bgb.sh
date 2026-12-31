@@ -6,5 +6,5 @@ if [ -z "$BGB" ]; then
   echo "bgb.exe not found under /mnt/c"
   exit 1
 fi
-ROM=$(wslpath -w "$PWD/pokemagenta.gbc")
+ROM=$(wslpath -w "$PWD/pokecolours.gbc")
 "$BGB" "$ROM" >/dev/null 2>&1 &

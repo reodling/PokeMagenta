@@ -9,7 +9,7 @@ TypeNames:
 	dw .Rock
 	dw .Bird
 	dw .Bug
-	dw .Dragon ; $08 - Physical in PokeMagenta
+	dw .Dragon ; $08 - Physical in PokeColours
 
 REPT UNUSED_TYPES_END - UNUSED_TYPES
 	dw .Normal
@@ -21,7 +21,7 @@ ENDR
 	dw .Electric
 	dw .Psychic
 	dw .Ice
-	dw .Ghost ; $1A - Special in PokeMagenta
+	dw .Ghost ; $1A - Special in PokeColours
 
 	assert_table_length NUM_TYPES
 

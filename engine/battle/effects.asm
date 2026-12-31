@@ -28,7 +28,7 @@ SleepSideEffect:
 	call BattleRandom
 	cp 10 percent ; chance of sleep
 	ret nc
-	call CheckTargetSubstitute ; PokeMagenta (Stadium rule): Substitute blocks secondary status
+	call CheckTargetSubstitute ; PokeColours (Stadium rule): Substitute blocks secondary status
 	ret nz
 	ld de, wEnemyMonStatus
 	ldh a, [hWhoseTurn]
@@ -78,7 +78,7 @@ SleepEffect:
 	call BattleRandom
 	and SLP_MASK
 	jr z, .setSleepCounter
-	; PokeMagenta (Stadium rule): sleep always lasts 1-3 turns instead of 1-7
+	; PokeColours (Stadium rule): sleep always lasts 1-3 turns instead of 1-7
 	and %11
 	jr z, .setSleepCounter
 	ld b, a
@@ -236,7 +236,7 @@ FreezeBurnParalyzeEffect:
 	ld a, [wPlayerMoveEffect]
 	cp FREEZE_SIDE_EFFECT2
 	jr nz, .notBlizzard1
-	; PokeMagenta (Stadium rule): Blizzard always has a 10% freeze chance instead of 30%
+	; PokeColours (Stadium rule): Blizzard always has a 10% freeze chance instead of 30%
 	ld a, FREEZE_SIDE_EFFECT1
 	ld b, 10 percent + 1
 	jr .regular_effectiveness
@@ -298,7 +298,7 @@ FreezeBurnParalyzeEffect:
 	ld a, [wEnemyMoveEffect]
 	cp FREEZE_SIDE_EFFECT2
 	jr nz, .notBlizzard2
-	; PokeMagenta (Stadium rule): Blizzard always has a 10% freeze chance instead of 30%
+	; PokeColours (Stadium rule): Blizzard always has a 10% freeze chance instead of 30%
 	ld a, FREEZE_SIDE_EFFECT1
 	ld b, 10 percent + 1
 	jr .regular_effectiveness2
@@ -1240,7 +1240,7 @@ HyperBeamEffect:
 	ld hl, wEnemyBattleStatus2
 	ld de, wBattleMonHP
 .hyperBeamEffect
-	; PokeMagenta (Stadium rule): no recharge turn if target was KO'd
+	; PokeColours (Stadium rule): no recharge turn if target was KO'd
 	ld a, [de]
 	ld b, a
 	inc de

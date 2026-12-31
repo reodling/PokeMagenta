@@ -1,8 +1,8 @@
-# Pokémon Magenta Version
+# Pokémon Colours
 
-Pokémon Magenta Version is an in-development Game Boy / Game Boy Color ROM hack by [`reodling`](https://github.com/reodling), built on the [`pret/pokeyellow`](https://github.com/pret/pokeyellow) disassembly. It is a fan-made, non-commercial project: it is not an official Pokémon release, and no copyrighted ROMs, sprites, or audio are distributed here.
+Pokémon Colours is an in-development Game Boy / Game Boy Color ROM hack by [`reodling`](https://github.com/reodling), built on the [`pret/pokeyellow`](https://github.com/pret/pokeyellow) disassembly. It is a fan-made, non-commercial project: it is not an official Pokémon release, and no copyrighted ROMs, sprites, or audio are distributed here.
 
-`make` assembles a **2 MiB** (`2,097,152` bytes) ROM with the internal title `POKEMON MAGENTA`, CGB flag `0x80` (CGB-enhanced, DMG-compatible), `MBC5+RAM+BATTERY` (`0x1B`), 32 KiB cartridge RAM (`0x03`), and SGB support (`0x03`).
+`make` assembles a **2 MiB** (`2,097,152` bytes) ROM with the internal title `POKEMON COLOURS`, CGB flag `0x80` (CGB-enhanced, DMG-compatible), `MBC5+RAM+BATTERY` (`0x1B`), 32 KiB cartridge RAM (`0x03`), and SGB support (`0x03`).
 
 ## Features
 
@@ -37,8 +37,8 @@ Pokémon Magenta Version is an in-development Game Boy / Game Boy Color ROM hack
 
 This is a work in progress, not a finished ROM. As of **December 31, 2026** (project history December 1–31, 2026):
 
-- The 105-goal tracker in [`PokeMagenta_progress_105_goals.csv`](PokeMagenta_progress_105_goals.csv) records **35 PASS, 61 PENDING, 9 OPEN**, with entries that overclaimed unfinished Sevii/Orange wiring or referenced removed helper scripts corrected to match the current source. See [`PokeMagenta_Project_Summary.md`](PokeMagenta_Project_Summary.md) for the expansion roadmap and remaining work (multi-island ferry/warp scripting, legendary encounters, Orange Islands minigame score gates, QA audits).
-- The title screen shows a custom beveled `"POKéMON <VERSION>"` wordmark that changes with the selected protagonist: `POKéMON RED`, `POKéMON GREEN`, `POKéMON YELLOW`, or `POKéMON CYAN` when a save exists, and `POKéMON COLOURS` (working title) with Professor Oak and the Magenta palette on a fresh game. All five 128x56 4-shade logos (`gfx/title/pokemon_logo_*.png` -> `.2bpp`) share `gfx/title/pokemon_logo.tilemap` and live in `"Title Logo Graphics"` (ROMX bank $46); `LoadYellowTitleScreenGFX` picks one from `wPlayerGender`/`wTitleScreenNoSave`. With a save, the selected background palette colors the title and `TitlePaletteMons` picks the matching RGBYMC mon (Charmander/Squirtle/Bulbasaur/Pikachu/Eevee/Clefairy, plus Cubone for the brown fallback); no-save shows Eevee. `gfx/title/magenta_placeholder.png` is an unwired 7x7 protagonist prototype, not logo art. Intro presentation fixes ensure the Red protagonist uses Red's back/overworld/bike sprites, the displayed Yellow default names match the names actually assigned, and Oak's Trace dialogue uses the correct pronoun. The ending staff roll still opens with `"MAGENTA VERSION"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, labels the Clefairy voice credit as `"CLEFAIRY VOICE"`, and retains the original Yellow staff credits below (`data/credits/credits_order.asm`, `data/credits/credits_text.asm`).
+- The 105-goal tracker in [`PokeColours_progress_105_goals.csv`](PokeColours_progress_105_goals.csv) records **35 PASS, 61 PENDING, 9 OPEN**, with entries that overclaimed unfinished Sevii/Orange wiring or referenced removed helper scripts corrected to match the current source. See [`PokeColours_Project_Summary.md`](PokeColours_Project_Summary.md) for the expansion roadmap and remaining work (multi-island ferry/warp scripting, legendary encounters, Orange Islands minigame score gates, QA audits).
+- The title screen shows a custom beveled `"POKéMON <VERSION>"` wordmark that changes with the selected protagonist: `POKéMON RED`, `POKéMON GREEN`, `POKéMON YELLOW`, or `POKéMON CYAN` when a save exists, and `POKéMON COLOURS` with Professor Oak and the Magenta palette on a fresh game. All five 128x56 4-shade logos (`gfx/title/pokemon_logo_*.png` -> `.2bpp`) share `gfx/title/pokemon_logo.tilemap` and live in `"Title Logo Graphics"` (ROMX bank $46); `LoadYellowTitleScreenGFX` picks one from `wPlayerGender`/`wTitleScreenNoSave`. With a save, the selected background palette colors the title and `TitlePaletteMons` picks the matching RGBYMC mon (Charmander/Squirtle/Bulbasaur/Pikachu/Eevee/Clefairy, plus Cubone for the brown fallback); no-save shows Eevee. `gfx/title/protagonist_prototype.png` is an unwired 7x7 protagonist prototype, not logo art. Intro presentation fixes ensure the Red protagonist uses Red's back/overworld/bike sprites, the displayed Yellow default names match the names actually assigned, and Oak's Trace dialogue uses the correct pronoun. The ending staff roll opens with `"POKéMON COLOURS"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, labels the Clefairy voice credit as `"CLEFAIRY VOICE"`, and retains the original Yellow staff credits below (`data/credits/credits_order.asm`, `data/credits/credits_text.asm`).
 - Some entries in the goal CSV describe planned or partially implemented work; source files are authoritative where they differ.
 
 ## Building
@@ -46,8 +46,8 @@ This is a work in progress, not a finished ROM. As of **December 31, 2026** (pro
 Requires **RGBDS 1.0.4** (see [`.rgbds-version`](.rgbds-version)), `make`, `gcc`/`clang`, and `git`. Full platform setup instructions are in [**INSTALL.md**](INSTALL.md).
 
 ```bash
-git clone https://github.com/reodling/PokeMagenta.git
-cd PokeMagenta
+git clone https://github.com/reodling/PokeColours.git
+cd PokeColours
 make
 ```
 
@@ -55,8 +55,8 @@ This produces two 2 MiB ROMs:
 
 | File | Description | SHA-1 (current local build, December 31, 2026) |
 | --- | --- | --- |
-| `pokemagenta.gbc` | Standard build | `63ba264f773b27a98999bbd69892ff8d19784021` |
-| `pokemagenta_debug.gbc` | Debug build (`-D _DEBUG`) | `a60b9ded2cf56c0798a90e9c5b72c7e11e60c9e2` |
+| `pokecolours.gbc` | Standard build | `63784355288c57dda7dcbd50c27db059467e3601` |
+| `pokecolours_debug.gbc` | Debug build (`-D _DEBUG`) | `a80e0b18e3ef9274ecd42d9a07845cdc01576411` |
 
 Useful commands:
 
@@ -67,7 +67,7 @@ Useful commands:
 - `run_bgb.sh` — WSL helper that builds and launches `bgb.exe` found under `/mnt/c`.
 - `.github/workflows/build.yml` — CI builds `make` on push/PR to `main` and uploads the ROM artifact.
 
-Note: `roms.sha1` still contains the upstream `pret/pokeyellow` checksums (`pokeyellow.gbc`, `pokeyellow_debug.gbc`, `pokeyellow.patch`); `make compare` is an upstream comparison target, not a checksum check of the Magenta ROMs. The SHA-1s above come from the current local build and will change as development continues.
+Note: `roms.sha1` still contains the upstream `pret/pokeyellow` checksums (`pokeyellow.gbc`, `pokeyellow_debug.gbc`, `pokeyellow.patch`); `make compare` is an upstream comparison target, not a checksum check of the Colours ROMs. The SHA-1s above come from the current local build and will change as development continues.
 
 ## Documentation
 
@@ -75,13 +75,13 @@ Note: `roms.sha1` still contains the upstream `pret/pokeyellow` checksums (`poke
 - [**docs/CREDITS.md**](docs/CREDITS.md) — attributions for the base disassembly, assets, and tutorial code.
 - [**docs/NOTICE**](docs/NOTICE) — licensing and rights notice.
 - [**docs/bugs_and_glitches.md**](docs/bugs_and_glitches.md) — known upstream bugs and their current status in this project.
-- [**PokeMagenta_Project_Summary.md**](PokeMagenta_Project_Summary.md) — findings, fixes, and phased expansion plan (December 2026).
-- [**PokeMagenta_progress_105_goals.csv**](PokeMagenta_progress_105_goals.csv) — 105-goal implementation tracker.
+- [**PokeColours_Project_Summary.md**](PokeColours_Project_Summary.md) — findings, fixes, and phased expansion plan (December 2026).
+- [**PokeColours_progress_105_goals.csv**](PokeColours_progress_105_goals.csv) — 105-goal implementation tracker.
 - [**gfx/spaceworld_snow/README.md**](gfx/spaceworld_snow/README.md) — staged Spaceworld '97 winter/boarding assets.
 - [**repo_tree_appendix.md**](repo_tree_appendix.md) — partial generated snapshot of selected tracked repository files.
 
 ## Credits and legal notice
 
-Pokémon Magenta Version is maintained by `reodling` and stands on the work of `pret`, Nintendo / Creatures Inc. / GAME FREAK inc., and the individual pixel artists and ROM-hacking tutorial authors listed in [**docs/CREDITS.md**](docs/CREDITS.md).
+Pokémon Colours is maintained by `reodling` and stands on the work of `pret`, Nintendo / Creatures Inc. / GAME FREAK inc., and the individual pixel artists and ROM-hacking tutorial authors listed in [**docs/CREDITS.md**](docs/CREDITS.md).
 
 This repository does **not** declare a project-wide license; see [**docs/NOTICE**](docs/NOTICE). All Pokémon names, characters, graphics, music, and other third-party material remain the property of their respective owners.

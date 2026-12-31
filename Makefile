@@ -1,8 +1,8 @@
 roms := \
-	pokemagenta.gbc \
-	pokemagenta_debug.gbc
+	pokecolours.gbc \
+	pokecolours_debug.gbc
 patches := \
-	pokemagenta.patch
+	pokecolours.patch
 
 rom_obj := \
 	audio.o \
@@ -19,9 +19,9 @@ rom_obj := \
 	gfx/surfing_pikachu.o \
 	gfx/tilesets.o
 
-pokemagenta_obj       := $(rom_obj)
-pokemagenta_debug_obj := $(rom_obj:.o=_debug.o)
-pokemagenta_vc_obj    := $(rom_obj:.o=_vc.o)
+pokecolours_obj       := $(rom_obj)
+pokecolours_debug_obj := $(rom_obj:.o=_debug.o)
+pokecolours_vc_obj    := $(rom_obj:.o=_vc.o)
 
 
 ### Build tools
@@ -61,9 +61,9 @@ RGBGFXFLAGS  ?= -Weverything
 	tools
 
 all: $(roms)
-yellow:       pokemagenta.gbc
-yellow_debug: pokemagenta_debug.gbc
-yellow_vc:    pokemagenta.patch
+yellow:       pokecolours.gbc
+yellow_debug: pokecolours_debug.gbc
+yellow_vc:    pokecolours.patch
 
 clean: tidy
 	find gfx \
@@ -85,9 +85,9 @@ tidy:
 	      $(patches:.patch=_vc.sym) \
 	      $(patches:.patch=_vc.map) \
 	      $(patches:%.patch=vc/%.constants.sym) \
-	      $(pokemagenta_obj) \
-	      $(pokemagenta_vc_obj) \
-	      $(pokemagenta_debug_obj) \
+	      $(pokecolours_obj) \
+	      $(pokecolours_vc_obj) \
+	      $(pokecolours_debug_obj) \
 	      rgbdscheck.o
 	$(MAKE) clean -C tools/
 
@@ -104,8 +104,8 @@ ifeq ($(DEBUG),1)
 RGBASMFLAGS += -E
 endif
 
-$(pokemagenta_debug_obj): RGBASMFLAGS += -D _DEBUG
-$(pokemagenta_vc_obj):    RGBASMFLAGS += -D _YELLOW_VC
+$(pokecolours_debug_obj): RGBASMFLAGS += -D _DEBUG
+$(pokecolours_vc_obj):    RGBASMFLAGS += -D _YELLOW_VC
 
 %.patch: %_vc.gbc %.gbc vc/%.patch.template
 	tools/make_patch $*_vc.sym $^ $@
@@ -129,22 +129,22 @@ $1: $2 $$(shell tools/scan_includes $2) $(preinclude_deps) | rgbdscheck.o
 endef
 
 # Dependencies for objects
-$(foreach obj, $(pokemagenta_obj), $(eval $(call DEP,$(obj),$(obj:.o=.asm))))
-$(foreach obj, $(pokemagenta_debug_obj), $(eval $(call DEP,$(obj),$(obj:_debug.o=.asm))))
-$(foreach obj, $(pokemagenta_vc_obj), $(eval $(call DEP,$(obj),$(obj:_vc.o=.asm))))
+$(foreach obj, $(pokecolours_obj), $(eval $(call DEP,$(obj),$(obj:.o=.asm))))
+$(foreach obj, $(pokecolours_debug_obj), $(eval $(call DEP,$(obj),$(obj:_debug.o=.asm))))
+$(foreach obj, $(pokecolours_vc_obj), $(eval $(call DEP,$(obj),$(obj:_vc.o=.asm))))
 
 endif
 
 
 RGBLINKFLAGS += -d
-pokemagenta.gbc:       RGBLINKFLAGS += -p 0x00
-pokemagenta_debug.gbc: RGBLINKFLAGS += -p 0xff
-pokemagenta_vc.gbc:    RGBLINKFLAGS += -p 0x00
+pokecolours.gbc:       RGBLINKFLAGS += -p 0x00
+pokecolours_debug.gbc: RGBLINKFLAGS += -p 0xff
+pokecolours_vc.gbc:    RGBLINKFLAGS += -p 0x00
 
-RGBFIXFLAGS += -cjsv -k 01 -l 0x33 -m MBC5+RAM+BATTERY -r 03 -t "POKEMON MAGENTA"
-pokemagenta.gbc:       RGBFIXFLAGS += -p 0x00
-pokemagenta_debug.gbc: RGBFIXFLAGS += -p 0xff
-pokemagenta_vc.gbc:    RGBFIXFLAGS += -p 0x00
+RGBFIXFLAGS += -cjsv -k 01 -l 0x33 -m MBC5+RAM+BATTERY -r 03 -t "POKEMON COLOURS"
+pokecolours.gbc:       RGBFIXFLAGS += -p 0x00
+pokecolours_debug.gbc: RGBFIXFLAGS += -p 0xff
+pokecolours_vc.gbc:    RGBFIXFLAGS += -p 0x00
 
 %.gbc: $$(%_obj) layout.link
 	$(RGBLINK) $(RGBLINKFLAGS) -l layout.link -m $*.map -n $*.sym -o $@ $(filter %.o,$^)

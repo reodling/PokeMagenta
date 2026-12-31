@@ -1,6 +1,6 @@
-# PokeMagenta Action Plan & Expansion Summary (December 2026)
+# PokeColours Action Plan & Expansion Summary (December 2026)
 
-This document provides the comprehensive project findings, test results across the 105 defined project goals, bug fixes applied, and a rigorous, sensible action plan for completing the Sevii Islands expansion—which also carries all Orange Archipelago content—and remaining unfinished functionality in **PokeMagenta**.
+This document provides the comprehensive project findings, test results across the 105 defined project goals, bug fixes applied, and a rigorous, sensible action plan for completing the Sevii Islands expansion—which also carries all Orange Archipelago content—and remaining unfinished functionality in **PokeColours**.
 
 **Design rule:** The Orange Islands are not a separate region or map set. All Orange Islands locations, gyms, minigames, characters, and events are being added to the existing Sevii Islands maps, scripts, and events.
 
@@ -8,7 +8,7 @@ This document provides the comprehensive project findings, test results across t
 
 ## 1. Executive Summary & Verification Audit
 
-PokeMagenta is a 2MB (`CGB=0x80`, MBC5+RAM+BATTERY) Game Boy Color ROM hack based on the `pret/pokeyellow` disassembly. It features:
+PokeColours is a 2MB (`CGB=0x80`, MBC5+RAM+BATTERY) Game Boy Color ROM hack based on the `pret/pokeyellow` disassembly. It features:
 - **Competitive Gen 1 / Stadium battle mechanics**, fixed Gen 1 bugs (1/256 miss glitch, Focus Energy critical hit division bug, Toxic/Leech Seed counter separation).
 - **Physical/Special split adjustments** (`DRAGON=8` Physical, `GHOST=26` Special, `SPECIAL=20`), and Ice resisting Fire.
 - **TOMBSTONER** is a Ghost-type TM move (90 power, 85% accuracy, 15 PP, sleep side effect) whose animation mirrors Rock Slide while dropping the Pokémon Tower tombstone tile (`gfx/battle/tombstone.2bpp`) instead of a rock.
@@ -20,11 +20,11 @@ PokeMagenta is a 2MB (`CGB=0x80`, MBC5+RAM+BATTERY) Game Boy Color ROM hack base
 
 ## 2. Goal Testing & Bug Fix Findings
 
-We audited and tested the 105 project goals against the current source code and compiled ROM binary (`pokemagenta.gbc`). The current tracker in `PokeMagenta_progress_105_goals.csv` records **35 PASS, 61 PENDING, and 9 OPEN**.
+We audited and tested the 105 project goals against the current source code and compiled ROM binary (`pokecolours.gbc`). The current tracker in `PokeColours_progress_105_goals.csv` records **35 PASS, 61 PENDING, and 9 OPEN**.
 
 ### Key Findings & Fixes Applied:
 1. **ROM Build & Assets (`PASS`):**
-   - Current local build produces 2 MiB `pokemagenta.gbc` and `pokemagenta_debug.gbc` with CGB flag `0x80`, title `POKEMON MAGENTA`, and header checksums accepted by RGBDS 1.0.4.
+   - Current local build produces 2 MiB `pokecolours.gbc` and `pokecolours_debug.gbc` with CGB flag `0x80`, title `POKEMON COLOURS`, and header checksums accepted by RGBDS 1.0.4.
    - `make` currently reports the build is up to date; no full clean rebuild was run for this documentation update.
 2. **Battle Engine & Mechanics (`PASS`):**
    - Verified that `CriticalHitTest` correctly multiplies base speed instead of dividing (Focus Energy crit fix).
@@ -39,7 +39,7 @@ We audited and tested the 105 project goals against the current source code and 
 
 ## 3. Sensible Action Plan for Completing Sevii & Orange Expansions
 
-To achieve 100% completion of PokeMagenta, execute the following phased development plan:
+To achieve 100% completion of PokeColours, execute the following phased development plan:
 
 ### Phase 1: Core Map Warps & Sevii Island Event Scripting (Goals 047–065)
 1. **Map Wiring & Seagallop Routes:** Include the remaining 21 map headers in `maps.asm`, finish Sevii block/script integration, add an overworld entrance for Summer Beach House, and expand the existing Vermilion City ⇄ One Island Seagallop warp into multi-island route selection. Note that the current Vermilion City sailor offers the trip unconditionally (its `wNumHoFTeams` branch falls through to the same label) and the dialogue calls the destination Mikan Island.

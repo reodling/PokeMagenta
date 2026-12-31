@@ -17,7 +17,7 @@ def parse_map(path):
             banks[cur]["empty"] = int(m.group(1), 16)
     return banks
 
-banks = parse_map("pokemagenta.map")
+banks = parse_map("pokecolours.map")
 moves = []
 for b in sorted(banks):
     info = banks[b]

@@ -1,6 +1,6 @@
-# Installing and building Pokémon Magenta Version
+# Installing and building Pokémon Colours
 
-These instructions explain how to set up the tools required to build **Pokémon Magenta Version**, including [**rgbds**](https://github.com/gbdev/rgbds) (version **1.0.4**, matching [`.rgbds-version`](.rgbds-version)), which assembles the source files into a ROM.
+These instructions explain how to set up the tools required to build **Pokémon Colours**, including [**rgbds**](https://github.com/gbdev/rgbds) (version **1.0.4**, matching [`.rgbds-version`](.rgbds-version)), which assembles the source files into a ROM.
 
 No official Pokémon ROM is required: the project builds from the assembly source in this repository. If you run into trouble, open an issue in this repository.
 
@@ -8,12 +8,12 @@ No official Pokémon ROM is required: the project builds from the assembly sourc
 
 ```bash
 # install make, gcc, git, and rgbds 1.0.4 (see platform sections below)
-git clone https://github.com/reodling/PokeMagenta.git
-cd PokeMagenta
+git clone https://github.com/reodling/PokeColours.git
+cd PokeColours
 make
 ```
 
-This produces `pokemagenta.gbc` and `pokemagenta_debug.gbc` (2 MiB each). See [Build PokeMagenta](#build-pokemagenta) for details.
+This produces `pokecolours.gbc` and `pokecolours_debug.gbc` (2 MiB each). See [Build PokeColours](#build-pokecolours) for details.
 
 ## Windows 10, 11, or newer
 
@@ -25,9 +25,9 @@ Update WSL's software before continuing. If you chose Debian, Ubuntu, or another
 apt-get update && apt-get upgrade
 ```
 
-WSL has its own file system that's not accessible from Windows, but Windows files *are* accessible from WSL. You'll probably want to store PokeMagenta within Windows, so change the **current working directory** every time you open WSL.
+WSL has its own file system that's not accessible from Windows, but Windows files *are* accessible from WSL. You'll probably want to store PokeColours within Windows, so change the **current working directory** every time you open WSL.
 
-For example, if you want to store PokeMagenta in **C:\Users\\*\<user>*\Desktop**, enter this command:
+For example, if you want to store PokeColours in **C:\Users\\*\<user>*\Desktop**, enter this command:
 
 ```bash
 cd /mnt/c/Users/<user>/Desktop
@@ -57,9 +57,9 @@ Then follow the [**rgbds** install instructions](https://rgbds.gbdev.io/install#
 
 Now open the **Cygwin terminal** and enter the following commands.
 
-Cygwin has its own file system that's within Windows, at **C:\cygwin64\home\\*\<user>***. If you don't want to store PokeMagenta there, you'll have to change the **current working directory** every time you open Cygwin.
+Cygwin has its own file system that's within Windows, at **C:\cygwin64\home\\*\<user>***. If you don't want to store PokeColours there, you'll have to change the **current working directory** every time you open Cygwin.
 
-For example, if you want to store PokeMagenta in **C:\Users\\*\<user>*\Desktop**:
+For example, if you want to store PokeColours in **C:\Users\\*\<user>*\Desktop**:
 
 ```bash
 cd /cygdrive/c/Users/<user>/Desktop
@@ -67,7 +67,7 @@ cd /cygdrive/c/Users/<user>/Desktop
 
 (The Windows `C:\` drive is called `/cygdrive/c/` in Cygwin. Replace *\<user>* in the example path with your username.)
 
-Now you're ready to [build **PokeMagenta**](#build-pokemagenta).
+Now you're ready to [build **PokeColours**](#build-pokecolours).
 
 ## macOS
 
@@ -77,7 +77,7 @@ Open **Terminal** and prepare to enter commands.
 
 Then follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#pre-built) for macOS to install **rgbds 1.0.4**.
 
-Now you're ready to [build **PokeMagenta**](#build-pokemagenta).
+Now you're ready to [build **PokeColours**](#build-pokecolours).
 
 ## Linux
 
@@ -85,7 +85,7 @@ Open **Terminal** and enter the following commands, depending on which distro yo
 
 ### Debian or Ubuntu
 
-To install the software required for **PokeMagenta**:
+To install the software required for **PokeColours**:
 
 ```bash
 sudo apt-get install make gcc git
@@ -95,7 +95,7 @@ Then follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#building
 
 ### OpenSUSE
 
-To install the software required for **PokeMagenta**:
+To install the software required for **PokeColours**:
 
 ```bash
 sudo zypper install make gcc git
@@ -105,7 +105,7 @@ Then follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#building
 
 ### Arch Linux
 
-To install the software required for **PokeMagenta**:
+To install the software required for **PokeColours**:
 
 ```bash
 sudo pacman -S make gcc git rgbds
@@ -115,7 +115,7 @@ If you want to compile and install **rgbds** yourself instead, then follow the [
 
 ### Termux
 
-To install the software required for **PokeMagenta**:
+To install the software required for **PokeColours**:
 
 ```bash
 pkg install make clang git sed
@@ -140,18 +140,18 @@ If your distro is not listed here, try to find the required software in its repo
 
 If `rgbds` is not available, you'll need to follow the [**rgbds** instructions](https://rgbds.gbdev.io/install#building-from-source) to build **rgbds 1.0.4** from source.
 
-Now you're ready to [build **PokeMagenta**](#build-pokemagenta).
+Now you're ready to [build **PokeColours**](#build-pokecolours).
 
-## Build PokeMagenta
+## Build PokeColours
 
-To download the **PokeMagenta** source files:
+To download the **PokeColours** source files:
 
 ```bash
-git clone https://github.com/reodling/PokeMagenta.git
-cd PokeMagenta
+git clone https://github.com/reodling/PokeColours.git
+cd PokeColours
 ```
 
-To build **pokemagenta.gbc** and **pokemagenta_debug.gbc**:
+To build **pokecolours.gbc** and **pokecolours_debug.gbc**:
 
 ```bash
 make
@@ -161,7 +161,7 @@ You can speed this up with `make -j$(nproc)`.
 
 ### Build with a local rgbds version
 
-If you have different projects that require different versions of `rgbds`, it might not be convenient to install rgbds 1.0.4 globally. Instead, you can put its files in a directory within PokeMagenta, such as `PokeMagenta/rgbds-1.0.4/`. Then specify it when you run `make`:
+If you have different projects that require different versions of `rgbds`, it might not be convenient to install rgbds 1.0.4 globally. Instead, you can put its files in a directory within PokeColours, such as `PokeColours/rgbds-1.0.4/`. Then specify it when you run `make`:
 
 ```bash
 make RGBDS=rgbds-1.0.4/
@@ -172,7 +172,7 @@ make RGBDS=rgbds-1.0.4/
 - `make DEBUG=1` — include assembler debug information alongside the normal build.
 - `make clean` — delete generated `.o`, `.2bpp`, `.pic`, and `.pcm` intermediates plus the built ROMs, symbols, and maps.
 - `make tools` — compile the helper utilities in `tools/` (also run automatically by `make`).
-- `run_bgb.sh` — WSL helper that runs `make`, locates `bgb.exe` under `/mnt/c`, and opens `pokemagenta.gbc` in it.
-- `.github/workflows/build.yml` — GitHub Actions installs RGBDS, runs `make`, and uploads the `pokemagenta-rom` artifact on pushes and pull requests to `main`.
+- `run_bgb.sh` — WSL helper that runs `make`, locates `bgb.exe` under `/mnt/c`, and opens `pokecolours.gbc` in it.
+- `.github/workflows/build.yml` — GitHub Actions installs RGBDS, runs `make`, and uploads the `pokecolours-rom` artifact on pushes and pull requests to `main`.
 
 See [**README.md**](README.md) for ROM header details, current build checksums, and project status.

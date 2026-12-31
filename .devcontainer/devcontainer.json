@@ -1,5 +1,5 @@
 {
-  "name": "PokeMagenta",
+  "name": "PokeColours",
   "remoteEnv": {
     "PATH": "${containerEnv:HOME}/.local/bin:${containerEnv:HOME}/.local/share/gb-asm-tools/tools:${containerEnv:PATH}"
   },
@@ -10,7 +10,7 @@
   ],
   "portsAttributes": {
     "6080": {
-      "label": "PokeMagenta GUI (noVNC)",
+      "label": "PokeColours GUI (noVNC)",
       "onAutoForward": "openBrowser"
     }
   }

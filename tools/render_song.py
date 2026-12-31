@@ -1,12 +1,12 @@
 import sys, wave, numpy as np
 from pyboy import PyBoy
 
-sym = dict(l.split()[::-1] for l in open("pokemagenta_debug.sym") if ":" in l)
+sym = dict(l.split()[::-1] for l in open("pokecolours_debug.sym") if ":" in l)
 w_new = int(sym["wNewSoundID"].split(":")[1], 16)
 song = int(sys.argv[1], 0) if len(sys.argv) > 1 else 0xC6
 frames = int((float(sys.argv[2]) if len(sys.argv) > 2 else 15) * 60)
 
-pb = PyBoy("pokemagenta_debug.gbc", window="null", sound_emulated=True)
+pb = PyBoy("pokecolours_debug.gbc", window="null", sound_emulated=True)
 for _ in range(300):
     pb.tick()
 pb.memory[w_new] = song
