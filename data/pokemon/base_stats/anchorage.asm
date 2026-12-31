@@ -1,4 +1,4 @@
-	db DEX_IKARI ; pokedex id
+	db DEX_ANCHORAGE ; pokedex id
 
 	db  90, 110,  50, 110,  52
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 90 ; catch rate
 	db 135 ; base exp
 
-	INCBIN "gfx/pokemon/front/ikari.pic", 0, 1 ; sprite dimensions
-	dw IkariPicFront, IkariPicBack
+	INCBIN "gfx/pokemon/front/anchorage.pic", 0, 1 ; sprite dimensions
+	dw AnchoragePicFront, AnchoragePicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

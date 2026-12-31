@@ -1,4 +1,4 @@
-	db DEX_CRUISE ; pokedex id
+	db DEX_PLESSIE ; pokedex id
 
 	db  55,  50,  45,  50,  55
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 45 ; catch rate
 	db 66 ; base exp
 
-	INCBIN "gfx/pokemon/front/cruise.pic", 0, 1 ; sprite dimensions
-	dw CruisePicFront, CruisePicBack
+	INCBIN "gfx/pokemon/front/plessie.pic", 0, 1 ; sprite dimensions
+	dw PlessiePicFront, PlessiePicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

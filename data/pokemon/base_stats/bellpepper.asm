@@ -1,4 +1,4 @@
-	db DEX_TSUBOMITTO ; pokedex id
+	db DEX_BELLPEPPER ; pokedex id
 
 	db  75,  85,  70,  70,  85
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 45 ; catch rate
 	db 191 ; base exp
 
-	INCBIN "gfx/pokemon/front/tsubomitto.pic", 0, 1 ; sprite dimensions
-	dw TsubomittoPicFront, TsubomittoPicBack
+	INCBIN "gfx/pokemon/front/bellpepper.pic", 0, 1 ; sprite dimensions
+	dw BellpepperPicFront, BellpepperPicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

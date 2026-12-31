@@ -166,7 +166,7 @@ _CeruleanGymGymGuideBeatLoreleiText::
 ;	line "BUBBLEBEAM!"
 
 ;	para "Use it on an"
-;	line "aquatic #MON!"
+;	line "kelpfintic #MON!"
 ;	done
 
 ;_CeruleanGymLoreleiICEFALLBADGEInfoText::

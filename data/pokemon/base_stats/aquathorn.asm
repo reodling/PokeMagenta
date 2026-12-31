@@ -1,14 +1,14 @@
-	db DEX_AQUA ; pokedex id
+	db DEX_AQUATHORN ; pokedex id
 
-	db  65,  55,  60,  55,  60
+	db  75,  60,  70,  65,  60
 	; hp  atk  def  spd  spc
 
 	db GRASS, WATER ; type
 	db 45 ; catch rate
-	db 143 ; base exp
+	db 210 ; base exp
 
-	INCBIN "gfx/pokemon/front/aqua.pic", 0, 1 ; sprite dimensions
-	dw AquaPicFront, AquaPicBack
+	INCBIN "gfx/pokemon/front/aquathorn.pic", 0, 1 ; sprite dimensions
+	dw AquathornPicFront, AquathornPicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

@@ -1,14 +1,14 @@
-	db DEX_AQUARIA ; pokedex id
+	db DEX_KELPFIN ; pokedex id
 
-	db  75,  60,  70,  65,  60
+	db  65,  55,  60,  55,  60
 	; hp  atk  def  spd  spc
 
 	db GRASS, WATER ; type
 	db 45 ; catch rate
-	db 210 ; base exp
+	db 143 ; base exp
 
-	INCBIN "gfx/pokemon/front/aquaria.pic", 0, 1 ; sprite dimensions
-	dw AquariaPicFront, AquariaPicBack
+	INCBIN "gfx/pokemon/front/kelpfin.pic", 0, 1 ; sprite dimensions
+	dw KelpfinPicFront, KelpfinPicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

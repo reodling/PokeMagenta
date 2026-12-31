@@ -1,4 +1,4 @@
-	db DEX_BOMBSEEKER ; pokedex id
+	db DEX_BOMBOON ; pokedex id
 
 	db  65,  70,  75,  50,  75
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 75 ; catch rate
 	db 156 ; base exp
 
-	INCBIN "gfx/pokemon/front/bombseeker.pic", 0, 1 ; sprite dimensions
-	dw BombseekerPicFront, BombseekerPicBack
+	INCBIN "gfx/pokemon/front/bomboon.pic", 0, 1 ; sprite dimensions
+	dw BomboonPicFront, BomboonPicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

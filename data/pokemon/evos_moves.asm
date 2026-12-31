@@ -200,26 +200,26 @@ EvosMovesPointerTable:
 	dw WeepinbellEvosMoves
 	dw VictreebelEvosMoves
 	dw OmnigonEvosMoves
-	dw HonogumaEvosMoves
+	dw FlambearEvosMoves
 	dw VolbearEvosMoves
 	dw DynabearEvosMoves
-	dw CruiseEvosMoves
-	dw AquaEvosMoves
-	dw AquariaEvosMoves
+	dw PlessieEvosMoves
+	dw KelpfinEvosMoves
+	dw AquathornEvosMoves
 	dw KotoraEvosMoves
 	dw RaitoraEvosMoves
-	dw NorowaraEvosMoves
-	dw KyonpanEvosMoves
-	dw WolfmanEvosMoves
-	dw WarwolfEvosMoves
-	dw BombseekerEvosMoves
-	dw MadameEvosMoves
-	dw PlucksEvosMoves
+	dw VoodollEvosMoves
+	dw PlushadeEvosMoves
+	dw FrostwulfEvosMoves
+	dw WarwulfEvosMoves
+	dw BomboonEvosMoves
+	dw MdameEvosMoves
+	dw PluxEvosMoves
 	dw AnimonEvosMoves
-	dw TsubomittoEvosMoves
-	dw IkariEvosMoves
-	dw GrotesqueEvosMoves
-	dw TurbanEvosMoves
+	dw BellpepperEvosMoves
+	dw AnchorageEvosMoves
+	dw AbysslureEvosMoves
+	dw SpiralsterEvosMoves
 	dw TwinzEvosMoves
 	assert_table_length NUM_POKEMON_INDEXES
 
@@ -486,7 +486,7 @@ GyaradosEvosMoves:
 ShellderEvosMoves:
 ; Evolutions
 	db EVOLVE_ITEM, WATER_STONE, 1, CLOYSTER
-	db EVOLVE_ITEM, MOON_STONE, 1, TURBAN
+	db EVOLVE_ITEM, MOON_STONE, 1, SPIRALSTER
 	db 0
 ; Learnset
 	db 18, SUPERSONIC
@@ -563,7 +563,7 @@ BlastoiseEvosMoves:
 
 PinsirEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 34, PLUCKS
+	db EVOLVE_LEVEL, 34, PLUX
 	db 0
 ; Learnset
 	db 21, BIND
@@ -964,7 +964,7 @@ MissingNo3FEvosMoves:
 
 FarfetchdEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 24, MADAME
+	db EVOLVE_LEVEL, 24, MDAME
 	db 0
 ; Learnset
 	db 7, LEER
@@ -2323,7 +2323,7 @@ BellsproutEvosMoves:
 WeepinbellEvosMoves:
 ; Evolutions
 	db EVOLVE_ITEM, LEAF_STONE, 1, VICTREEBEL
-	db EVOLVE_ITEM, SUN_STONE, 1, TSUBOMITTO
+	db EVOLVE_ITEM, SUN_STONE, 1, BELLPEPPER
 	db 0
 ; Learnset
 	db 13, WRAP
@@ -2344,7 +2344,7 @@ VictreebelEvosMoves:
 	db 18, SLEEP_POWDER
 	db 0
 
-HonogumaEvosMoves:
+FlambearEvosMoves:
 ; Evolutions
 	db EVOLVE_LEVEL, 16, VOLBEAR
 	db 0
@@ -2374,9 +2374,9 @@ DynabearEvosMoves:
 	db 52, LEER
 	db 0
 
-CruiseEvosMoves:
+PlessieEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 16, AQUA
+	db EVOLVE_LEVEL, 16, KELPFIN
 	db 0
 ; Learnset
 	db 8, WATER_GUN
@@ -2385,9 +2385,9 @@ CruiseEvosMoves:
 	db 43, BODY_SLAM
 	db 0
 
-AquaEvosMoves:
+KelpfinEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 32, AQUARIA
+	db EVOLVE_LEVEL, 32, AQUATHORN
 	db 0
 ; Learnset
 	db 10, WATER_GUN
@@ -2396,7 +2396,7 @@ AquaEvosMoves:
 	db 50, BODY_SLAM
 	db 0
 
-AquariaEvosMoves:
+AquathornEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2426,9 +2426,9 @@ RaitoraEvosMoves:
 	db 52, THUNDER
 	db 0
 
-NorowaraEvosMoves:
+VoodollEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 28, KYONPAN
+	db EVOLVE_LEVEL, 28, PLUSHADE
 	db 0
 ; Learnset
 	db 16, NIGHT_SHADE
@@ -2438,7 +2438,7 @@ NorowaraEvosMoves:
 	db 85, SUPER_FANG
 	db 0
 
-KyonpanEvosMoves:
+PlushadeEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2448,9 +2448,9 @@ KyonpanEvosMoves:
 	db 85, SUPER_FANG
 	db 0
 
-WolfmanEvosMoves:
+FrostwulfEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 35, WARWOLF
+	db EVOLVE_LEVEL, 35, WARWULF
 	db 0
 ; Learnset
 	db 7, AURORA_BEAM
@@ -2458,7 +2458,7 @@ WolfmanEvosMoves:
 	db 56, BLIZZARD
 	db 0
 
-WarwolfEvosMoves:
+WarwulfEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2467,7 +2467,7 @@ WarwolfEvosMoves:
 	db 64, BLIZZARD
 	db 0
 
-BombseekerEvosMoves:
+BomboonEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2476,7 +2476,7 @@ BombseekerEvosMoves:
 	db 49, TAKE_DOWN
 	db 0
 
-MadameEvosMoves:
+MdameEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2486,7 +2486,7 @@ MadameEvosMoves:
 	db 55, CUT
 	db 0
 
-PlucksEvosMoves:
+PluxEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2506,7 +2506,7 @@ AnimonEvosMoves:
 	db 35, RECOVER
 	db 0
 
-TsubomittoEvosMoves:
+BellpepperEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2517,9 +2517,9 @@ TsubomittoEvosMoves:
 	db 46, SLAM
 	db 0
 
-IkariEvosMoves:
+AnchorageEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 38, GROTESQUE
+	db EVOLVE_LEVEL, 38, ABYSSLURE
 	db 0
 ; Learnset
 	db 12, RAGE
@@ -2529,7 +2529,7 @@ IkariEvosMoves:
 	db 48, SLAM
 	db 0
 
-GrotesqueEvosMoves:
+AbysslureEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2540,7 +2540,7 @@ GrotesqueEvosMoves:
 	db 56, SLAM
 	db 0
 
-TurbanEvosMoves:
+SpiralsterEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset

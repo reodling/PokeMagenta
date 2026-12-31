@@ -50,7 +50,7 @@ _SSAnne2FRoomsFisherEndBattleText::
 _SSAnne2FRoomsFisherAfterBattleText::
 	text "Party?"
 
-	para "The cruise ship's"
+	para "The plessie ship's"
 	line "party should be"
 	cont "over by now."
 	done

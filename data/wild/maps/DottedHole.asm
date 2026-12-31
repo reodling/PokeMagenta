@@ -2,11 +2,11 @@ DottedHoleWildMons:
 	def_grass_wildmons 20
 	db 46, TWINZ
 	db 47, ANIMON
-	db 48, NOROWARA
-	db 49, TSUBOMITTO
+	db 48, VOODOLL
+	db 49, BELLPEPPER
 	db 50, TWINZ
 	db 51, ANIMON
-	db 52, KYONPAN
+	db 52, PLUSHADE
 	db 53, TWINZ
 	db 54, ANIMON
 	db 55, ANIMON

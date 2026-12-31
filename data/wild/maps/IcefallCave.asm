@@ -1,25 +1,25 @@
 IcefallCaveWildMons:
 	def_grass_wildmons 20
 	db 43, SEEL
-	db 44, WOLFMAN
+	db 44, FROSTWULF
 	db 45, JYNX
 	db 46, JYNX
-	db 47, WOLFMAN
+	db 47, FROSTWULF
 	db 48, DEWGONG
-	db 49, WARWOLF
-	db 50, WOLFMAN
-	db 51, WARWOLF
-	db 52, WARWOLF
+	db 49, WARWULF
+	db 50, FROSTWULF
+	db 51, WARWULF
+	db 52, WARWULF
 	end_grass_wildmons
 	def_water_wildmons 10
 	db 43, SEEL
-	db 44, CRUISE
+	db 44, PLESSIE
 	db 45, SHELLDER
-	db 46, AQUA
+	db 46, KELPFIN
 	db 47, DEWGONG
 	db 48, CLOYSTER
-	db 49, AQUA
-	db 50, AQUARIA
-	db 51, AQUARIA
-	db 52, AQUARIA
+	db 49, KELPFIN
+	db 50, AQUATHORN
+	db 51, AQUATHORN
+	db 52, AQUATHORN
 	end_water_wildmons

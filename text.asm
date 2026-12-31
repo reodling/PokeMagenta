@@ -293,7 +293,7 @@ INCLUDE "text/SeviiMart.asm"
 INCLUDE "text/FarawayIslandInterior.asm"
 INCLUDE "text/FarawayIslandExterior.asm"
 
-_HonogumaDexEntry::
+_FlambearDexEntry::
 	text "Its fiery tail burns"
 	next "brighter whenever it"
 	next "is excited or ready"
@@ -314,21 +314,21 @@ _DynabearDexEntry::
 	next "tremendous power."
 	dex
 
-_CruiseDexEntry::
+_PlessieDexEntry::
 	text "It glides swiftly"
 	next "across warm tropical"
 	next "seas using its broad"
 	next "fin-like tail."
 	dex
 
-_AquaDexEntry::
+_KelpfinDexEntry::
 	text "Seaweed grows along"
 	next "its sleek shell,"
 	next "camouflaging it in"
 	next "coral reefs."
 	dex
 
-_AquariaDexEntry::
+_AquathornDexEntry::
 	text "Ruler of deep ocean"
 	next "currents, it commands"
 	next "both waves and lush"
@@ -349,49 +349,49 @@ _RaitoraDexEntry::
 	next "archipelago."
 	dex
 
-_NorowaraDexEntry::
+_VoodollDexEntry::
 	text "A mysterious straw"
 	next "doll animated by"
 	next "wandering spirits on"
 	next "lonely islands."
 	dex
 
-_KyonpanDexEntry::
+_PlushadeDexEntry::
 	text "It leaps tirelessly"
 	next "through the night,"
 	next "sealed by a paper"
 	next "talisman on its brow."
 	dex
 
-_WolfmanDexEntry::
+_FrostwulfDexEntry::
 	text "Clad in thick glacial"
 	next "fur, it hunts across"
 	next "blizzard-swept"
 	next "mountain peaks."
 	dex
 
-_WarwolfDexEntry::
+_WarwulfDexEntry::
 	text "Its icy claws freeze"
 	next "anything they strike"
 	next "in a single swift"
 	next "flurry of blows."
 	dex
 
-_BombseekerDexEntry::
+_BomboonDexEntry::
 	text "Floating near reefs,"
 	next "it detonates boiling"
 	next "steam blasts when"
 	next "threatened."
 	dex
 
-_MadameDexEntry::
+_MdameDexEntry::
 	text "Having mastered its"
 	next "stalk like a sacred"
 	next "staff, it strikes"
 	next "with psychic grace."
 	dex
 
-_PlucksDexEntry::
+_PluxDexEntry::
 	text "Its colossal pincers"
 	next "can cleave boulders"
 	next "and burrow deep"
@@ -405,28 +405,28 @@ _AnimonDexEntry::
 	next "living stone."
 	dex
 
-_TsubomittoDexEntry::
+_BellpepperDexEntry::
 	text "Instead of acid, its"
 	next "bell brims with"
 	next "fiery nectar that"
 	next "scorches foes."
 	dex
 
-_IkariDexEntry::
+_AnchorageDexEntry::
 	text "Its heavy anchor tail"
 	next "locks onto ocean"
 	next "floors during fierce"
 	next "tropical storms."
 	dex
 
-_GrotesqueDexEntry::
+_AbysslureDexEntry::
 	text "Its eerie glowing"
 	next "lure pierces the"
 	next "pitch-black trenches"
 	next "of the deep sea."
 	dex
 
-_TurbanDexEntry::
+_SpiralsterDexEntry::
 	text "A heavy spiral shell"
 	next "armored with toxic"
 	next "icespikes protects"

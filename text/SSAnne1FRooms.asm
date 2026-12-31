@@ -82,7 +82,7 @@ _SSAnne1FRoomsGirl1Text::
 	done
 
 _SSAnne1FRoomsMiddleAgedManText::
-	text "A cruise is so"
+	text "A plessie is so"
 	line "elegant yet cozy!"
 	done
 

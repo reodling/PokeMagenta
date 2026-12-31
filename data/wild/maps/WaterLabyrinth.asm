@@ -3,13 +3,13 @@ WaterLabyrinthWildMons:
 	end_grass_wildmons
 	def_water_wildmons 10
 	db 45, TENTACOOL
-	db 46, AQUA
-	db 47, CRUISE
-	db 48, TURBAN
-	db 49, IKARI
+	db 46, KELPFIN
+	db 47, PLESSIE
+	db 48, SPIRALSTER
+	db 49, ANCHORAGE
 	db 50, SEADRA
 	db 51, STARMIE
-	db 52, AQUARIA
+	db 52, AQUATHORN
 	db 53, LAPRAS
-	db 55, AQUARIA
+	db 55, AQUATHORN
 	end_water_wildmons

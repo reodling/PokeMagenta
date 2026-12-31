@@ -1,4 +1,4 @@
-	db DEX_KYONPAN ; pokedex id
+	db DEX_PLUSHADE ; pokedex id
 
 	db  60,  50,  55,  55,  62
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 75 ; catch rate
 	db 168 ; base exp
 
-	INCBIN "gfx/pokemon/front/kyonpan.pic", 0, 1 ; sprite dimensions
-	dw KyonpanPicFront, KyonpanPicBack
+	INCBIN "gfx/pokemon/front/plushade.pic", 0, 1 ; sprite dimensions
+	dw PlushadePicFront, PlushadePicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

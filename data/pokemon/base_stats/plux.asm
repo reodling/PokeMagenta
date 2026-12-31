@@ -1,4 +1,4 @@
-	db DEX_PLUCKS ; pokedex id
+	db DEX_PLUX ; pokedex id
 
 	db  75,  95,  90,  75,  70
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 25 ; catch rate
 	db 210 ; base exp
 
-	INCBIN "gfx/pokemon/front/plucks.pic", 0, 1 ; sprite dimensions
-	dw PlucksPicFront, PlucksPicBack
+	INCBIN "gfx/pokemon/front/plux.pic", 0, 1 ; sprite dimensions
+	dw PluxPicFront, PluxPicBack
 
 	db VICEGRIP, HARDEN, SAND_ATTACK, NO_MOVE ; level 1 learnset
 	db GROWTH_SLOW ; growth rate

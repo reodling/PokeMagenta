@@ -1,25 +1,25 @@
 WaterPathWildMons:
 	def_grass_wildmons 20
-	db 45, TSUBOMITTO
-	db 46, MADAME
+	db 45, BELLPEPPER
+	db 46, MDAME
 	db 47, KOTORA
 	db 48, RAITORA
-	db 49, PLUCKS
+	db 49, PLUX
 	db 50, ANIMON
-	db 51, TSUBOMITTO
-	db 52, PLUCKS
+	db 51, BELLPEPPER
+	db 52, PLUX
 	db 53, RAITORA
 	db 54, ANIMON
 	end_grass_wildmons
 	def_water_wildmons 10
-	db 45, CRUISE
-	db 46, IKARI
-	db 47, TURBAN
-	db 48, AQUA
-	db 49, GROTESQUE
-	db 50, AQUA
-	db 51, GROTESQUE
-	db 52, TURBAN
-	db 53, AQUARIA
-	db 54, AQUARIA
+	db 45, PLESSIE
+	db 46, ANCHORAGE
+	db 47, SPIRALSTER
+	db 48, KELPFIN
+	db 49, ABYSSLURE
+	db 50, KELPFIN
+	db 51, ABYSSLURE
+	db 52, SPIRALSTER
+	db 53, AQUATHORN
+	db 54, AQUATHORN
 	end_water_wildmons

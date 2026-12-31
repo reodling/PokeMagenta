@@ -3,13 +3,13 @@ FourIslandWildMons:
 	end_grass_wildmons
 	def_water_wildmons 10
 	db 43, SEEL
-	db 44, CRUISE
+	db 44, PLESSIE
 	db 45, SHELLDER
-	db 46, AQUA
+	db 46, KELPFIN
 	db 47, DEWGONG
 	db 48, CLOYSTER
-	db 49, TURBAN
-	db 50, AQUARIA
+	db 49, SPIRALSTER
+	db 50, AQUATHORN
 	db 51, LAPRAS
-	db 52, AQUARIA
+	db 52, AQUATHORN
 	end_water_wildmons

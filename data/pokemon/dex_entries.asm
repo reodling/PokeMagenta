@@ -191,26 +191,26 @@ PokedexEntryPointers:
 	dw BellsproutDexEntry
 	dw WeepinbellDexEntry
 	dw VictreebelDexEntry
-	dw HonogumaDexEntry
+	dw FlambearDexEntry
 	dw VolbearDexEntry
 	dw DynabearDexEntry
-	dw CruiseDexEntry
-	dw AquaDexEntry
-	dw AquariaDexEntry
+	dw PlessieDexEntry
+	dw KelpfinDexEntry
+	dw AquathornDexEntry
 	dw KotoraDexEntry
 	dw RaitoraDexEntry
-	dw NorowaraDexEntry
-	dw KyonpanDexEntry
-	dw WolfmanDexEntry
-	dw WarwolfDexEntry
-	dw BombseekerDexEntry
-	dw MadameDexEntry
-	dw PlucksDexEntry
+	dw VoodollDexEntry
+	dw PlushadeDexEntry
+	dw FrostwulfDexEntry
+	dw WarwulfDexEntry
+	dw BomboonDexEntry
+	dw MdameDexEntry
+	dw PluxDexEntry
 	dw AnimonDexEntry
-	dw TsubomittoDexEntry
-	dw IkariDexEntry
-	dw GrotesqueDexEntry
-	dw TurbanDexEntry
+	dw BellpepperDexEntry
+	dw AnchorageDexEntry
+	dw AbysslureDexEntry
+	dw SpiralsterDexEntry
 	dw TwinzDexEntry
 	assert_table_length NUM_POKEMON_INDEXES
 
@@ -1298,11 +1298,11 @@ MissingNoDexEntry:
 	dw 100 ; 10.0 kg
 	db "コメント　さくせいちゅう@" ; コメント作成中 (Comment to be written)
 
-HonogumaDexEntry:
+FlambearDexEntry:
 	db "FLAME CUB@"
 	db 2,4
 	dw 430
-	text_far _HonogumaDexEntry
+	text_far _FlambearDexEntry
 	text_end
 
 VolbearDexEntry:
@@ -1319,25 +1319,25 @@ DynabearDexEntry:
 	text_far _DynabearDexEntry
 	text_end
 
-CruiseDexEntry:
-	db "AQUA PUP@"
+PlessieDexEntry:
+	db "KELPFIN PUP@"
 	db 2,7
 	dw 390
-	text_far _CruiseDexEntry
+	text_far _PlessieDexEntry
 	text_end
 
-AquaDexEntry:
+KelpfinDexEntry:
 	db "SEA DRAKE@"
 	db 4,3
 	dw 920
-	text_far _AquaDexEntry
+	text_far _KelpfinDexEntry
 	text_end
 
-AquariaDexEntry:
+AquathornDexEntry:
 	db "LEVIATHAN@"
 	db 6,11
 	dw 2100
-	text_far _AquariaDexEntry
+	text_far _AquathornDexEntry
 	text_end
 
 KotoraDexEntry:
@@ -1354,53 +1354,53 @@ RaitoraDexEntry:
 	text_far _RaitoraDexEntry
 	text_end
 
-NorowaraDexEntry:
+VoodollDexEntry:
 	db "CURSE DOLL@"
 	db 2,4
 	dw 150
-	text_far _NorowaraDexEntry
+	text_far _VoodollDexEntry
 	text_end
 
-KyonpanDexEntry:
+PlushadeDexEntry:
 	db "HOPPING@"
 	db 4,3
 	dw 520
-	text_far _KyonpanDexEntry
+	text_far _PlushadeDexEntry
 	text_end
 
-WolfmanDexEntry:
+FrostwulfDexEntry:
 	db "FROST WOLF@"
 	db 3,7
 	dw 790
-	text_far _WolfmanDexEntry
+	text_far _FrostwulfDexEntry
 	text_end
 
-WarwolfDexEntry:
+WarwulfDexEntry:
 	db "BLIZZARD@"
 	db 5,3
 	dw 1480
-	text_far _WarwolfDexEntry
+	text_far _WarwulfDexEntry
 	text_end
 
-BombseekerDexEntry:
+BomboonDexEntry:
 	db "SEA MINE@"
 	db 3,3
 	dw 960
-	text_far _BombseekerDexEntry
+	text_far _BomboonDexEntry
 	text_end
 
-MadameDexEntry:
+MdameDexEntry:
 	db "WILD DUCK@"
 	db 4,3
 	dw 680
-	text_far _MadameDexEntry
+	text_far _MdameDexEntry
 	text_end
 
-PlucksDexEntry:
+PluxDexEntry:
 	db "STAG BEETLE@"
 	db 5,7
 	dw 1620
-	text_far _PlucksDexEntry
+	text_far _PluxDexEntry
 	text_end
 
 AnimonDexEntry:
@@ -1410,32 +1410,32 @@ AnimonDexEntry:
 	text_far _AnimonDexEntry
 	text_end
 
-TsubomittoDexEntry:
+BellpepperDexEntry:
 	db "EMBER BELL@"
 	db 3,11
 	dw 410
-	text_far _TsubomittoDexEntry
+	text_far _BellpepperDexEntry
 	text_end
 
-IkariDexEntry:
+AnchorageDexEntry:
 	db "ANCHOR@"
 	db 4,7
 	dw 1540
-	text_far _IkariDexEntry
+	text_far _AnchorageDexEntry
 	text_end
 
-GrotesqueDexEntry:
+AbysslureDexEntry:
 	db "ABYSSAL@"
 	db 4,11
 	dw 1120
-	text_far _GrotesqueDexEntry
+	text_far _AbysslureDexEntry
 	text_end
 
-TurbanDexEntry:
+SpiralsterDexEntry:
 	db "SPIRAL@"
 	db 3,7
 	dw 980
-	text_far _TurbanDexEntry
+	text_far _SpiralsterDexEntry
 	text_end
 
 TwinzDexEntry:

@@ -1,4 +1,4 @@
-	db DEX_WARWOLF ; pokedex id
+	db DEX_WARWULF ; pokedex id
 
 	db  75,  85,  75,  75,  80
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 60 ; catch rate
 	db 175 ; base exp
 
-	INCBIN "gfx/pokemon/front/warwolf.pic", 0, 1 ; sprite dimensions
-	dw WarwolfPicFront, WarwolfPicBack
+	INCBIN "gfx/pokemon/front/warwulf.pic", 0, 1 ; sprite dimensions
+	dw WarwulfPicFront, WarwulfPicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

@@ -82,7 +82,7 @@ _VermilionCityMachopStompingTheLandFlatText::
 _VermilionCitySailor2Text::
 	text "S.S.ANNE is a"
 	line "famous luxury"
-	cont "cruise ship."
+	cont "plessie ship."
 
 	para "We visit VERMILION"
 	line "once a year."

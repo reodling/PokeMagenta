@@ -71,7 +71,7 @@ _SSTicketNoRoomText::
 	done
 
 _BillsHouseBillWhyDontYouGoInsteadOfMeText::
-	text "That cruise ship,"
+	text "That plessie ship,"
 	line "S.S.ANNE, is in"
 	cont "VERMILION CITY."
 	cont "Its passengers"
