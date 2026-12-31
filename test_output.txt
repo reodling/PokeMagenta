@@ -7,20 +7,20 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 53
-PENDING: 44
+PASS: 54
+PENDING: 43
 OPEN: 8
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x02c1(calc 0x02c1) | sha1=17ef7faae4470253a88dc78a7d3ef49d83e94ec1
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x57d3(calc 0x57d3) | sha1=a7ae23f7c51bd0264df9cb9facfd0d2e80c948ec
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x35a1(calc 0x35a1) | sha1=3813016155ae25b5f24726d43c8a4b30db2bb7cd
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xa704(calc 0xa704) | sha1=b7c991759e937044d3e480c02c5912db88733571
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1264521 used / 373879 free (100 banks)
+  ROMX: 1264743 used / 373657 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -40,19 +40,19 @@ OPEN: 8
   trainer parties: 58 | party mon entries: 867 | species ceiling: 177 | invalid: 0
 
 --- [PASS] T06 (goals 041, 042, 118) Map headers, .blk grids and maps.asm wiring
-  map constants: 254 | headers: 271 | wired: 255 | unwired: 16
-  .blk grids: 269 | wired headers missing _Blocks label: 0
+  map constants: 255 | headers: 272 | wired: 256 | unwired: 16
+  .blk grids: 270 | wired headers missing _Blocks label: 0
   unwired headers: BirthIsland, Colosseum, FarawayIslandExterior, FarawayIslandInterior, NavelRock, OneIslandHouse2, SeviiHouse1, SeviiHouse2, SeviiHouse3, SeviiHouse4, SeviiHouse5, SeviiHouse6, SeviiHouse7, SeviiMart, TanobyRuins, TradeCenter
   shared map IDs: UNDERGROUND_PATH_ROUTE_7 -> UndergroundPathRoute7, UndergroundPathRoute7Copy
 
 --- [PASS] T07 (goals 096, 130, 131) Warp-event validity and bidirectional pairing
-  map constants: 254 | object files: 271 | warp events: 880
+  map constants: 255 | object files: 272 | warp events: 880
   unknown destinations: 3 | out-of-range warp IDs: 0
   non-reciprocal links (excluding elevators/debug/copy maps): 0
   UNKNOWN: FarawayIslandExterior.asm: unknown destination FARAWAY_ISLAND_INTERIOR; FarawayIslandInterior.asm: unknown destination FARAWAY_ISLAND_EXTERIOR; FarawayIslandInterior.asm: unknown destination FARAWAY_ISLAND_EXTERIOR
 
 --- [PASS] T08 (goals 097) Map connection symmetry audit
-  headers scanned: 271 (wired: 255) | connections: 90 | active-build asymmetric: 0 | unwired/merged-header asymmetries: 0
+  headers scanned: 272 (wired: 256) | connections: 90 | active-build asymmetric: 0 | unwired/merged-header asymmetries: 0
 
 --- [PASS] T09 (goals 098) Event flag collision audit
   EVENT_* flags: 541 | range: $00..$9eb | duplicates: 0
@@ -82,24 +82,24 @@ OPEN: 8
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 17ef7faae4470253a88dc78a7d3ef49d83e94ec1  pokecolours.gbc; a7ae23f7c51bd0264df9cb9facfd0d2e80c948ec  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 3813016155ae25b5f24726d43c8a4b30db2bb7cd  pokecolours.gbc; b7c991759e937044d3e480c02c5912db88733571  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
 --- [INFO] T15 (goals 123, 124, 125, 126) Sevii script population and stub detection
-  Sevii-named scripts: 40 | <400 byte placeholder scripts: 15
+  Sevii-named scripts: 41 | <400 byte placeholder scripts: 15
   placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), MtEmberExterior.asm(340B), OneIslandHouse1.asm(103B), OneIslandHouse2.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 53, 'PENDING': 44, 'OPEN': 8} | categories: 10
+  statuses: {'PASS': 54, 'PENDING': 43, 'OPEN': 8} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
   not run without --clean-build
 
 --- [PASS] T18 (goals 042, 118) Map .blk dimensions vs map_const width/height
-  checked: 254 | mismatches: 0 | missing .blk: 5
+  checked: 255 | mismatches: 0 | missing .blk: 5
 
 --- [PASS] T19 (goals 101, 102) Save/SRAM layout and CGB palette table sanity
   sram.asm sections: 4 | labels: 20 | save checksum logic present: True
@@ -108,7 +108,7 @@ OPEN: 8
 
 --- [PASS] T20 (goals 051, 052, 055, 057, 059) Sevii exterior wiring, reciprocal links and wild data
   wired Sevii exteriors: 4/4 | reciprocal connections OK: 4/4 | wild data pointers: 4/4
-  NUM_MAPS=254 (LAST_MAP=$ff)
+  NUM_MAPS=255 (LAST_MAP=$ff)
 
 --- [PASS] T21 (goals 088, 089) Silver (Young Giovanni) Rocket Warehouse cameo wiring
   EVENT_SEVII_MET_SILVER flag: OK
@@ -147,8 +147,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=14 PENDING= 1 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS= 8 PENDING= 6 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS= 5 PENDING=19 OPEN= 1 FAIL= 0
-  TOTAL                  total=105 PASS=53 PENDING=44 OPEN= 8 FAIL= 0
+  Sevii Islands          total= 25 PASS= 6 PENDING=18 OPEN= 1 FAIL= 0
+  TOTAL                  total=105 PASS=54 PENDING=43 OPEN= 8 FAIL= 0
 
 --- Headless boot smoke (goal 103) ---
 PyBoy 2.9.1, pokecolours.gbc, 600 frames, window=null, sound=false
@@ -219,7 +219,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 061,Drake's Gym (NOT Trainer Tower),Sevii Islands,PENDING,"NOT Trainer Tower at all (no e-Reader/wireless/timed battle-marathon). Drake's Gym: traditional tower like Sprout Tower, challengable only after beating all the others. Drake (Orange Crew) is the leader. Reuse/repurpose TrainerTower map assets; scripts pending.",Verify Drake's Gym uses TrainerTower/repurposed assets as traditional gym/tower challenge; Drake (Orange Crew) leader; no Trainer Tower timed/e-Reader mechanics.
 062,Navel Rock Ho-Oh & Lugia Encounters,Sevii Islands,PENDING,Navel Rock Ho-Oh & Lugia encounters pending (event-map; only if map IDs/budget allow). Not a mystery-ticket distribution mechanic requirement.,Inspect NavelRock.asm for Lugia/Ho-Oh encounter scripts and event flags
 063,Birth Island Deoxys Triangle Puzzle,Sevii Islands,PENDING,Birth Island Deoxys triangle puzzle pending; optional event-map (map ID/budget constrained). No event-ticket distribution mechanic required.,Check BirthIsland.asm object movement and Deoxys battle trigger
-064,Faraway Island Mew Port,Sevii Islands,PENDING,"Faraway Island WILL be included as the place Mew can be captured (headers exist: FarawayIslandExterior/Interior; unwired, map-ID constrained). No event-ticket distribution mechanic.","Verify Old Sea Map item, FarawayIsland.asm hide-and-seek script, and Mew"
+064,Faraway Island Mew Port,Sevii Islands,PASS,"Single combined FarawayIsland map created/wired ($FE, 12x10 OVERWORLD): sailor return script + Mew static encounter (EVENT_CAUGHT_FARAWAY_MEW) + sign. FarawayIslandExterior/Interior split not used; Navel Rock/Birth Island not needed per user. Verified by build+audit+boot.","Check maps/FarawayIsland.blk, data/maps/objects/FarawayIsland.asm, scripts/FarawayIsland.asm; build/audit/boot pass."
 065,Celio Network Machine Questline,Sevii Islands,PASS,"Celio Network Machine questline is the main framing device (with Orange Crew). Celio is Prof. Ivy's assistant investigating the GS Ball (not FRLG RSE/Union Room connectivity). GS Ball macguffin: found at Ruin Valley Celebi shrine, stolen by Rockets, recovered via Rocket Warehouse mission. Ruby/Sapphire plate flow implemented in scripts/OneIslandPC.asm with LINK_CABLE reward + bag-full handling. Verified by audit.py T22/T23.",Check OneIslandPokemonCenter.asm for Celio Ruby/Sapphire state machine
 066,Orange Islands Integration into Sevii Maps,Orange Islands,OPEN,"Design decision: Orange Islands are integrated as Orange Crew events/content within Sevii maps (not a separate map set). Celio (Prof. Ivy's assistant, investigating GS Ball) + Orange Crew are the main framing device. No Gen II/III breeding/wireless/e-Reader/event-ticket mechanics required.",Verify Orange content is implemented through Sevii map headers/scripts rather than separate Orange map constants
 067,Orange Crew Trainer Class & Sprites,Orange Islands,PENDING,Trainer classes/names/parties defined; Orange gyms/events planned within Sevii maps; dedicated sprites not wired (mikan.png staged; portraits reused),"Inspect constants/trainer_constants.asm, data/trainers/parties.asm, and Sevii scripts for Orange Crew integration"

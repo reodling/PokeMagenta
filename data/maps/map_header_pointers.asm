@@ -255,4 +255,5 @@ MapHeaderPointers::
 	dw CapeBrink_h ; CAPE_BRINK
 	dw FiveIsleMeadow_h ; FIVE_ISLE_MEADOW
 	dw WaterPath_h ; WATER_PATH
+	dw FarawayIsland_h ; FARAWAY_ISLAND
 	assert_table_length NUM_MAPS

@@ -1405,3 +1405,8 @@ INCLUDE "data/maps/headers/WaterPath.asm"
 INCLUDE "scripts/WaterPath.asm"
 WaterPath_Blocks: INCBIN "maps/WaterPath.blk"
 INCLUDE "data/maps/objects/WaterPath.asm"
+
+INCLUDE "data/maps/headers/FarawayIsland.asm"
+INCLUDE "scripts/FarawayIsland.asm"
+FarawayIsland_Blocks: INCBIN "maps/FarawayIsland.blk"
+INCLUDE "data/maps/objects/FarawayIsland.asm"

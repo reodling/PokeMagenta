@@ -254,4 +254,5 @@ MapSongBanks::
 	db MUSIC_UNUSED_SONG, BANK(Music_UnusedSong) ; CAPE_BRINK
 	db MUSIC_UNUSED_SONG, BANK(Music_UnusedSong) ; FIVE_ISLE_MEADOW
 	db MUSIC_UNUSED_SONG, BANK(Music_UnusedSong) ; WATER_PATH
+	db MUSIC_DUNGEON2, BANK(Music_Dungeon2) ; FARAWAY_ISLAND
 	assert_table_length NUM_MAPS
