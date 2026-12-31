@@ -5,11 +5,11 @@ WaterLabyrinthWildMons:
 	db 45, TENTACOOL
 	db 46, KELPFIN
 	db 47, PLESSIE
-	db 48, SPIRALSTER
+	db 48, SPIRESTER
 	db 49, ANCHORAGE
 	db 50, SEADRA
 	db 51, STARMIE
-	db 52, AQUATHORN
+	db 52, KELPESSIE
 	db 53, LAPRAS
-	db 55, AQUATHORN
+	db 55, KELPESSIE
 	end_water_wildmons

@@ -14,12 +14,12 @@ WaterPathWildMons:
 	def_water_wildmons 10
 	db 45, PLESSIE
 	db 46, ANCHORAGE
-	db 47, SPIRALSTER
+	db 47, SPIRESTER
 	db 48, KELPFIN
-	db 49, ABYSSLURE
+	db 49, ABYSSEEL
 	db 50, KELPFIN
-	db 51, ABYSSLURE
-	db 52, SPIRALSTER
-	db 53, AQUATHORN
-	db 54, AQUATHORN
+	db 51, ABYSSEEL
+	db 52, SPIRESTER
+	db 53, KELPESSIE
+	db 54, KELPESSIE
 	end_water_wildmons

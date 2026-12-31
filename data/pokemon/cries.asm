@@ -202,7 +202,7 @@ CryData::
 	mon_cry SFX_CRY_04, $40, $FF ; DYNABEAR
 	mon_cry SFX_CRY_1D, $00, $80 ; KURUSU
 	mon_cry SFX_CRY_1D, $20, $A0 ; KELPFIN
-	mon_cry SFX_CRY_1D, $40, $FF ; AQUATHORN
+	mon_cry SFX_CRY_1D, $40, $FF ; KELPESSIE
 	mon_cry SFX_CRY_0F, $20, $80 ; KOTORA
 	mon_cry SFX_CRY_0F, $40, $C0 ; RAITORA
 	mon_cry SFX_CRY_1C, $30, $90 ; VOODOLL
@@ -216,6 +216,6 @@ CryData::
 	mon_cry SFX_CRY_25, $55, $D0 ; BELLPEPPER
 	mon_cry SFX_CRY_19, $20, $C0 ; ANCHORAGE
 	mon_cry SFX_CRY_19, $40, $E0 ; GUROTESU
-	mon_cry SFX_CRY_18, $30, $C0 ; SPIRALSTERN
+	mon_cry SFX_CRY_18, $30, $C0 ; SPIRESTERN
 	mon_cry SFX_CRY_1C, $20, $B0 ; TWINZ
 	assert_table_length NUM_POKEMON_INDEXES

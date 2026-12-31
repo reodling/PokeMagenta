@@ -14,12 +14,12 @@ KindleRoadWildMons:
 	def_water_wildmons 10
 	db 38, TENTACOOL
 	db 40, ANCHORAGE
-	db 41, SPIRALSTER
+	db 41, SPIRESTER
 	db 42, PLESSIE
-	db 43, ABYSSLURE
+	db 43, ABYSSEEL
 	db 44, KELPFIN
 	db 45, TENTACRUEL
 	db 46, ANCHORAGE
-	db 47, ABYSSLURE
-	db 48, AQUATHORN
+	db 47, ABYSSEEL
+	db 48, KELPESSIE
 	end_water_wildmons

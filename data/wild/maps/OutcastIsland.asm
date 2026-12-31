@@ -14,12 +14,12 @@ OutcastIslandWildMons:
 	def_water_wildmons 10
 	db 46, TENTACRUEL
 	db 47, PLESSIE
-	db 48, SPIRALSTER
+	db 48, SPIRESTER
 	db 49, ANCHORAGE
-	db 50, ABYSSLURE
+	db 50, ABYSSEEL
 	db 51, STARMIE
 	db 52, CLOYSTER
-	db 53, AQUATHORN
-	db 54, AQUATHORN
-	db 55, AQUATHORN
+	db 53, KELPESSIE
+	db 54, KELPESSIE
+	db 55, KELPESSIE
 	end_water_wildmons

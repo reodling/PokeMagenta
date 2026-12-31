@@ -203,7 +203,7 @@
 	const DYNABEAR
 	const PLESSIE
 	const KELPFIN
-	const AQUATHORN
+	const KELPESSIE
 	const KOTORA
 	const RAITORA
 	const VOODOLL
@@ -216,8 +216,8 @@
 	const ANIMON
 	const BELLPEPPER
 	const ANCHORAGE
-	const ABYSSLURE
-	const SPIRALSTER
+	const ABYSSEEL
+	const SPIRESTER
 	const TWINZ
 
 DEF NUM_POKEMON_INDEXES EQU const_value - 1

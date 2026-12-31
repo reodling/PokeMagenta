@@ -196,7 +196,7 @@ PokedexEntryPointers:
 	dw DynabearDexEntry
 	dw PlessieDexEntry
 	dw KelpfinDexEntry
-	dw AquathornDexEntry
+	dw KelpessieDexEntry
 	dw KotoraDexEntry
 	dw RaitoraDexEntry
 	dw VoodollDexEntry
@@ -209,8 +209,8 @@ PokedexEntryPointers:
 	dw AnimonDexEntry
 	dw BellpepperDexEntry
 	dw AnchorageDexEntry
-	dw AbysslureDexEntry
-	dw SpiralsterDexEntry
+	dw AbysseelDexEntry
+	dw SpiresterDexEntry
 	dw TwinzDexEntry
 	assert_table_length NUM_POKEMON_INDEXES
 
@@ -1333,11 +1333,11 @@ KelpfinDexEntry:
 	text_far _KelpfinDexEntry
 	text_end
 
-AquathornDexEntry:
+KelpessieDexEntry:
 	db "LEVIATHAN@"
 	db 6,11
 	dw 2100
-	text_far _AquathornDexEntry
+	text_far _KelpessieDexEntry
 	text_end
 
 KotoraDexEntry:
@@ -1424,18 +1424,18 @@ AnchorageDexEntry:
 	text_far _AnchorageDexEntry
 	text_end
 
-AbysslureDexEntry:
+AbysseelDexEntry:
 	db "ABYSSAL@"
 	db 4,11
 	dw 1120
-	text_far _AbysslureDexEntry
+	text_far _AbysseelDexEntry
 	text_end
 
-SpiralsterDexEntry:
+SpiresterDexEntry:
 	db "SPIRAL@"
 	db 3,7
 	dw 980
-	text_far _SpiralsterDexEntry
+	text_far _SpiresterDexEntry
 	text_end
 
 TwinzDexEntry:

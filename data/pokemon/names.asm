@@ -196,7 +196,7 @@ MonsterNames::
 	dname "DYNABEAR"
 	dname "PLESSIE"
 	dname "KELPFIN"
-	dname "AQUATHORN"
+	dname "KELPESSIE"
 	dname "KOTORA"
 	dname "RAITORA"
 	dname "VOODOLL"
@@ -209,7 +209,7 @@ MonsterNames::
 	dname "ANIMON"
 	dname "BELLPEPPER"
 	dname "ANCHORAGE"
-	dname "ABYSSLURE"
-	dname "SPIRALSTER"
+	dname "ABYSSEEL"
+	dname "SPIRESTER"
 	dname "TWINZ"
 	assert_table_length NUM_POKEMON_INDEXES

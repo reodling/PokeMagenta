@@ -205,7 +205,7 @@ EvosMovesPointerTable:
 	dw DynabearEvosMoves
 	dw PlessieEvosMoves
 	dw KelpfinEvosMoves
-	dw AquathornEvosMoves
+	dw KelpessieEvosMoves
 	dw KotoraEvosMoves
 	dw RaitoraEvosMoves
 	dw VoodollEvosMoves
@@ -218,8 +218,8 @@ EvosMovesPointerTable:
 	dw AnimonEvosMoves
 	dw BellpepperEvosMoves
 	dw AnchorageEvosMoves
-	dw AbysslureEvosMoves
-	dw SpiralsterEvosMoves
+	dw AbysseelEvosMoves
+	dw SpiresterEvosMoves
 	dw TwinzEvosMoves
 	assert_table_length NUM_POKEMON_INDEXES
 
@@ -486,7 +486,7 @@ GyaradosEvosMoves:
 ShellderEvosMoves:
 ; Evolutions
 	db EVOLVE_ITEM, WATER_STONE, 1, CLOYSTER
-	db EVOLVE_ITEM, MOON_STONE, 1, SPIRALSTER
+	db EVOLVE_ITEM, MOON_STONE, 1, SPIRESTER
 	db 0
 ; Learnset
 	db 18, SUPERSONIC
@@ -2387,7 +2387,7 @@ PlessieEvosMoves:
 
 KelpfinEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 32, AQUATHORN
+	db EVOLVE_LEVEL, 32, KELPESSIE
 	db 0
 ; Learnset
 	db 10, WATER_GUN
@@ -2396,7 +2396,7 @@ KelpfinEvosMoves:
 	db 50, BODY_SLAM
 	db 0
 
-AquathornEvosMoves:
+KelpessieEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2519,7 +2519,7 @@ BellpepperEvosMoves:
 
 AnchorageEvosMoves:
 ; Evolutions
-	db EVOLVE_LEVEL, 38, ABYSSLURE
+	db EVOLVE_LEVEL, 38, ABYSSEEL
 	db 0
 ; Learnset
 	db 12, RAGE
@@ -2529,7 +2529,7 @@ AnchorageEvosMoves:
 	db 48, SLAM
 	db 0
 
-AbysslureEvosMoves:
+AbysseelEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset
@@ -2540,7 +2540,7 @@ AbysslureEvosMoves:
 	db 56, SLAM
 	db 0
 
-SpiralsterEvosMoves:
+SpiresterEvosMoves:
 ; Evolutions
 	db 0
 ; Learnset

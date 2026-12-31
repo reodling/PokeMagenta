@@ -1,4 +1,4 @@
-	db DEX_AQUATHORN ; pokedex id
+	db DEX_KELPESSIE ; pokedex id
 
 	db  75,  60,  70,  65,  60
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 45 ; catch rate
 	db 210 ; base exp
 
-	INCBIN "gfx/pokemon/front/aquathorn.pic", 0, 1 ; sprite dimensions
-	dw AquathornPicFront, AquathornPicBack
+	INCBIN "gfx/pokemon/front/kelpessie.pic", 0, 1 ; sprite dimensions
+	dw KelpessiePicFront, KelpessiePicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

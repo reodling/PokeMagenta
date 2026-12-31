@@ -15,11 +15,11 @@ BondBridgeWildMons:
 	db 41, TENTACOOL
 	db 42, ANCHORAGE
 	db 43, PLESSIE
-	db 44, SPIRALSTER
+	db 44, SPIRESTER
 	db 45, KELPFIN
-	db 46, ABYSSLURE
+	db 46, ABYSSEEL
 	db 47, TENTACRUEL
 	db 48, KELPFIN
-	db 49, ABYSSLURE
-	db 50, AQUATHORN
+	db 49, ABYSSEEL
+	db 50, KELPESSIE
 	end_water_wildmons

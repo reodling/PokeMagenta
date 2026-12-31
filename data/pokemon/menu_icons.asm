@@ -158,7 +158,7 @@ MonPartyData:
 	nybble ICON_MON      ; DYNABEAR
 	nybble ICON_WATER    ; PLESSIE
 	nybble ICON_WATER    ; KELPFIN
-	nybble ICON_WATER    ; AQUATHORN
+	nybble ICON_WATER    ; KELPESSIE
 	nybble ICON_QUADRUPED; KOTORA
 	nybble ICON_QUADRUPED; RAITORA
 	nybble ICON_MON      ; VOODOLL
@@ -171,7 +171,7 @@ MonPartyData:
 	nybble ICON_MON      ; ANIMON
 	nybble ICON_GRASS    ; BELLPEPPER
 	nybble ICON_WATER    ; ANCHORAGE
-	nybble ICON_WATER    ; ABYSSLURE
-	nybble ICON_HELIX    ; SPIRALSTER
+	nybble ICON_WATER    ; ABYSSEEL
+	nybble ICON_HELIX    ; SPIRESTER
 	nybble ICON_MON      ; TWINZ
 	end_nybble_array NUM_POKEMON

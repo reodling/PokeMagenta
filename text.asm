@@ -328,7 +328,7 @@ _KelpfinDexEntry::
 	next "coral reefs."
 	dex
 
-_AquathornDexEntry::
+_KelpessieDexEntry::
 	text "Ruler of deep ocean"
 	next "currents, it commands"
 	next "both waves and lush"
@@ -419,14 +419,14 @@ _AnchorageDexEntry::
 	next "tropical storms."
 	dex
 
-_AbysslureDexEntry::
+_AbysseelDexEntry::
 	text "Its eerie glowing"
 	next "lure pierces the"
 	next "pitch-black trenches"
 	next "of the deep sea."
 	dex
 
-_SpiralsterDexEntry::
+_SpiresterDexEntry::
 	text "A heavy spiral shell"
 	next "armored with toxic"
 	next "icespikes protects"

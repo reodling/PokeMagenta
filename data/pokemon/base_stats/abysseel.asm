@@ -1,4 +1,4 @@
-	db DEX_ABYSSLURE ; pokedex id
+	db DEX_ABYSSEEL ; pokedex id
 
 	db  75,  70,  75,  65,  85
 	; hp  atk  def  spd  spc
@@ -7,8 +7,8 @@
 	db 45 ; catch rate
 	db 198 ; base exp
 
-	INCBIN "gfx/pokemon/front/abysslure.pic", 0, 1 ; sprite dimensions
-	dw AbysslurePicFront, AbysslurePicBack
+	INCBIN "gfx/pokemon/front/abysseel.pic", 0, 1 ; sprite dimensions
+	dw AbysseelPicFront, AbysseelPicBack
 
 	db TACKLE, GROWL, NO_MOVE, NO_MOVE ; level 1 learnset
 	db GROWTH_MEDIUM_SLOW ; growth rate

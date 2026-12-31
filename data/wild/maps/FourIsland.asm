@@ -8,8 +8,8 @@ FourIslandWildMons:
 	db 46, KELPFIN
 	db 47, DEWGONG
 	db 48, CLOYSTER
-	db 49, SPIRALSTER
-	db 50, AQUATHORN
+	db 49, SPIRESTER
+	db 50, KELPESSIE
 	db 51, LAPRAS
-	db 52, AQUATHORN
+	db 52, KELPESSIE
 	end_water_wildmons

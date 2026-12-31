@@ -4,12 +4,12 @@ SevenIslandWildMons:
 	def_water_wildmons 10
 	db 45, PLESSIE
 	db 46, ANCHORAGE
-	db 48, SPIRALSTER
-	db 50, ABYSSLURE
+	db 48, SPIRESTER
+	db 50, ABYSSEEL
 	db 50, ANCHORAGE
-	db 52, AQUATHORN
-	db 52, SPIRALSTER
-	db 54, ABYSSLURE
-	db 54, AQUATHORN
-	db 55, AQUATHORN
+	db 52, KELPESSIE
+	db 52, SPIRESTER
+	db 54, ABYSSEEL
+	db 54, KELPESSIE
+	db 55, KELPESSIE
 	end_water_wildmons

@@ -638,7 +638,7 @@ data/pokemon/base_stats/aerodactyl.asm
 data/pokemon/base_stats/alakazam.asm
 data/pokemon/base_stats/animon.asm
 data/pokemon/base_stats/kelpfin.asm
-data/pokemon/base_stats/aquathorn.asm
+data/pokemon/base_stats/kelpessie.asm
 data/pokemon/base_stats/arbok.asm
 data/pokemon/base_stats/arcanine.asm
 data/pokemon/base_stats/articuno.asm
@@ -689,7 +689,7 @@ data/pokemon/base_stats/golduck.asm
 data/pokemon/base_stats/golem.asm
 data/pokemon/base_stats/graveler.asm
 data/pokemon/base_stats/grimer.asm
-data/pokemon/base_stats/abysslure.asm
+data/pokemon/base_stats/abysseel.asm
 data/pokemon/base_stats/growlithe.asm
 data/pokemon/base_stats/gyarados.asm
 data/pokemon/base_stats/haunter.asm
@@ -786,7 +786,7 @@ data/pokemon/base_stats/tauros.asm
 data/pokemon/base_stats/tentacool.asm
 data/pokemon/base_stats/tentacruel.asm
 data/pokemon/base_stats/bellpepper.asm
-data/pokemon/base_stats/spiralster.asm
+data/pokemon/base_stats/spirester.asm
 data/pokemon/base_stats/twinz.asm
 data/pokemon/base_stats/vaporeon.asm
 data/pokemon/base_stats/venomoth.asm

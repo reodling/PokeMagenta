@@ -4,7 +4,7 @@ RuinValleyWildMons:
 	db 48, BOMBOON
 	db 49, OMANYTE
 	db 50, KABUTO
-	db 51, ABYSSLURE
+	db 51, ABYSSEEL
 	db 52, TWINZ
 	db 53, AERODACTYL
 	db 54, VOODOLL

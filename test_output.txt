@@ -15,8 +15,8 @@ OPEN: 8
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x0311(calc 0x0311) | sha1=d41ce44f8eb0ea253b18a4247490f5b1f97b8212
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x5823(calc 0x5823) | sha1=bafbaf01aae06fac8bd5db4e54a50bcf6ad58b84
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x027b(calc 0x027b) | sha1=6abfd6ae1e6105d9ce5dbc881175bc0404f41c38
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x578d(calc 0x578d) | sha1=90d36cf3b57faf133b55f33dc1eb27a02e0fa37a
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
@@ -33,7 +33,7 @@ OPEN: 8
   flag-count distribution: {10: 7, 11: 1, 12: 1, 13: 4, 14: 10, 15: 14, 16: 16, 17: 10, 18: 14, 19: 9, 20: 16, 21: 5, 22: 2, 23: 11, 24: 9, 25: 2, 26: 6, 27: 9, 28: 7, 29: 1, 30: 2, 32: 3, 33: 2, 34: 2, 35: 1, 36: 3, 57: 1}
 
 --- [PASS] T04 (goals 024) Wild encounter species-ID bounds check
-  NUM_POKEMON=174 (DEX entries=174) | species ID ceiling=177 (178 constants) | beyond Pokédex: ABYSSLURE, SPIRALSTER, TWINZ
+  NUM_POKEMON=174 (DEX entries=174) | species ID ceiling=177 (178 constants) | beyond Pokédex: ABYSSEEL, SPIRESTER, TWINZ
   wild files=89 | encounter entries=970 | invalid species=0
 
 --- [PASS] T05 (goals 025) Trainer party species and level bounds check
@@ -82,7 +82,7 @@ OPEN: 8
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> d41ce44f8eb0ea253b18a4247490f5b1f97b8212  pokecolours.gbc; bafbaf01aae06fac8bd5db4e54a50bcf6ad58b84  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 6abfd6ae1e6105d9ce5dbc881175bc0404f41c38  pokecolours.gbc; 90d36cf3b57faf133b55f33dc1eb27a02e0fa37a  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
