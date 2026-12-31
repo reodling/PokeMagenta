@@ -7,8 +7,8 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 66
-PENDING: 31
+PASS: 67
+PENDING: 30
 OPEN: 8
 
 --- Unified audit CLI (audit.py --all) ---
@@ -92,7 +92,7 @@ OPEN: 8
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 66, 'PENDING': 31, 'OPEN': 8} | categories: 10
+  statuses: {'PASS': 67, 'PENDING': 30, 'OPEN': 8} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -147,8 +147,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS= 9 PENDING=15 OPEN= 1 FAIL= 0
-  TOTAL                  total=105 PASS=66 PENDING=31 OPEN= 8 FAIL= 0
+  Sevii Islands          total= 25 PASS=10 PENDING=14 OPEN= 1 FAIL= 0
+  TOTAL                  total=105 PASS=67 PENDING=30 OPEN= 8 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -205,7 +205,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 043,Sevii Spatial Converter Script,Sevii Islands,PASS,"convert_sevii_spatial.py present; --dry-run exits 0 and reports 21/21 Sevii maps complete, 0 merged vestigial maps wired.",Run python3 convert_sevii_spatial.py --dry-run and check exit code 0
 044,Sevii Tileset Compatibility Validation,Sevii Islands,PASS,audit.py sevii-tiles now clean: checked=251 invalid=0. Fixed out-of-range .blk bytes (mod blockset size) in DottedHole/LostCave/MtEmberInterior/PatternBush/RocketWarehouse/SevaultCanyon.,Execute python3 audit.py sevii-tiles to confirm zero invalid tile IDs
 045,Sevii Block Collision Integrity Check,Sevii Islands,PASS,audit.py sevii-blocks command present; checked=251 mismatches=0 (all wired map .blk sizes match map_const dims).,Execute python3 audit.py sevii-blocks against kanto_reference_blocks.py
-046,Sevii Wild Encounters Population,Sevii Islands,PENDING,Wild encounter species bounds pass (T04). Sevii wild encounters populated where maps wired; no breeding/daycare egg mechanics anywhere.,Verify generated wild encounter headers in data/wild/maps/ for Sevii maps
+046,Sevii Wild Encounters Population,Sevii Islands,PASS,"Wild data present for all encounter Sevii maps (One/Four/Five/Six/Seven Island, KindleRoad, MtEmberExterior/Interior, BerryForest, IcefallCave, PatternBush, RuinValley, SevaultCanyon, LostCave, DottedHole, OutcastIsland, WaterLabyrinth) with grass/water pointers in data/wild/grass_water.asm. Town/indoor/no-encounter maps (TwoIsland, ThreeIsland, RocketWarehouse, FarawayIsland->Nothing) intentionally have no wild encounter table. T04 species bounds PASS.",Verify data/wild/maps/*.asm for Sevii maps and dw pointers in data/wild/grass_water.asm; audit T04 passes.
 047,Vermilion Seagallop Ferry Warp,Sevii Islands,PASS,VermilionCity sailor sets destination ONE_ISLAND; return ferry from Sevii towns goes to VERMILION_CITY; multi-island route menu not implemented,Inspect scripts/VermilionCity.asm sailor script for ONE_ISLAND warp
 048,One Island Town & Treasure Beach,Sevii Islands,PENDING,OneIsland map/scripts included and reachable by ferry; no TreasureBeach map/warp; SummerBeachHouse included in maps.asm but no overworld warp reaches it,Inspect maps/OneIsland.asm and TreasureBeach.asm for valid warp exits
 049,Kindle Road & Mt. Ember Exterior,Sevii Islands,PASS,"Mt. Ember Ruby plate pickup wired: toggleable_objects row, EVENT_SEVII_FOUND_RUBY + predef HideObject in scripts/MtEmberInterior.asm, T23 audit check verified. Connected to Celio questline goal 065.",Check KindleRoad.asm and MtEmberExterior.asm object events and collision
