@@ -7,20 +7,20 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 51
-PENDING: 47
+PASS: 52
+PENDING: 46
 OPEN: 7
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x6bde(calc 0x6bde) | sha1=5dc7c0a3c2fcbf03ba4750dab8a6da1433ad1ad7
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x7d38(calc 0x7d38) | sha1=68df4c143799b1c0f18d86e766e7b078361118b0
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x9dc2(calc 0x9dc2) | sha1=7f8a39d9a6a75d6b66223995688ce4983caaf832
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xbaba(calc 0xbaba) | sha1=478a0225ecdb11efad2081c8681c04d2f32529c1
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1263305 used / 375095 free (100 banks)
+  ROMX: 1264322 used / 374078 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -82,17 +82,17 @@ OPEN: 7
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 5dc7c0a3c2fcbf03ba4750dab8a6da1433ad1ad7  pokecolours.gbc; 68df4c143799b1c0f18d86e766e7b078361118b0  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 7f8a39d9a6a75d6b66223995688ce4983caaf832  pokecolours.gbc; 478a0225ecdb11efad2081c8681c04d2f32529c1  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
 --- [INFO] T15 (goals 123, 124, 125, 126) Sevii script population and stub detection
-  Sevii-named scripts: 40 | <400 byte placeholder scripts: 17
-  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), MtEmberExterior.asm(340B), MtEmberInterior.asm(340B), OneIslandHouse1.asm(103B), OneIslandHouse2.asm(103B), OneIslandPC.asm(390B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
+  Sevii-named scripts: 40 | <400 byte placeholder scripts: 16
+  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), MtEmberExterior.asm(340B), MtEmberInterior.asm(340B), OneIslandHouse1.asm(103B), OneIslandHouse2.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 51, 'PENDING': 47, 'OPEN': 7} | categories: 10
+  statuses: {'PASS': 52, 'PENDING': 46, 'OPEN': 7} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -119,7 +119,15 @@ OPEN: 7
   dialogue text defined: OK
   linked in ROM: OK
 
-Checks: 21 | INFO=1, PASS=19, SKIP=1
+--- [PASS] T22 (goals 065, 046) Celio Network Machine questline wiring
+  Celio + Bill text pointers: OK
+  Ruby/Sapphire story flags: OK
+  Ruby & Sapphire hand-in flags set: OK
+  LINK_CABLE reward + bag-full branch: OK
+  dialogue text defined: OK
+  linked in ROM: OK
+
+Checks: 22 | INFO=1, PASS=20, SKIP=1
 
 Progress by category (105 goals):
   Battle Mechanics       total=  7 PASS= 7 PENDING= 0 OPEN= 0 FAIL= 0
@@ -131,8 +139,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=14 PENDING= 1 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS= 8 PENDING= 6 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS= 3 PENDING=22 OPEN= 0 FAIL= 0
-  TOTAL                  total=105 PASS=51 PENDING=47 OPEN= 7 FAIL= 0
+  Sevii Islands          total= 25 PASS= 4 PENDING=21 OPEN= 0 FAIL= 0
+  TOTAL                  total=105 PASS=52 PENDING=46 OPEN= 7 FAIL= 0
 
 --- Headless boot smoke (goal 103) ---
 PyBoy 2.9.1, pokecolours.gbc, 600 frames, window=null, sound=false
@@ -204,7 +212,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 062,Navel Rock Ho-Oh & Lugia Encounters,Sevii Islands,PENDING,Verify MysticTicket warp & static birds,Inspect NavelRock.asm for Lugia/Ho-Oh encounter scripts and event flags
 063,Birth Island Deoxys Triangle Puzzle,Sevii Islands,PENDING,Verify AuroraTicket & triangle step logic,Check BirthIsland.asm object movement and Deoxys battle trigger
 064,Faraway Island Mew Port,Sevii Islands,PENDING,"Faraway Island scripts/text exist, but headers/map constants are not included in build; not reachable","Verify Old Sea Map item, FarawayIsland.asm hide-and-seek script, and Mew"
-065,Celio Network Machine Questline,Sevii Islands,PENDING,Verify Ruby & Sapphire plate hand-in,Check OneIslandPokemonCenter.asm for Celio Ruby/Sapphire state machine
+065,Celio Network Machine Questline,Sevii Islands,PASS,"Celio Network Machine questline implemented in scripts/OneIslandPC.asm + text/OneIslandPC.asm: 4-state Ruby/Sapphire hand-in using EVENT_SEVII_MET_CELIO/FOUND_RUBY/GAVE_RUBY/GAVE_SAPPHIRE/GIDEON_STOLE_SAPPHIRE/BEAT_ROCKET_WAREHOUSE, 10 dialogue strings, Bill hint branches, LINK_CABLE reward with bag-full handling. Verified by audit.py T22.",Check OneIslandPokemonCenter.asm for Celio Ruby/Sapphire state machine
 066,Orange Islands Integration into Sevii Maps,Orange Islands,OPEN,Design: The Orange Islands are not a separate map set; all Orange locations/events are added to Sevii maps/events. No standalone Valencia/Mikan/Navel/Trovita/Kumquat/Pummelo map constants planned; Sevii map constants exist.,Verify Orange content is implemented through Sevii map headers/scripts rather than separate Orange map constants
 067,Orange Crew Trainer Class & Sprites,Orange Islands,PENDING,Trainer classes/names/parties defined; Orange gyms/events planned within Sevii maps; dedicated sprites not wired (mikan.png staged; portraits reused),"Inspect constants/trainer_constants.asm, data/trainers/parties.asm, and Sevii scripts for Orange Crew integration"
 068,Cissy (Mikan Island) Gym & Roster,Orange Islands,PENDING,"Cissy party defined; planned as a Sevii Islands event (Mikan-themed), no standalone MikanGym map/script wired; reuses Misty portrait",Check Cissy party in data/trainers/parties.asm and planned Sevii event script/map

@@ -654,6 +654,35 @@ def check_silver_cameo():
     return ("PASS" if ok else "FAIL", lines)
 
 
+@register("T22", ["065", "046"], "Celio Network Machine questline wiring")
+def check_celio_quest():
+    scr = read("scripts/OneIslandPC.asm")
+    txt = read("text/OneIslandPC.asm")
+    sym = read("pokecolours.sym") if (ROOT / "pokecolours.sym").exists() else ""
+    flags = ["EVENT_SEVII_MET_CELIO", "EVENT_SEVII_FOUND_RUBY", "EVENT_SEVII_GAVE_RUBY",
+             "EVENT_SEVII_GAVE_SAPPHIRE", "EVENT_SEVII_GIDEON_STOLE_SAPPHIRE",
+             "EVENT_SEVII_BEAT_ROCKET_WAREHOUSE"]
+    checks = {
+        "Celio + Bill text pointers": ("dw_const OneIslandPCCelioText" in scr and
+                                       "dw_const OneIslandPCBillText" in scr),
+        "Ruby/Sapphire story flags": ("SetEvent EVENT_SEVII_MET_CELIO" in scr and
+                                      all(f"CheckEvent {f}" in scr for f in flags[1:])),
+        "Ruby & Sapphire hand-in flags set": ("SetEvent EVENT_SEVII_GAVE_RUBY" in scr and
+                                              "SetEvent EVENT_SEVII_GAVE_SAPPHIRE" in scr),
+        "LINK_CABLE reward + bag-full branch": ("lb bc, LINK_CABLE, 1" in scr and
+                                                ".bag_full" in scr),
+        "dialogue text defined": all(f"_{n}::" in txt for n in [
+            "OneIslandPCCelioIntroText", "OneIslandPCCelioFindRubyText",
+            "OneIslandPCCelioGotRubyText", "OneIslandPCCelioSapphireStolenText",
+            "OneIslandPCCelioNeedSapphireText", "OneIslandPCCelioGotSapphireText",
+            "OneIslandPCCelioBagFullText", "OneIslandPCCelioOnlineText",
+            "OneIslandPCBillHintText", "OneIslandPCBillOnlineText"]),
+        "linked in ROM": "OneIslandPCCelioText" in sym and "_OneIslandPCCelioOnlineText" in sym,
+    }
+    lines = [f"{k}: {'OK' if v else 'MISSING'}" for k, v in checks.items()]
+    return ("PASS" if all(checks.values()) else "FAIL", lines)
+
+
 def main():
     ap = argparse.ArgumentParser(description="PokeColours detailed goal audit")
     ap.add_argument("--out", help="write full text report to this path")
