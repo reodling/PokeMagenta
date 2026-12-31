@@ -250,10 +250,6 @@ WildDataPointers:
 	dw OutcastIslandWildMons
 	dw RuinValleyWildMons
 	dw Nothing ; SEVII_POKECENTER
-	dw BondBridgeWildMons ; BOND_BRIDGE
-	dw CapeBrinkWildMons ; CAPE_BRINK
-	dw FiveIsleMeadowWildMons ; FIVE_ISLE_MEADOW
-	dw WaterPathWildMons ; WATER_PATH
 	dw Nothing ; FARAWAY_ISLAND
 	assert_table_length NUM_MAPS
 	dw -1 ; end

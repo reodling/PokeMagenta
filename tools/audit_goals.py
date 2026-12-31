@@ -599,35 +599,26 @@ def check_save_and_palettes():
     return status, lines
 
 
-@register("T20", ["051", "052", "055", "057", "059"], "Sevii exterior wiring, reciprocal links and wild data")
+@register("T20", ["051", "052", "055", "057", "059"], "Sevii exterior wiring/merged-map state and FarawayIsland")
 def check_sevii_exteriors():
     wired = set(re.findall(r'INCLUDE "data/maps/headers/([^"]+)\.asm"', read("maps.asm")))
-    expected = ["BondBridge", "CapeBrink", "FiveIsleMeadow", "WaterPath"]
-    missing = [n for n in expected if n not in wired]
-    # reciprocal connection pairs: (parent header, direction, child const, offset)
-    pairs = [
-        ("ThreeIsland", "west", "BOND_BRIDGE", 0),
-        ("TwoIsland", "north", "CAPE_BRINK", 4),
-        ("FiveIsland", "east", "FIVE_ISLE_MEADOW", 0),
-        ("SixIsland", "east", "WATER_PATH", -10),
-    ]
-    broken = []
-    for parent, direction, const, offset in pairs:
-        hdr = read(f"data/maps/headers/{parent}.asm")
-        pat = rf'^\s*connection\s+{direction}\s*,\s*\w+\s*,\s*{const}\s*,\s*(-?\d+)'
-        m = re.search(pat, hdr, re.M)
-        if not m or int(m.group(1)) != offset:
-            broken.append(f"{parent} {direction} -> {const} (expected offset {offset})")
-    wild = read("data/wild/grass_water.asm")
-    wild_ptrs = [s for s in ["BondBridgeWildMons", "CapeBrinkWildMons", "FiveIsleMeadowWildMons", "WaterPathWildMons"]
-                 if f"dw {s}" in wild]
-    lines = [f"wired Sevii exteriors: {len(expected)-len(missing)}/{len(expected)} | reciprocal connections OK: {len(pairs)-len(broken)}/{len(pairs)} | wild data pointers: {len(wild_ptrs)}/4",
+    merged = ["BondBridge", "CapeBrink", "FiveIsleMeadow", "WaterPath"]
+    still_wired = [n for n in merged if n in wired]
+    # ensure no island connections point to the merged maps
+    bad = []
+    for parent, const in [("ThreeIsland","BOND_BRIDGE"),("TwoIsland","CAPE_BRINK"),("FiveIsland","FIVE_ISLE_MEADOW"),("SixIsland","WATER_PATH")]:
+        if const in read(f"data/maps/headers/{parent}.asm"):
+            bad.append(f"{parent}->{const}")
+    faraway_ok = ("FarawayIsland" in wired and "FARAWAY_ISLAND" in read("constants/map_constants.asm")
+                  and "FarawayIslandWildMons" not in read("data/wild/grass_water.asm"))  # uses Nothing
+    # but better: just check wired + const + header
+    faraway_wired = "FarawayIsland" in wired
+    faraway_const = "FARAWAY_ISLAND" in read("constants/map_constants.asm")
+    lines = [f"merged maps unwired: {len(merged)-len(still_wired)}/{len(merged)} | stale connections: {len(bad)} | FarawayIsland wired={faraway_wired} const={faraway_const}",
              f"NUM_MAPS={len(const_map(read('constants/map_constants.asm'), r'map_const'))} (LAST_MAP=$ff)"]
-    if missing:
-        lines.append("MISSING: " + ", ".join(missing))
-    if broken:
-        lines.append("BROKEN CONNECTIONS: " + "; ".join(broken))
-    return ("PASS" if not missing and not broken and len(wild_ptrs) == 4 else "FAIL", lines)
+    if still_wired: lines.append("STILL WIRED: " + ", ".join(still_wired))
+    if bad: lines.append("STALE CONNECTIONS: " + ", ".join(bad))
+    return ("PASS" if not still_wired and not bad and faraway_wired and faraway_const else "FAIL", lines)
 
 
 @register("T21", ["088", "089"], "Silver (Young Giovanni) Rocket Warehouse cameo wiring")

@@ -401,11 +401,7 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const OUTCAST_ISLAND, 30, 42
 	map_const RUIN_VALLEY, 24, 20
 	map_const SEVII_POKECENTER, 7, 4
-	map_const BOND_BRIDGE,                   14, 30 ; $fa
-	map_const CAPE_BRINK,                    20, 22 ; $fb
-	map_const FIVE_ISLE_MEADOW,              22, 35 ; $fc
-	map_const WATER_PATH,                    30, 40 ; $fd
-	map_const FARAWAY_ISLAND,                12, 10 ; $fe
+	map_const FARAWAY_ISLAND,                12, 10 ; $fa
 DEF NUM_MAPS EQU const_value
 
 ; Indoor maps, such as houses, use this as the Map ID in their exit warps

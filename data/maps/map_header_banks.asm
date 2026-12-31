@@ -251,9 +251,5 @@ MapHeaderBanks::
 	db BANK(OutcastIsland_h) ; OUTCAST_ISLAND
 	db BANK(RuinValley_h) ; RUIN_VALLEY
 	db BANK(SeviiPokecenter_h) ; SEVII_POKECENTER
-	db BANK(BondBridge_h) ; BOND_BRIDGE
-	db BANK(CapeBrink_h) ; CAPE_BRINK
-	db BANK(FiveIsleMeadow_h) ; FIVE_ISLE_MEADOW
-	db BANK(WaterPath_h) ; WATER_PATH
 	db BANK(FarawayIsland_h) ; FARAWAY_ISLAND
 	assert_table_length NUM_MAPS

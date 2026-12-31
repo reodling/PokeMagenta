@@ -15,12 +15,12 @@ OPEN: 8
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x35a1(calc 0x35a1) | sha1=3813016155ae25b5f24726d43c8a4b30db2bb7cd
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xa704(calc 0xa704) | sha1=b7c991759e937044d3e480c02c5912db88733571
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x2367(calc 0x2367) | sha1=253b811481d473805032d2b0eb9fca900ba9918c
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x073f(calc 0x073f) | sha1=c3e205a1d6018ed106473e8ad88f6ad83eba7b62
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1264743 used / 373657 free (100 banks)
+  ROMX: 1261590 used / 376810 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -40,19 +40,21 @@ OPEN: 8
   trainer parties: 58 | party mon entries: 867 | species ceiling: 177 | invalid: 0
 
 --- [PASS] T06 (goals 041, 042, 118) Map headers, .blk grids and maps.asm wiring
-  map constants: 255 | headers: 272 | wired: 256 | unwired: 16
+  map constants: 251 | headers: 272 | wired: 252 | unwired: 20
   .blk grids: 270 | wired headers missing _Blocks label: 0
-  unwired headers: BirthIsland, Colosseum, FarawayIslandExterior, FarawayIslandInterior, NavelRock, OneIslandHouse2, SeviiHouse1, SeviiHouse2, SeviiHouse3, SeviiHouse4, SeviiHouse5, SeviiHouse6, SeviiHouse7, SeviiMart, TanobyRuins, TradeCenter
+  unwired headers: BirthIsland, BondBridge, CapeBrink, Colosseum, FarawayIslandExterior, FarawayIslandInterior, FiveIsleMeadow, NavelRock, OneIslandHouse2, SeviiHouse1, SeviiHouse2, SeviiHouse3, SeviiHouse4, SeviiHouse5, SeviiHouse6, SeviiHouse7, SeviiMart, TanobyRuins, TradeCenter, WaterPath
   shared map IDs: UNDERGROUND_PATH_ROUTE_7 -> UndergroundPathRoute7, UndergroundPathRoute7Copy
 
---- [PASS] T07 (goals 096, 130, 131) Warp-event validity and bidirectional pairing
-  map constants: 255 | object files: 272 | warp events: 880
+--- [FAIL] T07 (goals 096, 130, 131) Warp-event validity and bidirectional pairing
+  map constants: 251 | object files: 272 | warp events: 880
   unknown destinations: 3 | out-of-range warp IDs: 0
-  non-reciprocal links (excluding elevators/debug/copy maps): 0
+  non-reciprocal links (excluding elevators/debug/copy maps): 8
   UNKNOWN: FarawayIslandExterior.asm: unknown destination FARAWAY_ISLAND_INTERIOR; FarawayIslandInterior.asm: unknown destination FARAWAY_ISLAND_EXTERIOR; FarawayIslandInterior.asm: unknown destination FARAWAY_ISLAND_EXTERIOR
+  NON-RECIPROCAL: BERRY_FOREST(6,13) -> THREE_ISLAND#1 returns to THREE_ISLAND_HOUSE_1#1; BOND_BRIDGE(2,4) -> BERRY_FOREST#1 returns to THREE_ISLAND#1; DOTTED_HOLE(9,19) -> SIX_ISLAND#1 returns to SEVII_POKECENTER#1; FIVE_ISLE_MEADOW(18,19) -> ROCKET_WAREHOUSE#1 returns to FIVE_ISLAND#1; PATTERN_BUSH(6,13) -> SIX_ISLAND#1 returns to SEVII_POKECENTER#1; ROCKET_WAREHOUSE(17,18) -> FIVE_ISLAND#1 returns to SEVII_POKECENTER#1; WATER_PATH(5,4) -> PATTERN_BUSH#1 returns to SIX_ISLAND#1; WATER_PATH(7,11) -> DOTTED_HOLE#1 returns to SIX_ISLAND#1
 
 --- [PASS] T08 (goals 097) Map connection symmetry audit
-  headers scanned: 272 (wired: 256) | connections: 90 | active-build asymmetric: 0 | unwired/merged-header asymmetries: 0
+  headers scanned: 272 (wired: 252) | connections: 86 | active-build asymmetric: 0 | unwired/merged-header asymmetries: 4
+  UNWIRED/MERGED (informational): BOND_BRIDGE, CAPE_BRINK, FIVE_ISLE_MEADOW, WATER_PATH
 
 --- [PASS] T09 (goals 098) Event flag collision audit
   EVENT_* flags: 541 | range: $00..$9eb | duplicates: 0
@@ -82,7 +84,7 @@ OPEN: 8
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 3813016155ae25b5f24726d43c8a4b30db2bb7cd  pokecolours.gbc; b7c991759e937044d3e480c02c5912db88733571  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 253b811481d473805032d2b0eb9fca900ba9918c  pokecolours.gbc; c3e205a1d6018ed106473e8ad88f6ad83eba7b62  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
@@ -99,16 +101,16 @@ OPEN: 8
   not run without --clean-build
 
 --- [PASS] T18 (goals 042, 118) Map .blk dimensions vs map_const width/height
-  checked: 255 | mismatches: 0 | missing .blk: 5
+  checked: 251 | mismatches: 0 | missing .blk: 5
 
 --- [PASS] T19 (goals 101, 102) Save/SRAM layout and CGB palette table sanity
   sram.asm sections: 4 | labels: 20 | save checksum logic present: True
   palette-related source files: 3 | options palette labels found: []
   gfx/sgb exists: True
 
---- [PASS] T20 (goals 051, 052, 055, 057, 059) Sevii exterior wiring, reciprocal links and wild data
-  wired Sevii exteriors: 4/4 | reciprocal connections OK: 4/4 | wild data pointers: 4/4
-  NUM_MAPS=255 (LAST_MAP=$ff)
+--- [PASS] T20 (goals 051, 052, 055, 057, 059) Sevii exterior wiring/merged-map state and FarawayIsland
+  merged maps unwired: 4/4 | stale connections: 0 | FarawayIsland wired=True const=True
+  NUM_MAPS=251 (LAST_MAP=$ff)
 
 --- [PASS] T21 (goals 088, 089) Silver (Young Giovanni) Rocket Warehouse cameo wiring
   EVENT_SEVII_MET_SILVER flag: OK
@@ -135,7 +137,7 @@ OPEN: 8
   after text label: OK
   linked in ROM: OK
 
-Checks: 23 | INFO=1, PASS=21, SKIP=1
+Checks: 23 | FAIL=1, INFO=1, PASS=20, SKIP=1
 
 Progress by category (105 goals):
   Battle Mechanics       total=  7 PASS= 7 PENDING= 0 OPEN= 0 FAIL= 0
@@ -206,13 +208,13 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 048,One Island Town & Treasure Beach,Sevii Islands,PENDING,OneIsland map/scripts included and reachable by ferry; no TreasureBeach map/warp; SummerBeachHouse included in maps.asm but no overworld warp reaches it,Inspect maps/OneIsland.asm and TreasureBeach.asm for valid warp exits
 049,Kindle Road & Mt. Ember Exterior,Sevii Islands,PASS,"Mt. Ember Ruby plate pickup wired: toggleable_objects row, EVENT_SEVII_FOUND_RUBY + predef HideObject in scripts/MtEmberInterior.asm, T23 audit check verified. Connected to Celio questline goal 065.",Check KindleRoad.asm and MtEmberExterior.asm object events and collision
 050,Mt. Ember Summit & Moltres Encounter,Sevii Islands,PENDING,Moltres is present on Mt. Ember (not Victory Road). MtEmberInterior/Exterior wired; Moltres encounter/event still pending implementation.,Inspect MtEmberSummit.asm for EVENT_BEAT_MT_EMBER_MOLTRES and sprite ID
-051,Two Island Town & Cape Brink,Sevii Islands,PENDING,"CapeBrink wired (map_const $fb, 20x22) with reciprocal TwoIsland connection; Joyful Game Corner repurposed as venue for a Spaceworld minigame (NOT wireless Gen III minigames). Cape Brink house kept but repurposed: one of the Orange Crew can be challenged there after scoring high enough in the Joyful minigame; requires saving Lostelle first.",Check CapeBrink.asm for Frenzy Plant/Blast Burn/Hydro Cannon tutor
-052,"Three Island Port, Town & Bond Bridge",Sevii Islands,PENDING,"BondBridge wired (map_const $fa, 14x30) with reciprocal ThreeIsland/BerryForest warps; bond bridge split between connected maps. Biker gang kept with Roughneck as their leader (event/scripts still pending).",Inspect ThreeIsland.asm and BondBridge.asm trainer triggers
+051,Two Island Town & Cape Brink,Sevii Islands,PENDING,CapeBrink not a separate wired map (merged into adjacent map/file structure per user). Cape Brink house kept conceptually but repurposed: Orange Crew challenge after high Joyful minigame score; requires saving Lostelle. No separate CAPE_BRINK map_const.,Check CapeBrink.asm for Frenzy Plant/Blast Burn/Hydro Cannon tutor
+052,"Three Island Port, Town & Bond Bridge",Sevii Islands,PENDING,BondBridge not a separate wired map (merged into adjacent map/file structure per user). Biker gang kept with Roughneck as leader (event/scripts pending). No separate BOND_BRIDGE map_const.,Inspect ThreeIsland.asm and BondBridge.asm trainer triggers
 053,Berry Forest & Hypno Rescue Event,Sevii Islands,PENDING,Berry Forest can stay; Hypno rescue/Lostelle event pending. Saving Lostelle is prerequisite for Cape Brink Orange Crew challenge. Several Gen II berries may be present here (no breeding/egg mechanics).,Check BerryForest.asm for scripted Hypno encounter and item flags
 054,Four Island Town & Icefall Cave,Sevii Islands,PENDING,Four Island/ Icefall Cave maps present; no Waterfall HM progression needed. NO breeding/daycare (Gen II egg mechanic) - do not replicate. Lorelei/Rocket story hook pending.,Inspect FourIsland.asm and IcefallCave.asm warps and Lorelei dialogue
-055,"Five Island Town, Meadow & Memorial Pillar",Sevii Islands,PENDING,"FiveIsleMeadow wired (map_const $fc, 22x35) with reciprocal FiveIsland/RocketWarehouse warps; Rocket Warehouse linked to Silver cameo and Orange-inspired GS Ball story (GS Ball stolen by Rockets, recovered here). Memorial Pillar not required as FRLG Metal Coat errand.",Check MemorialPillar.asm for Lemonade offering and TM gift script
+055,"Five Island Town, Meadow & Memorial Pillar",Sevii Islands,PENDING,FiveIsleMeadow not a separate wired map (merged into adjacent map/file structure per user). Rocket Warehouse linked to Silver cameo and Orange-inspired GS Ball story. Memorial Pillar not required.,Check MemorialPillar.asm for Lemonade offering and TM gift script
 056,Resort Gorgeous & Lost Cave,Sevii Islands,PENDING,"Resort Gorgeous/LostCave maps present; Selphy linked to Orange Crew progression, Luanna present on the resort (runs it). Lost Cave puzzle can be simplified/repurposed (no FRLG Selphy errand loop needed).",Inspect LostCave.asm room-direction warp logic and item rooms
-057,"Six Island Town, Water Path & Green Path",Sevii Islands,PENDING,"WaterPath wired (map_const $fd, 30x40) with reciprocal SixIsland/PatternBush/DottedHole warps; Green Path still unwired. Dotted Hole repurposed (see 058).",Check map connection headers in data/maps/headers/ for Six Island routes
+057,"Six Island Town, Water Path & Green Path",Sevii Islands,PENDING,WaterPath not a separate wired map (merged into adjacent map/file structure per user). Dotted Hole repurposed (Celebi shrine in Ruin Valley overworld). Green Path not needed as separate map.,Check map connection headers in data/maps/headers/ for Six Island routes
 058,Ruin Valley & Dotted Hole Braille/Cut Puzzle,Sevii Islands,PENDING,"Ruin Valley has General and Soldier trainer classes. Celebi shrine is OVERWORLD in Ruin Valley (no separate DottedHole map): GS Ball is at the shrine (macguffin role of Sapphire), then stolen by Rockets -> Rocket Warehouse mission. NO Celebi appearance, NO direct naming, only G/S hints. Repurposed from FRLG Dotted Hole/Sapphire fetch.",Inspect DottedHole.asm warp sequence and Scientist Gideon script
 059,Pattern Bush & Altering Cave,Sevii Islands,OPEN,De-scoped per user decision: Sevii micro-locations like Altering Cave not necessary (no Gen II/III mechanics dependency required). PatternBush remains wired with wild data; AlteringCave.asm kept as valid wild data for T04 compliance.,User decision: micro-location de-scoped; PatternBush/AlteringCave wild data files present and T04-valid.
 060,"Seven Island Town, Canyon & Tanoby Ruins",Sevii Islands,PENDING,"Seven Island/Sevault Canyon/Tanoby maps present; truncated Tanoby with Voodoll (VOODOLL constant, Spaceworld mon; name 'VOODOLL') as an exclusive. No Tanoby Key/Unown unlock puzzle needed.","Inspect SevenIsland.asm, SevaultCanyon.asm, and TanobyRuins.asm"
