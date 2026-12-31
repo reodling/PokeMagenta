@@ -4,6 +4,16 @@ TwoIsland_TextPointers:
 	def_text_pointers
 	dw_const TwoIslandT1, TEXT_TWO_ISLAND_OBJ_1
 	dw_const TwoIslandT2, TEXT_TWO_ISLAND_OBJ_2
+	dw_const TwoIslandT3, TEXT_TWO_ISLAND_OBJ_3
+	dw_const TwoIslandT4, TEXT_TWO_ISLAND_OBJ_4
+	dw_const TwoIslandT5, TEXT_TWO_ISLAND_OBJ_5
+	dw_const TwoIslandT6, TEXT_TWO_ISLAND_OBJ_6
+	dw_const TwoIslandT7, TEXT_TWO_ISLAND_OBJ_7
+	dw_const TwoIslandT8, TEXT_TWO_ISLAND_OBJ_8
+	dw_const TwoIslandT9, TEXT_TWO_ISLAND_OBJ_9
+	dw_const TwoIslandSignText, TEXT_TWO_ISLAND_SIGN
+	dw_const TwoIslandJoyfulSignText, TEXT_TWO_ISLAND_JOYFUL_SIGN
+	dw_const TwoIslandFastCurrentSignText, TEXT_TWO_ISLAND_FAST_CURRENT_SIGN
 TwoIslandT1:
 	text_asm
 	ld hl, _TwoIslandText1
@@ -24,4 +34,25 @@ TwoIslandT1:
 	jp TextScriptEnd
 TwoIslandT2:
 	text_far _TwoIslandText2
+	text_end
+TwoIslandT3:
+	text_far _TwoIslandText3
+	text_end
+TwoIslandT4:
+	text_far _TwoIslandText4
+	text_end
+TwoIslandT5:
+	text_far _TwoIslandText5
+	text_end
+TwoIslandT6:
+	text_far _TwoIslandText6
+	text_end
+TwoIslandT7:
+	text_far _TwoIslandText7
+	text_end
+TwoIslandT8:
+	text_far _TwoIslandText8
+	text_end
+TwoIslandT9:
+	text_far _TwoIslandText9
 	text_end

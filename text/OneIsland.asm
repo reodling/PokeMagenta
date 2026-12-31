@@ -13,3 +13,21 @@ _OneIslandText3::
 	line "north past KINDLE"
 	cont "ROAD. Watch out!"
 	done
+_OneIslandBillText::
+	text "BILL: I am linking"
+	line "this PC network to"
+	cont "distant regions!"
+	done
+_OneIslandOldManText::
+	text "OLD MAN: Welcome to"
+	line "ONE ISLAND! Bill"
+	cont "is at the NET"
+	cont "CENTER."
+	done
+OneIslandSignText::
+	text "ONE ISLAND Sign"
+	done
+OneIslandNetCenterSignText::
+	text "Expanding the POKéMON World!"
+	line "POKéMON NET CENTER"
+	done

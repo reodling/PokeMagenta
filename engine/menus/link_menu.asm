@@ -152,7 +152,7 @@ CheckColosseumCupUnlocked:
 	and %00000100
 	jr z, .l3
 	ld a, d
-	cp 7
+	cp 8
 	jr c, .l3
 	and a
 	ret
@@ -186,7 +186,7 @@ LockedPokeCupText:
 
 LockedCastleCupText:
 	text "Win # CUP and"
-	line "earn 7 BADGES"
+	line "earn 8 BADGES"
 	cont "to unlock!"
 	prompt
 

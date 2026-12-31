@@ -5,6 +5,8 @@ FourIsland_TextPointers:
 	dw_const FourIslandT1, TEXT_FOUR_ISLAND_OBJ_1
 	dw_const FourIslandT2, TEXT_FOUR_ISLAND_OBJ_2
 	dw_const FourIslandT3, TEXT_FOUR_ISLAND_OBJ_3
+	dw_const FourIslandT4, TEXT_FOUR_ISLAND_OBJ_4
+	dw_const FourIslandT5, TEXT_FOUR_ISLAND_OBJ_5
 FourIslandT1:
 	text_asm
 	ld hl, _FourIslandText1
@@ -28,4 +30,10 @@ FourIslandT2:
 	text_end
 FourIslandT3:
 	text_far _FourIslandText3
+	text_end
+FourIslandT4:
+	text_far _FourIslandText4
+	text_end
+FourIslandT5:
+	text_far _FourIslandText5
 	text_end

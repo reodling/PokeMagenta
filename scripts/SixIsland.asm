@@ -25,3 +25,4 @@ SixIslandT1:
 SixIslandT2:
 	text_far _SixIslandText2
 	text_end
+SixIslandT3:

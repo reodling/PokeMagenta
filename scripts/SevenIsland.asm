@@ -4,6 +4,7 @@ SevenIsland_TextPointers:
 	def_text_pointers
 	dw_const SevenIslandT1, TEXT_SEVEN_ISLAND_OBJ_1
 	dw_const SevenIslandT2, TEXT_SEVEN_ISLAND_OBJ_2
+	dw_const SevenIslandT3, TEXT_SEVEN_ISLAND_OBJ_3
 SevenIslandT1:
 	text_asm
 	ld hl, _SevenIslandText1
@@ -24,4 +25,7 @@ SevenIslandT1:
 	jp TextScriptEnd
 SevenIslandT2:
 	text_far _SevenIslandText2
+	text_end
+SevenIslandT3:
+	text_far _SevenIslandText3
 	text_end

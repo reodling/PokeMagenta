@@ -25,3 +25,4 @@ FiveIslandT1:
 FiveIslandT2:
 	text_far _FiveIslandText2
 	text_end
+FiveIslandT3:

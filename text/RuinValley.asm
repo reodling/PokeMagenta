@@ -1,0 +1,34 @@
+_RuinValleyText1::
+	text "SCIENTIST: Strong"
+	line "trainers test"
+	cont "their grit here!"
+	done
+_RuinValleyText2::
+	text "STANLY: There appear"
+	line "to be many secrets"
+	cont "still unsolved in"
+	cont "this world."
+	done
+_RuinValleyText3::
+	text "FOSTER: I'm curious,"
+	line "what compelled you"
+	cont "to come here?"
+	done
+_RuinValleyText4::
+	text "LARRY: It's been"
+	line "said that there"
+	cont "are mysterious"
+	cont "stones on this"
+	cont "island."
+	done
+_RuinValleyText5::
+	text "DARYL: A battle"
+	line "with you, so"
+	cont "high up!"
+	done
+_RuinValleyText6::
+	text "HECTOR: I'm pretty"
+	line "familiar with the"
+	cont "land around these"
+	cont "parts."
+	done
