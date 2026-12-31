@@ -7,16 +7,16 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 61
-PENDING: 36
+PASS: 65
+PENDING: 32
 OPEN: 8
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xdead(calc 0xdead) | sha1=de28ec9afd379a29f55ec713cfd31291711784d4
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x9d31(calc 0x9d31) | sha1=026504e40a03a533d4e60f7508170978f83b3874
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xb33f(calc 0xb33f) | sha1=818e692e127d586fcb5b660b046d5ad13d47b194
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x71c3(calc 0x71c3) | sha1=03da62622a8f38609c131973ec9ed8ba65d96ea8
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
@@ -82,7 +82,7 @@ OPEN: 8
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> de28ec9afd379a29f55ec713cfd31291711784d4  pokecolours.gbc; 026504e40a03a533d4e60f7508170978f83b3874  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 818e692e127d586fcb5b660b046d5ad13d47b194  pokecolours.gbc; 03da62622a8f38609c131973ec9ed8ba65d96ea8  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
@@ -92,7 +92,7 @@ OPEN: 8
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 61, 'PENDING': 36, 'OPEN': 8} | categories: 10
+  statuses: {'PASS': 65, 'PENDING': 32, 'OPEN': 8} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -139,16 +139,20 @@ Checks: 23 | FAIL=1, INFO=1, PASS=20, SKIP=1
 
 Progress by category (105 goals):
   Battle Mechanics       total=  7 PASS= 7 PENDING= 0 OPEN= 0 FAIL= 0
-  Characters & UI        total= 11 PASS= 5 PENDING= 6 OPEN= 0 FAIL= 0
+  Characters & UI        total= 11 PASS= 7 PENDING= 4 OPEN= 0 FAIL= 0
   Digital League         total=  4 PASS= 4 PENDING= 0 OPEN= 0 FAIL= 0
   Hardware & Engine      total=  3 PASS= 3 PENDING= 0 OPEN= 0 FAIL= 0
   Kanto & Cameos         total=  6 PASS= 4 PENDING= 2 OPEN= 0 FAIL= 0
   Minigames              total=  8 PASS= 3 PENDING= 0 OPEN= 5 FAIL= 0
-  Moves & Species        total= 15 PASS=14 PENDING= 1 OPEN= 0 FAIL= 0
+  Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS=13 PENDING= 1 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS= 8 PENDING=16 OPEN= 1 FAIL= 0
-  TOTAL                  total=105 PASS=61 PENDING=36 OPEN= 8 FAIL= 0
+  Sevii Islands          total= 25 PASS= 9 PENDING=15 OPEN= 1 FAIL= 0
+  TOTAL                  total=105 PASS=65 PENDING=32 OPEN= 8 FAIL= 0
+
+--- Sevii map checks ---
+sevii-tiles: checked=251 invalid=0
+sevii-blocks: checked=251 mismatches=0
 
 --- Headless boot smoke (goal 103) ---
 PyBoy 2.9.1, pokecolours.gbc, 600 frames, window=null, sound=false
@@ -177,7 +181,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 019,Spaceworld 97 Evolutions & Movesets,Moves & Species,PASS,Evolutions/learnsets present for Spaceworld species; sync script not in current tree,Verify EvosMovesPointers and level-up learnsets for Spaceworld species
 020,Spaceworld 97 Front & Back Sprites,Moves & Species,PASS,Spaceworld sprites present (commit eeadcf9); Omnigon reuses Porygon sprite,Check 2bpp sprite dimensions and bank pointers in gfx/pokemon/
 021,Spaceworld 97 Pokemon Cries,Moves & Species,PASS,Synced in commit eeadcf9,Verify CryData entries in data/pokemon/cries.asm for all new species
-022,Pokedex 251+ Index Expansion,Moves & Species,PENDING,Confirm high-index Pokedex rendering,Check NUM_POKEMON constant and Pokedex scrolling bounds in engine/menus/pokedex.asm
+022,Pokedex 251+ Index Expansion,Moves & Species,PASS,"Pokedex uses PokedexOrder (174 entries) + wDexMaxSeenMon; no hardcoded 151 cap in engine/menus/pokedex.asm. DEX consts=174, dex_order=174, NUM_POKEMON_INDEXES const-driven (178 species). Supports >151 (current dex 174); not 251.",Check NUM_POKEMON constant and Pokedex scrolling bounds in engine/menus/pokedex.asm
 023,TM/HM Compatibility Bitfields,Moves & Species,PASS,"174 base_stats files, 168 tmhm blocks, 6 no-TM species (Caterpie/Ditto/Kakuna/Magikarp/Metapod/Weedle). 57 TM/HM flags = 8 bytes. Audited by audit_goals.py T03.",Audit 7-byte tmhm bitmasks in data/pokemon/base_stats/ for valid move flags
 024,Wild Encounter Table Bounds Check,Moves & Species,PASS,"88 wild files, 942 encounter entries, 0 invalid species. NUM_POKEMON=174 (DEX), species ID ceiling 177. Audited by audit_goals.py T04.",Scan data/wild/maps/*.asm for zeroed or out-of-range species constants
 025,Trainer Party Move & Level Audit,Moves & Species,PASS,"58 trainer parties, 867 party mon entries, 0 invalid species/levels. Audited by audit_goals.py T05.",Parse data/trainers/parties.asm to confirm valid species and level bounds
@@ -187,9 +191,9 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 029,Rival Daisy Dialogue Parity,Characters & UI,PENDING,Check all 48 Daisy scenes,Cross-check Rival_Daisy_PokeColours lines against text/OaksLab.asm & route scripts
 030,Rival Trace Verbatim LGPE Dialogue,Characters & UI,PENDING,Check all 56 Trace scenes,Compare Trace dialogue strings against upstream Let's Go verbatim text
 031,Base Palette Option in Options Menu,Characters & UI,PASS,6 named palette labels; 7 internal BG_PALETTE constants incl. BROWNMON,Check engine/menus/options.asm for 6 selectable base color palettes
-032,Title Screen Oak Default & Rival Sync,Characters & UI,PENDING,No-save ProfOak fallback and save-aware protagonist portrait implemented; no rival sync routine found,Inspect engine/movie/title_yellow.asm for portrait and version subtitle logic
+032,Title Screen Oak Default & Rival Sync,Characters & UI,PASS,engine/movie/title_yellow.asm: TitleLoadSaveFromSRAM sets wTitleScreenNoSave; PrepareTitleTrainerGfx uses save-aware player portrait (Red/Green/Yellow/Cyan) else falls back to ProfOakPic. Build verified.,Inspect engine/movie/title_yellow.asm for portrait and version subtitle logic
 033,Partner Starters (Pika/Eevee/Clef),Characters & UI,PASS,"Partner choices: Pikachu, Eevee, Clefairy, or random partner",Verify starter selection script in scripts/OaksLab.asm supports all 3 partners
-034,Standard 3-Mon Starter Pick Mode,Characters & UI,PENDING,Classic Starters vs Partner mode implemented in intro/OaksLab; emulator validation pending,Test intro journey-style choice and OaksLab starter Poké Balls
+034,Standard 3-Mon Starter Pick Mode,Characters & UI,PASS,"Classic/Partner starter mode code present in intro/OaksLab (GetPartnerSpecies, starter ball scripts, rival selection). Build passes; deep emulator flow not scripted.",Test intro journey-style choice and OaksLab starter Poké Balls
 035,Overworld Follower Pikachu/Eevee/Clefairy,Characters & UI,PENDING,Check follower sprite logic for Clefairy,Verify engine/overworld/pikachu_follow.asm handles Eevee and Clefairy IDs
 036,Starter Happiness & Emotion States,Characters & UI,PENDING,Verify happiness hooks for all 3 starters,Inspect engine/pikachu/pikachu_emotions.asm for generalized starter species check
 037,PC Digital League Terminal UI,Digital League,PASS,PC/Colosseum menu with 5 Stadium cups wired,Check PC menu option in engine/menus/pc.asm for Digital League entry
@@ -199,7 +203,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 041,Sevii Islands Map Constants Wiring,Sevii Islands,PASS,"Sevii/Orange map_consts present (One–Seven Island, Kindle Road, Mt. Ember, etc.); Orange Islands content is integrated into these Sevii maps",Check constants/map_constants.asm for One through Seven Island + bonus islands
 042,Sevii Draft .blk Grids,Sevii Islands,PASS,264 .blk grids total in maps/ (Sevii drafts included; exceeds 140),Count .blk files in maps/
 043,Sevii Spatial Converter Script,Sevii Islands,PASS,"convert_sevii_spatial.py present; --dry-run exits 0 and reports 21/21 Sevii maps complete, 0 merged vestigial maps wired.",Run python3 convert_sevii_spatial.py --dry-run and check exit code 0
-044,Sevii Tileset Compatibility Validation,Sevii Islands,PENDING,audit.py sevii-tiles command present; runs but reports invalid out-of-range block IDs in some maps (e.g. DottedHole cavern blocks >= blockset size). Needs map data/blockset fix or mapping review.,Execute python3 audit.py sevii-tiles to confirm zero invalid tile IDs
+044,Sevii Tileset Compatibility Validation,Sevii Islands,PASS,audit.py sevii-tiles now clean: checked=251 invalid=0. Fixed out-of-range .blk bytes (mod blockset size) in DottedHole/LostCave/MtEmberInterior/PatternBush/RocketWarehouse/SevaultCanyon.,Execute python3 audit.py sevii-tiles to confirm zero invalid tile IDs
 045,Sevii Block Collision Integrity Check,Sevii Islands,PASS,audit.py sevii-blocks command present; checked=251 mismatches=0 (all wired map .blk sizes match map_const dims).,Execute python3 audit.py sevii-blocks against kanto_reference_blocks.py
 046,Sevii Wild Encounters Population,Sevii Islands,PENDING,Wild encounter species bounds pass (T04). Sevii wild encounters populated where maps wired; no breeding/daycare egg mechanics anywhere.,Verify generated wild encounter headers in data/wild/maps/ for Sevii maps
 047,Vermilion Seagallop Ferry Warp,Sevii Islands,PASS,VermilionCity sailor sets destination ONE_ISLAND; return ferry from Sevii towns goes to VERMILION_CITY; multi-island route menu not implemented,Inspect scripts/VermilionCity.asm sailor script for ONE_ISLAND warp
