@@ -9,7 +9,7 @@ SevaultCanyonWildMons:
 	db 52, CHANSEY
 	db 52, AERODACTYL
 	db 54, CHANSEY
-	db 55, AERODACTYL
+	db 55, VOODOLL
 	end_grass_wildmons
 	def_water_wildmons 0
 	end_water_wildmons
