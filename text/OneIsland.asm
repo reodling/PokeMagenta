@@ -31,3 +31,20 @@ OneIslandNetCenterSignText::
 	text "Expanding the POKéMON World!"
 	line "POKéMON NET CENTER"
 	done
+
+_OneIslandCissyBattleText::
+	text "CISSY: I'm CISSY"
+	line "of the ORANGE"
+	cont "CREW! Ready for"
+	cont "a water battle?"
+	done
+
+_OneIslandCissyEndBattleText::
+	text "Splash!"
+	line "You got me!"
+	prompt
+
+_OneIslandCissyAfterBattleText::
+	text "CISSY: Your team"
+	line "is in top form!"
+	done

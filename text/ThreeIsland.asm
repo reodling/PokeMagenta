@@ -47,3 +47,20 @@ _BondBridgeSignText::
 	line "Links Berry Forest"
 	cont "and Three Island"
 	done
+
+_ThreeIslandRudyBattleText::
+	text "RUDY: I'm RUDY of"
+	line "the ORANGE CREW!"
+	cont "Show me your"
+	cont "battle spirit!"
+	done
+
+_ThreeIslandRudyEndBattleText::
+	text "Whoa!"
+	line "That was solid!"
+	prompt
+
+_ThreeIslandRudyAfterBattleText::
+	text "RUDY: Keep that"
+	line "spirit burning!"
+	done

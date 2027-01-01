@@ -7,20 +7,20 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 82
-PENDING: 7
+PASS: 86
+PENDING: 3
 OPEN: 16
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x7c66(calc 0x7c66) | sha1=746328d6af6c2c90768bb4eca48cc8b463db3d3c
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xbd07(calc 0xbd07) | sha1=c76e56b99a123b18d6f4a668c8d9766a88f456ae
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x96f9(calc 0x96f9) | sha1=de6c86ba37edcd887beb60a9fe9ca010ac1ab512
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xd553(calc 0xd553) | sha1=d8b487023657f6130a383e7c4c057e66daa45583
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1263323 used / 375077 free (100 banks)
+  ROMX: 1263839 used / 374561 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -55,7 +55,7 @@ OPEN: 16
   headers scanned: 253 (wired: 251) | connections: 82 | active-build asymmetric: 0 | unwired/merged-header asymmetries: 0
 
 --- [PASS] T09 (goals 098) Event flag collision audit
-  EVENT_* flags: 543 | range: $00..$9ed | duplicates: 0
+  EVENT_* flags: 546 | range: $00..$9f0 | duplicates: 0
 
 --- [PASS] T10 (goals 099) Trainer class / sprite / pointer table parity
   trainer_const classes: 59 (including NOBODY) -> 58 real classes
@@ -82,7 +82,7 @@ OPEN: 16
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 746328d6af6c2c90768bb4eca48cc8b463db3d3c  pokecolours.gbc; c76e56b99a123b18d6f4a668c8d9766a88f456ae  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> de6c86ba37edcd887beb60a9fe9ca010ac1ab512  pokecolours.gbc; d8b487023657f6130a383e7c4c057e66daa45583  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
@@ -92,7 +92,7 @@ OPEN: 16
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 82, 'PENDING': 7, 'OPEN': 16} | categories: 10
+  statuses: {'PASS': 86, 'PENDING': 3, 'OPEN': 16} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -145,10 +145,10 @@ Progress by category (105 goals):
   Kanto & Cameos         total=  6 PASS= 6 PENDING= 0 OPEN= 0 FAIL= 0
   Minigames              total=  8 PASS= 3 PENDING= 0 OPEN= 5 FAIL= 0
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
-  Orange Islands         total= 12 PASS= 3 PENDING= 5 OPEN= 4 FAIL= 0
+  Orange Islands         total= 12 PASS= 7 PENDING= 1 OPEN= 4 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
   Sevii Islands          total= 25 PASS=18 PENDING= 0 OPEN= 7 FAIL= 0
-  TOTAL                  total=105 PASS=82 PENDING= 7 OPEN=16 FAIL= 0
+  TOTAL                  total=105 PASS=86 PENDING= 3 OPEN=16 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -226,10 +226,10 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 064,Faraway Island Mew Port,Sevii Islands,PASS,"Single combined FarawayIsland map created/wired ($FE, 12x10 OVERWORLD): sailor return script + Mew static encounter (EVENT_CAUGHT_FARAWAY_MEW) + sign. FarawayIslandExterior/Interior split not used; Navel Rock/Birth Island not needed per user. Verified by build+audit+boot.","Check maps/FarawayIsland.blk, data/maps/objects/FarawayIsland.asm, scripts/FarawayIsland.asm; build/audit/boot pass."
 065,Celio Network Machine Questline,Sevii Islands,PASS,"Celio Network Machine questline is the main framing device (with Orange Crew). Celio is Prof. Ivy's assistant investigating the GS Ball (not FRLG RSE/Union Room connectivity). GS Ball macguffin: found at Ruin Valley Celebi shrine, stolen by Rockets, recovered via Rocket Warehouse mission. Ruby/Sapphire plate flow implemented in scripts/OneIslandPC.asm with LINK_CABLE reward + bag-full handling. Verified by audit.py T22/T23.",Check OneIslandPokemonCenter.asm for Celio Ruby/Sapphire state machine
 066,Orange Islands Integration into Sevii Maps,Orange Islands,OPEN,"Design decision: Orange Islands are integrated as Orange Crew events/content within Sevii maps (not a separate map set). Celio (Prof. Ivy's assistant, investigating GS Ball) + Orange Crew are the main framing device. No Gen II/III breeding/wireless/e-Reader/event-ticket mechanics required.",Verify Orange content is implemented through Sevii map headers/scripts rather than separate Orange map constants
-067,Orange Crew Trainer Class & Sprites,Orange Islands,PENDING,Trainer classes/names/parties defined; Orange gyms/events planned within Sevii maps; dedicated sprites not wired (mikan.png staged; portraits reused),"Inspect constants/trainer_constants.asm, data/trainers/parties.asm, and Sevii scripts for Orange Crew integration"
-068,Cissy (Mikan Island) Gym & Roster,Orange Islands,PENDING,"Cissy party defined; planned as a Sevii Islands event (Mikan-themed), no standalone MikanGym map/script wired; reuses Misty portrait",Check Cissy party in data/trainers/parties.asm and planned Sevii event script/map
-069,Danny (Navel Island) Gym & Roster,Orange Islands,PENDING,"Danny party defined; planned as a Sevii Islands event (Navel-themed), no standalone NavelGym map/script wired; reuses Bruno portrait",Check Danny party and planned Sevii event script/map
-070,Rudy (Trovita Island) Gym & Roster,Orange Islands,PENDING,"Rudy party defined; planned as a Sevii Islands event (Trovita-themed), no standalone TrovitaGym map/script wired; reuses Sabrina portrait",Check Rudy party and planned Sevii event script/map
+067,Orange Crew Trainer Class & Sprites,Orange Islands,PASS,Orange Crew trainer class plumbing wired: CISSY/DANNY/RUDY/LUANA/DRAKE trainer constants in constants/trainer_constants.asm; names in data/trainers/names.asm; parties in data/trainers/parties.asm; pic/money entries in data/trainers/pic_pointers_money.asm (portrait sprites reused). Dedicated custom overworld/battle sprites not wired (mikan.png staged only). Trainer hooks placed in Sevii maps (068-072). Build/audit pass.,Check trainer_constants/names/parties/pic_pointers_money for CISSY-DRAKE entries and scripts/objects for OPP_* hooks.
+068,Cissy (Mikan Island) Gym & Roster,Orange Islands,PASS,"Cissy wired as Orange Crew trainer hook on OneIsland (Mikan-themed water leader, Sevii-integrated): data/maps/objects/OneIsland.asm adds OPP_CISSY,1; scripts/OneIsland.asm adds TalkToTrainer + EVENT_BEAT_ORANGE_CISSY (def_trainers 6); text/OneIsland.asm adds battle text. Uses existing CISSY const/party. No standalone MikanGym map (map budget exhausted). Build/sha1/audit/boot verified.",Check OneIsland object/script/text for OPP_CISSY trainer hook and EVENT_BEAT_ORANGE_CISSY; build/audit/boot pass.
+069,Danny (Navel Island) Gym & Roster,Orange Islands,PASS,"Danny wired as Orange Crew trainer hook on TwoIsland (Navel-themed, Sevii-integrated): data/maps/objects/TwoIsland.asm adds OPP_DANNY,1; scripts/TwoIsland.asm adds TalkToTrainer + EVENT_BEAT_ORANGE_DANNY (def_trainers 7); text/TwoIsland.asm adds battle text. Uses existing DANNY const/party. No standalone NavelGym map. Build/sha1/audit/boot verified.",Check TwoIsland object/script/text for OPP_DANNY trainer hook and EVENT_BEAT_ORANGE_DANNY; build/audit/boot pass.
+070,Rudy (Trovita Island) Gym & Roster,Orange Islands,PASS,"Rudy wired as Orange Crew trainer hook on ThreeIsland (Trovita-themed, Sevii-integrated): data/maps/objects/ThreeIsland.asm adds OPP_RUDY,1; scripts/ThreeIsland.asm adds TalkToTrainer + EVENT_BEAT_ORANGE_RUDY (def_trainers 0); text/ThreeIsland.asm adds battle text. Uses existing RUDY const/party. No standalone TrovitaGym map. Build/sha1/audit/boot verified.",Check ThreeIsland object/script/text for OPP_RUDY trainer hook and EVENT_BEAT_ORANGE_RUDY; build/audit/boot pass.
 071,Luana (Kumquat Island) Gym & Roster,Orange Islands,PASS,"Luana wired as Orange Crew trainer hook on FiveIsland (Resort Gorgeous not a separate map in merged layout): data/maps/objects/FiveIsland.asm adds LUANA NPC (OPP_LUANA,1), scripts/FiveIsland.asm adds TalkToTrainer + EVENT_BEAT_ORANGE_LUANA (def_trainers 5), text/FiveIsland.asm adds Resort Gorgeous/Luana battle text. Uses existing LUANA trainer const/party. Build/sha1/audit/boot verified.",Check FiveIsland object/script/text for OPP_LUANA trainer hook and EVENT_BEAT_ORANGE_LUANA; build/audit/boot pass.
 072,Supreme Gym Leader Drake (Pummelo Stadium),Orange Islands,PASS,"Drake wired as real trainer battle in repurposed Drake's Gym (TrainerTower map): scripts/TrainerTower.asm uses TalkToTrainer with EVENT_BEAT_ORANGE_DRAKE, 8-badge gate, DRAKE class party 1 (DrakeData) from data/trainers/parties.asm; object uses OPP_DRAKE,1. No separate Pummelo Stadium map (map budget exhausted; TrainerTower repurposed per user). Build/sha1/audit/boot verified.","Check scripts/TrainerTower.asm trainer header/event, data/maps/objects/TrainerTower.asm OPP_DRAKE,1, constants/event_constants.asm EVENT_BEAT_ORANGE_DRAKE; build/audit/boot pass."
 073,Orange League 4-Badge Gate Check,Orange Islands,OPEN,Planned 4-badge gate for Orange Crew events placed in Sevii maps; no standalone Pummelo Stadium map or gate implemented,Check planned Sevii event script for all 4 Orange Crew event flags

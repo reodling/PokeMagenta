@@ -4,6 +4,7 @@ const_export ONE_ISLAND_OBJ_2
 const_export ONE_ISLAND_OBJ_3
 const_export ONE_ISLAND_OBJ_4
 const_export ONE_ISLAND_OBJ_5
+const_export ONE_ISLAND_CISSY
 
 OneIsland_Object:
 db $0f ; border block
@@ -21,4 +22,5 @@ def_object_events
 	object_event 14, 11, SPRITE_COOLTRAINER_M, STAY, LEFT, TEXT_ONE_ISLAND_OBJ_3
 	object_event 12, 16, SPRITE_SUPER_NERD, STAY, DOWN, TEXT_ONE_ISLAND_OBJ_4 ; BILL
 	object_event 16, 12, SPRITE_SUPER_NERD, STAY, DOWN, TEXT_ONE_ISLAND_OBJ_5 ; OLD MAN
+	object_event 18, 10, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_ONE_ISLAND_CISSY, OPP_CISSY, 1
 def_warps_to ONE_ISLAND

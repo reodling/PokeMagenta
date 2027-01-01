@@ -15,6 +15,7 @@ TwoIsland_TextPointers:
 	dw_const TwoIslandSignText, TEXT_TWO_ISLAND_SIGN
 	dw_const TwoIslandJoyfulSignText, TEXT_TWO_ISLAND_JOYFUL_SIGN
 	dw_const TwoIslandFastCurrentSignText, TEXT_TWO_ISLAND_FAST_CURRENT_SIGN
+	dw_const TwoIslandDannyText, TEXT_TWO_ISLAND_DANNY
 	dw_const TwoIslandCapeBrinkSignText, TEXT_TWO_ISLAND_CAPE_BRINK_SIGN
 TwoIslandT1:
 	text_asm
@@ -65,4 +66,28 @@ TwoIslandT10:
 
 TwoIslandCapeBrinkSignText:
 	text_far _CapeBrinkSignText
+	text_end
+
+TwoIslandTrainerHeaders:
+	def_trainers 7
+DannyTrainerHeader:
+	trainer EVENT_BEAT_ORANGE_DANNY, 0, TwoIslandDannyBattleText, TwoIslandDannyEndBattleText, TwoIslandDannyAfterBattleText
+	db -1 ; end
+
+TwoIslandDannyText:
+	text_asm
+	ld hl, DannyTrainerHeader
+	call TalkToTrainer
+	jp TextScriptEnd
+
+TwoIslandDannyBattleText:
+	text_far _TwoIslandDannyBattleText
+	text_end
+
+TwoIslandDannyEndBattleText:
+	text_far _TwoIslandDannyEndBattleText
+	text_end
+
+TwoIslandDannyAfterBattleText:
+	text_far _TwoIslandDannyAfterBattleText
 	text_end

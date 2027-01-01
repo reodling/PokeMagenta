@@ -8,6 +8,7 @@ const_export THREE_ISLAND_OBJ_6
 const_export THREE_ISLAND_OBJ_7
 const_export THREE_ISLAND_OBJ_8
 const_export THREE_ISLAND_OBJ_9
+const_export THREE_ISLAND_RUDY
 
 ThreeIsland_Object:
 db $0f ; border block
@@ -27,4 +28,5 @@ def_object_events
 	object_event 15, 14, SPRITE_LITTLE_BOY, STAY, RIGHT, THREE_ISLAND_OBJ_1 ; Little Boy
 	object_event 12,  4, SPRITE_LITTLE_GIRL, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_8
 	object_event 14,  8, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_THREE_ISLAND_OBJ_9
+	object_event 16, 10, SPRITE_COOLTRAINER_M, STAY, DOWN, TEXT_THREE_ISLAND_RUDY, OPP_RUDY, 1
 	; object_event removed: cut tree (sprite not available in PM)

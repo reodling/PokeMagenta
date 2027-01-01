@@ -81,3 +81,21 @@ _CapeBrinkSignText::
 	line "A cape with"
 	cont "hidden power!"
 	done
+
+_TwoIslandDannyBattleText::
+	text "DANNY: I'm DANNY"
+	line "of the ORANGE"
+	cont "CREW! Test your"
+	cont "skill against me!"
+	done
+
+_TwoIslandDannyEndBattleText::
+	text "Whoa!"
+	line "Great battle!"
+	prompt
+
+_TwoIslandDannyAfterBattleText::
+	text "DANNY: Train on,"
+	line "and challenge the"
+	cont "CREW leader!"
+	done
