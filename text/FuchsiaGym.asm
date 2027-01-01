@@ -219,3 +219,18 @@ _FuchsiaGymGymGuideBeatKogaText::
 	line "ninja can terrify"
 	cont "even now!"
 	done
+
+_FuchsiaGymKogaRematchPreBattleText::
+	text "KOGA: Champion..."
+	line "A rematch?"
+	done
+
+_FuchsiaGymKogaRematchAcceptedText::
+	text "Face my ninja"
+	line "arts!"
+	done
+
+_FuchsiaGymKogaRematchDefeatedText::
+	text "You"
+	line "endure!"
+	prompt
