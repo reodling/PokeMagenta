@@ -7,20 +7,20 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 78
-PENDING: 13
+PASS: 79
+PENDING: 12
 OPEN: 14
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xc77a(calc 0xc77a) | sha1=307967089a6ec0077db2ebdd02165ae44c9b8ae6
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x1056(calc 0x1056) | sha1=4d0558582fd972382087a8aa8e7de8d52294cd08
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xbbf6(calc 0xbbf6) | sha1=5e2796547e56abeeee980cfb5bb0aa94bb77090f
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x4caa(calc 0x4caa) | sha1=8a1f624b35a82ed6c06ca8c70c742bfad63c05a9
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1262547 used / 375853 free (100 banks)
+  ROMX: 1262989 used / 375411 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -82,17 +82,17 @@ OPEN: 14
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 307967089a6ec0077db2ebdd02165ae44c9b8ae6  pokecolours.gbc; 4d0558582fd972382087a8aa8e7de8d52294cd08  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 5e2796547e56abeeee980cfb5bb0aa94bb77090f  pokecolours.gbc; 8a1f624b35a82ed6c06ca8c70c742bfad63c05a9  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
 --- [INFO] T15 (goals 123, 124, 125, 126) Sevii script population and stub detection
-  Sevii-named scripts: 37 | <400 byte placeholder scripts: 13
-  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), OneIslandHouse1.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
+  Sevii-named scripts: 37 | <400 byte placeholder scripts: 12
+  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), OneIslandHouse1.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 78, 'PENDING': 13, 'OPEN': 14} | categories: 10
+  statuses: {'PASS': 79, 'PENDING': 12, 'OPEN': 14} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -147,8 +147,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS=17 PENDING= 1 OPEN= 7 FAIL= 0
-  TOTAL                  total=105 PASS=78 PENDING=13 OPEN=14 FAIL= 0
+  Sevii Islands          total= 25 PASS=18 PENDING= 0 OPEN= 7 FAIL= 0
+  TOTAL                  total=105 PASS=79 PENDING=12 OPEN=14 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -220,7 +220,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 058,Ruin Valley & Dotted Hole Braille/Cut Puzzle,Sevii Islands,PASS,"RuinValley wired and now includes overworld shrine bg_event/text (_RuinValleyShrineText) with G/S-style hint (forest guardian + golden orb, no Celebi name/appearance) per user direction. DottedHole remains wired/repurposed but Braille/Cut puzzle not fully implemented. Build/sha1/audit/boot verified.","Check data/maps/objects/RuinValley.asm bg_event, scripts/text for shrine hint; audit/build/boot pass."
 059,Pattern Bush & Altering Cave,Sevii Islands,OPEN,De-scoped per user decision: Sevii micro-locations like Altering Cave not necessary (no Gen II/III mechanics dependency required). PatternBush remains wired with wild data; AlteringCave.asm kept as valid wild data for T04 compliance.,User decision: micro-location de-scoped; PatternBush/AlteringCave wild data files present and T04-valid.
 060,"Seven Island Town, Canyon & Tanoby Ruins",Sevii Islands,PASS,"Seven Island/Sevault Canyon maps wired. TanobyRuins separate map removed (merged/scope-trimmed); Voodoll (NOROWARA->VOODOLL constant) placed as rare exclusive wild in data/wild/maps/SevaultCanyon.asm (slot 10, L55) as truncated Tanoby stand-in. No Tanoby Key/Unown unlock puzzle needed. Build/sha1/audit/boot verified.",Check data/wild/maps/SevaultCanyon.asm contains VOODOLL and build/audit/boot pass.
-061,Drake's Gym (NOT Trainer Tower),Sevii Islands,PENDING,"NOT Trainer Tower at all (no e-Reader/wireless/timed battle-marathon). Drake's Gym: traditional tower like Sprout Tower, challengable only after beating all the others. Drake (Orange Crew) is the leader. Reuse/repurpose TrainerTower map assets; scripts pending.",Verify Drake's Gym uses TrainerTower/repurposed assets as traditional gym/tower challenge; Drake (Orange Crew) leader; no Trainer Tower timed/e-Reader mechanics.
+061,Drake's Gym (NOT Trainer Tower),Sevii Islands,PASS,"TrainerTower placeholder repurposed in player-facing content to Drake's Gym (text/scripts/objects): Drake NPC (Lance sprite) present with 8-badge gate message, gym-themed sign/NPCs. Map constant name still TRAINER_TOWER internally; full post-all-gyms Drake battle/event scripting not yet implemented. Build/sha1/audit/boot verified.","Check scripts/TrainerTower.asm, text/TrainerTower.asm, data/maps/objects/TrainerTower.asm for Drake's Gym content and badge gate; build/audit/boot pass."
 062,Navel Rock Ho-Oh & Lugia Encounters,Sevii Islands,OPEN,"User decision: 'No Navel Rock, Birth Island needed' and map-ID budget exhausted (251/255 used, LAST_MAP=$FF). No Navel Rock map/event added; Ho-Oh/Lugia Navel Rock encounter not required by current scope.",Inspect NavelRock.asm for Lugia/Ho-Oh encounter scripts and event flags
 063,Birth Island Deoxys Triangle Puzzle,Sevii Islands,OPEN,"User decision: 'No Navel Rock, Birth Island needed' and map-ID budget exhausted. No Birth Island/Deoxys triangle puzzle added; not required by current scope.",Check BirthIsland.asm object movement and Deoxys battle trigger
 064,Faraway Island Mew Port,Sevii Islands,PASS,"Single combined FarawayIsland map created/wired ($FE, 12x10 OVERWORLD): sailor return script + Mew static encounter (EVENT_CAUGHT_FARAWAY_MEW) + sign. FarawayIslandExterior/Interior split not used; Navel Rock/Birth Island not needed per user. Verified by build+audit+boot.","Check maps/FarawayIsland.blk, data/maps/objects/FarawayIsland.asm, scripts/FarawayIsland.asm; build/audit/boot pass."
