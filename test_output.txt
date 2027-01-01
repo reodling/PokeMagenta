@@ -8,8 +8,8 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
 PASS: 80
-PENDING: 11
-OPEN: 14
+PENDING: 9
+OPEN: 16
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
@@ -92,7 +92,7 @@ OPEN: 14
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 80, 'PENDING': 11, 'OPEN': 14} | categories: 10
+  statuses: {'PASS': 80, 'PENDING': 9, 'OPEN': 16} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -145,10 +145,10 @@ Progress by category (105 goals):
   Kanto & Cameos         total=  6 PASS= 6 PENDING= 0 OPEN= 0 FAIL= 0
   Minigames              total=  8 PASS= 3 PENDING= 0 OPEN= 5 FAIL= 0
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
-  Orange Islands         total= 12 PASS= 1 PENDING= 9 OPEN= 2 FAIL= 0
+  Orange Islands         total= 12 PASS= 1 PENDING= 7 OPEN= 4 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
   Sevii Islands          total= 25 PASS=18 PENDING= 0 OPEN= 7 FAIL= 0
-  TOTAL                  total=105 PASS=80 PENDING=11 OPEN=14 FAIL= 0
+  TOTAL                  total=105 PASS=80 PENDING= 9 OPEN=16 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -242,8 +242,8 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 080,Minigame WRAM Score & High Score Persistence,Minigames,PASS,"Wired real surfing minigame (engine/minigame/surfing_pikachu.asm, called from SummerBeachHouse) and Game Corner slots; DidPlayerGetAHighScore and SlotMachine_UpdateMinigameScore mirror scores into wMinigameScore/wMinigameHighScore; LoadMainData/SaveMainData persist sMinigameHighScore in SRAM. Verified by audit.py T12.",Verify ram/wram.asm and ram/sram.asm reserve non-conflicting score addresses
 081,Minigame Music & SFX Hooks,Minigames,PASS,"Wired minigames use existing audio hooks: SFX_SLOTS_REWARD/PlaySound in SlotMachine_PayCoinsToPlayer, SurfingMinigameMusicTempoEnabled and PlayPikachuSoundClip in surfing minigame.",Check audio.asm and planned Sevii minigame event scripts for BGM and hit/miss sound effect IDs
 082,Valencia Island Ivy Lab & GS Ball Event,Orange Islands,PENDING,No standalone ValenciaIsland/IvysLab maps (Sevii-integrated). Celio quest framing updated to match user direction: Celio is PROF. IVY's assistant investigating GS BALL signal; Rocket/Orange Crew trail points to Five Island warehouse (text in text/OneIslandPC.asm). Full GS Ball event/script still pending.,Inspect planned Sevii event script for Prof. Ivy intro and GS Ball
-083,Pinkan Island Pink Pokemon Encounters,Orange Islands,PENDING,Orange Islands content is integrated into Sevii maps; no standalone PinkanIsland map; pink/palette variant encounters not implemented in Sevii wild tables,Check planned Sevii event/wild encounter table and palette handling
-084,Crystal Onix Sunburst Island Event,Orange Islands,PENDING,Orange Islands content is integrated into Sevii maps; no standalone SunburstIsland map; Crystal Onix event not implemented in a Sevii script,Check planned Sevii event script for Crystal Onix encounter
+083,Pinkan Island Pink Pokemon Encounters,Orange Islands,OPEN,User direction: Orange Islands content integrated into Sevii maps; no standalone PinkanIsland map. Map-ID budget exhausted (251/255). No pink-palette variant encounter system implemented; would require new mechanic + event placement decisions.,Check planned Sevii event/wild encounter table and palette handling
+084,Crystal Onix Sunburst Island Event,Orange Islands,OPEN,User direction: Orange Islands content integrated into Sevii maps; no standalone SunburstIsland map. Map-ID budget exhausted (251/255). Crystal Onix event not implemented; would require palette/event/script design decision.,Check planned Sevii event script for Crystal Onix encounter
 085,Transit to Orange/Sevii Events (S.S. Anne / Blimp),Orange Islands,PASS,"Transit to Sevii exists via VermilionCity sailor Seagallop prompt (scripts/VermilionCity.asm: sets wDestinationMap=ONE_ISLAND, fly/dungeon warp) and OneIsland sailor return. Framed as Sevii travel (Celio/Orange Crew quest context). No Gen III wireless/Union Room connectivity. Build/audit pass.",Check scripts/VermilionCity.asm Seagallop prompt and OneIsland return script; build/audit pass.
 086,Misty Elite Four Slot Replacement,Kanto & Cameos,PASS,MistysRoom active,Verify Indigo Plateau room 1 loads MistysRoom and Misty E4 roster
 087,Lorelei Relocation to Cerulean Gym,Kanto & Cameos,PASS,LoreleisRoom removed,Verify CeruleanGym.asm loads Lorelei leader script and Ice-type team
