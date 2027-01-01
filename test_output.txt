@@ -8,8 +8,8 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
 PASS: 72
-PENDING: 25
-OPEN: 8
+PENDING: 23
+OPEN: 10
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
@@ -92,7 +92,7 @@ OPEN: 8
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 72, 'PENDING': 25, 'OPEN': 8} | categories: 10
+  statuses: {'PASS': 72, 'PENDING': 23, 'OPEN': 10} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -147,8 +147,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS=11 PENDING=13 OPEN= 1 FAIL= 0
-  TOTAL                  total=105 PASS=72 PENDING=25 OPEN= 8 FAIL= 0
+  Sevii Islands          total= 25 PASS=11 PENDING=11 OPEN= 3 FAIL= 0
+  TOTAL                  total=105 PASS=72 PENDING=23 OPEN=10 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -221,8 +221,8 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 059,Pattern Bush & Altering Cave,Sevii Islands,OPEN,De-scoped per user decision: Sevii micro-locations like Altering Cave not necessary (no Gen II/III mechanics dependency required). PatternBush remains wired with wild data; AlteringCave.asm kept as valid wild data for T04 compliance.,User decision: micro-location de-scoped; PatternBush/AlteringCave wild data files present and T04-valid.
 060,"Seven Island Town, Canyon & Tanoby Ruins",Sevii Islands,PENDING,"Seven Island/Sevault Canyon/Tanoby maps present; truncated Tanoby with Voodoll (VOODOLL constant, Spaceworld mon; name 'VOODOLL') as an exclusive. No Tanoby Key/Unown unlock puzzle needed.","Inspect SevenIsland.asm, SevaultCanyon.asm, and TanobyRuins.asm"
 061,Drake's Gym (NOT Trainer Tower),Sevii Islands,PENDING,"NOT Trainer Tower at all (no e-Reader/wireless/timed battle-marathon). Drake's Gym: traditional tower like Sprout Tower, challengable only after beating all the others. Drake (Orange Crew) is the leader. Reuse/repurpose TrainerTower map assets; scripts pending.",Verify Drake's Gym uses TrainerTower/repurposed assets as traditional gym/tower challenge; Drake (Orange Crew) leader; no Trainer Tower timed/e-Reader mechanics.
-062,Navel Rock Ho-Oh & Lugia Encounters,Sevii Islands,PENDING,Navel Rock Ho-Oh & Lugia encounters pending (event-map; only if map IDs/budget allow). Not a mystery-ticket distribution mechanic requirement.,Inspect NavelRock.asm for Lugia/Ho-Oh encounter scripts and event flags
-063,Birth Island Deoxys Triangle Puzzle,Sevii Islands,PENDING,Birth Island Deoxys triangle puzzle pending; optional event-map (map ID/budget constrained). No event-ticket distribution mechanic required.,Check BirthIsland.asm object movement and Deoxys battle trigger
+062,Navel Rock Ho-Oh & Lugia Encounters,Sevii Islands,OPEN,"User decision: 'No Navel Rock, Birth Island needed' and map-ID budget exhausted (251/255 used, LAST_MAP=$FF). No Navel Rock map/event added; Ho-Oh/Lugia Navel Rock encounter not required by current scope.",Inspect NavelRock.asm for Lugia/Ho-Oh encounter scripts and event flags
+063,Birth Island Deoxys Triangle Puzzle,Sevii Islands,OPEN,"User decision: 'No Navel Rock, Birth Island needed' and map-ID budget exhausted. No Birth Island/Deoxys triangle puzzle added; not required by current scope.",Check BirthIsland.asm object movement and Deoxys battle trigger
 064,Faraway Island Mew Port,Sevii Islands,PASS,"Single combined FarawayIsland map created/wired ($FE, 12x10 OVERWORLD): sailor return script + Mew static encounter (EVENT_CAUGHT_FARAWAY_MEW) + sign. FarawayIslandExterior/Interior split not used; Navel Rock/Birth Island not needed per user. Verified by build+audit+boot.","Check maps/FarawayIsland.blk, data/maps/objects/FarawayIsland.asm, scripts/FarawayIsland.asm; build/audit/boot pass."
 065,Celio Network Machine Questline,Sevii Islands,PASS,"Celio Network Machine questline is the main framing device (with Orange Crew). Celio is Prof. Ivy's assistant investigating the GS Ball (not FRLG RSE/Union Room connectivity). GS Ball macguffin: found at Ruin Valley Celebi shrine, stolen by Rockets, recovered via Rocket Warehouse mission. Ruby/Sapphire plate flow implemented in scripts/OneIslandPC.asm with LINK_CABLE reward + bag-full handling. Verified by audit.py T22/T23.",Check OneIslandPokemonCenter.asm for Celio Ruby/Sapphire state machine
 066,Orange Islands Integration into Sevii Maps,Orange Islands,OPEN,"Design decision: Orange Islands are integrated as Orange Crew events/content within Sevii maps (not a separate map set). Celio (Prof. Ivy's assistant, investigating GS Ball) + Orange Crew are the main framing device. No Gen II/III breeding/wireless/e-Reader/event-ticket mechanics required.",Verify Orange content is implemented through Sevii map headers/scripts rather than separate Orange map constants
