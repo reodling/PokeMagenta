@@ -39,29 +39,52 @@ RocketWarehouseT3:
 
 RocketWarehouseSilverText:
 	text_asm
-	CheckEvent EVENT_SEVII_MET_SILVER
+	CheckEvent EVENT_BEAT_SEVII_SILVER
 	jr nz, .after
 	CheckEvent EVENT_SEVII_BEAT_ROCKET_WAREHOUSE
 	jr z, .before
+	CheckEvent EVENT_SEVII_MET_SILVER
+	jr nz, .met
 	ld hl, RocketWarehouseSilverIntroText
 	call PrintText
 	SetEvent EVENT_SEVII_MET_SILVER
+.met
+	CheckEvent EVENT_SEVII_GAVE_SILVER_NUGGET
+	jr nz, .battle
 	lb bc, NUGGET, 1
 	call GiveItem
 	jr nc, .bag_full
+	SetEvent EVENT_SEVII_GAVE_SILVER_NUGGET
 	ld hl, RocketWarehouseSilverGaveNuggetText
 	call PrintText
-	jr .done
+	jr .battle
 .bag_full
 	ld hl, RocketWarehouseSilverBagFullText
 	call PrintText
+.battle
+	ld hl, SilverTrainerHeader
+	call TalkToTrainer
 	jr .done
 .before
 	ld hl, RocketWarehouseSilverBeforeText
 	call PrintText
 	jr .done
 .after
+	CheckEvent EVENT_SEVII_GAVE_SILVER_NUGGET
+	jr nz, .afterText
+	lb bc, NUGGET, 1
+	call GiveItem
+	jr nc, .afterBagFull
+	SetEvent EVENT_SEVII_GAVE_SILVER_NUGGET
+	ld hl, RocketWarehouseSilverGaveNuggetText
+	call PrintText
+	jr .done
+.afterText
 	ld hl, RocketWarehouseSilverAfterText
+	call PrintText
+	jr .done
+.afterBagFull
+	ld hl, RocketWarehouseSilverBagFullText
 	call PrintText
 .done
 	jp TextScriptEnd
@@ -92,6 +115,23 @@ RocketWarehouseRecoveredText:
 
 RocketWarehouseAfterText:
 	text_far _RocketWarehouseAfterText
+	text_end
+
+SilverTrainerHeader:
+	def_trainers EVENT_BEAT_SEVII_SILVER % 8
+	trainer EVENT_BEAT_SEVII_SILVER, 0, SilverBattleText, SilverEndBattleText, SilverAfterBattleText
+	db -1 ; end
+
+SilverBattleText:
+	text_far _SilverBattleText
+	text_end
+
+SilverEndBattleText:
+	text_far _SilverEndBattleText
+	text_end
+
+SilverAfterBattleText:
+	text_far _RocketWarehouseSilverAfterText
 	text_end
 
 RocketWarehouseSeviiTrainerHeaders:

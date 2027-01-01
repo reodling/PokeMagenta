@@ -1,0 +1,21 @@
+	object_const_def
+	const_export ORANGE_TOWER_DRAKE
+	const_export ORANGE_TOWER_NPC1
+	const_export ORANGE_TOWER_NPC2
+	const_export ORANGE_TOWER_GAUNTLET
+
+OrangeTower_Object:
+	db $a
+	def_warp_events
+	warp_event 2,7,LAST_MAP,1
+	warp_event 3,7,LAST_MAP,1
+	def_bg_events
+	bg_event 3, 0, TEXT_ORANGE_TOWER_SIGN
+	def_object_events
+	object_event 3, 3, SPRITE_ARTIST, STAY, DOWN, TEXT_ORANGE_TOWER_DRAKE, OPP_DRAKE, 1
+	object_event 1, 5, SPRITE_HIKER, STAY, RIGHT, TEXT_ORANGE_TOWER_NPC1, OPP_HIKER, 17
+	object_event 5, 5, SPRITE_COOLTRAINER_F, STAY, LEFT, TEXT_ORANGE_TOWER_NPC2, OPP_PSYCHIC_TR, 7
+	object_event 6, 3, SPRITE_GYM_GUIDE, STAY, DOWN, TEXT_ORANGE_TOWER_GAUNTLET
+	object_event 2, 2, SPRITE_HIKER, STAY, DOWN, TEXT_ORANGE_TOWER_SEVII_TRAINER_1, OPP_BLACKBELT, 12
+	object_event 5, 2, SPRITE_SCIENTIST, STAY, DOWN, TEXT_ORANGE_TOWER_SEVII_TRAINER_2, OPP_SCIENTIST, 15
+	def_warps_to ORANGE_TOWER

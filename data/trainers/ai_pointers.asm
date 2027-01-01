@@ -66,4 +66,6 @@ TrainerAIPointers:
 	dbw 3, GenericAI ; SWIMMER_F
 	dbw 3, GenericAI ; ADMIN_F
 	dbw 3, GenericAI ; ADMIN_M
+	dbw 3, GenericAI ; GIDEON
+	dbw 1, Rival3AI ; SILVER
 	assert_table_length NUM_TRAINERS

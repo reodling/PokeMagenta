@@ -7,6 +7,17 @@ _RuinValleyText1::
 	para "Braille dots cover"
 	line "the ancient wall..."
 	done
+
+_GideonEndBattleText::
+	text "You can't stop"
+	line "TEAM ROCKET!"
+	prompt
+
+_GideonAfterBattleText::
+	text "GIDEON: The SAPPHIRE"
+	line "is already on its"
+	cont "way to my allies."
+	done
 _RuinValleyText2::
 	text "STANLY: There appear"
 	line "to be many secrets"

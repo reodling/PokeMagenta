@@ -17,9 +17,10 @@ RuinValley_TextPointers:
 	dw_const SeviiRuinValleyTrainer11Text, TEXT_RUIN_VALLEY_SEVII_TRAINER_6
 	dw_const RuinValleyShrineText, TEXT_RUIN_VALLEY_SHRINE
 RuinValleyT1:
-	SetEvent EVENT_SEVII_GIDEON_STOLE_SAPPHIRE
-	text_far _RuinValleyText1
-	text_end
+	text_asm
+	ld hl, GideonTrainerHeader
+	call TalkToTrainer
+	jp TextScriptEnd
 RuinValleyT2:
 	text_far _RuinValleyText2
 	text_end
@@ -38,6 +39,29 @@ RuinValleyT6:
 
 RuinValleyShrineText:
 	text_far _RuinValleyShrineText
+	text_end
+
+GideonTrainerHeader:
+	def_trainers EVENT_BEAT_SEVII_GIDEON % 8
+	trainer EVENT_BEAT_SEVII_GIDEON, 0, GideonBattleText, GideonEndBattleText, GideonAfterBattleText
+	db -1 ; end
+
+GideonBattleText:
+	text_asm
+	SetEvent EVENT_SEVII_GIDEON_STOLE_SAPPHIRE
+	ld hl, .Text
+	call PrintText
+	jp TextScriptEnd
+.Text:
+	text_far _RuinValleyText1
+	text_end
+
+GideonEndBattleText:
+	text_far _GideonEndBattleText
+	text_end
+
+GideonAfterBattleText:
+	text_far _GideonAfterBattleText
 	text_end
 
 RuinValleySeviiTrainerHeaders:

@@ -62,6 +62,8 @@ TrainerDataPointers:
 	dw SwimmerFData
 	dw AdminFData
 	dw AdminMData
+	dw GideonData
+	dw SilverData
 	assert_table_length NUM_TRAINERS
 
 
@@ -933,11 +935,11 @@ CissyData:
 DannyData:
 	db $FF, 60, JYNX, 61, CLOYSTER, 62, LAPRAS, 63, FROSTWULF, 65, WARWULF, 0
 RudyData:
-	db $FF, 62, ELECTABUZZ, 62, EXEGGUTOR, 63, STARMIE, 64, ALAKAZAM, 0
+	db $FF, 62, ELECTABUZZ, 63, RAITORA, 62, EXEGGUTOR, 63, STARMIE, 64, ALAKAZAM, 0
 LuanaData:
-	db $FF, 63, ALAKAZAM, 63, MAROWAK, 64, CLEFABLE, 64, KANGASKHAN, 65, RAPIDASH, 0
+	db $FF, 63, ALAKAZAM, 63, MAROWAK, 64, CLEFABLE, 64, MDAME, 64, KANGASKHAN, 65, RAPIDASH, 0
 DrakeData:
-	db $FF, 65, DITTO, 65, ONIX, 66, GENGAR, 66, VENUSAUR, 67, ELECTABUZZ, 70, DRAGONITE, 0
+	db $FF, 65, DITTO, 65, WARWULF, 66, GENGAR, 66, VENUSAUR, 67, ELECTABUZZ, 70, DRAGONITE, 0
 
 MagentaData:
 	db $FF, 50, PIKACHU, 0
@@ -972,3 +974,9 @@ AdminFData:
 AdminMData:
 ; Sevii trainer teams
 	db 40, WEEZING, RAITORA, KANGASKHAN, 0
+
+GideonData:
+	db $FF, 50, MAGNETON, 51, KOTORA, 52, VOODOLL, 0
+
+SilverData:
+	db $FF, 54, ARBOK, 55, GOLBAT, 56, PERSIAN, 0

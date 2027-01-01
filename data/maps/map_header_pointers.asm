@@ -111,7 +111,7 @@ MapHeaderPointers::
 	dw VictoryRoad1F_h ; VICTORY_ROAD_1F
 	dw MtEmberInterior_h ; MT_EMBER_INTERIOR
 	dw TwoIsland_h ; TWO_ISLAND
-	dw TrainerTower_h ; TRAINER_TOWER
+	dw OrangeTower_h ; ORANGE_TOWER
 	dw TwoIslandHouse_h ; TWO_ISLAND_HOUSE
 	dw LancesRoom_h ; LANCES_ROOM
 	dw ThreeIsland_h ; THREE_ISLAND

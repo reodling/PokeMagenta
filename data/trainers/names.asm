@@ -60,6 +60,8 @@ TrainerNames::
 	li "SOLDIER"
 	li "GENERAL"
 	li "SWIMMER F"
-	li "ADMIN F"
-	li "ADMIN M"
+	li "ARIANA"
+	li "ARCHER"
+	li "GIDEON"
+	li "SILVER"
 	assert_list_length NUM_TRAINERS

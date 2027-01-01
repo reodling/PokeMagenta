@@ -1,11 +1,11 @@
 ; Orange Tower (formerly Trainer Tower / Drake's Gym)
-_TrainerTowerSignText::
+_OrangeTowerSignText::
 	text "ORANGE TOWER"
 	line "The ORANGE CREW"
 	cont "leader awaits!"
 	done
 
-_TrainerTowerDrakeText::
+_OrangeTowerDrakeText::
 	text "DRAKE: So you've"
 	line "made it here."
 
@@ -17,7 +17,7 @@ _TrainerTowerDrakeText::
 	cont "before my trial!"
 	done
 
-_TrainerTowerDrakeGauntletFirstText::
+_OrangeTowerDrakeGauntletFirstText::
 	text "DRAKE: All four"
 	line "CREW members fell"
 	cont "to you!"
@@ -26,7 +26,7 @@ _TrainerTowerDrakeGauntletFirstText::
 	cont "battle!"
 	done
 
-_TrainerTowerGauntletIntroText::
+_OrangeTowerGauntletIntroText::
 	text "ORANGE TOWER"
 	line "GAUNTLET: Four"
 	cont "escalating rounds!"
@@ -35,25 +35,25 @@ _TrainerTowerGauntletIntroText::
 	cont "Score 40 PTS!"
 	done
 
-_TrainerTowerDrakeBattleText::
+_OrangeTowerDrakeBattleText::
 	text "DRAKE: You passed"
 	line "the gauntlet! Now"
 	cont "show me your"
 	cont "strength!"
 	done
 
-_TrainerTowerDrakeEndBattleText::
+_OrangeTowerDrakeEndBattleText::
 	text "I yield!"
 	line "Great skill!"
 	prompt
 
-_TrainerTowerDrakeAfterBattleText::
+_OrangeTowerDrakeAfterBattleText::
 	text "DRAKE: Your bond"
 	line "with #MON is"
 	cont "impressive!"
 	done
 
-_TrainerTowerNpc1Text::
+_OrangeTowerNpc1Text::
 	text "This tower is"
 	line "ORANGE TOWER,"
 	cont "DRAKE's hall."
@@ -63,13 +63,13 @@ _TrainerTowerNpc1Text::
 	cont "face him."
 	done
 
-_TrainerTowerNpc2Text::
+_OrangeTowerNpc2Text::
 	text "DRAKE uses"
 	line "dragon power and"
 	cont "a balanced team!"
 	done
 
-_TrainerTowerNpc3Text::
+_OrangeTowerNpc3Text::
 	text "The rules are"
 	line "simple: win with"
 	cont "skill and heart."

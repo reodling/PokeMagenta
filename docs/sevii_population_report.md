@@ -13,14 +13,16 @@ cannot be built this way.
 
 ## Current trainer implementation
 
-The current runtime includes 97 fixed non-Tower Sevii trainer battles, four
-generic Orange Tower challengers, and the existing Drake boss. The two fixed
+The current runtime includes 99 non-Tower Sevii trainer battles (97 existing
+fixed encounters plus named Gideon and Silver), four generic Orange
+Tower challengers, and the existing Drake boss. Rocket Admins Ariana and Archer also use their names in
+battle. The two fixed
 FireRed Trainer Tower psychics and the rest of its dynamic roster are
 intentionally omitted. One Island and Kindle Road teams are level 20–21;
 later areas scale through levels 29–50, Stanly's General boss team is level
 52, Orange Tower challengers are level 54, and Drake remains level 65. Trainers
-use generic class-style names and shared dialogue except for the named Orange
-Crew and Drake story encounters. Selected teams use Spaceworld-derived
+use generic class-style names and shared dialogue except for the named Gideon,
+Silver, Ariana, Archer, Orange Crew, and Drake encounters. Selected teams use Spaceworld-derived
 Pokémon.
 
 ## Maps Populated
@@ -171,7 +173,7 @@ active map set and should not be documented as wired locations:
 - **TradeCenter** - Has files/blk but excluded from `maps.asm`/`constants`
 
 ### Remaining mechanics/systems
-- **Trainer battle machinery**: The Sevii encounters use normal trainer-object events, class party tables, and shared generic dialogue. Orange Tower keeps four generic challengers and the existing Drake boss rather than the full FireRed Tower roster.
+- **Trainer battle machinery**: The Sevii encounters use normal trainer-object events, class party tables, and shared generic dialogue. Named Rocket battles include Gideon, Silver, Ariana, and Archer. Orange Tower keeps four generic challengers and the existing Drake boss rather than the full FireRed Tower roster.
 - **BILL/CELIO sprites**: FireRed-specific sprites not available in PokeColours sprite set; closest substitutes used
 - **DODUO sprite**: FireRed-specific; used `SPRITE_BIRD` as substitute in FourIsland
 - **CRUSH_GIRL sprite**: FireRed-specific; handled via Cool Trainer F sprite in KindleRoad

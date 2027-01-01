@@ -512,7 +512,7 @@ def check_metadata():
 def check_sevii_stubs():
     keywords = ("Island", "Kindle", "MtEmber", "Icefall", "LostCave",
                 "RocketWarehouse", "BerryForest", "PatternBush", "Sevault", "SummerBeach",
-                "WaterLabyrinth", "Outcast", "RuinValley", "TrainerTower")
+                "WaterLabyrinth", "Outcast", "RuinValley", "OrangeTower")
     files = [p for p in (ROOT / "scripts").glob("*.asm") if any(k in p.name for k in keywords)]
     stubs = sorted((p.name, p.stat().st_size) for p in files if p.stat().st_size < 400)
     lines = [f"Sevii-named scripts: {len(files)} | <400 byte placeholder scripts: {len(stubs)}",
@@ -630,6 +630,10 @@ def check_sevii_exteriors():
 @register("T21", ["088", "089"], "Silver (Young Giovanni) Rocket Warehouse cameo wiring")
 def check_silver_cameo():
     ev = read("constants/event_constants.asm")
+    classes = read("constants/trainer_constants.asm")
+    names = read("data/trainers/names.asm")
+    parties = read("data/trainers/parties.asm")
+    portraits = read("data/trainers/pic_pointers_money.asm")
     obj = read("data/maps/objects/RocketWarehouse.asm")
     scr = read("scripts/RocketWarehouse.asm")
     txt = read("text/RocketWarehouse.asm")
@@ -639,16 +643,38 @@ def check_silver_cameo():
         "Silver object (SPRITE_COOLTRAINER_M)": ("SPRITE_COOLTRAINER_M" in obj or "SPRITE_YOUNGSTER" in obj) and "ROCKET_WAREHOUSE_OBJ_4" in obj,
         "text pointer wired": "dw_const RocketWarehouseSilverText, TEXT_ROCKET_WAREHOUSE_OBJ_4" in scr,
         "story gate EVENT_SEVII_BEAT_ROCKET_WAREHOUSE": "CheckEvent EVENT_SEVII_BEAT_ROCKET_WAREHOUSE" in scr,
-        "flag set + NUGGET reward": "SetEvent EVENT_SEVII_MET_SILVER" in scr and "lb bc, NUGGET, 1" in scr,
+        "flag set + NUGGET reward": "SetEvent EVENT_SEVII_MET_SILVER" in scr and "SetEvent EVENT_SEVII_GAVE_SILVER_NUGGET" in scr and "lb bc, NUGGET, 1" in scr,
+        "Silver battle, party, and portrait": "OPP_SILVER, 1" in obj and "trainer EVENT_BEAT_SEVII_SILVER" in scr and "SilverData:" in parties and 'li "SILVER"' in names and "pic_money SilverPic" in portraits,
+        "named Admin classes": all(x in classes for x in ["trainer_const ADMIN_F", "trainer_const ADMIN_M"]) and all(x in names for x in ['li "ARIANA"', 'li "ARCHER"']),
         "dialogue text defined": all(f"_{n}::" in txt for n in [
             "RocketWarehouseSilverBeforeText", "RocketWarehouseSilverText",
             "RocketWarehouseSilverGaveNuggetText", "RocketWarehouseSilverBagFullText",
             "RocketWarehouseSilverAfterText"]),
-        "linked in ROM": "RocketWarehouseSilverText" in sym and "_RocketWarehouseSilverText" in sym,
+        "linked in ROM": "RocketWarehouseSilverText" in sym and "_RocketWarehouseSilverText" in sym and "SilverPic" in sym,
     }
     lines = [f"{k}: {'OK' if v else 'MISSING'}" for k, v in checks.items()]
     ok = all(checks.values())
     return ("PASS" if ok else "FAIL", lines)
+
+
+@register("T26", ["058", "065"], "Named Sevii Scientist Gideon trainer")
+def check_gideon_trainer():
+    obj = read("data/maps/objects/RuinValley.asm")
+    scr = read("scripts/RuinValley.asm")
+    txt = read("text/RuinValley.asm")
+    names = read("data/trainers/names.asm")
+    parties = read("data/trainers/parties.asm")
+    sym = read("pokecolours.sym") if (ROOT / "pokecolours.sym").exists() else ""
+    checks = {
+        "Gideon trainer object": "OPP_GIDEON, 1" in obj,
+        "battle event and header": "trainer EVENT_BEAT_SEVII_GIDEON" in scr and "SetEvent EVENT_SEVII_GIDEON_STOLE_SAPPHIRE" in scr,
+        "unique party": "GideonData:" in parties,
+        "named trainer class": 'li "GIDEON"' in names,
+        "battle dialogue and result text": all(f"_{x}::" in txt for x in ["RuinValleyText1", "GideonEndBattleText", "GideonAfterBattleText"]),
+        "linked in ROM": "GideonTrainerHeader" in sym and "GideonData" in sym,
+    }
+    lines = [f"{k}: {'OK' if v else 'MISSING'}" for k, v in checks.items()]
+    return ("PASS" if all(checks.values()) else "FAIL", lines)
 
 
 @register("T22", ["065", "046"], "Celio Network Machine questline wiring")
@@ -706,10 +732,11 @@ def check_mt_ember_ruby():
     return ("PASS" if all(checks.values()) else "FAIL", lines)
 
 
-@register("T24", ["067"], "Orange Crew Spaceworld portrait and overworld assignments")
+@register("T24", ["067"], "Orange Crew Spaceworld party, portrait, and overworld assignments")
 def check_orange_crew_visuals():
     trainer_pics = read("data/trainers/pic_pointers_money.asm")
     pic_sources = read("gfx/pics.asm")
+    party_sources = read("data/trainers/parties.asm")
     pics_7 = pic_sources.split('SECTION "Pics 7"', 1)[-1].split('SECTION "Pics 8"', 1)[0]
     sprite_sources = read("gfx/sprites.asm")
     sprite_table = read("data/sprites/sprites.asm")
@@ -732,7 +759,7 @@ def check_orange_crew_visuals():
         "Rudy": ("data/maps/objects/TwoIsland.asm", "SPRITE_ACE"),
         "Danny": ("data/maps/objects/IcefallCave.asm", "SPRITE_EXPLORER"),
         "Luana": ("data/maps/objects/FiveIsland.asm", "SPRITE_LADY"),
-        "Drake": ("data/maps/objects/TrainerTower.asm", "SPRITE_ARTIST"),
+        "Drake": ("data/maps/objects/OrangeTower.asm", "SPRITE_ARTIST"),
     }
     map_assignments = all(
         any(sprite in line and f"OPP_{name.upper()}" in line
@@ -744,6 +771,16 @@ def check_orange_crew_visuals():
     ]
     picture_assets = ["cissy", "danny", "rudy", "luana", "drake"]
     world_assets = ["rudy", "danny", "luana", "drake"]
+    spaceworld_mons = (
+        "FLAMBEAR", "VOLBEAR", "DYNABEAR", "PLESSIE", "KELPFIN", "LEVIATHORN",
+        "KOTORA", "RAITORA", "VOODOLL", "PLUSHADE", "FROSTWULF", "WARWULF",
+        "BOMBOON", "MDAME", "PLUX", "ANIMON", "BELLPEPPER", "ANCHORAGE",
+        "ABYSSEEL", "SPIRESTER", "TWINZ",
+    )
+    crew_party_segments = {
+        name: re.search(rf"(?s){name}Data:\n(.*?)(?=\n[A-Za-z0-9_]+Data:|\Z)", party_sources)
+        for name in ["Cissy", "Danny", "Rudy", "Luana", "Drake"]
+    }
     checks = {
         "battle portrait table assignments": crew_pics == expected_crew_pics,
         "portrait data linked": all(
@@ -759,6 +796,10 @@ def check_orange_crew_visuals():
             f'{label}Sprite::' in sprite_sources and f'"gfx/sprites/{asset}.2bpp"' in sprite_sources
             for label, asset in zip(["Rudy", "Danny", "Luana", "Drake"], world_assets)),
         "Crew map sprite assignments": map_assignments,
+        "Spaceworld Pokémon in every Crew party": all(
+            segment is not None and any(
+                re.search(rf"\b{mon}\b", segment.group(1)) for mon in spaceworld_mons)
+            for segment in crew_party_segments.values()),
         "compiled art symbols": all(
             f"{name}Pic" in sym for name in ["Cissy", "Danny", "Rudy", "Luana", "Drake"]) and
             all(f"{name}Sprite" in sym for name in ["Rudy", "Danny", "Luana", "Drake", "SwimmerF"]),

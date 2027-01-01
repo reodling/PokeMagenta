@@ -110,7 +110,7 @@ WildDataPointers:
 	dw Nothing ; VICTORY_ROAD_1F
 	dw MtEmberInteriorWildMons ; MT_EMBER_INTERIOR
 	dw Nothing ; TWO_ISLAND
-	dw Nothing ; TRAINER_TOWER
+	dw Nothing ; ORANGE_TOWER
 	dw Nothing ; TWO_ISLAND_HOUSE
 	dw Nothing ; LANCES_ROOM
 	dw Nothing ; THREE_ISLAND

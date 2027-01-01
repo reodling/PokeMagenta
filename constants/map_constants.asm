@@ -182,7 +182,8 @@ DEF FIRST_INDOOR_MAP EQU const_value
 
 		map_const MT_EMBER_INTERIOR, 24, 23
 	map_const TWO_ISLAND, 24, 30
-		map_const TRAINER_TOWER, 8, 8
+		map_const ORANGE_TOWER, 8, 8
+		DEF TRAINER_TOWER EQU ORANGE_TOWER ; compatibility alias
 		map_const TWO_ISLAND_HOUSE, 7, 4
 	map_const LANCES_ROOM,                   13, 13 ; $71
 	map_const THREE_ISLAND, 28, 28

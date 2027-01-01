@@ -404,6 +404,7 @@ DannyPic::             INCBIN "gfx/trainers/danny.pic"
 RudyPic::              INCBIN "gfx/trainers/rudy.pic"
 LuanaPic::             INCBIN "gfx/trainers/luana.pic"
 DrakePic::             INCBIN "gfx/trainers/drake.pic"
+SilverPic::            INCBIN "gfx/trainers/silver.pic"
 
 SECTION "Pics 8", ROMX
 FlambearPicFront:: INCBIN "gfx/pokemon/front/flambear.pic"

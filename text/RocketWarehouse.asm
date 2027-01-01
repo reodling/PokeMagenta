@@ -63,3 +63,15 @@ _RocketWarehouseSilverAfterText::
 	cont "I'll find GIOVANNI"
 	cont "my own way."
 	done
+
+_SilverEndBattleText::
+	text "SILVER: You're"
+	line "stronger than I"
+	cont "expected!"
+	prompt
+
+_SilverBattleText::
+	text "SILVER: Let's see"
+	line "if you're as strong"
+	cont "as you think!"
+	done

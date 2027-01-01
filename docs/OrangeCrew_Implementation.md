@@ -7,12 +7,12 @@ This document refines the original five-bullet Orange Crew concept for the
 
 There is no separate Orange Archipelago map set. All Orange Crew venues are
 **existing, wired Sevii Islands maps** (`ONE_ISLAND`, `SUMMER_BEACH_HOUSE`,
-`TWO_ISLAND`, `ICEFALL_CAVE`, `FIVE_ISLAND`, `TRAINER_TOWER`).
+`TWO_ISLAND`, `ICEFALL_CAVE`, `FIVE_ISLAND`, `ORANGE_TOWER`).
 The available map-ID budget is controlled by `NUM_MAPS=246` (`LAST_MAP=$FF`), so no new
 `CAPE_BRINK`, `RESORT_GORGEOUS` or `ORANGE_TOWER` map constants
 are created (TREASURE_BEACH is not a map constant: Treasure Beach is part of
 the One Island overworld). Player-facing names are carried by map signage and dialogue; the
-internal constant `TRAINER_TOWER` is retained for save compatibility.
+internal constant `ORANGE_TOWER` is used; `TRAINER_TOWER` remains as a save-compatible alias.
 
 ## Final Crew table
 
@@ -22,7 +22,11 @@ internal constant `TRAINER_TOWER` is retained for save compatibility.
 | 2 | **Rudy** | Joyful Game Corner Spaceworld card-matching trial (`OrangeCrewMinigame_Rudy`, match all 4 pairs) | `TWO_ISLAND` / **Joyful Game Corner** | `EVENT_SEVII_RESCUED_LOSTELLE` + `EVENT_ORANGE_MINIGAME_RUDY` | `ALAKAZAM` (Psychic) |
 | 3 | **Danny** | Snowboarding run (`OrangeCrewMinigame_Danny`, score ≥ `$50` BCD) | `ICEFALL_CAVE` / **Icefall Cave** (replaces Lorelei and the removed daycare) | `EVENT_ORANGE_MINIGAME_DANNY` | `WARWULF` |
 | 4 | **Luana** | Picross parlour puzzle (`OrangeCrewMinigame_Luana`, 5×5 puzzle solved) | `FIVE_ISLAND` / **Resort Gorgeous parlour** | `EVENT_ORANGE_MINIGAME_LUANA` | `CLEFABLE` / `RAPIDASH` |
-| 5 | **Drake** | Orange Tower gauntlet (`OrangeCrewMinigame_Drake`, 4 escalating rounds, score ≥ `$40` BCD) | `TRAINER_TOWER` / **Orange Tower** (player-facing rename of Trainer Tower) | all four `EVENT_BEAT_ORANGE_*` + all four `EVENT_ORANGE_MINIGAME_*` | `DRAGONITE` |
+| 5 | **Drake** | Orange Tower gauntlet (`OrangeCrewMinigame_Drake`, 4 escalating rounds, score ≥ `$40` BCD) | `ORANGE_TOWER` / **Orange Tower** | all four `EVENT_BEAT_ORANGE_*` + all four `EVENT_ORANGE_MINIGAME_*` | `DRAGONITE` |
+
+Each Crewmember's battle party includes at least one Spaceworld Pokémon:
+Cissy (`LEVIATHORN`), Danny (`FROSTWULF` and `WARWULF`), Rudy (`RAITORA`),
+Luana (`MDAME`), and Drake (`WARWULF`).
 
 ### Crew portraits and overworld sprites
 
@@ -75,7 +79,7 @@ also retain their Yellow sprites and portraits.
   signage. Rather than porting the unwired 1,912-line Spaceworld Picross engine
   (which needs a full separate GFX/OAM set), the parlour runs a compact 5×5
   Picross puzzle on the standard tilemap with the same score/HUD helpers.
-* **Drake / Orange Tower:** `TRAINER_TOWER` is repurposed in player-facing text
+* **Drake / Orange Tower:** `ORANGE_TOWER` is repurposed as Drake's final challenge
   as **ORANGE TOWER** (formerly "Drake's Gym"). The 8-badge-only gate is replaced
   with the Orange Crew completion gate: all four prior Crew defeats *and* all
   four minigame clears; Drake then runs a four-round gauntlet before his battle.

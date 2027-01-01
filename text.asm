@@ -288,7 +288,7 @@ INCLUDE "text/SixIsland.asm"
 INCLUDE "text/SevenIsland.asm"
 INCLUDE "text/SevaultCanyon.asm"
 INCLUDE "text/FarawayIsland.asm"
-INCLUDE "text/TrainerTower.asm"
+INCLUDE "text/OrangeTower.asm"
 INCLUDE "text/OrangeCrewMinigames.asm"
 
 _FlambearDexEntry::

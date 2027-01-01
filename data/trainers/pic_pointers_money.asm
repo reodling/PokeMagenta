@@ -69,4 +69,6 @@ TrainerPicAndMoneyPointers::
 	pic_money SwimmerFPic,      500
 	pic_money AdminFPic,       5000
 	pic_money AdminMPic,       5000
+	pic_money ScientistPic,    5000
+	pic_money SilverPic,        5000
 	assert_table_length NUM_TRAINERS

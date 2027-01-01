@@ -1,32 +1,32 @@
-TrainerTower_Script:
+OrangeTower_Script:
 	jp EnableAutoTextBoxDrawing
 
-TrainerTower_TextPointers:
+OrangeTower_TextPointers:
 	def_text_pointers
-	dw_const TrainerTowerDrakeText, TEXT_TRAINER_TOWER_DRAKE
-	dw_const SeviiTrainerTowerTrainer1Text,  TEXT_TRAINER_TOWER_NPC1
-	dw_const SeviiTrainerTowerTrainer2Text,  TEXT_TRAINER_TOWER_NPC2
-	dw_const TrainerTowerGauntletText, TEXT_TRAINER_TOWER_GAUNTLET
-	dw_const SeviiTrainerTowerTrainer3Text, TEXT_TRAINER_TOWER_SEVII_TRAINER_1
-	dw_const SeviiTrainerTowerTrainer4Text, TEXT_TRAINER_TOWER_SEVII_TRAINER_2
-	dw_const TrainerTowerSignText,  TEXT_TRAINER_TOWER_SIGN
+	dw_const OrangeTowerDrakeText, TEXT_ORANGE_TOWER_DRAKE
+	dw_const SeviiOrangeTowerTrainer1Text,  TEXT_ORANGE_TOWER_NPC1
+	dw_const SeviiOrangeTowerTrainer2Text,  TEXT_ORANGE_TOWER_NPC2
+	dw_const OrangeTowerGauntletText, TEXT_ORANGE_TOWER_GAUNTLET
+	dw_const SeviiOrangeTowerTrainer3Text, TEXT_ORANGE_TOWER_SEVII_TRAINER_1
+	dw_const SeviiOrangeTowerTrainer4Text, TEXT_ORANGE_TOWER_SEVII_TRAINER_2
+	dw_const OrangeTowerSignText,  TEXT_ORANGE_TOWER_SIGN
 
-TrainerTowerTrainerHeaders:
+OrangeTowerTrainerHeaders:
 	def_trainers 4
 DrakeTrainerHeader:
-	trainer EVENT_BEAT_ORANGE_DRAKE, 0, TrainerTowerDrakeBattleText, TrainerTowerDrakeEndBattleText, TrainerTowerDrakeAfterBattleText
-SeviiTrainerTowerTrainer1Header:
+	trainer EVENT_BEAT_ORANGE_DRAKE, 0, OrangeTowerDrakeBattleText, OrangeTowerDrakeEndBattleText, OrangeTowerDrakeAfterBattleText
+SeviiOrangeTowerTrainer1Header:
 	trainer EVENT_BEAT_ORANGE_TOWER_TRAINER_0, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
-SeviiTrainerTowerTrainer2Header:
+SeviiOrangeTowerTrainer2Header:
 	trainer EVENT_BEAT_ORANGE_TOWER_TRAINER_1, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
-SeviiTrainerTowerTrainer3Header:
+SeviiOrangeTowerTrainer3Header:
 	trainer EVENT_BEAT_ORANGE_TOWER_TRAINER_2, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
-SeviiTrainerTowerTrainer4Header:
+SeviiOrangeTowerTrainer4Header:
 	trainer EVENT_BEAT_ORANGE_TOWER_TRAINER_3, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
 	db -1 ; end
 
 ; Orange League gate: all four prior Orange Crewmembers must be beaten.
-TrainerTower_CheckCrewComplete:
+OrangeTower_CheckCrewComplete:
 	CheckEvent EVENT_BEAT_ORANGE_CISSY
 	jr z, .notReady
 	CheckEvent EVENT_BEAT_ORANGE_DANNY
@@ -41,9 +41,9 @@ TrainerTower_CheckCrewComplete:
 	xor a
 	ret
 
-TrainerTowerDrakeText:
+OrangeTowerDrakeText:
 	text_asm
-	call TrainerTower_CheckCrewComplete
+	call OrangeTower_CheckCrewComplete
 	and a
 	jr z, .notReady
 	CheckEvent EVENT_ORANGE_MINIGAME_DRAKE
@@ -62,16 +62,16 @@ TrainerTowerDrakeText:
 	jp TextScriptEnd
 
 .IntroText:
-	text_far _TrainerTowerDrakeText
+	text_far _OrangeTowerDrakeText
 	text_end
 
 .GauntletFirstText:
-	text_far _TrainerTowerDrakeGauntletFirstText
+	text_far _OrangeTowerDrakeGauntletFirstText
 	text_end
 
-TrainerTowerGauntletText:
+OrangeTowerGauntletText:
 	text_asm
-	call TrainerTower_CheckCrewComplete
+	call OrangeTower_CheckCrewComplete
 	and a
 	jr z, .notReady
 	ld hl, .GauntletIntroText
@@ -86,59 +86,59 @@ TrainerTowerGauntletText:
 .done
 	jp TextScriptEnd
 .notReady
-	ld hl, TrainerTowerDrakeText.IntroText
+	ld hl, OrangeTowerDrakeText.IntroText
 	call PrintText
 	jp TextScriptEnd
 
 .GauntletIntroText:
-	text_far _TrainerTowerGauntletIntroText
+	text_far _OrangeTowerGauntletIntroText
 	text_end
 
-TrainerTowerDrakeBattleText:
-	text_far _TrainerTowerDrakeBattleText
+OrangeTowerDrakeBattleText:
+	text_far _OrangeTowerDrakeBattleText
 	text_end
 
-TrainerTowerDrakeEndBattleText:
-	text_far _TrainerTowerDrakeEndBattleText
+OrangeTowerDrakeEndBattleText:
+	text_far _OrangeTowerDrakeEndBattleText
 	text_end
 
-TrainerTowerDrakeAfterBattleText:
-	text_far _TrainerTowerDrakeAfterBattleText
+OrangeTowerDrakeAfterBattleText:
+	text_far _OrangeTowerDrakeAfterBattleText
 	text_end
 
-TrainerTowerNpc1Text:
-	text_far _TrainerTowerNpc1Text
+OrangeTowerNpc1Text:
+	text_far _OrangeTowerNpc1Text
 	text_end
 
-TrainerTowerNpc2Text:
-	text_far _TrainerTowerNpc2Text
+OrangeTowerNpc2Text:
+	text_far _OrangeTowerNpc2Text
 	text_end
 
-TrainerTowerSignText:
-	text_far _TrainerTowerSignText
+OrangeTowerSignText:
+	text_far _OrangeTowerSignText
 	text_end
 
-SeviiTrainerTowerTrainer1Text:
+SeviiOrangeTowerTrainer1Text:
 	text_asm
-	ld hl, SeviiTrainerTowerTrainer1Header
+	ld hl, SeviiOrangeTowerTrainer1Header
 	call TalkToTrainer
 	jp TextScriptEnd
 
-SeviiTrainerTowerTrainer2Text:
+SeviiOrangeTowerTrainer2Text:
 	text_asm
-	ld hl, SeviiTrainerTowerTrainer2Header
+	ld hl, SeviiOrangeTowerTrainer2Header
 	call TalkToTrainer
 	jp TextScriptEnd
 
-SeviiTrainerTowerTrainer3Text:
+SeviiOrangeTowerTrainer3Text:
 	text_asm
-	ld hl, SeviiTrainerTowerTrainer3Header
+	ld hl, SeviiOrangeTowerTrainer3Header
 	call TalkToTrainer
 	jp TextScriptEnd
 
-SeviiTrainerTowerTrainer4Text:
+SeviiOrangeTowerTrainer4Text:
 	text_asm
-	ld hl, SeviiTrainerTowerTrainer4Header
+	ld hl, SeviiOrangeTowerTrainer4Header
 	call TalkToTrainer
 	jp TextScriptEnd
 

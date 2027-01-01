@@ -13,10 +13,11 @@ roster: **60 stored trainer records representing 48 distinct name/class
 identities**; paired identities are kept as pairs. Ordinary non-battle NPCs are
 out of scope.
 
-PokeMagenta implements the **97 fixed non-Tower battles** as trainer objects
-on the merged Sevii maps, plus four generic Orange Tower challengers; the two
-fixed FireRed Tower psychics and the rest of the dynamic Tower roster are not
-ported. The existing Orange Crew and Drake encounters remain distinct bosses.
+PokeMagenta implements **99 non-Tower battles** on the merged Sevii maps
+(97 existing fixed encounters plus named Gideon and Silver); four
+generic Orange Tower challengers, the Orange Crew leaders, and Drake are
+additional battles. The two fixed FireRed Tower psychics and the rest of the
+dynamic Tower roster are not ported.
 
 ## Selection rules
 
@@ -102,11 +103,12 @@ is the General boss; all other Ruin Maniacs are Soldiers:
 
 ## Runtime roster and progression
 
-All Sevii challengers use generic class-style names and shared battle
-dialogue; only the Orange Crew and Drake retain their named boss interactions.
-Teams use the matching Yellow class portraits/sprites or the compiled
-Spaceworld-derived assets above, and selected teams include Spaceworld-derived
-Pokémon.
+Most fixed Sevii challengers use generic class-style names and shared battle
+dialogue. The named exceptions include Gideon, Silver, Rocket Admins Ariana
+and Archer, the Orange Crew, and Drake. Silver uses his dedicated trainer
+portrait; Gideon and the Admins use their Scientist/Admin portraits. Teams use
+the matching Yellow class portraits/sprites or the compiled Spaceworld-derived
+assets above, and selected teams include Spaceworld-derived Pokémon.
 
 | Area / progression | Party levels | Implementation notes |
 |---|---:|---|
@@ -137,7 +139,7 @@ paraphrased from the trainer's pre-battle text.
 | Five Island — Meadow | Rocket Grunts 49–51 | Off-limits area and Warehouse security. |
 | Five Island — Memorial Pillar | Milo, Chaz, Harold (Bird Keeper) | The Bird Brothers describe the beak, wings, and down. |
 | Five Island — Resort Gorgeous | Gillian, Jacki (Lady); Celina, Daisy, Rayna (Painter); Toby (Swimmer M); Destin (Youngster) | Resort/pool plans, painting and composition, marine life, and running. |
-| Five Island — Rocket Warehouse | Gideon (Scientist); Admin F, Admin M; Rocket Grunts 42, 47, 48 | Sapphire sale, loyalty to Giovanni, and the warehouse operation. |
+| Five Island — Rocket Warehouse | Gideon (Scientist); Ariana (Admin F), Archer (Admin M); Rocket Grunts 42, 47, 48; Silver (post-clear battle) | Sapphire sale, loyalty to Giovanni, and the warehouse operation. |
 | Five Island — Water Labyrinth | Alize (Pokémon Breeder) | Raising Pokémon in a suitable environment. |
 | Six Island — Green Path | Jaclyn (Psychic F) | Mistakenly teleports while envisioning home. |
 | Six Island — Outcast Island | Tylor (Fisherman); Ava & Geb (Sister & Brother); Nicole (Swimmer F); Mymo (Swimmer M); Rocket Grunt 46 | Fishing, sibling teamwork, swimming, and frustration at finding no rare Pokémon. |

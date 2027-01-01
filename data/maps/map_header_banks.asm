@@ -111,7 +111,7 @@ MapHeaderBanks::
 	db BANK(VictoryRoad1F_h) ; VICTORY_ROAD_1F
 	db BANK(MtEmberInterior_h) ; MT_EMBER_INTERIOR
 	db BANK(TwoIsland_h) ; TWO_ISLAND
-	db BANK(TrainerTower_h) ; TRAINER_TOWER
+	db BANK(OrangeTower_h) ; ORANGE_TOWER
 	db BANK(TwoIslandHouse_h) ; TWO_ISLAND_HOUSE
 	db BANK(LancesRoom_h) ; LANCES_ROOM
 	db BANK(ThreeIsland_h) ; THREE_ISLAND

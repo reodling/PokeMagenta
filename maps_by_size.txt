@@ -119,7 +119,7 @@ Total maps: 249
   81 blks ( 9x 9) | WRAM:  225B | SILPH_CO_11F
   72 blks ( 8x 9) | WRAM:  210B | SILPH_CO_10F
   70 blks (10x 7) | WRAM:  208B | SS_ANNE_BOW
-  64 blks ( 8x 8) | WRAM:  196B | TRAINER_TOWER
+  64 blks ( 8x 8) | WRAM:  196B | ORANGE_TOWER
   60 blks (15x 4) | WRAM:  210B | SS_ANNE_B1F
   56 blks ( 7x 8) | WRAM:  182B | SS_ANNE_KITCHEN
   45 blks ( 5x 9) | WRAM:  165B | CELADON_GYM

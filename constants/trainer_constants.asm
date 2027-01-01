@@ -1,5 +1,5 @@
 ; Keep trainer classes above the species range and within the object-event byte.
-DEF OPP_ID_OFFSET EQU 192
+DEF OPP_ID_OFFSET EQU 191
 
 MACRO trainer_const
 	const \1
@@ -78,5 +78,7 @@ ENDM
 	trainer_const SWIMMER_F      ; $3C
 	trainer_const ADMIN_F        ; $3D
 	trainer_const ADMIN_M        ; $3E
+	trainer_const GIDEON         ; $3F
+	trainer_const SILVER         ; $40
 DEF NUM_TRAINERS EQU const_value - 1
 ASSERT OPP_ID_OFFSET + NUM_TRAINERS <= $ff

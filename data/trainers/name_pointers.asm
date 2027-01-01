@@ -63,8 +63,10 @@ TrainerNamePointers:
 	dw wTrainerName ; OPP_SOLDIER
 	dw wTrainerName ; GENERAL
 	dw wTrainerName ; SWIMMER_F
-	dw wTrainerName ; ADMIN_F
-	dw wTrainerName ; ADMIN_M
+	dw .ArianaName ; ADMIN_F
+	dw .ArcherName ; ADMIN_M
+	dw .GideonName ; GIDEON
+	dw .SilverName ; SILVER
 	assert_table_length NUM_TRAINERS
 
 
@@ -94,3 +96,7 @@ TrainerNamePointers:
 .RudyName:          db "RUDY@"
 .LuanaName:         db "LUANA@"
 .DrakeName:         db "DRAKE@"
+.ArianaName:        db "ARIANA@"
+.ArcherName:        db "ARCHER@"
+.GideonName:        db "GIDEON@"
+.SilverName:        db "SILVER@"

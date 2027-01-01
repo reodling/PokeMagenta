@@ -928,6 +928,9 @@ DEF INDIGO_PLATEAU_EVENTS_END EQU const_value - 1
 
 ; Sevii story progression
 	const EVENT_SEVII_RECOVERED_GS_BALL
+	const EVENT_BEAT_SEVII_GIDEON
+	const EVENT_BEAT_SEVII_SILVER
+	const EVENT_SEVII_GAVE_SILVER_NUGGET
 
 ; End of events
 	const_next $A00
