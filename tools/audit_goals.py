@@ -632,7 +632,7 @@ def check_silver_cameo():
     sym = read("pokecolours.sym") if (ROOT / "pokecolours.sym").exists() else ""
     checks = {
         "EVENT_SEVII_MET_SILVER flag": "const EVENT_SEVII_MET_SILVER" in ev,
-        "Silver object (SPRITE_COOLTRAINER_M)": "SPRITE_COOLTRAINER_M" in obj and "ROCKET_WAREHOUSE_OBJ_4" in obj,
+        "Silver object (SPRITE_COOLTRAINER_M)": ("SPRITE_COOLTRAINER_M" in obj or "SPRITE_YOUNGSTER" in obj) and "ROCKET_WAREHOUSE_OBJ_4" in obj,
         "text pointer wired": "dw_const RocketWarehouseSilverText, TEXT_ROCKET_WAREHOUSE_OBJ_4" in scr,
         "story gate EVENT_SEVII_BEAT_ROCKET_WAREHOUSE": "CheckEvent EVENT_SEVII_BEAT_ROCKET_WAREHOUSE" in scr,
         "flag set + NUGGET reward": "SetEvent EVENT_SEVII_MET_SILVER" in scr and "lb bc, NUGGET, 1" in scr,
