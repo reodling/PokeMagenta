@@ -79,7 +79,6 @@ MapHeaderPointers::
 	dw PatternBush_h ; PATTERN_BUSH
 	dw Route7Gate_h ; ROUTE_7_GATE
 	dw UndergroundPathRoute7_h ; UNDERGROUND_PATH_ROUTE_7
-	dw OneIslandHouse1_h ; ONE_ISLAND_HOUSE_1
 	dw Route8Gate_h ; ROUTE_8_GATE
 	dw UndergroundPathRoute8_h ; UNDERGROUND_PATH_ROUTE_8
 	dw RockTunnelPokecenter_h ; ROCK_TUNNEL_POKECENTER
@@ -116,7 +115,6 @@ MapHeaderPointers::
 	dw TwoIslandHouse_h ; TWO_ISLAND_HOUSE
 	dw LancesRoom_h ; LANCES_ROOM
 	dw ThreeIsland_h ; THREE_ISLAND
-	dw ThreeIslandHouse1_h ; THREE_ISLAND_HOUSE_1
 	dw FourIsland_h ; FOUR_ISLAND
 	dw HallOfFame_h ; HALL_OF_FAME
 	dw UndergroundPathNorthSouth_h ; UNDERGROUND_PATH_NORTH_SOUTH
@@ -173,7 +171,6 @@ MapHeaderPointers::
 	dw CinnabarLabFossilRoom_h ; CINNABAR_LAB_FOSSIL_ROOM
 	dw CinnabarPokecenter_h ; CINNABAR_POKECENTER
 	dw CinnabarMart_h ; CINNABAR_MART
-	dw ThreeIslandHouse2_h ; THREE_ISLAND_HOUSE_2
 	dw IndigoPlateauLobby_h ; INDIGO_PLATEAU_LOBBY
 	dw CopycatsHouse1F_h ; COPYCATS_HOUSE_1F
 	dw CopycatsHouse2F_h ; COPYCATS_HOUSE_2F
@@ -204,7 +201,6 @@ MapHeaderPointers::
 	dw RocketHideoutB3F_h ; ROCKET_HIDEOUT_B3F
 	dw RocketHideoutB4F_h ; ROCKET_HIDEOUT_B4F
 	dw RocketHideoutElevator_h ; ROCKET_HIDEOUT_ELEVATOR
-	dw FourIslandHouse2_h ; FOUR_ISLAND_HOUSE_2
 	dw IcefallCave_h ; ICEFALL_CAVE
 	dw FourIslandHouse_h ; FOUR_ISLAND_HOUSE
 	dw SilphCo2F_h ; SILPH_CO_2F
@@ -240,7 +236,6 @@ MapHeaderPointers::
 	dw LostCave_h ; LOST_CAVE
 	dw RocketWarehouse_h ; ROCKET_WAREHOUSE
 	dw SixIsland_h ; SIX_ISLAND
-	dw DottedHole_h ; DOTTED_HOLE
 	dw MISTYSROOM_h ; MISTYS_ROOM
 	dw BrunosRoom_h ; BRUNOS_ROOM
 	dw AgathasRoom_h ; AGATHAS_ROOM

@@ -78,7 +78,6 @@ WildDataPointers:
 	dw PatternBushWildMons
 	dw Nothing ; ROUTE_7_GATE
 	dw Nothing ; UNDERGROUND_PATH_ROUTE_7
-	dw Nothing ; ONE_ISLAND_HOUSE_1
 	dw Nothing ; ROUTE_8_GATE
 	dw Nothing ; UNDERGROUND_PATH_ROUTE_8
 	dw Nothing ; ROCK_TUNNEL_POKECENTER
@@ -115,7 +114,6 @@ WildDataPointers:
 	dw Nothing ; TWO_ISLAND_HOUSE
 	dw Nothing ; LANCES_ROOM
 	dw Nothing ; THREE_ISLAND
-	dw Nothing ; THREE_ISLAND_HOUSE_1
 	dw FourIslandWildMons
 	dw Nothing ; HALL_OF_FAME
 	dw Nothing ; UNDERGROUND_PATH_NORTH_SOUTH
@@ -172,7 +170,6 @@ WildDataPointers:
 	dw Nothing ; CINNABAR_LAB_FOSSIL_ROOM
 	dw Nothing ; CINNABAR_POKECENTER
 	dw Nothing ; CINNABAR_MART
-	dw Nothing ; THREE_ISLAND_HOUSE_2
 	dw Nothing ; INDIGO_PLATEAU_LOBBY
 	dw Nothing ; COPYCATS_HOUSE_1F
 	dw Nothing ; COPYCATS_HOUSE_2F
@@ -203,7 +200,6 @@ WildDataPointers:
 	dw Nothing ; ROCKET_HIDEOUT_B3F
 	dw Nothing ; ROCKET_HIDEOUT_B4F
 	dw Nothing ; ROCKET_HIDEOUT_ELEVATOR
-	dw Nothing ; FOUR_ISLAND_HOUSE_2
 	dw IcefallCaveWildMons     ; ICEFALL_CAVE
 	dw Nothing ; FOUR_ISLAND_HOUSE
 	dw Nothing ; SILPH_CO_2F
@@ -239,7 +235,6 @@ WildDataPointers:
 	dw LostCaveWildMons        ; LOST_CAVE
 	dw Nothing ; ROCKET_WAREHOUSE
 	dw SixIslandWildMons
-	dw DottedHoleWildMons      ; DOTTED_HOLE
 	dw Nothing ; MISTYS_ROOM
 	dw Nothing ; BRUNOS_ROOM
 	dw Nothing ; AGATHAS_ROOM
@@ -336,7 +331,6 @@ INCLUDE "data/wild/maps/MtEmberExterior.asm"
 INCLUDE "data/wild/maps/MtEmberInterior.asm"
 INCLUDE "data/wild/maps/IcefallCave.asm"
 INCLUDE "data/wild/maps/LostCave.asm"
-INCLUDE "data/wild/maps/DottedHole.asm"
 
 INCLUDE "data/wild/maps/OneIsland.asm"
 INCLUDE "data/wild/maps/FourIsland.asm"

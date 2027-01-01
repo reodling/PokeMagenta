@@ -351,9 +351,6 @@ ToggleableObjectStates:
 	toggle_object_state SILPHCO11F_ROCKET,   ON
 	toggle_object_state SILPHCO11F_JESSIE,   ON
 
-	toggleable_objects_for DOTTED_HOLE
-	toggle_object_state $02, ON ; unused
-
 	toggleable_objects_for POKEMON_MANSION_2F
 	toggle_object_state POKEMONMANSION2F_CALCIUM, ON
 

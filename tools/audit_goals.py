@@ -510,7 +510,7 @@ def check_metadata():
 
 @register("T15", ["123", "124", "125", "126"], "Sevii script population and stub detection")
 def check_sevii_stubs():
-    keywords = ("Island", "Kindle", "MtEmber", "Icefall", "LostCave", "DottedHole",
+    keywords = ("Island", "Kindle", "MtEmber", "Icefall", "LostCave",
                 "RocketWarehouse", "BerryForest", "PatternBush", "Sevault", "SummerBeach",
                 "WaterLabyrinth", "Outcast", "RuinValley", "TrainerTower")
     files = [p for p in (ROOT / "scripts").glob("*.asm") if any(k in p.name for k in keywords)]

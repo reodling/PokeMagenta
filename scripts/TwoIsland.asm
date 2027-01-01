@@ -78,8 +78,6 @@ TwoIslandRudyText:
 	text_asm
 	CheckEvent EVENT_SEVII_RESCUED_LOSTELLE
 	jr z, .lostelle
-	CheckEvent EVENT_ORANGE_MINIGAME_RUDY
-	jr z, .trial
 	ld hl, RudyTrainerHeader
 	call TalkToTrainer
 	jp TextScriptEnd
@@ -87,17 +85,9 @@ TwoIslandRudyText:
 	ld hl, .RudyLostelleText
 	call PrintText
 	jp TextScriptEnd
-.trial
-	ld hl, .RudyTrialText
-	call PrintText
-	jp TextScriptEnd
 
 .RudyLostelleText:
 	text_far _TwoIslandRudyLostelleText
-	text_end
-
-.RudyTrialText:
-	text_far _TwoIslandRudyTrialText
 	text_end
 
 TwoIslandRudyBattleText:

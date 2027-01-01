@@ -129,7 +129,6 @@ DEF FIRST_INDOOR_MAP EQU const_value
 
 	map_const ROUTE_7_GATE,                   3,  4 ; $4C
 	map_const UNDERGROUND_PATH_ROUTE_7,       4,  4 ; $4D
-	map_const ONE_ISLAND_HOUSE_1, 7, 4
 	DEF UNDERGROUND_PATH_ROUTE_7_COPY_WIDTH EQU 4
 	end_indoor_group ROUTE_7
 
@@ -187,7 +186,6 @@ DEF FIRST_INDOOR_MAP EQU const_value
 		map_const TWO_ISLAND_HOUSE, 7, 4
 	map_const LANCES_ROOM,                   13, 13 ; $71
 	map_const THREE_ISLAND, 28, 28
-	map_const THREE_ISLAND_HOUSE_1, 7, 4 ; $73
 	map_const FOUR_ISLAND, 24, 20
 	map_const HALL_OF_FAME,                   5,  4 ; $76
 	end_indoor_group POKEMON_LEAGUE
@@ -274,7 +272,6 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const CINNABAR_LAB_FOSSIL_ROOM,       4,  4 ; $AA
 	map_const CINNABAR_POKECENTER,            7,  4 ; $AB
 	map_const CINNABAR_MART,                  4,  4 ; $AC
-	map_const THREE_ISLAND_HOUSE_2, 7, 4
 	end_indoor_group CINNABAR_ISLAND
 
 	map_const INDIGO_PLATEAU_LOBBY,           5,  5 ; $AE
@@ -333,7 +330,6 @@ DEF FIRST_INDOOR_MAP EQU const_value
 	map_const ROCKET_HIDEOUT_B3F,            15, 14 ; $C9
 	map_const ROCKET_HIDEOUT_B4F,            15, 12 ; $CA
 	map_const ROCKET_HIDEOUT_ELEVATOR,        3,  4 ; $CB
-	map_const FOUR_ISLAND_HOUSE_2, 7, 4 ; $CC
 		map_const ICEFALL_CAVE, 15, 18
 		map_const FOUR_ISLAND_HOUSE, 7, 4
 	end_indoor_group ROCKET_HQ
@@ -387,7 +383,6 @@ DEF FIRST_INDOOR_MAP EQU const_value
 		map_const LOST_CAVE, 34, 25
 		map_const ROCKET_WAREHOUSE, 10, 10
 	map_const SIX_ISLAND, 24, 50
-		map_const DOTTED_HOLE, 20, 24
 	map_const MISTYS_ROOM,                  5,  6 ; $F5
 	map_const BRUNOS_ROOM,                    5,  6 ; $F6
 	map_const AGATHAS_ROOM,                   5,  6 ; $F7

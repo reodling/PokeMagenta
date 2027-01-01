@@ -11,6 +11,7 @@ RuinValley_TextPointers:
 	dw_const RuinValleyT6, TEXT_RUIN_VALLEY_OBJ_6
 	dw_const RuinValleyShrineText, TEXT_RUIN_VALLEY_SHRINE
 RuinValleyT1:
+	SetEvent EVENT_SEVII_GIDEON_STOLE_SAPPHIRE
 	text_far _RuinValleyText1
 	text_end
 RuinValleyT2:

@@ -406,22 +406,7 @@ OptionsMenu_BackgroundPalette:
 .save
 	ld [wBackgroundPalette], a
 	ld c, a
-	ld a, [wOnSGB]
-	and a
-	jr z, .checkCGB
-	push bc
-	ld b, SET_PAL_GENERIC
-	call RunPaletteCommand
-	pop bc
-	jr .display
-
-.checkCGB
-	ldh a, [hOnCGB]
-	and a
-	jr z, .display
-	push bc
-	farcall _UpdateCGBPal_BGP
-	pop bc
+	farcall RefreshBackgroundPaletteOption
 
 .display
 	ld b, 0

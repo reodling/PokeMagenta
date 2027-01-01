@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 
 SEVII = ["OneIsland","TwoIsland","ThreeIsland","FourIsland","FiveIsland","SixIsland","SevenIsland",
  "KindleRoad","MtEmberExterior","MtEmberInterior","BerryForest","IcefallCave","PatternBush",
- "RuinValley","SevaultCanyon","LostCave","DottedHole","RocketWarehouse","OutcastIsland","WaterLabyrinth",
+ "RuinValley","SevaultCanyon","LostCave","RocketWarehouse","OutcastIsland","WaterLabyrinth",
  "FarawayIsland"]
 
 def main():

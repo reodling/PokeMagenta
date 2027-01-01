@@ -1,7 +1,9 @@
 _RuinValleyText1::
-	text "SCIENTIST: Strong"
-	line "trainers test"
-	cont "their grit here!"
+	text "GIDEON: Haha! The"
+	line "SAPPHIRE is mine!"
+
+	para "Braille dots cover"
+	line "the ancient wall..."
 	done
 _RuinValleyText2::
 	text "STANLY: There appear"

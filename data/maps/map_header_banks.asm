@@ -79,7 +79,6 @@ MapHeaderBanks::
 	db BANK(PatternBush_h) ; PATTERN_BUSH
 	db BANK(Route7Gate_h) ; ROUTE_7_GATE
 	db BANK(UndergroundPathRoute7_h) ; UNDERGROUND_PATH_ROUTE_7
-	db BANK(OneIslandHouse1_h) ; ONE_ISLAND_HOUSE_1
 	db BANK(Route8Gate_h) ; ROUTE_8_GATE
 	db BANK(UndergroundPathRoute8_h) ; UNDERGROUND_PATH_ROUTE_8
 	db BANK(RockTunnelPokecenter_h) ; ROCK_TUNNEL_POKECENTER
@@ -116,7 +115,6 @@ MapHeaderBanks::
 	db BANK(TwoIslandHouse_h) ; TWO_ISLAND_HOUSE
 	db BANK(LancesRoom_h) ; LANCES_ROOM
 	db BANK(ThreeIsland_h) ; THREE_ISLAND
-	db BANK(ThreeIslandHouse1_h) ; THREE_ISLAND_HOUSE_1
 	db BANK(FourIsland_h) ; FOUR_ISLAND
 	db BANK(HallOfFame_h) ; HALL_OF_FAME
 	db BANK(UndergroundPathNorthSouth_h) ; UNDERGROUND_PATH_NORTH_SOUTH
@@ -173,7 +171,6 @@ MapHeaderBanks::
 	db BANK(CinnabarLabFossilRoom_h) ; CINNABAR_LAB_FOSSIL_ROOM
 	db BANK(CinnabarPokecenter_h) ; CINNABAR_POKECENTER
 	db BANK(CinnabarMart_h) ; CINNABAR_MART
-	db BANK(ThreeIslandHouse2_h) ; THREE_ISLAND_HOUSE_2
 	db BANK(IndigoPlateauLobby_h) ; INDIGO_PLATEAU_LOBBY
 	db BANK(CopycatsHouse1F_h) ; COPYCATS_HOUSE_1F
 	db BANK(CopycatsHouse2F_h) ; COPYCATS_HOUSE_2F
@@ -204,7 +201,6 @@ MapHeaderBanks::
 	db BANK(RocketHideoutB3F_h) ; ROCKET_HIDEOUT_B3F
 	db BANK(RocketHideoutB4F_h) ; ROCKET_HIDEOUT_B4F
 	db BANK(RocketHideoutElevator_h) ; ROCKET_HIDEOUT_ELEVATOR
-	db BANK(FourIslandHouse2_h) ; FOUR_ISLAND_HOUSE_2
 	db BANK(IcefallCave_h) ; ICEFALL_CAVE
 	db BANK(FourIslandHouse_h) ; FOUR_ISLAND_HOUSE
 	db BANK(SilphCo2F_h) ; SILPH_CO_2F
@@ -240,7 +236,6 @@ MapHeaderBanks::
 	db BANK(LostCave_h) ; LOST_CAVE
 	db BANK(RocketWarehouse_h) ; ROCKET_WAREHOUSE
 	db BANK(SixIsland_h) ; SIX_ISLAND
-	db BANK(DottedHole_h) ; DOTTED_HOLE
 	db BANK(MISTYSROOM_h) ; MISTYS_ROOM
 	db BANK(BrunosRoom_h) ; BRUNOS_ROOM
 	db BANK(AgathasRoom_h) ; AGATHAS_ROOM

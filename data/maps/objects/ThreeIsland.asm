@@ -12,9 +12,7 @@ const_export THREE_ISLAND_OBJ_9
 ThreeIsland_Object:
 db $0f ; border block
 def_warp_events
-	warp_event  4,  7, THREE_ISLAND_HOUSE_1, 1
-	warp_event 12,  7, THREE_ISLAND_HOUSE_2, 1
-
+	warp_event  4,  7, BERRY_FOREST, 1
 def_bg_events
 	bg_event  5, 25, TEXT_THREE_ISLAND_SIGN
 

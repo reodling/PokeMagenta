@@ -163,12 +163,10 @@ SetPal_GameFreakIntro:
 	ld [wDefaultPaletteCommand], a
 	ret
 
-; uses PalPacket_Empty to build a packet based on the current map
-SetPal_Overworld:
-	ld hl, PalPacket_Empty
-	ld de, wPalPacket
-	ld bc, $10
-	call CopyData
+; Returns the overworld background palette ID for the current map in a.
+; Pallet Town (and indoor maps whose last map is Pallet Town) uses the
+; protagonist's selected palette; every other area keeps its own palette.
+GetOverworldPaletteID::
 	ld a, [wCurMapTileset]
 	cp CEMETERY
 	jr z, .PokemonTowerOrAgatha
@@ -194,16 +192,29 @@ SetPal_Overworld:
 .normalDungeonOrBuilding
 	ld a, [wLastMap] ; town or route that current dungeon or building is located
 .townOrRoute
+	cp ONE_ISLAND
+	jr z, .seviiTown
+	cp TWO_ISLAND
+	jr z, .seviiTown
+	cp THREE_ISLAND
+	jr z, .seviiTown
+	cp FOUR_ISLAND
+	jr z, .seviiTown
+	cp FIVE_ISLAND
+	jr z, .seviiTown
+	cp SIX_ISLAND
+	jr z, .seviiTown
+	cp SEVEN_ISLAND
+	jr z, .seviiTown
 	cp NUM_CITY_MAPS
 	jr c, .town
 	ld a, PAL_ROUTE - 1
 .town
+	inc a ; a town's palette ID is its map ID + 1
+	cp PAL_PALLET
+	jr nz, .gotPalette
 	call GetBackgroundPaletteID
-	ld hl, wPalPacket + 1
-	ld [hld], a
-	ld de, BlkPacket_WholeScreen
-	ld a, SET_PAL_OVERWORLD
-	ld [wDefaultPaletteCommand], a
+.gotPalette
 	ret
 .PokemonTowerOrAgatha
 	ld a, PAL_GRAYMON - 1
@@ -211,8 +222,11 @@ SetPal_Overworld:
 .caveOrBruno
 	ld a, PAL_CAVE - 1
 	jr .town
+.seviiTown
+	ld a, PAL_CITRUS - 1
+	jr .town
 .Lorelei
-	xor a
+	xor a ; PAL_PALLET - 1
 	jr .town
 .MistyRoom
 	ld a, PAL_CERULEAN - 1
@@ -220,6 +234,37 @@ SetPal_Overworld:
 .trade_center_colosseum
 	ld a, PAL_GRAYMON - 1
 	jr .town
+
+; uses PalPacket_Empty to build a packet based on the current map
+SetPal_Overworld:
+	ld hl, PalPacket_Empty
+	ld de, wPalPacket
+	ld bc, $10
+	call CopyData
+	call GetOverworldPaletteID
+	ld hl, wPalPacket + 1
+	ld [hld], a
+	ld de, BlkPacket_WholeScreen
+	ld a, SET_PAL_OVERWORLD
+	ld [wDefaultPaletteCommand], a
+	ret
+
+; Called when the Options menu's background palette changes. Only Pallet Town
+; follows the newly selected protagonist palette; all other maps are unchanged.
+RefreshBackgroundPaletteOption::
+	call GetOverworldPaletteID
+	ld [wPalPacket + 1], a
+	call GetCGBBasePalAddress
+	ld [wCGBBasePalPointers], a
+	ld a, d
+	ld [wCGBBasePalPointers + 1], a
+	ldh a, [hOnCGB]
+	and a
+	jr z, .sgb
+	jp _UpdateCGBPal_BGP
+.sgb
+	ld hl, wPalPacket
+	jp SendSGBPacket
 
 ; used when a Pokemon is the only thing on the screen
 ; such as evolution, trading and the Hall of Fame
@@ -461,6 +506,10 @@ GetPal_Clefairy::
 	ld a, PAL_ROUTE - 1
 .town
 	inc a ; a town's pallete ID is its map ID + 1
+	cp PAL_PALLET
+	jr nz, .gotPal
+	call GetBackgroundPaletteID
+.gotPal
 	ret
 
 .PokemonTowerOrAgatha
@@ -864,7 +913,6 @@ BackgroundPaletteIDs:
 DMGPalToCGBPal::
 ; Populate wCGBPal with colors from a base palette, selected using one of the
 ; DMG palette registers.
-; The background palette option overrides the base palette for BGP conversions.
 ; Input:
 ; a = which DMG palette register
 ; de = address of CGB base palette
@@ -872,18 +920,6 @@ DMGPalToCGBPal::
 	jr nz, .notBGP
 	ldh a, [rBGP]
 	ld [wLastBGP], a
-	push af
-	ld a, [wUnusedFlag]
-	and a
-	jr z, .useBgPal
-	ld a, [wCurPartySpecies]
-	and a
-	jr nz, .skipBgPal
-.useBgPal
-	call GetBackgroundPaletteID
-	call GetCGBBasePalAddress
-.skipBgPal
-	pop af
 	jr .convert
 .notBGP
 	dec a

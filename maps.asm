@@ -1314,10 +1314,6 @@ INCLUDE "data/maps/objects/FiveIsland.asm"
 
 
 
-INCLUDE "data/maps/headers/ThreeIslandHouse1.asm"
-INCLUDE "scripts/ThreeIslandHouse1.asm"
-ThreeIslandHouse1_Blocks: INCBIN "maps/ThreeIslandHouse1.blk"
-INCLUDE "data/maps/objects/ThreeIslandHouse1.asm"
 
 SECTION "Orange Archipelago Maps 3", ROMX
 INCLUDE "data/maps/headers/LostCave.asm"
@@ -1332,10 +1328,6 @@ INCLUDE "data/maps/headers/SixIsland.asm"
 INCLUDE "scripts/SixIsland.asm"
 SixIsland_Blocks: INCBIN "maps/SixIsland.blk"
 INCLUDE "data/maps/objects/SixIsland.asm"
-INCLUDE "data/maps/headers/DottedHole.asm"
-INCLUDE "scripts/DottedHole.asm"
-DottedHole_Blocks: INCBIN "maps/DottedHole.blk"
-INCLUDE "data/maps/objects/DottedHole.asm"
 INCLUDE "data/maps/headers/SevenIsland.asm"
 INCLUDE "scripts/SevenIsland.asm"
 SevenIsland_Blocks: INCBIN "maps/SevenIsland.blk"
@@ -1347,10 +1339,6 @@ INCLUDE "data/maps/objects/SevaultCanyon.asm"
 
 
 
-INCLUDE "data/maps/headers/FourIslandHouse2.asm"
-INCLUDE "scripts/FourIslandHouse2.asm"
-FourIslandHouse2_Blocks: INCBIN "maps/FourIslandHouse2.blk"
-INCLUDE "data/maps/objects/FourIslandHouse2.asm"
 
 SECTION "FRLG Submaps", ROMX
 INCLUDE "data/maps/headers/BerryForest.asm"
@@ -1361,14 +1349,6 @@ INCLUDE "data/maps/headers/PatternBush.asm"
 INCLUDE "scripts/PatternBush.asm"
 INCLUDE "data/maps/objects/PatternBush.asm"
 PatternBush_Blocks:: INCBIN "maps/PatternBush.blk"
-INCLUDE "data/maps/headers/OneIslandHouse1.asm"
-INCLUDE "scripts/OneIslandHouse1.asm"
-INCLUDE "data/maps/objects/OneIslandHouse1.asm"
-OneIslandHouse1_Blocks:: INCBIN "maps/OneIslandHouse1.blk"
-INCLUDE "data/maps/headers/ThreeIslandHouse2.asm"
-INCLUDE "scripts/ThreeIslandHouse2.asm"
-INCLUDE "data/maps/objects/ThreeIslandHouse2.asm"
-ThreeIslandHouse2_Blocks:: INCBIN "maps/ThreeIslandHouse2.blk"
 
 
 

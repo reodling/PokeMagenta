@@ -6,10 +6,10 @@ RuinValleyWildMons:
 	db 50, KABUTO
 	db 51, ABYSSEEL
 	db 52, TWINZ
-	db 53, AERODACTYL
+	db 53, ANIMON
 	db 54, VOODOLL
 	db 55, PLUSHADE
-	db 56, AERODACTYL
+	db 56, BELLPEPPER
 	end_grass_wildmons
 	def_water_wildmons 0
 	end_water_wildmons

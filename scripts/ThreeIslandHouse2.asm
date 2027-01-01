@@ -1,5 +1,0 @@
-ThreeIslandHouse2_Script:
-	jp EnableAutoTextBoxDrawing
-
-ThreeIslandHouse2_TextPointers:
-	def_text_pointers
