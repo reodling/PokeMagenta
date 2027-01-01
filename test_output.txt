@@ -15,12 +15,12 @@ OPEN: 14
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xbbf6(calc 0xbbf6) | sha1=5e2796547e56abeeee980cfb5bb0aa94bb77090f
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x4caa(calc 0x4caa) | sha1=8a1f624b35a82ed6c06ca8c70c742bfad63c05a9
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xde72(calc 0xde72) | sha1=c46ad4c730eabfcb34888cec9aea5f076fafb1a5
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x4352(calc 0x4352) | sha1=bb89a2e43b1f6fbf317da3790f8d0ff7324ddebe
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1262989 used / 375411 free (100 banks)
+  ROMX: 1263033 used / 375367 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -82,7 +82,7 @@ OPEN: 14
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 5e2796547e56abeeee980cfb5bb0aa94bb77090f  pokecolours.gbc; 8a1f624b35a82ed6c06ca8c70c742bfad63c05a9  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> c46ad4c730eabfcb34888cec9aea5f076fafb1a5  pokecolours.gbc; bb89a2e43b1f6fbf317da3790f8d0ff7324ddebe  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
@@ -241,7 +241,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 079,Kumquat Island Obstacle/Maze Trial,Minigames,OPEN,Timed course trial planned for Luana's Sevii event,Check planned Sevii event script for timer/score gate
 080,Minigame WRAM Score & High Score Persistence,Minigames,PASS,"Wired real surfing minigame (engine/minigame/surfing_pikachu.asm, called from SummerBeachHouse) and Game Corner slots; DidPlayerGetAHighScore and SlotMachine_UpdateMinigameScore mirror scores into wMinigameScore/wMinigameHighScore; LoadMainData/SaveMainData persist sMinigameHighScore in SRAM. Verified by audit.py T12.",Verify ram/wram.asm and ram/sram.asm reserve non-conflicting score addresses
 081,Minigame Music & SFX Hooks,Minigames,PASS,"Wired minigames use existing audio hooks: SFX_SLOTS_REWARD/PlaySound in SlotMachine_PayCoinsToPlayer, SurfingMinigameMusicTempoEnabled and PlayPikachuSoundClip in surfing minigame.",Check audio.asm and planned Sevii minigame event scripts for BGM and hit/miss sound effect IDs
-082,Valencia Island Ivy Lab & GS Ball Event,Orange Islands,PENDING,Orange Islands content is integrated into Sevii maps/events; no standalone ValenciaIsland/IvysLab maps; GS Ball event not implemented in a Sevii script,Inspect planned Sevii event script for Prof. Ivy intro and GS Ball
+082,Valencia Island Ivy Lab & GS Ball Event,Orange Islands,PENDING,No standalone ValenciaIsland/IvysLab maps (Sevii-integrated). Celio quest framing updated to match user direction: Celio is PROF. IVY's assistant investigating GS BALL signal; Rocket/Orange Crew trail points to Five Island warehouse (text in text/OneIslandPC.asm). Full GS Ball event/script still pending.,Inspect planned Sevii event script for Prof. Ivy intro and GS Ball
 083,Pinkan Island Pink Pokemon Encounters,Orange Islands,PENDING,Orange Islands content is integrated into Sevii maps; no standalone PinkanIsland map; pink/palette variant encounters not implemented in Sevii wild tables,Check planned Sevii event/wild encounter table and palette handling
 084,Crystal Onix Sunburst Island Event,Orange Islands,PENDING,Orange Islands content is integrated into Sevii maps; no standalone SunburstIsland map; Crystal Onix event not implemented in a Sevii script,Check planned Sevii event script for Crystal Onix encounter
 085,Transit to Orange/Sevii Events (S.S. Anne / Blimp),Orange Islands,PENDING,Transit to Orange/Sevii events via S.S. Anne / Blimp / Seagallop as appropriate; keep framing tied to Celio+Orange Crew. No Gen III wireless/Union Room connectivity requirements.,Check Vermilion/Sevii ferry scripts for additional Orange-event destinations

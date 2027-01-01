@@ -10,11 +10,14 @@ _OneIslandPCText2::
 	done
 
 _OneIslandPCCelioIntroText::
-	text "CELIO: I'm linking"
-	line "this PC network to"
-	cont "distant regions!"
-	cont "Find the RUBY plate"
-	cont "on MT. EMBER!"
+	text "CELIO: I'm PROF."
+	line "IVY's assistant,"
+	cont "studying a strange"
+	cont "GS BALL signal."
+
+	para "I need the RUBY"
+	line "plate on MT.EMBER"
+	cont "to power my link!"
 	done
 _OneIslandPCCelioFindRubyText::
 	text "CELIO: You already"
@@ -26,17 +29,17 @@ _OneIslandPCCelioFindRubyText::
 _OneIslandPCCelioGotRubyText::
 	text "CELIO: The RUBY"
 	line "fits perfectly!"
-	cont "Now I need the"
-	cont "SAPPHIRE plate."
-	cont "GIDEON of TEAM"
-	cont "ROCKET took it!"
+	cont "Now the SAPPHIRE"
+	cont "plate was taken by"
+	cont "TEAM ROCKET and"
+	cont "the ORANGE CREW!"
 	done
 _OneIslandPCCelioSapphireStolenText::
-	text "CELIO: GIDEON fled"
-	line "to the ROCKET"
-	cont "WAREHOUSE on FIVE"
-	cont "ISLAND. Get the"
-	cont "SAPPHIRE back!"
+	text "CELIO: ROCKETS fled"
+	line "to the WAREHOUSE"
+	cont "on FIVE ISLAND."
+	cont "The GS BALL trail"
+	cont "leads there too!"
 	done
 _OneIslandPCCelioNeedSapphireText::
 	text "CELIO: Bring me the"
