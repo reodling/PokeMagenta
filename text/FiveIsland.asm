@@ -28,3 +28,23 @@ _FiveIsleMeadowSignText::
 	line "A meadow near"
 	cont "Rocket Warehouse"
 	done
+
+_FiveIslandLuanaBattleText::
+	text "LUANA: Welcome to"
+	line "RESORT GORGEOUS!"
+
+	para "I'm LUANA of the"
+	line "ORANGE CREW!"
+	cont "Let's battle!"
+	done
+
+_FiveIslandLuanaEndBattleText::
+	text "My, my!"
+	line "Splendid!"
+	prompt
+
+_FiveIslandLuanaAfterBattleText::
+	text "LUANA: Keep"
+	line "training for the"
+	cont "ORANGE CREW!"
+	done

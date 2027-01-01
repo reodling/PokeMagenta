@@ -7,6 +7,7 @@ FiveIsland_TextPointers:
 	dw_const FiveIslandT3, TEXT_FIVE_ISLAND_OBJ_3
 	dw_const FiveIslandT4, TEXT_FIVE_ISLAND_OBJ_4
 	dw_const FiveIslandSignText, TEXT_FIVE_ISLAND_SIGN
+	dw_const FiveIslandLuanaText, TEXT_FIVE_ISLAND_LUANA
 FiveIslandT1:
 	text_asm
 	ld hl, _FiveIslandText1
@@ -36,4 +37,28 @@ FiveIslandT4:
 	text_end
 FiveIslandSignText:
 	text_far _FiveIsleMeadowSignText
+	text_end
+
+FiveIslandTrainerHeaders:
+	def_trainers 5
+LuanaTrainerHeader:
+	trainer EVENT_BEAT_ORANGE_LUANA, 0, FiveIslandLuanaBattleText, FiveIslandLuanaEndBattleText, FiveIslandLuanaAfterBattleText
+	db -1 ; end
+
+FiveIslandLuanaText:
+	text_asm
+	ld hl, LuanaTrainerHeader
+	call TalkToTrainer
+	jp TextScriptEnd
+
+FiveIslandLuanaBattleText:
+	text_far _FiveIslandLuanaBattleText
+	text_end
+
+FiveIslandLuanaEndBattleText:
+	text_far _FiveIslandLuanaEndBattleText
+	text_end
+
+FiveIslandLuanaAfterBattleText:
+	text_far _FiveIslandLuanaAfterBattleText
 	text_end

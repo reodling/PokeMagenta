@@ -7,20 +7,20 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 81
-PENDING: 8
+PASS: 82
+PENDING: 7
 OPEN: 16
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x182e(calc 0x182e) | sha1=539542d264a74898601e2b180d3c0004ce641e4d
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x176f(calc 0x176f) | sha1=5c75511c744e74f79636513141fa4d90198569ef
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x7c66(calc 0x7c66) | sha1=746328d6af6c2c90768bb4eca48cc8b463db3d3c
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xbd07(calc 0xbd07) | sha1=c76e56b99a123b18d6f4a668c8d9766a88f456ae
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1263135 used / 375265 free (100 banks)
+  ROMX: 1263323 used / 375077 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -55,7 +55,7 @@ OPEN: 16
   headers scanned: 253 (wired: 251) | connections: 82 | active-build asymmetric: 0 | unwired/merged-header asymmetries: 0
 
 --- [PASS] T09 (goals 098) Event flag collision audit
-  EVENT_* flags: 542 | range: $00..$9ec | duplicates: 0
+  EVENT_* flags: 543 | range: $00..$9ed | duplicates: 0
 
 --- [PASS] T10 (goals 099) Trainer class / sprite / pointer table parity
   trainer_const classes: 59 (including NOBODY) -> 58 real classes
@@ -82,7 +82,7 @@ OPEN: 16
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 539542d264a74898601e2b180d3c0004ce641e4d  pokecolours.gbc; 5c75511c744e74f79636513141fa4d90198569ef  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 746328d6af6c2c90768bb4eca48cc8b463db3d3c  pokecolours.gbc; c76e56b99a123b18d6f4a668c8d9766a88f456ae  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
@@ -92,7 +92,7 @@ OPEN: 16
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 81, 'PENDING': 8, 'OPEN': 16} | categories: 10
+  statuses: {'PASS': 82, 'PENDING': 7, 'OPEN': 16} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -145,10 +145,10 @@ Progress by category (105 goals):
   Kanto & Cameos         total=  6 PASS= 6 PENDING= 0 OPEN= 0 FAIL= 0
   Minigames              total=  8 PASS= 3 PENDING= 0 OPEN= 5 FAIL= 0
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
-  Orange Islands         total= 12 PASS= 2 PENDING= 6 OPEN= 4 FAIL= 0
+  Orange Islands         total= 12 PASS= 3 PENDING= 5 OPEN= 4 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
   Sevii Islands          total= 25 PASS=18 PENDING= 0 OPEN= 7 FAIL= 0
-  TOTAL                  total=105 PASS=81 PENDING= 8 OPEN=16 FAIL= 0
+  TOTAL                  total=105 PASS=82 PENDING= 7 OPEN=16 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -230,7 +230,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 068,Cissy (Mikan Island) Gym & Roster,Orange Islands,PENDING,"Cissy party defined; planned as a Sevii Islands event (Mikan-themed), no standalone MikanGym map/script wired; reuses Misty portrait",Check Cissy party in data/trainers/parties.asm and planned Sevii event script/map
 069,Danny (Navel Island) Gym & Roster,Orange Islands,PENDING,"Danny party defined; planned as a Sevii Islands event (Navel-themed), no standalone NavelGym map/script wired; reuses Bruno portrait",Check Danny party and planned Sevii event script/map
 070,Rudy (Trovita Island) Gym & Roster,Orange Islands,PENDING,"Rudy party defined; planned as a Sevii Islands event (Trovita-themed), no standalone TrovitaGym map/script wired; reuses Sabrina portrait",Check Rudy party and planned Sevii event script/map
-071,Luana (Kumquat Island) Gym & Roster,Orange Islands,PENDING,Luana trainer constant exists (trainer_const LUANA $36) and LuanaData party defined in data/trainers/parties.asm (Cloyster/Lapras/Starmie/Slowbro/Tentacruel L50-54). No standalone Kumquat gym map/script wired (planned Sevii event).,Check Luana party and planned Sevii event script/map
+071,Luana (Kumquat Island) Gym & Roster,Orange Islands,PASS,"Luana wired as Orange Crew trainer hook on FiveIsland (Resort Gorgeous not a separate map in merged layout): data/maps/objects/FiveIsland.asm adds LUANA NPC (OPP_LUANA,1), scripts/FiveIsland.asm adds TalkToTrainer + EVENT_BEAT_ORANGE_LUANA (def_trainers 5), text/FiveIsland.asm adds Resort Gorgeous/Luana battle text. Uses existing LUANA trainer const/party. Build/sha1/audit/boot verified.",Check FiveIsland object/script/text for OPP_LUANA trainer hook and EVENT_BEAT_ORANGE_LUANA; build/audit/boot pass.
 072,Supreme Gym Leader Drake (Pummelo Stadium),Orange Islands,PASS,"Drake wired as real trainer battle in repurposed Drake's Gym (TrainerTower map): scripts/TrainerTower.asm uses TalkToTrainer with EVENT_BEAT_ORANGE_DRAKE, 8-badge gate, DRAKE class party 1 (DrakeData) from data/trainers/parties.asm; object uses OPP_DRAKE,1. No separate Pummelo Stadium map (map budget exhausted; TrainerTower repurposed per user). Build/sha1/audit/boot verified.","Check scripts/TrainerTower.asm trainer header/event, data/maps/objects/TrainerTower.asm OPP_DRAKE,1, constants/event_constants.asm EVENT_BEAT_ORANGE_DRAKE; build/audit/boot pass."
 073,Orange League 4-Badge Gate Check,Orange Islands,OPEN,Planned 4-badge gate for Orange Crew events placed in Sevii maps; no standalone Pummelo Stadium map or gate implemented,Check planned Sevii event script for all 4 Orange Crew event flags
 074,Spaceworld Snow & Boarding GFX Staging,Minigames,PASS,6 raw PNG assets + README staged in gfx/spaceworld_snow/ (commit ec1517e); not converted or wired,Verify 2bpp snow/sled tiles and OAM sprites in gfx/minigames/ or gfx/
