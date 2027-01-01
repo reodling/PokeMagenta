@@ -17,7 +17,18 @@ _TrainerTowerDrakeText::
 	cont "return to face me!"
 	done
 
-_TrainerTowerDrakeAfterText::
+_TrainerTowerDrakeBattleText::
+	text "DRAKE: All eight"
+	line "BADGES! Then show"
+	cont "me your strength!"
+	done
+
+_TrainerTowerDrakeEndBattleText::
+	text "I yield!"
+	line "Great skill!"
+	prompt
+
+_TrainerTowerDrakeAfterBattleText::
 	text "DRAKE: Your bond"
 	line "with #MON is"
 	cont "impressive!"

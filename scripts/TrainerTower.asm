@@ -8,13 +8,19 @@ TrainerTower_TextPointers:
 	dw_const TrainerTowerNpc2Text,  TEXT_TRAINER_TOWER_NPC2
 	dw_const TrainerTowerSignText,  TEXT_TRAINER_TOWER_SIGN
 
+TrainerTowerTrainerHeaders:
+	def_trainers 4
+DrakeTrainerHeader:
+	trainer EVENT_BEAT_ORANGE_DRAKE, 0, TrainerTowerDrakeBattleText, TrainerTowerDrakeEndBattleText, TrainerTowerDrakeAfterBattleText
+	db -1 ; end
+
 TrainerTowerDrakeText:
 	text_asm
 	ld a, [wObtainedBadges]
 	cp %11111111
 	jr nz, .notReady
-	ld hl, .AfterText
-	call PrintText
+	ld hl, DrakeTrainerHeader
+	call TalkToTrainer
 	jr .done
 .notReady
 	ld hl, .IntroText
@@ -26,8 +32,16 @@ TrainerTowerDrakeText:
 	text_far _TrainerTowerDrakeText
 	text_end
 
-.AfterText:
-	text_far _TrainerTowerDrakeAfterText
+TrainerTowerDrakeBattleText:
+	text_far _TrainerTowerDrakeBattleText
+	text_end
+
+TrainerTowerDrakeEndBattleText:
+	text_far _TrainerTowerDrakeEndBattleText
+	text_end
+
+TrainerTowerDrakeAfterBattleText:
+	text_far _TrainerTowerDrakeAfterBattleText
 	text_end
 
 TrainerTowerNpc1Text:
