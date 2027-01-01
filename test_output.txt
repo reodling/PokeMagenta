@@ -7,20 +7,20 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 71
-PENDING: 26
+PASS: 72
+PENDING: 25
 OPEN: 8
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x8519(calc 0x8519) | sha1=032971e50513eeec6ffdfa0541a2504b3cc6fdcd
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x6191(calc 0x6191) | sha1=de9c0e2df6b270336fec272b1929d29409ae2f15
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x7c86(calc 0x7c86) | sha1=5b1d49b74133428e9cdd98d892990f7b328966fc
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x480f(calc 0x480f) | sha1=9b9ee00449c04d75d2abce8c327b26147ebded63
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1262400 used / 376000 free (100 banks)
+  ROMX: 1262417 used / 375983 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -82,17 +82,17 @@ OPEN: 8
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 032971e50513eeec6ffdfa0541a2504b3cc6fdcd  pokecolours.gbc; de9c0e2df6b270336fec272b1929d29409ae2f15  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 5b1d49b74133428e9cdd98d892990f7b328966fc  pokecolours.gbc; 9b9ee00449c04d75d2abce8c327b26147ebded63  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
 --- [INFO] T15 (goals 123, 124, 125, 126) Sevii script population and stub detection
-  Sevii-named scripts: 37 | <400 byte placeholder scripts: 14
-  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), MtEmberExterior.asm(340B), OneIslandHouse1.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
+  Sevii-named scripts: 37 | <400 byte placeholder scripts: 13
+  placeholders: BerryForest.asm(228B), DottedHole.asm(288B), FourIslandHouse.asm(340B), FourIslandHouse2.asm(105B), IcefallCave.asm(298B), LostCave.asm(268B), OneIslandHouse1.asm(103B), PatternBush.asm(228B), ThreeIslandHouse1.asm(107B), ThreeIslandHouse2.asm(107B), TrainerTower.asm(97B), TwoIslandHouse.asm(330B), WaterLabyrinth.asm(329B)
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 71, 'PENDING': 26, 'OPEN': 8} | categories: 10
+  statuses: {'PASS': 72, 'PENDING': 25, 'OPEN': 8} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -147,8 +147,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS=10 PENDING=14 OPEN= 1 FAIL= 0
-  TOTAL                  total=105 PASS=71 PENDING=26 OPEN= 8 FAIL= 0
+  Sevii Islands          total= 25 PASS=11 PENDING=13 OPEN= 1 FAIL= 0
+  TOTAL                  total=105 PASS=72 PENDING=25 OPEN= 8 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -209,7 +209,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 047,Vermilion Seagallop Ferry Warp,Sevii Islands,PASS,VermilionCity sailor sets destination ONE_ISLAND; return ferry from Sevii towns goes to VERMILION_CITY; multi-island route menu not implemented,Inspect scripts/VermilionCity.asm sailor script for ONE_ISLAND warp
 048,One Island Town & Treasure Beach,Sevii Islands,PENDING,OneIsland map/scripts included and reachable by ferry; no TreasureBeach map/warp; SummerBeachHouse included in maps.asm but no overworld warp reaches it,Inspect maps/OneIsland.asm and TreasureBeach.asm for valid warp exits
 049,Kindle Road & Mt. Ember Exterior,Sevii Islands,PASS,"Mt. Ember Ruby plate pickup wired: toggleable_objects row, EVENT_SEVII_FOUND_RUBY + predef HideObject in scripts/MtEmberInterior.asm, T23 audit check verified. Connected to Celio questline goal 065.",Check KindleRoad.asm and MtEmberExterior.asm object events and collision
-050,Mt. Ember Summit & Moltres Encounter,Sevii Islands,PENDING,Moltres is present on Mt. Ember (not Victory Road). MtEmberInterior/Exterior wired; Moltres encounter/event still pending implementation.,Inspect MtEmberSummit.asm for EVENT_BEAT_MT_EMBER_MOLTRES and sprite ID
+050,Mt. Ember Summit & Moltres Encounter,Sevii Islands,PASS,"Moltres moved from Victory Road 2F to MtEmberExterior: MtEmberExterior has real static encounter (SPRITE_BIRD, MOLTRES L50, EVENT_BEAT_MOLTRES trainer/TalkToTrainer) in scripts/MtEmberExterior.asm+data/maps/objects/MtEmberExterior.asm+text/MtEmberExterior.asm. VictoryRoad2F Moltres battle removed; replaced with empty-nest text object (no encounter). Build/sha1/audit/boot verified.",Check MtEmberExterior object/script/text for MOLTRES encounter and VictoryRoad2F no longer has Moltres trainer.
 051,Two Island Town & Cape Brink,Sevii Islands,PENDING,CapeBrink not a separate wired map (merged into adjacent map/file structure per user). Cape Brink house kept conceptually but repurposed: Orange Crew challenge after high Joyful minigame score; requires saving Lostelle. No separate CAPE_BRINK map_const.,Check CapeBrink.asm for Frenzy Plant/Blast Burn/Hydro Cannon tutor
 052,"Three Island Port, Town & Bond Bridge",Sevii Islands,PENDING,BondBridge not a separate wired map (merged into adjacent map/file structure per user). Biker gang kept with Roughneck as leader (event/scripts pending). No separate BOND_BRIDGE map_const.,Inspect ThreeIsland.asm and BondBridge.asm trainer triggers
 053,Berry Forest & Hypno Rescue Event,Sevii Islands,PENDING,Berry Forest can stay; Hypno rescue/Lostelle event pending. Saving Lostelle is prerequisite for Cape Brink Orange Crew challenge. Several Gen II berries may be present here (no breeding/egg mechanics).,Check BerryForest.asm for scripted Hypno encounter and item flags

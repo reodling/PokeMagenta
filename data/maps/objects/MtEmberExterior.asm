@@ -11,7 +11,7 @@ MtEmberExterior_Object:
 	def_bg_events
 
 	def_object_events
-	object_event 19,  8, SPRITE_BIRD, STAY, DOWN, TEXT_MT_EMBER_EXTERIOR_OBJ_1
+	object_event 19,  8, SPRITE_BIRD, STAY, DOWN, TEXT_MT_EMBER_EXTERIOR_OBJ_1, MOLTRES, 50, MOLTRES, 50
 	object_event 33, 61, SPRITE_ROCKET, STAY, DOWN, TEXT_MT_EMBER_EXTERIOR_OBJ_2
 
 	def_warps_to MT_EMBER_EXTERIOR

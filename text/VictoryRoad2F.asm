@@ -84,3 +84,9 @@ _VictoryRoad2FSuperNerd3AfterBattleText::
 	line "up the challenge"
 	cont "here."
 	done
+
+_VictoryRoad2FEmptyNestText::
+	text "The nest is cold."
+	line "The firebird is"
+	cont "gone..."
+	done
