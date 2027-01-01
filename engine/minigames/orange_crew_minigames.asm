@@ -1,6 +1,6 @@
 ; Orange Crew minigames (one per Orange Crewmember, Sevii-integrated)
 ;
-; Cissy  - Surfing Pikachu score check (Treasure Beach / Summer Beach House)
+; Cissy  - Surfing Pikachu score check (Summer Beach House, a house on Treasure Beach)
 ; Rudy   - Joyful Game Corner target trial (Cape Brink house gate post-Lostelle)
 ; Danny  - Snowboarding/Sledding Run (Icefall Cave, replaces Lorelei/daycare)
 ; Luana  - Resort Gorgeous parlour Picross puzzle (5x5 Orange Circle)

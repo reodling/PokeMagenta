@@ -9,15 +9,16 @@ There is no separate Orange Archipelago map set. All Orange Crew venues are
 **existing, wired Sevii Islands maps** (`ONE_ISLAND`, `SUMMER_BEACH_HOUSE`,
 `TWO_ISLAND`, `GAME_CORNER`, `ICEFALL_CAVE`, `FIVE_ISLAND`, `TRAINER_TOWER`).
 The map-ID budget is exhausted (`NUM_MAPS=251`, `LAST_MAP=$FF`), so no new
-`CAPE_BRINK`, `TREASURE_BEACH`, `RESORT_GORGEOUS` or `ORANGE_TOWER` map constants
-are created. Player-facing names are carried by map signage and dialogue; the
+`CAPE_BRINK`, `RESORT_GORGEOUS` or `ORANGE_TOWER` map constants
+are created (TREASURE_BEACH is not a map constant: Treasure Beach is part of
+the One Island overworld). Player-facing names are carried by map signage and dialogue; the
 internal constant `TRAINER_TOWER` is retained for save compatibility.
 
 ## Final Crew table
 
 | # | Crewmember | Minigame | Venue (internal map / player-facing name) | Gate to challenge | Ace |
 |---|------------|----------|-------------------------------------------|-------------------|-----|
-| 1 | **Cissy** | Surfing Pikachu (`SurfingClefairyMinigame`, score ≥ `$28` BCD) | `ONE_ISLAND` + `SUMMER_BEACH_HOUSE` / **Treasure Beach** | **Available straight away** (no badge/flag gate) | `LEVIATHORN` |
+| 1 | **Cissy** | Surfing Pikachu (`SurfingClefairyMinigame`, score ≥ `$28` BCD) | `ONE_ISLAND` (overworld, incl. Treasure Beach) + `SUMMER_BEACH_HOUSE` (a house on Treasure Beach) | **Available straight away** (no badge/flag gate) | `LEVIATHORN` |
 | 2 | **Rudy** | Joyful Game Corner target trial (`OrangeCrewMinigame_Rudy`, score ≥ `$60` BCD) | `GAME_CORNER` / **Joyful Game Corner**; battle at `TWO_ISLAND` **Cape Brink house** | `EVENT_SEVII_RESCUED_LOSTELLE` + `EVENT_ORANGE_MINIGAME_RUDY` | `ALAKAZAM` (Psychic) |
 | 3 | **Danny** | Snowboarding run (`OrangeCrewMinigame_Danny`, score ≥ `$50` BCD) | `ICEFALL_CAVE` / **Icefall Cave** (replaces Lorelei and the removed daycare) | `EVENT_ORANGE_MINIGAME_DANNY` | `WARWULF` |
 | 4 | **Luana** | Picross parlour puzzle (`OrangeCrewMinigame_Luana`, 5×5 puzzle solved) | `FIVE_ISLAND` / **Resort Gorgeous parlour** | `EVENT_ORANGE_MINIGAME_LUANA` | `CLEFABLE` / `RAPIDASH` |
@@ -25,10 +26,12 @@ internal constant `TRAINER_TOWER` is retained for save compatibility.
 
 ### Why these placements
 
-* **Cissy / Treasure Beach:** `SUMMER_BEACH_HOUSE` is already wired from
-  `ONE_ISLAND` (warp `(5,11)`), and `SurfingClefairyMinigame` is the real,
-  already-compiled surfing Pikachu/Clefairy minigame. It is the direct fit for
-  "Surfing Pikachu at Treasure Beach, available straight away". On exit,
+* **Cissy / Treasure Beach:** Treasure Beach is part of the `ONE_ISLAND`
+  overworld; `SUMMER_BEACH_HOUSE` is a house on Treasure Beach, wired from
+  `ONE_ISLAND` via warp `(5,11)` (like the Pokecenter interior).
+  `SurfingClefairyMinigame` is the real, already-compiled surfing
+  Pikachu/Clefairy minigame. It is the direct fit for
+  "Surfing Pikachu at the Summer Beach House, available straight away". On exit,
   `OrangeCrewMinigame_CissyScoreCheck` mirrors `wSurfingMinigameTotalScore` into
   `wMinigameScore` and sets `EVENT_ORANGE_MINIGAME_CISSY` once the score reaches
   `$28` BCD (40 points). No new Water Gun minigame is needed.
@@ -77,7 +80,7 @@ existing `ds 20` padding (no WRAM shifts, SRAM layout unchanged).
 
 ## Play order
 
-1. Ferry to One Island → Summer Beach House (Treasure Beach) → surf with
+1. Ferry to One Island → Summer Beach House (a house on Treasure Beach) → surf with
    Pikachu/Clefairy → score ≥ 40 → talk to **Cissy** (ace `LEVIATHORN`).
 2. Ferry to Two Island → Berry Forest rescue (sets
    `EVENT_SEVII_RESCUED_LOSTELLE`) → Joyful Game Corner target trial → talk to

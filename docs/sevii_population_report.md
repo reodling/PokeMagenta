@@ -90,7 +90,7 @@ These wired Sevii maps already contained placeholder NPCs/text before this pass 
 ## Target Sevii layout plan (design intent)
 
 Main map slots (exteriors/routes merged into these where sensible; keep 1-3 layouts as previously implemented and use them as the guide for others):
-- 1 Island (incl. Treasure Beach)
+- 1 Island (Treasure Beach in overworld)
 - Kindle Road
 - Mt. Ember Exterior & Summit
 - Mt. Ember Interior & Ruby Path
@@ -158,7 +158,7 @@ These have FireRed data but are excluded from PokeColours's official map list. A
 - **FourIsland Lorelei's House**: bg_event sign text ID conflict resolution needed; sign not fully implemented
 - **OneIslandPC**: const stale (7×4 blocks vs 10×4 `.blk`); verified coordinates work in 48×120 tile map
 - **RocketWarehouse**: warp at 17,18 in 10×10 blocks = 40×40 tiles; special warp handling
-- **SummerBeachHouse**: Full Yellow surfing minigame/printer scripts; existing script preserved, no overworld warp from OneIsland
+- **SummerBeachHouse**: Full Yellow surfing minigame/printer scripts; wired from One Island via warp (5,11) (a house on Treasure Beach, which is part of the One Island overworld)
 
 ## Build Verification
 
@@ -202,7 +202,7 @@ Maps joined by seamless walkable border connections (`connections` in FireRed `d
 
 | Whole (FR constituent maps → PM constituent maps) | FR tiles | Expected PM (FR × 0.1875) | PM tiles | PM/FR | vs baseline |
 |---|---:|---:|---:|---:|---:|
-| 1 Island + Treasure Beach + Kindle Road + Mt Ember Exterior → `ONE_ISLAND` + `KINDLE_ROAD` + `MT_EMBER_EXTERIOR` (border-connected in PM) | 4,800 + 3,078 = 7,878 | 1,477 | 360 + 720 + 880 = 1,960 | 0.249 | 1.33× |
+| 1 Island (incl. Treasure Beach) + Kindle Road + Mt Ember Exterior → `ONE_ISLAND` + `KINDLE_ROAD` + `MT_EMBER_EXTERIOR` (border-connected in PM) | 4,800 + 3,078 = 7,878 | 1,477 | 360 + 720 + 880 = 1,960 | 0.249 | 1.33× |
 | Two Island + Cape Brink → `TWO_ISLAND` | 960 + 960 = 1,920 | 360 | 720 | 0.375 | 2.00× |
 | Three Island + Bond Bridge + Port → `THREE_ISLAND` | 960 + 1,920 + 960 = 3,840 | 720 | 784 | 0.204 | 1.09× |
 | Berry Forest → `BERRY_FOREST` | 2,679 | 502 | 840 | 0.314 | 1.67× |
