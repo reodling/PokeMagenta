@@ -2,10 +2,20 @@ SevaultCanyon_Script:
 	jp EnableAutoTextBoxDrawing
 SevaultCanyon_TextPointers:
 	def_text_pointers
-	dw_const SevaultCanyonT1, TEXT_SEVAULT_CANYON_OBJ_1
-	dw_const SevaultCanyonT2, TEXT_SEVAULT_CANYON_OBJ_2
+	dw_const SeviiSevaultCanyonTrainer1Text, TEXT_SEVAULT_CANYON_OBJ_1
+	dw_const SeviiSevaultCanyonTrainer2Text, TEXT_SEVAULT_CANYON_OBJ_2
 	dw_const SevaultCanyonT3, TEXT_SEVAULT_CANYON_OBJ_3
 	dw_const SevaultCanyonT4, TEXT_SEVAULT_CANYON_OBJ_4
+	dw_const SeviiSevaultCanyonTrainer3Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_1
+	dw_const SeviiSevaultCanyonTrainer4Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_2
+	dw_const SeviiSevaultCanyonTrainer5Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_3
+	dw_const SeviiSevaultCanyonTrainer6Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_4
+	dw_const SeviiSevaultCanyonTrainer7Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_5
+	dw_const SeviiSevaultCanyonTrainer8Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_6
+	dw_const SeviiSevaultCanyonTrainer9Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_7
+	dw_const SeviiSevaultCanyonTrainer10Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_8
+	dw_const SeviiSevaultCanyonTrainer11Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_9
+	dw_const SeviiSevaultCanyonTrainer12Text, TEXT_SEVAULT_CANYON_SEVII_TRAINER_10
 	dw_const SevaultCanyonSignText, TEXT_SEVAULT_CANYON_SIGN
 SevaultCanyonT1:
 	text_far _SevaultCanyonText1
@@ -25,3 +35,103 @@ SevaultCanyonT4:
 SevaultCanyonSignText:
 	text_far _TanobyRuinsSignText
 	text_end
+
+SevaultCanyonSeviiTrainerHeaders:
+	def_trainers 3
+SeviiSevaultCanyonTrainer1Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_0, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer2Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_1, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer3Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_2, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer4Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_3, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer5Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_4, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer6Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_5, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer7Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_6, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer8Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_7, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer9Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_8, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer10Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_9, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer11Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_10, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiSevaultCanyonTrainer12Header:
+	trainer EVENT_BEAT_SEVII_SEVAULT_CANYON_11, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+	db -1 ; end
+
+SeviiSevaultCanyonTrainer1Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer1Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer2Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer2Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer3Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer3Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer4Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer4Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer5Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer5Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer6Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer6Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer7Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer7Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer8Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer8Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer9Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer9Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer10Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer10Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer11Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer11Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiSevaultCanyonTrainer12Text:
+	text_asm
+	ld hl, SeviiSevaultCanyonTrainer12Header
+	call TalkToTrainer
+	jp TextScriptEnd

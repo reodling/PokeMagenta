@@ -6,6 +6,7 @@ SixIsland_TextPointers:
 	dw_const SixIslandT2, TEXT_SIX_ISLAND_OBJ_2
 	dw_const SixIslandT3, TEXT_SIX_ISLAND_OBJ_3
 	dw_const SixIslandT4, TEXT_SIX_ISLAND_OBJ_4
+	dw_const SeviiSixIslandTrainer1Text, TEXT_SIX_ISLAND_SEVII_TRAINER_1
 	dw_const SixIslandSignText, TEXT_SIX_ISLAND_SIGN
 SixIslandT1:
 	text_asm
@@ -37,3 +38,15 @@ SixIslandT4:
 SixIslandSignText:
 	text_far _WaterPathSignText
 	text_end
+
+SixIslandSeviiTrainerHeaders:
+	def_trainers 6
+SeviiSixIslandTrainer1Header:
+	trainer EVENT_BEAT_SEVII_SIX_ISLAND, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+	db -1 ; end
+
+SeviiSixIslandTrainer1Text:
+	text_asm
+	ld hl, SeviiSixIslandTrainer1Header
+	call TalkToTrainer
+	jp TextScriptEnd

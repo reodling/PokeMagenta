@@ -4,15 +4,25 @@ TrainerTower_Script:
 TrainerTower_TextPointers:
 	def_text_pointers
 	dw_const TrainerTowerDrakeText, TEXT_TRAINER_TOWER_DRAKE
-	dw_const TrainerTowerNpc1Text,  TEXT_TRAINER_TOWER_NPC1
-	dw_const TrainerTowerNpc2Text,  TEXT_TRAINER_TOWER_NPC2
+	dw_const SeviiTrainerTowerTrainer1Text,  TEXT_TRAINER_TOWER_NPC1
+	dw_const SeviiTrainerTowerTrainer2Text,  TEXT_TRAINER_TOWER_NPC2
 	dw_const TrainerTowerGauntletText, TEXT_TRAINER_TOWER_GAUNTLET
+	dw_const SeviiTrainerTowerTrainer3Text, TEXT_TRAINER_TOWER_SEVII_TRAINER_1
+	dw_const SeviiTrainerTowerTrainer4Text, TEXT_TRAINER_TOWER_SEVII_TRAINER_2
 	dw_const TrainerTowerSignText,  TEXT_TRAINER_TOWER_SIGN
 
 TrainerTowerTrainerHeaders:
 	def_trainers 4
 DrakeTrainerHeader:
 	trainer EVENT_BEAT_ORANGE_DRAKE, 0, TrainerTowerDrakeBattleText, TrainerTowerDrakeEndBattleText, TrainerTowerDrakeAfterBattleText
+SeviiTrainerTowerTrainer1Header:
+	trainer EVENT_BEAT_ORANGE_TOWER_TRAINER_0, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiTrainerTowerTrainer2Header:
+	trainer EVENT_BEAT_ORANGE_TOWER_TRAINER_1, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiTrainerTowerTrainer3Header:
+	trainer EVENT_BEAT_ORANGE_TOWER_TRAINER_2, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiTrainerTowerTrainer4Header:
+	trainer EVENT_BEAT_ORANGE_TOWER_TRAINER_3, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
 	db -1 ; end
 
 ; Orange League gate: all four prior Orange Crewmembers must be beaten.
@@ -106,4 +116,41 @@ TrainerTowerNpc2Text:
 
 TrainerTowerSignText:
 	text_far _TrainerTowerSignText
+	text_end
+
+SeviiTrainerTowerTrainer1Text:
+	text_asm
+	ld hl, SeviiTrainerTowerTrainer1Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiTrainerTowerTrainer2Text:
+	text_asm
+	ld hl, SeviiTrainerTowerTrainer2Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiTrainerTowerTrainer3Text:
+	text_asm
+	ld hl, SeviiTrainerTowerTrainer3Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiTrainerTowerTrainer4Text:
+	text_asm
+	ld hl, SeviiTrainerTowerTrainer4Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+
+SeviiGenericTrainerBattleText::
+	text_far _SeviiGenericTrainerChallengeText
+	text_end
+
+SeviiGenericTrainerEndText::
+	text_far _SeviiGenericTrainerDefeatedText
+	text_end
+
+SeviiGenericTrainerAfterText::
+	text_far _SeviiGenericTrainerAfterBattleText
 	text_end

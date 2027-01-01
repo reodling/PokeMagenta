@@ -399,9 +399,11 @@ Blue3Pic::         INCBIN "gfx/trainers/blue3.pic"
 BluePic::              INCBIN "gfx/trainers/blue.pic"
 GreenPic::             INCBIN "gfx/trainers/green.pic"
 RedPic::               INCBIN "gfx/player/red.pic"
-
-
-
+CissyPic::             INCBIN "gfx/trainers/cissy.pic"
+DannyPic::             INCBIN "gfx/trainers/danny.pic"
+RudyPic::              INCBIN "gfx/trainers/rudy.pic"
+LuanaPic::             INCBIN "gfx/trainers/luana.pic"
+DrakePic::             INCBIN "gfx/trainers/drake.pic"
 
 SECTION "Pics 8", ROMX
 FlambearPicFront:: INCBIN "gfx/pokemon/front/flambear.pic"
@@ -453,3 +455,7 @@ Trace2Pic::          INCBIN "gfx/trainers/trace2.pic"
 Trace3Pic::          INCBIN "gfx/trainers/trace3.pic"
 ChasePic::           INCBIN "gfx/trainers/chase.pic"
 SoldierPic::        INCBIN "gfx/trainers/soldier.pic"
+GeneralPic::        INCBIN "gfx/trainers/general.pic"
+SwimmerFPic::       INCBIN "gfx/trainers/swimmer_f.pic"
+AdminFPic::         INCBIN "gfx/trainers/admin_f.pic"
+AdminMPic::         INCBIN "gfx/trainers/admin_m.pic"

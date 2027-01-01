@@ -4,13 +4,15 @@ IcefallCave_Script:
 IcefallCave_TextPointers:
 	def_text_pointers
 	dw_const IcefallCaveDannyText, TEXT_ICEFALL_CAVE_DANNY
-	dw_const IcefallCaveT2, TEXT_ICEFALL_CAVE_OBJ_2
+	dw_const SeviiIcefallCaveTrainer1Text, TEXT_ICEFALL_CAVE_OBJ_2
 	dw_const IcefallCaveSnowboardText, TEXT_ICEFALL_CAVE_SNOWBOARD
 
 IcefallCaveTrainerHeaders:
 	def_trainers 7
 DannyTrainerHeader:
 	trainer EVENT_BEAT_ORANGE_DANNY, 0, IcefallCaveDannyBattleText, IcefallCaveDannyEndBattleText, IcefallCaveDannyAfterBattleText
+SeviiIcefallCaveTrainer1Header:
+	trainer EVENT_BEAT_SEVII_ICEFALL_CAVE, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
 	db -1 ; end
 
 IcefallCaveDannyText:
@@ -62,3 +64,9 @@ IcefallCaveSnowboardText:
 .SnowboardSlopeText:
 	text_far _IcefallCaveSnowboardSlopeText
 	text_end
+
+SeviiIcefallCaveTrainer1Text:
+	text_asm
+	ld hl, SeviiIcefallCaveTrainer1Header
+	call TalkToTrainer
+	jp TextScriptEnd

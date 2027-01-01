@@ -96,22 +96,28 @@ _VermilionGymGentlemanAfterBattleText::
 	line "was cautious!"
 	done
 
-_VermilionGymSuperNerdBattleText::
-	text "I'm a lightweight,"
-	line "but I'm good with"
-	cont "electricity!"
+_VermilionGymSoldierBattleText::
+	text "A good soldier"
+	line "follows orders!"
+	para "LT.SURGE ordered"
+	line "me to guard this"
+	cont "switch. You won't"
+	cont "get past me!"
 	done
 
-_VermilionGymSuperNerdEndBattleText::
-	text "Fried!"
+_VermilionGymSoldierEndBattleText::
+	text "My line is"
+	line "broken!"
 	prompt
 
-_VermilionGymSuperNerdAfterBattleText::
-	text "OK, I'll talk!"
+_VermilionGymSoldierAfterBattleText::
+	text "The switches are"
+	line "hidden in the"
+	cont "trash cans."
 
-	para "LT.SURGE said he"
-	line "hid door switches"
-	cont "inside something!"
+	para "The second lock's"
+	line "right beside the"
+	cont "first one."
 	done
 
 _VermilionGymSailorBattleText::

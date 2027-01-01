@@ -8,6 +8,7 @@ OneIsland_TextPointers:
 	dw_const OneIslandT4, TEXT_ONE_ISLAND_OBJ_4
 	dw_const OneIslandT5, TEXT_ONE_ISLAND_OBJ_5
 	dw_const OneIslandCissyText, TEXT_ONE_ISLAND_CISSY
+	dw_const SeviiOneIslandTrainer1Text, TEXT_ONE_ISLAND_SEVII_TRAINER_1
 	dw_const OneIslandSignText, TEXT_ONE_ISLAND_SIGN
 	dw_const OneIslandNetCenterSignText, TEXT_ONE_ISLAND_NET_CENTER_SIGN
 OneIslandT1:
@@ -45,6 +46,8 @@ OneIslandTrainerHeaders:
 	def_trainers 6
 CissyTrainerHeader:
 	trainer EVENT_BEAT_ORANGE_CISSY, 0, OneIslandCissyBattleText, OneIslandCissyEndBattleText, OneIslandCissyAfterBattleText
+SeviiOneIslandTrainer1Header:
+	trainer EVENT_BEAT_SEVII_ONE_ISLAND, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
 	db -1 ; end
 
 OneIslandCissyText:
@@ -74,3 +77,9 @@ OneIslandCissyEndBattleText:
 OneIslandCissyAfterBattleText:
 	text_far _OneIslandCissyAfterBattleText
 	text_end
+
+SeviiOneIslandTrainer1Text:
+	text_asm
+	ld hl, SeviiOneIslandTrainer1Header
+	call TalkToTrainer
+	jp TextScriptEnd

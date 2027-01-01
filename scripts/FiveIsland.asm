@@ -8,6 +8,16 @@ FiveIsland_TextPointers:
 	dw_const FiveIslandT4, TEXT_FIVE_ISLAND_OBJ_4
 	dw_const FiveIslandLuanaText, TEXT_FIVE_ISLAND_LUANA
 	dw_const FiveIslandPicrossHostText, TEXT_FIVE_ISLAND_PICROSS_HOST
+	dw_const SeviiFiveIslandTrainer1Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_1
+	dw_const SeviiFiveIslandTrainer2Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_2
+	dw_const SeviiFiveIslandTrainer3Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_3
+	dw_const SeviiFiveIslandTrainer4Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_4
+	dw_const SeviiFiveIslandTrainer5Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_5
+	dw_const SeviiFiveIslandTrainer6Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_6
+	dw_const SeviiFiveIslandTrainer7Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_7
+	dw_const SeviiFiveIslandTrainer8Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_8
+	dw_const SeviiFiveIslandTrainer9Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_9
+	dw_const SeviiFiveIslandTrainer10Text, TEXT_FIVE_ISLAND_SEVII_TRAINER_10
 	dw_const FiveIslandSignText, TEXT_FIVE_ISLAND_SIGN
 FiveIslandT1:
 	text_asm
@@ -44,6 +54,26 @@ FiveIslandTrainerHeaders:
 	def_trainers 5
 LuanaTrainerHeader:
 	trainer EVENT_BEAT_ORANGE_LUANA, 0, FiveIslandLuanaBattleText, FiveIslandLuanaEndBattleText, FiveIslandLuanaAfterBattleText
+SeviiFiveIslandTrainer1Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_0, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer2Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_1, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer3Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_2, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer4Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_3, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer5Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_4, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer6Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_5, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer7Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_6, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer8Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_7, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer9Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_8, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiFiveIslandTrainer10Header:
+	trainer EVENT_BEAT_SEVII_FIVE_ISLAND_9, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
 	db -1 ; end
 
 FiveIslandLuanaText:
@@ -91,3 +121,63 @@ FiveIslandLuanaEndBattleText:
 FiveIslandLuanaAfterBattleText:
 	text_far _FiveIslandLuanaAfterBattleText
 	text_end
+
+SeviiFiveIslandTrainer1Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer1Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer2Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer2Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer3Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer3Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer4Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer4Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer5Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer5Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer6Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer6Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer7Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer7Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer8Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer8Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer9Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer9Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiFiveIslandTrainer10Text:
+	text_asm
+	ld hl, SeviiFiveIslandTrainer10Header
+	call TalkToTrainer
+	jp TextScriptEnd

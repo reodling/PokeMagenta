@@ -10,6 +10,7 @@ const_export TWO_ISLAND_OBJ_8
 const_export TWO_ISLAND_OBJ_9
 const_export TWO_ISLAND_OBJ_10
 const_export TWO_ISLAND_RUDY
+const_export TWO_ISLAND_JOYFUL_HOST
 
 TwoIsland_Object:
 db $2c ; border block
@@ -32,4 +33,5 @@ def_object_events
 	object_event 37, 12, SPRITE_LITTLE_BOY, STAY, DOWN, TEXT_TWO_ISLAND_OBJ_9 ; Little Boy
 	object_event 24, 12, SPRITE_LITTLE_BOY, STAY, RIGHT, TEXT_TWO_ISLAND_OBJ_9 ; Boy (same sprite/text as Little Boy)
 	object_event  5,  4, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_TWO_ISLAND_OBJ_10
-	object_event 12, 20, SPRITE_COOLTRAINER_M, STAY, DOWN, TEXT_TWO_ISLAND_RUDY, OPP_RUDY, 1
+	object_event 12, 20, SPRITE_ACE, STAY, DOWN, TEXT_TWO_ISLAND_RUDY, OPP_RUDY, 1
+	object_event 39, 11, SPRITE_GYM_GUIDE, STAY, DOWN, TEXT_TWO_ISLAND_JOYFUL_HOST

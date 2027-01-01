@@ -61,6 +61,10 @@ TrainerNamePointers:
 	dw wTrainerName ; MAGENTA
 	dw wTrainerName ; ORANGE
 	dw wTrainerName ; OPP_SOLDIER
+	dw wTrainerName ; GENERAL
+	dw wTrainerName ; SWIMMER_F
+	dw wTrainerName ; ADMIN_F
+	dw wTrainerName ; ADMIN_M
 	assert_table_length NUM_TRAINERS
 
 

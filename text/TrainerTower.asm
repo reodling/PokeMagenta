@@ -74,3 +74,19 @@ _TrainerTowerNpc3Text::
 	line "simple: win with"
 	cont "skill and heart."
 	done
+
+
+_SeviiGenericTrainerChallengeText::
+	text "I want to see"
+	line "your #MON battle!"
+	done
+
+_SeviiGenericTrainerDefeatedText::
+	text "I lost!"
+	line "You are strong!"
+	prompt
+
+_SeviiGenericTrainerAfterBattleText::
+	text "That was a good"
+	line "battle!"
+	done

@@ -58,6 +58,10 @@ TrainerDataPointers:
 	dw MagentaData
 	dw OrangeData
 	dw SoldierData
+	dw GeneralData
+	dw SwimmerFData
+	dw AdminFData
+	dw AdminMData
 	assert_table_length NUM_TRAINERS
 
 
@@ -94,6 +98,11 @@ YoungsterData:
 ; Route 9
 	db 24, SANDSHREW, 0
 
+; Sevii trainer teams
+	db 20, RATTATA, PIDGEY, ANIMON, 0
+	db 37, RATICATE, TAUROS, ANIMON, 0
+	db 43, RATICATE, TAUROS, ANIMON, 0
+
 BugCatcherData:
 ; Viridian Forest
 	db 7, CATERPIE, CATERPIE, 0
@@ -118,6 +127,9 @@ BugCatcherData:
 	db 20, SCYTHER, VENONAT, 0
 ; Viridian Forest
 	db 8, CATERPIE, METAPOD, 0
+
+; Sevii trainer teams
+	db 43, BEEDRILL, BUTTERFREE, PARASECT, 0
 
 LassData:
 ; Route 3
@@ -149,6 +161,9 @@ LassData:
 	db 23, ODDISH, GLOOM, 0
 ; Viridian Forest
 	db 6, NIDORAN_F, NIDORAN_M, 0
+
+; Sevii trainer teams
+	db 43, NINETALES, WIGGLYTUFF, MDAME, 0
 
 SailorData:
 ; SS Anne Stern
@@ -225,6 +240,12 @@ JrTrainerFData:
 ; Route 6
 	db 20, CUBONE, 0
 
+; Sevii trainer teams
+	db 20, BELLSPROUT, CLEFAIRY, BELLPEPPER, 0
+	db 30, IVYSAUR, STARYU, PLUX, 0
+	db 43, VICTREEBEL, CLEFABLE, PLUX, BELLPEPPER, 0
+	db 48, CLEFABLE, VICTREEBEL, MDAME, TWINZ, 0
+
 PokemaniacData:
 ; Route 10
 	db 30, RHYHORN, LICKITUNG, 0
@@ -237,6 +258,10 @@ PokemaniacData:
 	db 40, CHARMELEON, LAPRAS, LICKITUNG, 0
 ; Rock Tunnel 1F
 	db 23, CUBONE, SLOWPOKE, 0
+
+; Sevii trainer teams
+	db 43, SNORLAX, PORYGON, ANIMON, 0
+	db 48, SNORLAX, PORYGON, ANIMON, 0
 
 SuperNerdData:
 ; Mt. Moon 1F
@@ -280,6 +305,11 @@ HikerData:
 	db 20, ONIX, WARTORTLE, GRAVELER, 0
 	db 21, GEODUDE, GRAVELER, 0
 
+; Sevii trainer teams
+	db 43, GRAVELER, RHYHORN, SPIRESTER, 0
+	db 48, GRAVELER, RHYHORN, SPIRESTER, ANIMON, 0
+	db 54, RHYDON, ARCANINE, SPIRESTER, DYNABEAR, 0
+
 BikerData:
 ; Route 13
 	db 28, KOFFING, ARBOK, GOLBAT, 0
@@ -302,6 +332,9 @@ BikerData:
 	db 26, KOFFING, NIDORINO, GRIMER, GOLBAT, 0
 	db 28, GRIMER, ARBOK, WEEZING, 0
 	db 29, KOFFING, MUK, 0
+
+; Sevii trainer teams
+	db 29, KOFFING, GRIMER, VOLBEAR, 0
 
 BurglarData:
 ; Unused
@@ -332,6 +365,11 @@ OfficerData:
 ;	Route 5 Gate
 	db 27, GROWLITHE, PIDGEOTTO, 0
 
+; Sevii trainer teams
+	db 29, GROWLITHE, MAGNEMITE, KOTORA, 0
+	db 43, GROWLITHE, ARCANINE, KOTORA, 0
+	db 48, ARCANINE, KANGASKHAN, KOTORA, 0
+
 FisherData:
 ; SS Anne 2F Rooms
 	db 17, GOLDEEN, TENTACOOL, GOLDEEN, 0
@@ -349,6 +387,10 @@ FisherData:
 	db 33, SEAKING, GOLDEEN, 0
 ; Route 12
 	db 24, MAGIKARP, MAGIKARP, 0
+
+; Sevii trainer teams
+	db 21, GOLDEEN, HORSEA, KELPFIN, 0
+	db 43, SEADRA, ABYSSEEL, GYARADOS, 0
 
 SwimmerData:
 ; Formerly Cerulean Gym, now unused
@@ -371,6 +413,12 @@ SwimmerData:
 	db 33, STARYU, WARTORTLE, 0
 	db 32, POLIWHIRL, TENTACOOL, SEADRA, 0
 
+; Sevii trainer teams
+	db 21, HORSEA, STARYU, KELPFIN, 0
+	db 37, TENTACRUEL, STARMIE, ANCHORAGE, 0
+	db 43, DEWGONG, ABYSSEEL, LEVIATHORN, 0
+	db 48, DEWGONG, ABYSSEEL, LEVIATHORN, 0
+
 CueBallData:
 ; Route 16
 	db 28, MACHOP, MANKEY, MACHOP, 0
@@ -384,6 +432,9 @@ CueBallData:
 	db 29, PRIMEAPE, MACHOKE, 0
 ; Route 21
 	db 31, TENTACOOL, TENTACOOL, TENTACRUEL, 0
+
+; Sevii trainer teams
+	db 30, MACHOP, MUK, BOMBOON, 0
 
 GamblerData:
 ; Route 11
@@ -422,12 +473,24 @@ BeautyData:
 ; Route 20
 	db 30, SEADRA, HORSEA, SEADRA, 0
 
+; Sevii trainer teams
+	db 29, CLEFAIRY, BELLPEPPER, MDAME, 0
+	db 34, PERSIAN, CLEFABLE, MDAME, 0
+	db 37, PERSIAN, CLEFABLE, MDAME, 0
+	db 43, PERSIAN, CLEFABLE, PLUSHADE, 0
+	db 48, PERSIAN, CLEFABLE, PLUSHADE, 0
+
 PsychicData:
 ; Saffron Gym
 	db 31, KADABRA, SLOWPOKE, MR_MIME, KADABRA, 0
 	db 34, MR_MIME, KADABRA, 0
 	db 33, SLOWPOKE, SLOWPOKE, SLOWBRO, 0
 	db 38, SLOWBRO, 0
+
+; Sevii trainer teams
+	db 34, KADABRA, VOODOLL, PLUSHADE, 0
+	db 43, ALAKAZAM, VOODOLL, PLUSHADE, 0
+	db 54, ALAKAZAM, VOODOLL, PLUSHADE, EXEGGUTOR, 0
 
 RockerData:
 ; Vermilion Gym
@@ -453,6 +516,10 @@ JugglerData:
 	db 38, MUK, 0
 	db 34, LICKITUNG, TENTACRUEL, 0
 
+; Sevii trainer teams
+	db 43, HAUNTER, ELECTRODE, PLUSHADE, 0
+	db 48, HAUNTER, ELECTRODE, PLUSHADE, 0
+
 TamerData:
 ; Fuchsia Gym
 	db 34, NIDORINA, MUK, 0
@@ -464,6 +531,9 @@ TamerData:
 	db 44, PERSIAN, GOLDUCK, 0
 ; Unused
 	db 42, RHYHORN, PRIMEAPE, ARBOK, TAUROS, 0
+
+; Sevii trainer teams
+	db 48, ARCANINE, SANDSLASH, DYNABEAR, 0
 
 BirdKeeperData:
 ; Route 13
@@ -491,6 +561,9 @@ BirdKeeperData:
 	db 29, PIDGEOTTO, FEAROW, 0
 	db 28, SPEAROW, DODUO, FEAROW, 0
 
+; Sevii trainer teams
+	db 37, PIDGEOTTO, FEAROW, PLUX, 0
+
 BlackbeltData:
 ; Fighting Dojo (Mustard)
 	db 37, HITMONLEE, HITMONCHAN, MDAME, POLIWRATH, 0
@@ -506,6 +579,10 @@ BlackbeltData:
 	db 43, MACHOKE, MACHOP, MACHOKE, 0
 ; Fighting Dojo Audience (Koichi)
 	db 44, HITMONLEE, HITMONCHAN, MACHAMP, 0
+
+; Sevii trainer teams
+	db 20, MANKEY, MACHOP, 0
+	db 54, PRIMEAPE, HITMONLEE, HITMONCHAN, WARWULF, 0
 
 Rival1Data:
 ; Oak's Lab (#1..#5)
@@ -562,6 +639,10 @@ ScientistData:
 	db 33, OMANYTE, KABUTO, MAGNETON, 0
 ; Mansion B1F
 	db 34, KABUTOPS, ELECTRODE, 0
+
+; Sevii trainer teams
+	db 39, MAGNETON, KOTORA, VOODOLL, 0
+	db 54, ELECTRODE, MAGNETON, RAITORA, DYNABEAR, 0
 
 GiovanniData:
 ; Rocket Hideout B4F
@@ -648,6 +729,12 @@ RocketData:
 	db 29, WEEZING, 0
 	db 33, WEEZING, 0
 
+; Sevii trainer teams
+	db 50, WEEZING, ARBOK, RAITORA, VOLBEAR, 0
+	db 34, WEEZING, SEADRA, FROSTWULF, 0
+	db 39, WEEZING, RAITORA, FLAMBEAR, ARBOK, 0
+	db 43, WEEZING, RAITORA, VOLBEAR, ARBOK, 0
+
 CooltrainerMData:
 ; Viridian Gym
 	db 39, NIDORINO, NIDOKING, 0
@@ -666,6 +753,11 @@ CooltrainerMData:
 	db 39, SANDSLASH, DUGTRIO, 0
 	db 43, RHYHORN, 0
 
+; Sevii trainer teams
+	db 29, PRIMEAPE, SANDSLASH, RAITORA, 0
+	db 43, ARCANINE, NIDOKING, RAITORA, 0
+	db 48, NIDOKING, RAITORA, ARCANINE, 0
+
 CooltrainerFData:
 ; Celadon Gym
 	db 24, WEEPINBELL, GLOOM, IVYSAUR, 0
@@ -680,6 +772,12 @@ CooltrainerFData:
 	db 45, IVYSAUR, VENUSAUR, 0
 	db 45, NIDORINA, NIDOQUEEN, 0
 	db 43, PERSIAN, NINETALES, RAICHU, 0
+
+; Sevii trainer teams
+	db 21, ODDISH, BELLPEPPER, 0
+	db 29, WEEPINBELL, VULPIX, MDAME, 0
+	db 37, NINETALES, VICTREEBEL, BELLPEPPER, 0
+	db 48, RAPIDASH, KANGASKHAN, MDAME, 0
 
 BrunoData:
 	db $FF, 53, SANDSLASH, 55, HITMONCHAN, 55, HITMONLEE, 56, KANGASKHAN, 58, MACHAMP, 0
@@ -734,6 +832,9 @@ GentlemanData:
 	db 48, PRIMEAPE, 0
 ; SS Anne 2F Rooms
 	db 17, GROWLITHE, PONYTA, 0
+
+; Sevii trainer teams
+	db 48, PERSIAN, TAUROS, PLUX, 0
 
 Rival2Data:
 ; SS Anne 2F (#1..#5)
@@ -847,3 +948,27 @@ OrangeData:
 SoldierData:
 ;Vermilion Gym
 	db 22, VOLTORB, MAGNEMITE, 0
+
+; Sevii trainer teams
+	db 34, MACHOKE, PRIMEAPE, ANIMON, 0
+	db 44, MACHOKE, PRIMEAPE, WARWULF, 0
+	db 48, PRIMEAPE, RHYHORN, RAITORA, WARWULF, 0
+
+GeneralData:
+; Sevii trainer teams
+	db 52, RHYDON, ARCANINE, SPIRESTER, WARWULF, DYNABEAR, 0
+
+SwimmerFData:
+; Sevii trainer teams
+	db 21, TENTACOOL, SEEL, PLESSIE, 0
+	db 30, SEADRA, KELPFIN, PLESSIE, 0
+	db 43, LAPRAS, PLESSIE, LEVIATHORN, 0
+	db 48, LAPRAS, ABYSSEEL, LEVIATHORN, 0
+
+AdminFData:
+; Sevii trainer teams
+	db 40, ARBOK, PLUSHADE, CLOYSTER, 0
+
+AdminMData:
+; Sevii trainer teams
+	db 40, WEEZING, RAITORA, KANGASKHAN, 0

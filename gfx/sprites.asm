@@ -62,6 +62,13 @@ SurfingClefairySprite::   INCBIN "gfx/sprites/surfing_pikachu.2bpp"
 JessieSprite::           INCBIN "gfx/sprites/jessie.2bpp"
 JamesSprite::            INCBIN "gfx/sprites/james.2bpp"
 
+SECTION "Orange Crew Sprites", ROMX
+
+RudySprite::      INCBIN "gfx/sprites/rudy.2bpp"
+DannySprite::     INCBIN "gfx/sprites/danny.2bpp"
+LuanaSprite::     INCBIN "gfx/sprites/luana.2bpp"
+DrakeSprite::     INCBIN "gfx/sprites/drake.2bpp"
+SwimmerFSprite::  INCBIN "gfx/sprites/swimmer_f.2bpp"
 
 SECTION "Colosseum Sprites", ROMX
 

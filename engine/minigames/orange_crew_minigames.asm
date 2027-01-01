@@ -1,7 +1,7 @@
 ; Orange Crew minigames (one per Orange Crewmember, Sevii-integrated)
 ;
 ; Cissy  - Surfing Pikachu score check (Summer Beach House, a house on Treasure Beach)
-; Rudy   - Joyful Game Corner target trial (Cape Brink house gate post-Lostelle)
+; Rudy   - Joyful Game Corner Spaceworld card-matching trial (Cape Brink house gate post-Lostelle)
 ; Danny  - Snowboarding/Sledding Run (Icefall Cave, replaces Lorelei/daycare)
 ; Luana  - Resort Gorgeous parlour Picross puzzle (5x5 Orange Circle)
 ; Drake  - Orange Tower gauntlet (4 escalating rounds, 4-Crew gate)
@@ -380,167 +380,268 @@ OrangeCrewMinigame_DannyTitle: db "DANNY: SNOWBOARD RUN@"
 
 
 ; ---------------------------------------------------------------------------
-; RUDY - Joyful Game Corner target trial (goal 078)
+; RUDY - Joyful Game Corner Spaceworld card-matching trial (goal 078)
 ; ---------------------------------------------------------------------------
 OrangeCrewMinigame_Rudy::
 	call OrangeCrewMinigame_Begin
 	ld de, OrangeCrewMinigame_RudyTitle
 	call OrangeCrewMinigame_DrawTitle
-	ld a, 9
-	ld [wOrangeCrewMinigameCoord], a ; crosshair x
-	ld a, 9
-	ld [wOrangeCrewMinigamePos], a ; crosshair y
-	ld a, 12
-	ld [wOrangeCrewMinigameShots], a
-	ld a, 0
+	xor a
+	ld [wOrangeCrewMinigamePos], a
 	ld [wOrangeCrewMinigameFrame], a
+	ld [wOrangeCrewMinigameTimer], a
+	ld a, $ff
+	ld [wOrangeCrewMinigameCoord], a
+	ld [wOrangeCrewMinigameDir], a
 .loop
 	call OrangeCrewMinigame_ClearPlayfield
-	ld a, [wOrangeCrewMinigameFrame]
-	and $0f
-	ld e, a
-	ld a, 2
-	add e
-	ld [wOrangeCrewMinigameTimer], a ; target 0 x
-	ld a, 17
-	sub e
-	ld [wOrangeCrewMinigameHits], a ; target 1 x
-	ld a, e
-	add 10
-	and $0f
-	add 2
-	ld [wOrangeCrewMinigameDir], a ; target 2 x
-	; draw the three moving targets
-	ld a, [wOrangeCrewMinigameTimer]
-	ld c, a
-	ld b, 6
-	call OrangeCrewMinigame_TileAddr
-	ld a, CHARVAL("O")
-	ld [hl], a
-	ld a, [wOrangeCrewMinigameHits]
-	ld c, a
-	ld b, 9
-	call OrangeCrewMinigame_TileAddr
-	ld a, CHARVAL("O")
-	ld [hl], a
-	ld a, [wOrangeCrewMinigameDir]
-	ld c, a
-	ld b, 12
-	call OrangeCrewMinigame_TileAddr
-	ld a, CHARVAL("O")
-	ld [hl], a
-	; draw the crosshair
-	ld a, [wOrangeCrewMinigameCoord]
-	ld c, a
-	ld a, [wOrangeCrewMinigamePos]
-	ld b, a
-	call OrangeCrewMinigame_TileAddr
-	ld a, CHARVAL("V")
-	ld [hl], a
-	ld b, $60
+	call OrangeCrewMinigame_RudyDrawCards
+	ld b, $40
 	call OrangeCrewMinigame_DrawHUD
 	call OrangeCrewMinigame_Tick
-	inc a
-	ld [wOrangeCrewMinigameFrame], a
+	ld a, [wOrangeCrewMinigameTimer]
+	and a
+	jr z, .input
+	dec a
+	ld [wOrangeCrewMinigameTimer], a
+	jr nz, .loop
+	ld a, $ff
+	ld [wOrangeCrewMinigameCoord], a
+	ld [wOrangeCrewMinigameDir], a
+	jp .loop
+.input
 	ldh a, [hJoyPressed]
-	ld hl, wOrangeCrewMinigameCoord
+	ld hl, wOrangeCrewMinigamePos
 	bit B_PAD_LEFT, a
-	jr z, .notLeft
-	dec [hl]
+	jr z, .right
 	ld a, [hl]
-	cp 2
-	jr nc, .notLeft
-	ld [hl], 2
-.notLeft
+	and $03
+	jr z, .leftWrap
+	dec [hl]
+	jr .right
+.leftWrap
+	add 3
+	ld [hl], a
+.right
 	ldh a, [hJoyPressed]
 	bit B_PAD_RIGHT, a
-	jr z, .notRight
-	inc [hl]
+	jr z, .up
 	ld a, [hl]
-	cp 17
-	jr c, .notRight
-	ld [hl], 17
-.notRight
+	and $03
+	cp 3
+	jr z, .rightWrap
+	inc [hl]
+	jr .up
+.rightWrap
+	ld a, [hl]
+	and $fc
+	ld [hl], a
+.up
 	ldh a, [hJoyPressed]
 	bit B_PAD_UP, a
-	jr z, .notUp
-	ld hl, wOrangeCrewMinigamePos
-	dec [hl]
+	jr z, .down
 	ld a, [hl]
-	cp 5
-	jr nc, .notUp
-	ld [hl], 5
-.notUp
+	cp 4
+	jr c, .upWrap
+	sub 4
+	ld [hl], a
+	jr .down
+.upWrap
+	add 4
+	ld [hl], a
+.down
 	ldh a, [hJoyPressed]
 	bit B_PAD_DOWN, a
-	jr z, .notDown
-	ld hl, wOrangeCrewMinigamePos
-	dec [hl]
+	jr z, .action
 	ld a, [hl]
-	cp 13
-	jr c, .notDown
-	ld [hl], 13
-.notDown
+	cp 4
+	jr c, .downBottom
+	sub 4
+	ld [hl], a
+	jr .action
+.downBottom
+	add 4
+	ld [hl], a
+.action
 	ldh a, [hJoyPressed]
 	and PAD_A
 	jp z, .loop
-	call OrangeCrewMinigame_RudyCheckHit
-	ld a, SFX_TINK
-	call c, PlaySound
-	ld a, SFX_DENIED
-	call nc, PlaySound
-	ld hl, wOrangeCrewMinigameShots
-	dec [hl]
-	jp nz, .loop
-	ld b, $60
-	call OrangeCrewMinigame_CheckGoal
+	call OrangeCrewMinigame_RudyChooseCard
+	jp .loop
+
+OrangeCrewMinigame_RudyDrawCards::
+	ld d, 0
+.cardLoop
+	ld a, d
+	cp 8
+	ret nc
+	call OrangeCrewMinigame_RudyCardRevealed
+	jr c, .face
+	ld a, CHARVAL("#")
+	jr .draw
+.face
+	ld a, d
+	ld hl, OrangeCrewMinigame_RudyCardValues
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hl]
+	ld d, e
+.draw
+	push af
+	ld a, d
+	and $03
+	add a
+	add a
+	add 4
+	ld c, a
+	ld a, d
+	cp 4
+	ld b, 6
+	jr c, .tile
+	ld b, 10
+.tile
+	call OrangeCrewMinigame_TileAddr
+	pop af
+	ld [hl], a
+	ld a, [wOrangeCrewMinigamePos]
+	cp d
+	jr nz, .next
+	ld a, d
+	and $03
+	add a
+	add a
+	add 3
+	ld c, a
+	ld a, d
+	cp 4
+	ld b, 6
+	jr c, .cursor
+	ld b, 10
+.cursor
+	call OrangeCrewMinigame_TileAddr
+	ld a, CHARVAL("X")
+	ld [hl], a
+.next
+	inc d
+	jr .cardLoop
+
+OrangeCrewMinigame_RudyCardRevealed::
+	ld a, [wOrangeCrewMinigameFrame]
+	ld e, d
+	ld c, d
+	ld d, 1
+.shift
+	ld a, c
 	and a
-	jr z, .failed
+	jr z, .check
+	rlc d
+	dec c
+	jr .shift
+.check
+	ld a, [wOrangeCrewMinigameFrame]
+	and d
+	jr nz, .yes
+	ld d, e
+	ld a, [wOrangeCrewMinigameCoord]
+	cp d
+	jr z, .yes
+	ld a, [wOrangeCrewMinigameDir]
+	cp d
+	jr z, .yes
+	and a
+	ret
+.yes
+	scf
+	ret
+
+OrangeCrewMinigame_RudyChooseCard::
+	ld a, [wOrangeCrewMinigamePos]
+	ld d, a
+	ld a, [wOrangeCrewMinigameCoord]
+	cp $ff
+	jr nz, .second
+	ld a, d
+	ld [wOrangeCrewMinigameCoord], a
+	ld a, SFX_TINK
+	call PlaySound
+	ret
+.second
+	cp d
+	ret z
+	ld a, d
+	ld [wOrangeCrewMinigameDir], a
+	call OrangeCrewMinigame_RudyCardsMatch
+	jr c, .match
+	ld a, 20
+	ld [wOrangeCrewMinigameTimer], a
+	ld a, SFX_DENIED
+	call PlaySound
+	ret
+.match
+	ld b, $10
+	call OrangeCrewMinigame_AddPoints
+	ld a, [wOrangeCrewMinigameCoord]
+	call OrangeCrewMinigame_RudySetCardMatched
+	ld a, [wOrangeCrewMinigameDir]
+	call OrangeCrewMinigame_RudySetCardMatched
+	ld a, $ff
+	ld [wOrangeCrewMinigameCoord], a
+	ld [wOrangeCrewMinigameDir], a
+	ld a, [wOrangeCrewMinigameFrame]
+	cp $ff
+	jr nz, .done
 	SetEvent EVENT_ORANGE_MINIGAME_RUDY
 	ld a, SFX_SLOTS_REWARD
 	call PlaySound
 	ld a, 1
 	call OrangeCrewMinigame_ShowResult
-	ret
-.failed
-	xor a
-	call OrangeCrewMinigame_ShowResult
+.done
 	ret
 
-OrangeCrewMinigame_RudyCheckHit::
-; carry set if the crosshair overlaps any target
+OrangeCrewMinigame_RudyCardsMatch::
 	ld a, [wOrangeCrewMinigameCoord]
-	ld b, a
-	ld a, [wOrangeCrewMinigamePos]
-	cp 6
-	jr nz, .check2
-	ld a, [wOrangeCrewMinigameTimer]
-	cp b
-	jr z, .hit
-.check2
-	ld a, [wOrangeCrewMinigamePos]
-	cp 9
-	jr nz, .check3
-	ld a, [wOrangeCrewMinigameHits]
-	cp b
-	jr z, .hit
-.check3
-	ld a, [wOrangeCrewMinigamePos]
-	cp 12
-	jr nz, .miss
+	ld hl, OrangeCrewMinigame_RudyCardValues
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld b, [hl]
 	ld a, [wOrangeCrewMinigameDir]
+	ld hl, OrangeCrewMinigame_RudyCardValues
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hl]
 	cp b
-	jr z, .hit
-.miss
-	and a ; clear carry
+	jr z, .yes
+	and a
 	ret
-.hit
-	ld b, $10
-	call OrangeCrewMinigame_AddPoints
+.yes
 	scf
 	ret
 
-OrangeCrewMinigame_RudyTitle: db "JOYFUL: TARGET SHOOT@"
+OrangeCrewMinigame_RudySetCardMatched::
+	ld c, a
+	ld d, 1
+.shift
+	ld a, c
+	and a
+	jr z, .put
+	rlc d
+	dec c
+	jr .shift
+.put
+	ld a, [wOrangeCrewMinigameFrame]
+	or d
+	ld [wOrangeCrewMinigameFrame], a
+	ret
+
+OrangeCrewMinigame_RudyCardValues:
+	db CHARVAL("A"), CHARVAL("A")
+	db CHARVAL("B"), CHARVAL("B")
+	db CHARVAL("C"), CHARVAL("C")
+	db CHARVAL("D"), CHARVAL("D")
+OrangeCrewMinigame_RudyTitle: db "JOYFUL: SPACEWORLD CARDS@"
 
 
 ; ---------------------------------------------------------------------------

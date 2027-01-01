@@ -13,16 +13,19 @@ OneIslandPCCelioText:
 	CheckEvent EVENT_SEVII_GAVE_RUBY
 	jr z, .check_ruby
 	CheckEvent EVENT_SEVII_GIDEON_STOLE_SAPPHIRE
-	jr nz, .sapphire_stolen
-	CheckEvent EVENT_SEVII_BEAT_ROCKET_WAREHOUSE
 	jr z, .need_sapphire
-	; Both plates recovered: complete the Network Machine
-	SetEvent EVENT_SEVII_GAVE_SAPPHIRE
-	ld hl, OneIslandPCCelioGotSapphireText
-	call PrintText
+	CheckEvent EVENT_SEVII_BEAT_ROCKET_WAREHOUSE
+	jr z, .sapphire_stolen
+	CheckEvent EVENT_SEVII_RECOVERED_GS_BALL
+	jr z, .sapphire_stolen
+	; The recovered plates and GS Ball complete Celio's investigation.
 	lb bc, LINK_CABLE, 1
 	call GiveItem
 	jr nc, .bag_full
+	SetEvent EVENT_SEVII_GAVE_SAPPHIRE
+	SetEvent EVENT_GOT_OLD_SEA_MAP
+	ld hl, OneIslandPCCelioGotSapphireText
+	call PrintText
 	jp TextScriptEnd
 .bag_full
 	ld hl, OneIslandPCCelioBagFullText

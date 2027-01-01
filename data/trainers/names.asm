@@ -58,4 +58,8 @@ TrainerNames::
 	li "MAGENTA"
 	li "ORANGE"
 	li "SOLDIER"
+	li "GENERAL"
+	li "SWIMMER F"
+	li "ADMIN F"
+	li "ADMIN M"
 	assert_list_length NUM_TRAINERS

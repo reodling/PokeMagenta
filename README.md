@@ -26,19 +26,19 @@ Pokémon Colours is an in-development Game Boy / Game Boy Color ROM hack by [`re
 - Oak's intro offers two journey styles: **Classic Starters** (choose Bulbasaur, Charmander, or Squirtle in Oak's Lab) and **Partner Pokémon** (choose Pikachu, Clefairy, Eevee, or a random partner).
 - Background palette option with six named palettes in the Options menu (Red, Blue, Green, Yellow, Magenta, Cyan). The source defines a seventh internal constant, `BG_PALETTE_BROWNMON`, used during intro/default palette setup (`constants/ram_constants.asm`). Protagonist choice sets this palette; in the overworld it applies only to **Pallet Town** (and indoor maps whose last map is Pallet Town), while every other area keeps its own `PAL_*` palette (`GetOverworldPaletteID` in `engine/gfx/palettes.asm`).
 - Sevii Islands music (`data/maps/songs.asm`): the seven island towns and their two remaining houses use `MUSIC_UNUSED_SONG` (adapted from the unused two-channel trade song); Berry Forest and Pattern Bush use Viridian Forest's theme (`MUSIC_DUNGEON2`); caves use the standard Kanto cave themes (`MUSIC_DUNGEON1`/`MUSIC_DUNGEON3`), with Rocket Warehouse keeping `MUSIC_YELLOW_UNUSED_SONG`; routes and remaining outdoor areas use standard Kanto route themes (`MUSIC_ROUTES3`, plus `MUSIC_ROUTES1` for Drake's Gym). Vestigial Sevii map shells (Dotted Hole, empty One/Three/Four Island houses) and unwired Colosseum/Trade Center maps were removed; Dotted Hole's Gideon/Sapphire content, Braille text, and wild species were folded into Ruin Valley.
-- Kanto roster changes: **Misty** takes an Elite Four slot, **Lorelei** moves to Cerulean Gym, and the **Orange Crew** trainer classes (Cissy, Danny, Rudy, Luana, Drake) have names and parties defined in `constants/trainer_constants.asm` and `data/trainers/parties.asm`. Per the project's Sevii/Orange design, Orange Islands content is integrated into Sevii Islands maps and events rather than separate Orange maps; the Orange Crew gym/event scripts are not yet wired.
+- Kanto roster changes: **Misty** takes an Elite Four slot, **Lorelei** moves to Cerulean Gym, and the **Orange Crew** trainer classes (Cissy, Danny, Rudy, Luana, Drake) have names, parties, battles, and Sevii map hooks. Spaceworld character portraits and overworld sprites are assigned to Danny, Rudy, Luana, and Drake; Cissy uses the `swimmer_f` portrait and overworld sprite. Orange Islands content is integrated into Sevii Islands maps and events rather than separate Orange maps.
 
 ### Post-game and expansions (in progress)
 
 - **Digital League** PC terminal / Colosseum menu with five Stadium modes (`engine/link/stadium_tower.asm`, `engine/menus/link_menu.asm`, `engine/events/hidden_events/pokecenter_pc.asm`): Cleffa Cup, Petit Cup, Poke Cup, Gym Leader Castle, and Prime Cup, with 8/8/8/13/8 rounds, BP rewards, trophy bits, and the Champion Cup reward for clearing all five.
-- **Sevii Islands expansion (including Orange Islands content)** is partially staged. **Orange Islands content is not a separate map set: all Orange Islands locations, gyms, minigames, characters, and events are being added to existing Sevii Islands maps, scripts, and events.** `constants/map_constants.asm` defines 246 maps, and all 246 map headers are wired in `maps.asm` (3 extra `.blk` files are unused). The Vermilion City sailor offers a Seagallop trip to One Island (the dialogue calls it Mikan Island), and Sevii town ferries return to Vermilion City, but there is no multi-island route menu. The Summer Beach House (Surfing minigame) is wired from One Island via warp (5,11) as a house on Treasure Beach (which is part of the One Island overworld), and Orange Crew parties exist without Sevii gym/event scripts; legendary events, Sevii gym/event scripts, and minigame gates remain incomplete.
-- **Spaceworld '97** snow/boarding assets (`gfx/spaceworld_snow/`) and minigame sources (`engine/minigames/spaceworld/`) are staged for the Orange Islands content integrated into the Sevii Islands. The Spaceworld minigame sources are not included in the ROM build; only `engine/minigames/sevii_prize_exchange.asm` is included from `engine/minigames/`.
+- **Sevii Islands expansion (including Orange Islands content)** is in progress. **Orange Islands content is not a separate map set: all Orange Islands locations, characters, and events are integrated into existing Sevii Islands maps, scripts, and events.** `constants/map_constants.asm` defines 246 map IDs, and `maps.asm` includes all 246 map headers. The Vermilion City sailor provides travel to One Island and Sevii town ferries return to Vermilion City; completing Celio's Ruby/Sapphire and GS Ball quest sets the Old Sea Map event and unlocks Faraway Island. The Summer Beach House is reachable from One Island and hosts the surfing minigame. The fixed Sevii roster includes 97 non-Tower trainer battles, and Orange Tower has four generic challengers plus the existing Drake boss; teams scale from One Island's SS Anne range to late-game Sevii areas. Moltres, Faraway Island/Mew, the Celio quest, Silver's Rocket Warehouse cameo, and Orange Crew trainer hooks/minigames are wired. The Berry Forest rescue, several Sevii-only stories, Pinkan and Crystal Onix events, and some optional encounters remain incomplete.
+- **Spaceworld '97** assets are staged under `gfx/spaceworld_snow/`. The ROM uses dedicated Orange Crew minigame code in `engine/minigames/orange_crew_minigames.asm`; the separate staged sources under `engine/minigames/spaceworld/` are not required by the build.
 
 ## Current status
 
 This is a work in progress, not a finished ROM. As of **December 31, 2026** (project history December 1–31, 2026):
 
-- The 105-goal tracker in [`PokeColours_progress_105_goals.csv`](PokeColours_progress_105_goals.csv) records **35 PASS, 61 PENDING, 9 OPEN**, with entries that overclaimed unfinished Sevii/Orange wiring or referenced removed helper scripts corrected to match the current source. See [`PokeColours_Project_Summary.md`](PokeColours_Project_Summary.md) for the expansion roadmap and remaining work (multi-island ferry/warp scripting, legendary encounters, Orange Islands minigame score gates, QA audits).
+- The 105-goal tracker in [`PokeColours_progress_105_goals.csv`](PokeColours_progress_105_goals.csv) records **93 PASS, 3 PENDING, 9 OPEN**. See [`PokeColours_Project_Summary.md`](PokeColours_Project_Summary.md) for the expansion roadmap and remaining work.
 - The title screen shows a custom beveled `"POKéMON <VERSION>"` wordmark that changes with the selected protagonist: `POKéMON RED`, `POKéMON GREEN`, `POKéMON YELLOW`, or `POKéMON CYAN` when a save exists, and `POKéMON COLOURS` with Professor Oak and the Magenta palette on a fresh game. All five 128x56 4-shade logos (`gfx/title/pokemon_logo_*.png` -> `.2bpp`) share `gfx/title/pokemon_logo.tilemap` and live in `"Title Logo Graphics"` (ROMX bank $46); `LoadYellowTitleScreenGFX` picks one from `wPlayerGender`/`wTitleScreenNoSave`. With a save, the selected background palette colors the title and `TitlePaletteMons` picks the matching RGBYMC mon (Charmander/Squirtle/Bulbasaur/Pikachu/Eevee/Clefairy, plus Cubone for the brown fallback); no-save shows Eevee. `gfx/title/protagonist_prototype.png` is an unwired 7x7 protagonist prototype, not logo art. Intro presentation fixes ensure the Red protagonist uses Red's back/overworld/bike sprites, the displayed Yellow default names match the names actually assigned, and Oak's Trace dialogue uses the correct pronoun. The ending staff roll opens with `"POKéMON COLOURS"`, `"HACK BY REODLING"`, and `"BASED ON POKEYELLOW"`, labels the Clefairy voice credit as `"CLEFAIRY VOICE"`, and retains the original Yellow staff credits below (`data/credits/credits_order.asm`, `data/credits/credits_text.asm`).
 - Some entries in the goal CSV describe planned or partially implemented work; source files are authoritative where they differ.
 
@@ -54,10 +54,10 @@ make
 
 This produces two 2 MiB ROMs:
 
-| File | Description | SHA-1 (current local build, December 31, 2026) |
+| File | Description | SHA-1 (`roms.sha1`) |
 | --- | --- | --- |
-| `pokecolours.gbc` | Standard build | `63784355288c57dda7dcbd50c27db059467e3601` |
-| `pokecolours_debug.gbc` | Debug build (`-D _DEBUG`) | `a80e0b18e3ef9274ecd42d9a07845cdc01576411` |
+| `pokecolours.gbc` | Standard build | `85a23a7a9d41efd0251e4436ca5a5af86dbd2e7e` |
+| `pokecolours_debug.gbc` | Debug build (`-D _DEBUG`) | `2d41c4237554850cef776f307a8f76b1a59eafd2` |
 
 Useful commands:
 
@@ -68,7 +68,9 @@ Useful commands:
 - `run_bgb.sh` — WSL helper that builds and launches `bgb.exe` found under `/mnt/c`.
 - `.github/workflows/build.yml` — CI builds `make` on push/PR to `main` and uploads the ROM artifact.
 
-Note: `roms.sha1` still contains the upstream `pret/pokeyellow` checksums (`pokeyellow.gbc`, `pokeyellow_debug.gbc`, `pokeyellow.patch`); `make compare` is an upstream comparison target, not a checksum check of the Colours ROMs. The SHA-1s above come from the current local build and will change as development continues.
+`roms.sha1` records checksums for the standard and debug PokeColours builds.
+`make compare` remains an upstream comparison target; the recorded hashes
+change whenever the local ROMs change.
 
 ## Documentation
 
@@ -76,6 +78,7 @@ Note: `roms.sha1` still contains the upstream `pret/pokeyellow` checksums (`poke
 - [**docs/CREDITS.md**](docs/CREDITS.md) — attributions for the base disassembly, assets, and tutorial code.
 - [**docs/NOTICE**](docs/NOTICE) — licensing and rights notice.
 - [**docs/bugs_and_glitches.md**](docs/bugs_and_glitches.md) — known upstream bugs and their current status in this project.
+- [**docs/Sevii_Trainer_Art_Assignments.md**](docs/Sevii_Trainer_Art_Assignments.md) — complete FireRed Sevii trainer portrait/sprite assignment audit.
 - [**PokeColours_Project_Summary.md**](PokeColours_Project_Summary.md) — findings, fixes, and phased expansion plan (December 2026).
 - [**PokeColours_progress_105_goals.csv**](PokeColours_progress_105_goals.csv) — 105-goal implementation tracker.
 - [**gfx/spaceworld_snow/README.md**](gfx/spaceworld_snow/README.md) — staged Spaceworld '97 winter/boarding assets.

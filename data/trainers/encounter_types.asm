@@ -4,6 +4,8 @@ FemaleTrainerList::
 	db OPP_BEAUTY
 	db OPP_COOLTRAINER_F
 	db OPP_OFFICER
+	db OPP_SWIMMER_F
+	db OPP_ADMIN_F
 	db -1 ; end
 
 EvilTrainerList::
@@ -15,4 +17,6 @@ EvilTrainerList::
 	db OPP_GIOVANNI
 	db OPP_ROCKET
 	db OPP_SOLDIER
+	db OPP_ADMIN_F
+	db OPP_ADMIN_M
 	db -1 ; end

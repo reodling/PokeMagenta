@@ -57,12 +57,16 @@ TrainerPicAndMoneyPointers::
 	pic_money BluePic,         9900
 	pic_money GreenPic,        9900
 	pic_money RedPic,          9900
-	pic_money MistyPic,        9900
-	pic_money BrunoPic,        9900
-	pic_money SabrinaPic,      9900
-	pic_money ErikaPic,        9900
-	pic_money LancePic,        9900
+	pic_money CissyPic,        9900
+	pic_money DannyPic,        9900
+	pic_money RudyPic,         9900
+	pic_money LuanaPic,        9900
+	pic_money DrakePic,        9900
 	pic_money TracePic,        9900
 	pic_money ChasePic,        9900
 	pic_money SoldierPic,      5000
+	pic_money GeneralPic,      7000
+	pic_money SwimmerFPic,      500
+	pic_money AdminFPic,       5000
+	pic_money AdminMPic,       5000
 	assert_table_length NUM_TRAINERS

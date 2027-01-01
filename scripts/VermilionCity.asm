@@ -180,6 +180,22 @@ VermilionCitySailor1Text:
 	and a
 	jr nz, .seagallop_ferry
 .seagallop_ferry
+	CheckEvent EVENT_GOT_OLD_SEA_MAP
+	jr nz, .old_sea_map
+	jr .seagallop_prompt
+.old_sea_map
+	ld hl, .FarawayPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .seagallop_prompt
+	ld hl, .FarawaySetSailText
+	call PrintText
+	ld a, FARAWAY_ISLAND
+	ld [wDestinationMap], a
+	jr .set_sail
+.seagallop_prompt
 	ld hl, .SeagallopPromptText
 	call PrintText
 	call YesNoChoice
@@ -190,6 +206,7 @@ VermilionCitySailor1Text:
 	call PrintText
 	ld a, ONE_ISLAND
 	ld [wDestinationMap], a
+.set_sail
 	ld hl, wStatusFlags6
 	set BIT_FLY_OR_DUNGEON_WARP, [hl]
 	set BIT_NO_MENU_BUTTON_SOUND, [hl]
@@ -210,6 +227,12 @@ VermilionCitySailor1Text:
 	text_end
 .SeagallopDeclineText:
 	text_far _VermilionCitySeagallopDeclineText
+	text_end
+.FarawayPromptText:
+	text_far _VermilionCityFarawayPromptText
+	text_end
+.FarawaySetSailText:
+	text_far _VermilionCityFarawaySetSailText
 	text_end
 	CheckEvent EVENT_SS_ANNE_LEFT
 	jr nz, .ship_departed

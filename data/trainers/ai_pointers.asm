@@ -62,4 +62,8 @@ TrainerAIPointers:
 	dbw 1, Rival3AI ; MAGENTA
 	dbw 1, Rival3AI ; ORANGE
 	dbw 3, GenericAI ; SOLDIER
+	dbw 3, GenericAI ; GENERAL
+	dbw 3, GenericAI ; SWIMMER_F
+	dbw 3, GenericAI ; ADMIN_F
+	dbw 3, GenericAI ; ADMIN_M
 	assert_table_length NUM_TRAINERS

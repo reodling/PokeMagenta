@@ -8,8 +8,21 @@ _RocketWarehouseText2::
 	line "intrude here!"
 	done
 _RocketWarehouseText3::
-	text "PROTON: Take the"
-	line "SAPPHIRE and leave!"
+	text "PROTON: We have"
+	line "the SAPPHIRE and"
+	cont "the golden BALL!"
+	done
+
+_RocketWarehouseRecoveredText::
+	text "You recover the"
+	line "SAPPHIRE and the"
+	cont "golden GS BALL"
+	cont "from the crates."
+	done
+
+_RocketWarehouseAfterText::
+	text "The warehouse is"
+	line "quiet now."
 	done
 
 _RocketWarehouseSilverBeforeText::

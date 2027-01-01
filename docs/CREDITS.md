@@ -21,7 +21,7 @@ This document lists the known sources for the base code, assets, and tutorial ro
 * **Nintendo / Creatures Inc. / GAME FREAK inc.** — Original Pokémon Yellow & Red/Blue engine, sprites, music, and *Pokémon Channel*, *Pokémon Stadium*, and *Super Smash Bros.* Clefairy/Cleffa voice clips.
 * **Nintendo / Creatures Inc. / GAME FREAK inc.** — Pokémon FireRed-derived map/game data used for the Sevii Islands expansion (which also carries all Orange Islands content), Seagallop Ferry, and Faraway Island content.
 * **Nintendo / Creatures Inc. / GAME FREAK inc.** — Unreleased Pokémon designs and game data from the 1997 *Pokémon Gold and Silver* Spaceworld demo, adapted for this project (21 beta species, Pokédex #154–174, plus staged snow/boarding graphics in `gfx/spaceworld_snow/`).
-* **pret/pokegold-spaceworld** — Source of the staged Spaceworld '97 snow/skateboard/particle graphics documented in `gfx/spaceworld_snow/README.md`.
+* **pret/pokegold-spaceworld** — Source of the staged Spaceworld '97 snow/skateboard/particle graphics documented in `gfx/spaceworld_snow/README.md` and Orange Crew character art.
 
 ## Custom trainer sprites
 

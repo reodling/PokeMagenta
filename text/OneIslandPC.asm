@@ -27,12 +27,14 @@ _OneIslandPCCelioFindRubyText::
 	cont "network machine!"
 	done
 _OneIslandPCCelioGotRubyText::
-	text "CELIO: The RUBY"
-	line "fits perfectly!"
-	cont "Now the SAPPHIRE"
-	cont "plate was taken by"
-	cont "TEAM ROCKET and"
-	cont "the ORANGE CREW!"
+	text "CELIO: RUBY fits"
+	line "perfectly! GIDEON"
+	cont "took SAPPHIRE from"
+	cont "RUIN VALLEY."
+
+	para "GS BALL signal"
+	line "leads to FIVE"
+	cont "ISLAND!"
 	done
 _OneIslandPCCelioSapphireStolenText::
 	text "CELIO: ROCKETS fled"
@@ -48,12 +50,18 @@ _OneIslandPCCelioNeedSapphireText::
 	cont "MACHINE!"
 	done
 _OneIslandPCCelioGotSapphireText::
-	text "CELIO: Both plates!"
-	line "The NETWORK"
-	cont "MACHINE is online!"
-	cont "Take this LINK"
-	cont "CABLE for your"
-	cont "help!"
+	text "CELIO: RUBY and"
+	line "SAPPHIRE restored"
+	cont "the network!"
+
+	para "The GS BALL signal"
+	line "points to FARAWAY"
+	cont "ISLAND. PROF. IVY"
+	cont "found the OLD SEA"
+
+	para "MAP marks the way."
+	line "Take this LINK"
+	cont "CABLE, too!"
 	prompt
 	.item_received
 	text "<PLAYER> got the"
@@ -66,9 +74,11 @@ _OneIslandPCCelioBagFullText::
 	done
 _OneIslandPCCelioOnlineText::
 	text "CELIO: The NETWORK"
-	line "MACHINE links us to"
-	cont "far-off regions."
-	cont "Trade freely!"
+	line "MACHINE links us"
+	cont "to far-off regions."
+	para "The OLD SEA MAP"
+	cont "will guide you to"
+	cont "FARAWAY ISLAND!"
 	done
 _OneIslandPCBillHintText::
 	text "BILL: CELIO needs"

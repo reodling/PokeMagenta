@@ -23,7 +23,7 @@ DEF MAX_WARP_EVENTS EQU 32
 DEF MAX_BG_EVENTS EQU 16
 
 ; wMapSpriteData
-DEF MAX_OBJECT_EVENTS EQU 16
+DEF MAX_OBJECT_EVENTS EQU 17 ; Power Plant has 17 objects after the trainer additions.
 
 ; flower and water tile animations
 	const_def

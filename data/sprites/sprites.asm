@@ -39,7 +39,7 @@ SpriteSheetPointerTable:
 	overworld_sprite MiddleAgedWomanSprite, 12  ; SPRITE_MIDDLE_AGED_WOMAN
 	overworld_sprite BrunetteGirlSprite, 12     ; SPRITE_BRUNETTE_GIRL
 	overworld_sprite LanceSprite, 12            ; SPRITE_LANCE
-	overworld_sprite CyanPlayerSprite, 12        ; SPRITE_
+	overworld_sprite RudySprite, 12              ; SPRITE_ACE
 	overworld_sprite ScientistSprite, 12        ; SPRITE_SCIENTIST
 	overworld_sprite RockerSprite, 12           ; SPRITE_ROCKER
 	overworld_sprite SwimmerSprite, 12          ; SPRITE_SWIMMER
@@ -58,11 +58,11 @@ SpriteSheetPointerTable:
 	overworld_sprite FisherSprite, 12           ; SPRITE_FISHER
 	overworld_sprite KogaSprite, 12             ; SPRITE_KOGA
 	overworld_sprite GuardSprite, 12            ; SPRITE_GUARD ($31)
-	overworld_sprite RedPlayerSprite, 12        ; SPRITE_UNUSED_RED_2 ($32)
+	overworld_sprite DannySprite, 12             ; SPRITE_EXPLORER
 	overworld_sprite MomSprite, 12              ; SPRITE_MOM ($33)
 	overworld_sprite BaldingGuySprite, 12       ; SPRITE_BALDING_GUY ($34)
 	overworld_sprite LittleBoySprite, 12        ; SPRITE_LITTLE_BOY ($35)
-	overworld_sprite YellowPlayerSprite, 12      ; SPRITE_UNUSED_RED_3 ($36)
+	overworld_sprite DrakeSprite, 12             ; SPRITE_ARTIST
 	overworld_sprite GameboyKidSprite, 12       ; SPRITE_GAMEBOY_KID ($37)
 	overworld_sprite FairySprite, 12            ; SPRITE_FAIRY
 	overworld_sprite AgathaSprite, 12           ; SPRITE_AGATHA
@@ -79,6 +79,8 @@ SpriteSheetPointerTable:
 	overworld_sprite ChanseySprite, 12          ; SPRITE_CHANSEY
 	overworld_sprite JessieSprite, 12           ; SPRITE_JESSIE
 	overworld_sprite JamesSprite, 12            ; SPRITE_JAMES
+	overworld_sprite LuanaSprite, 12             ; SPRITE_LADY
+	overworld_sprite SwimmerFSprite, 12       ; SPRITE_SWIMMER_F
 	overworld_sprite PokeBallSprite, 4          ; SPRITE_POKE_BALL
 	overworld_sprite FossilSprite, 4            ; SPRITE_FOSSIL
 	overworld_sprite BoulderSprite, 4           ; SPRITE_BOULDER

@@ -30,6 +30,8 @@ PowerPlant_TextPointers:
 	dw_const PickUpItemText,           TEXT_POWERPLANT_TM_THUNDER
 	dw_const PickUpItemText,           TEXT_POWERPLANT_TM_REFLECT
 	dw_const PowerPlantRockerText,     TEXT_POWERPLANT_ROCKER
+	dw_const PowerPlantOfficerText,    TEXT_POWERPLANT_OFFICER
+	dw_const PowerPlantEngineerText,   TEXT_POWERPLANT_ENGINEER
 
 PowerPlantTrainerHeaders:
 	def_trainers
@@ -51,6 +53,12 @@ Voltorb7TrainerHeader:
 	trainer EVENT_BEAT_POWER_PLANT_VOLTORB_7, 0, PowerPlantVoltorbBattleText, PowerPlantVoltorbBattleText, PowerPlantVoltorbBattleText
 ZapdosTrainerHeader:
 	trainer EVENT_BEAT_ZAPDOS, 0, PowerPlantZapdosBattleText, PowerPlantZapdosBattleText, PowerPlantZapdosBattleText
+PowerPlantRockerTrainerHeader:
+	trainer EVENT_BEAT_POWER_PLANT_ROCKER, 0, PowerPlantRockerBattleText, PowerPlantRockerEndBattleText, PowerPlantRockerAfterBattleText
+PowerPlantOfficerTrainerHeader:
+	trainer EVENT_BEAT_POWER_PLANT_OFFICER, 0, PowerPlantOfficerBattleText, PowerPlantOfficerEndBattleText, PowerPlantOfficerAfterBattleText
+PowerPlantEngineerTrainerHeader:
+	trainer EVENT_BEAT_POWER_PLANT_ENGINEER, 0, PowerPlantEngineerBattleText, PowerPlantEngineerEndBattleText, PowerPlantEngineerAfterBattleText
 	db -1 ; end
 
 PowerPlantInitBattleScript:
@@ -118,52 +126,54 @@ PowerPlantZapdosBattleText:
 
 PowerPlantRockerText:
 	text_asm
-	ld hl, .IntroText
-	call PrintText
-	call YesNoChoice
-	ld a, [wCurrentMenuItem]
-	and a
-	jr nz, .declined
-	ld hl, .StartBattleText
-	call PrintText
-	ld hl, wStatusFlags3
-	set BIT_TALKED_TO_TRAINER, [hl]
-	set BIT_PRINT_END_BATTLE_TEXT, [hl]
-	ld hl, .EndBattleText
-	ld de, .EndBattleText
-	call SaveEndBattleTextPointers
-	ldh a, [hSpriteIndex]
-	ld [wSpriteIndex], a
-	call EngageMapTrainer
-	call InitBattleEnemyParameters
-	xor a
-	ldh [hJoyHeld], a
-	jp TextScriptEnd
-.declined
-	ld hl, .DeclinedText
-	call PrintText
+	ld hl, PowerPlantRockerTrainerHeader
+	call TalkToTrainer
 	jp TextScriptEnd
 
-.IntroText:
-	text "ROCKER: Whoa! The"
-	line "static in here is"
-	cont "electrifying!"
-	para "Wanna jam in a"
-	line "high-voltage"
-	cont "battle?"
-	done
+PowerPlantOfficerText:
+	text_asm
+	ld hl, PowerPlantOfficerTrainerHeader
+	call TalkToTrainer
+	jp TextScriptEnd
 
-.StartBattleText:
-	text "Turn up the"
-	line "voltage!"
-	done
+PowerPlantEngineerText:
+	text_asm
+	ld hl, PowerPlantEngineerTrainerHeader
+	call TalkToTrainer
+	jp TextScriptEnd
 
-.EndBattleText:
-	text "You blew my"
-	line "amps!"
-	prompt
+PowerPlantRockerBattleText:
+	text_far _PowerPlantRockerBattleText
+	text_end
 
-.DeclinedText:
-	text "Watch out for the"
-	line "volts in here!"
-	done
+PowerPlantRockerEndBattleText:
+	text_far _PowerPlantRockerEndBattleText
+	text_end
+
+PowerPlantRockerAfterBattleText:
+	text_far _PowerPlantRockerAfterBattleText
+	text_end
+
+PowerPlantOfficerBattleText:
+	text_far _PowerPlantOfficerBattleText
+	text_end
+
+PowerPlantOfficerEndBattleText:
+	text_far _PowerPlantOfficerEndBattleText
+	text_end
+
+PowerPlantOfficerAfterBattleText:
+	text_far _PowerPlantOfficerAfterBattleText
+	text_end
+
+PowerPlantEngineerBattleText:
+	text_far _PowerPlantEngineerBattleText
+	text_end
+
+PowerPlantEngineerEndBattleText:
+	text_far _PowerPlantEngineerEndBattleText
+	text_end
+
+PowerPlantEngineerAfterBattleText:
+	text_far _PowerPlantEngineerAfterBattleText
+	text_end

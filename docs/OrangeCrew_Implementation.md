@@ -7,8 +7,8 @@ This document refines the original five-bullet Orange Crew concept for the
 
 There is no separate Orange Archipelago map set. All Orange Crew venues are
 **existing, wired Sevii Islands maps** (`ONE_ISLAND`, `SUMMER_BEACH_HOUSE`,
-`TWO_ISLAND`, `GAME_CORNER`, `ICEFALL_CAVE`, `FIVE_ISLAND`, `TRAINER_TOWER`).
-The map-ID budget is exhausted (`NUM_MAPS=251`, `LAST_MAP=$FF`), so no new
+`TWO_ISLAND`, `ICEFALL_CAVE`, `FIVE_ISLAND`, `TRAINER_TOWER`).
+The available map-ID budget is controlled by `NUM_MAPS=246` (`LAST_MAP=$FF`), so no new
 `CAPE_BRINK`, `RESORT_GORGEOUS` or `ORANGE_TOWER` map constants
 are created (TREASURE_BEACH is not a map constant: Treasure Beach is part of
 the One Island overworld). Player-facing names are carried by map signage and dialogue; the
@@ -19,10 +19,36 @@ internal constant `TRAINER_TOWER` is retained for save compatibility.
 | # | Crewmember | Minigame | Venue (internal map / player-facing name) | Gate to challenge | Ace |
 |---|------------|----------|-------------------------------------------|-------------------|-----|
 | 1 | **Cissy** | Surfing Pikachu (`SurfingClefairyMinigame`, score ≥ `$28` BCD) | `ONE_ISLAND` (overworld, incl. Treasure Beach) + `SUMMER_BEACH_HOUSE` (a house on Treasure Beach) | **Available straight away** (no badge/flag gate) | `LEVIATHORN` |
-| 2 | **Rudy** | Joyful Game Corner target trial (`OrangeCrewMinigame_Rudy`, score ≥ `$60` BCD) | `GAME_CORNER` / **Joyful Game Corner**; battle at `TWO_ISLAND` **Cape Brink house** | `EVENT_SEVII_RESCUED_LOSTELLE` + `EVENT_ORANGE_MINIGAME_RUDY` | `ALAKAZAM` (Psychic) |
+| 2 | **Rudy** | Joyful Game Corner Spaceworld card-matching trial (`OrangeCrewMinigame_Rudy`, match all 4 pairs) | `TWO_ISLAND` / **Joyful Game Corner** | `EVENT_SEVII_RESCUED_LOSTELLE` + `EVENT_ORANGE_MINIGAME_RUDY` | `ALAKAZAM` (Psychic) |
 | 3 | **Danny** | Snowboarding run (`OrangeCrewMinigame_Danny`, score ≥ `$50` BCD) | `ICEFALL_CAVE` / **Icefall Cave** (replaces Lorelei and the removed daycare) | `EVENT_ORANGE_MINIGAME_DANNY` | `WARWULF` |
 | 4 | **Luana** | Picross parlour puzzle (`OrangeCrewMinigame_Luana`, 5×5 puzzle solved) | `FIVE_ISLAND` / **Resort Gorgeous parlour** | `EVENT_ORANGE_MINIGAME_LUANA` | `CLEFABLE` / `RAPIDASH` |
 | 5 | **Drake** | Orange Tower gauntlet (`OrangeCrewMinigame_Drake`, 4 escalating rounds, score ≥ `$40` BCD) | `TRAINER_TOWER` / **Orange Tower** (player-facing rename of Trainer Tower) | all four `EVENT_BEAT_ORANGE_*` + all four `EVENT_ORANGE_MINIGAME_*` | `DRAGONITE` |
+
+### Crew portraits and overworld sprites
+
+The crew portraits and overworld assignments were checked against
+`pret/pokegold-spaceworld` at commit `61a5471`. The four named character
+portraits and their paired overworld sheets match that source:
+
+| Crewmember | Battle portrait | Overworld sprite | Assignment |
+|------------|-----------------|------------------|------------|
+| **Cissy** | `cissy.png` / Swimmer F portrait (`swimmer_f.png`) | `swimmer_f.png` / `SPRITE_SWIMMER_F` | Water-leader presentation |
+| **Danny** | `danny.png` / Spaceworld Tsukushi | `danny.png` / Spaceworld Tsukushi (`DannySprite`, `SPRITE_EXPLORER`) | Outdoors/expedition theme |
+| **Rudy** | `rudy.png` / Spaceworld Enoki | `rudy.png` / Spaceworld Enoki (`RudySprite`, `SPRITE_ACE`) | Ace-style leader |
+| **Luana** | `luana.png` / Spaceworld Mikan | `luana.png` / Spaceworld Mikan (`LuanaSprite`, `SPRITE_LADY`) | Resort host |
+| **Drake** | `drake.png` / Spaceworld Hayato | `drake.png` / Spaceworld Hayato (`DrakeSprite`, `SPRITE_ARTIST`) | Mature captain |
+
+The portraits and overworld sheets now use Orange Crew names under
+`gfx/trainers/` and `gfx/sprites/`, respectively, and compile through the
+normal graphics rules.
+
+Spaceworld character art is assigned to Sevii/Orange Crew trainers. No existing
+Kanto Yellow assets are replaced. The new Soldier trainer is an
+intentional exception and uses the Spaceworld Soldier portrait with the Yellow
+Guard overworld sprite (pret has no Soldier overworld sheet). The Power Plant
+Officer uses the existing `SPRITE_OFFICER_JENNY`, matching Cerulean Gym, and
+keeps the Yellow Officer battle portrait. The Power Plant Rocker and Engineer
+also retain their Yellow sprites and portraits.
 
 ### Why these placements
 
@@ -38,8 +64,8 @@ internal constant `TRAINER_TOWER` is retained for save compatibility.
 * **Rudy / Joyful Game Corner + Cape Brink:** `TWO_ISLAND` already contains the
   `JOYFUL GAME CORNER` sign, `CAPE BRINK` sign and the cottage on the cape.
   Rudy's trainer object moves from `THREE_ISLAND` to the Cape Brink cottage on
-  `TWO_ISLAND`; the Joyful Game Corner attendant on `GAME_CORNER` runs his
-  target-shooting trial. `EVENT_SEVII_RESCUED_LOSTELLE` gates the challenge, so
+  `TWO_ISLAND`; the Joyful Game Corner attendant on `TWO_ISLAND` runs his
+  Spaceworld card-matching trial. `EVENT_SEVII_RESCUED_LOSTELLE` gates the challenge, so
   the Berry Forest rescue must be completed first.
 * **Danny / Icefall Cave:** Lorelei was already relocated to Cerulean Gym
   (goal 087) and the daycare was removed by user decision (goal 054), leaving
@@ -83,7 +109,7 @@ existing `ds 20` padding (no WRAM shifts, SRAM layout unchanged).
 1. Ferry to One Island → Summer Beach House (a house on Treasure Beach) → surf with
    Pikachu/Clefairy → score ≥ 40 → talk to **Cissy** (ace `LEVIATHORN`).
 2. Ferry to Two Island → Berry Forest rescue (sets
-   `EVENT_SEVII_RESCUED_LOSTELLE`) → Joyful Game Corner target trial → talk to
+   `EVENT_SEVII_RESCUED_LOSTELLE`) → Joyful Game Corner Spaceworld card match → talk to
    **Rudy** at the Cape Brink house.
 3. Four Island → Icefall Cave → snowboarding run → talk to **Danny** (ace
    `WARWULF`).
@@ -95,7 +121,7 @@ existing `ds 20` padding (no WRAM shifts, SRAM layout unchanged).
 
 * 068–072: Orange Crew trainer hooks & aces (updated locations).
 * 073: Orange League 4-Crew gate on Drake.
-* 075–079: Wired minigames (surfing, Joyful target, snowboarding, Picross,
+* 075–079: Wired minigames (surfing, Joyful Spaceworld cards, snowboarding, Picross,
   gauntlet).
 * 076–079 score gates now backed by `EVENT_ORANGE_MINIGAME_*` flags.
 

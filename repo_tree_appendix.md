@@ -2,6 +2,11 @@
 
 Generated snapshot of the repository tree (December 2026). This is a partial snapshot of selected tracked source and configuration paths, not an exhaustive list; run `git ls-files` for the full tracked tree, and see `README.md` for current documentation and build instructions.
 
+This appendix is a historical file listing, not a map-wiring manifest.
+`constants/map_constants.asm` and `maps.asm` are authoritative: the current
+build has 246 wired map IDs/headers and 249 `.blk` files. Vestigial, draft,
+and excluded files may still appear below.
+
 .gitattributes
 .github/ISSUE_TEMPLATE/blank_issue.md
 .github/ISSUE_TEMPLATE/config.yml

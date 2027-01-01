@@ -1,7 +1,27 @@
 # PokeColours Sevii Islands Population Report
 
+> **Reconciliation note:** This report is retained as an implementation/history record.
+> The current source of truth is `constants/map_constants.asm`, `maps.asm`,
+> `PokeColours_progress_105_goals.csv`, and the live audit. The current build
+> has 246 map IDs and 246 headers in `maps.asm`; 249 `.blk` files exist, with
+> 246 corresponding to wired headers and the remaining 3 not active.
+
 ## Objective
-Populate PokeColours's Sevii Islands maps with FireRed-equivalent NPCs and dialogue, and identify elements that cannot be built this way.
+Populate PokeColours's Sevii Islands maps with FireRed-equivalent NPCs,
+dialogue, and progression-balanced trainer battles, and identify elements that
+cannot be built this way.
+
+## Current trainer implementation
+
+The current runtime includes 97 fixed non-Tower Sevii trainer battles, four
+generic Orange Tower challengers, and the existing Drake boss. The two fixed
+FireRed Trainer Tower psychics and the rest of its dynamic roster are
+intentionally omitted. One Island and Kindle Road teams are level 20–21;
+later areas scale through levels 29–50, Stanly's General boss team is level
+52, Orange Tower challengers are level 54, and Drake remains level 65. Trainers
+use generic class-style names and shared dialogue except for the named Orange
+Crew and Drake story encounters. Selected teams use Spaceworld-derived
+Pokémon.
 
 ## Maps Populated
 
@@ -59,7 +79,8 @@ The following wired Sevii maps have been populated with FireRed-equivalent NPCs 
 ### KindleRoad
 - **NPCs**: Maria (Girl sprite), Abigail (Girl sprite), Finn (Fisher), Sharon (Cool Trainer F), Tanya (Cool Trainer F), Shea (Youngster), Hugh (Youngster), Bryce (Youngster), Claire (Cool Trainer F), Kia (Girl sprite)
 - **Signs**: Not individually signed (combined into map atmosphere)
-- **Dialogue**: 10 NPCs covering swimmers, fisher, crush girls, black belts, campers, picnicker
+- **Battles**: 12 generic class-style trainers at SS Anne-range levels, plus Maria as a non-battle NPC
+- **Dialogue**: Generic trainer dialogue; the existing map NPC text remains
 - **Script**: KindleRoadT1-T10
 - **Build**: ✅ Success
 
@@ -70,12 +91,13 @@ The following wired Sevii maps have been populated with FireRed-equivalent NPCs 
 
 ### OutcastIsland
 - **NPCs**: Fisher (Tylor), Swimmer (Mymo), Swimmer (Nicole), Swimmer (Ava), Swimmer (Geb), Rocket
-- **Dialogue**: Adapted from FireRed Outcast Island trainer/NPC lines (dialogue-only, no trainer battles)
+- **Battles**: Fisher, Junior Trainer F, female/male Swimmers, and Rocket with later-game parties
+- **Dialogue**: Shared generic trainer dialogue
 - **Build**: ✅ Success
 
 ### RuinValley
-- **NPCs**: Scientist, 4x Hiker, Hiker (Hector role)
-- **Dialogue**: Adapted from FireRed Ruin Valley NPC lines (dialogue-only)
+- **Battles**: Hiker, Poké Maniac, two Soldiers, one General boss, and Water Path trainers
+- **Dialogue**: Shared generic trainer dialogue; Stanly is the single General
 - **Build**: ✅ Success
 
 ## Maps with existing minimal/placeholder population (already wired)
@@ -136,10 +158,11 @@ These FireRed Sevii maps exist but have no corresponding PokeColours `.blk` file
 
 - **NavelRock** - No .blk or map constant
 - **BirthIsland** - No .blk or map constant
-- **FarawayIslandExterior/Interior** - No .blk or map constant
+- **FarawayIslandExterior/Interior** - Replaced by the combined `FARAWAY_ISLAND` map, which is wired and has a single `.blk`
 
 ### Maps with files/blk but excluded from maps.asm/constants
-These have FireRed data but are excluded from PokeColours's official map list. Adding them as new IDs is blocked by the 255-map cap; they should be merged/repurposed rather than added as standalone maps:
+These files may remain as draft or vestigial data. They are not part of the
+active map set and should not be documented as wired locations:
 
 - **SeviiHouse1-7** - Have files/blk but excluded from `maps.asm`/`constants`
 - **SeviiMart** - Has files/blk but excluded from `maps.asm`/`constants`
@@ -147,12 +170,11 @@ These have FireRed data but are excluded from PokeColours's official map list. A
 - **Colosseum** - Has files/blk but excluded from `maps.asm`/`constants`
 - **TradeCenter** - Has files/blk but excluded from `maps.asm`/`constants`
 
-### Missing mechanics/systems
-- **Trainer battle machinery**: Requires trainer constants/parties/events in `data/trainers` and `EVENT_BEAT_*` flags; dialogue-only conversion was preferred
+### Remaining mechanics/systems
+- **Trainer battle machinery**: The Sevii encounters use normal trainer-object events, class party tables, and shared generic dialogue. Orange Tower keeps four generic challengers and the existing Drake boss rather than the full FireRed Tower roster.
 - **BILL/CELIO sprites**: FireRed-specific sprites not available in PokeColours sprite set; closest substitutes used
 - **DODUO sprite**: FireRed-specific; used `SPRITE_BIRD` as substitute in FourIsland
 - **CRUSH_GIRL sprite**: FireRed-specific; handled via Cool Trainer F sprite in KindleRoad
-- **Trainer parties/events**: Not implemented; dialogue-only conversion chosen as sufficient for NPC/dialogue goal
 
 ### Map-specific issues
 - **FourIsland Lorelei's House**: bg_event sign text ID conflict resolution needed; sign not fully implemented
@@ -162,8 +184,8 @@ These have FireRed data but are excluded from PokeColours's official map list. A
 
 ## Build Verification
 
-- **Command**: `make -j1` (after merge changes)
-- **Result**: `pokecolours.gbc` and `pokecolours_debug.gbc` built (2,097,152 bytes each). The previously-noted debug linker overflow is a known pre-existing issue; main ROM is the success criterion.
+- **Command**: `make clean && make -j$(nproc)`
+- **Result**: `pokecolours.gbc` and `pokecolours_debug.gbc` build successfully as 2,097,152-byte ROMs.
 
 ## Files Modified (this merge pass)
 
@@ -178,7 +200,7 @@ These have FireRed data but are excluded from PokeColours's official map list. A
 
 ## Notes
 - No new map IDs/constants were added; the 6 sub-areas were merged into parents to preserve map-ID space.
-- No trainer parties/battle events were created (dialogue-only conversion).
+- The fixed Sevii roster has trainer parties and battle events; only the selected four generic challengers are used in Orange Tower.
 - FR story flags/systems (RUBY/SAPPHIRE key items, Celio network machine state, etc.) were not ported because equivalent event/flag systems do not exist in this codebase.
 - `git stash`/`git checkout` were not used to discard unrelated dirty files; a broken in-progress WIP stash was kept locally (`stash@{0}: broken-wip-sevii`) for reference.
 

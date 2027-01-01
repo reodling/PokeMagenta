@@ -194,3 +194,16 @@ _VermilionCitySeagallopDeclineText::
 	cont "ORANGE ISLANDS,"
 	cont "just say the word!"
 	done
+
+_VermilionCityFarawayPromptText::
+	text "That OLD SEA MAP"
+	line "marks FARAWAY"
+	cont "ISLAND. Shall we"
+	cont "set sail?"
+	done
+
+_VermilionCityFarawaySetSailText::
+	text "Aye, aye! The OLD"
+	line "SEA MAP plots our"
+	cont "course!"
+	done

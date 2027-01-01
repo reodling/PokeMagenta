@@ -17,6 +17,7 @@ TwoIsland_TextPointers:
 	dw_const TwoIslandFastCurrentSignText, TEXT_TWO_ISLAND_FAST_CURRENT_SIGN
 	dw_const TwoIslandRudyText, TEXT_TWO_ISLAND_RUDY
 	dw_const TwoIslandCapeBrinkSignText, TEXT_TWO_ISLAND_CAPE_BRINK_SIGN
+	dw_const TwoIslandJoyfulHostText, TEXT_TWO_ISLAND_JOYFUL_HOST
 TwoIslandT1:
 	text_asm
 	ld hl, _TwoIslandText1
@@ -101,3 +102,17 @@ TwoIslandRudyEndBattleText:
 TwoIslandRudyAfterBattleText:
 	text_far _TwoIslandRudyAfterBattleText
 	text_end
+
+TwoIslandJoyfulHostText:
+	text_asm
+	ld hl, _TwoIslandJoyfulIntroText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .done
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	farcall OrangeCrewMinigame_Rudy
+.done
+	jp TextScriptEnd

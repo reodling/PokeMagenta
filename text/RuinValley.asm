@@ -1,6 +1,8 @@
 _RuinValleyText1::
 	text "GIDEON: Haha! The"
 	line "SAPPHIRE is mine!"
+	cont "I found that golden"
+	cont "orb here, too!"
 
 	para "Braille dots cover"
 	line "the ancient wall..."

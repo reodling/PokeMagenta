@@ -616,11 +616,15 @@ def check_sevii_exteriors():
     # but better: just check wired + const + header
     faraway_wired = "FarawayIsland" in wired
     faraway_const = "FARAWAY_ISLAND" in read("constants/map_constants.asm")
+    sailor = read("scripts/VermilionCity.asm")
+    faraway_access = ("CheckEvent EVENT_GOT_OLD_SEA_MAP" in sailor and
+                      "ld a, FARAWAY_ISLAND" in sailor)
     lines = [f"merged maps unwired: {len(merged)-len(still_wired)}/{len(merged)} | stale connections: {len(bad)} | FarawayIsland wired={faraway_wired} const={faraway_const}",
+             f"Old Sea Map ferry gate: {'OK' if faraway_access else 'MISSING'}",
              f"NUM_MAPS={len(const_map(read('constants/map_constants.asm'), r'map_const'))} (LAST_MAP=$ff)"]
     if still_wired: lines.append("STILL WIRED: " + ", ".join(still_wired))
     if bad: lines.append("STALE CONNECTIONS: " + ", ".join(bad))
-    return ("PASS" if not still_wired and not bad and faraway_wired and faraway_const else "FAIL", lines)
+    return ("PASS" if not still_wired and not bad and faraway_wired and faraway_const and faraway_access else "FAIL", lines)
 
 
 @register("T21", ["088", "089"], "Silver (Young Giovanni) Rocket Warehouse cameo wiring")
@@ -660,6 +664,11 @@ def check_celio_quest():
                                        "dw_const OneIslandPCBillText" in scr),
         "Ruby/Sapphire story flags": ("SetEvent EVENT_SEVII_MET_CELIO" in scr and
                                       all(f"CheckEvent {f}" in scr for f in flags[1:])),
+        "GS Ball recovery unlocks Old Sea Map": (
+            "EVENT_SEVII_RECOVERED_GS_BALL" in read("constants/event_constants.asm") and
+            "CheckEvent EVENT_SEVII_RECOVERED_GS_BALL" in scr and
+            "SetEvent EVENT_GOT_OLD_SEA_MAP" in scr and
+            "SetEvent EVENT_SEVII_RECOVERED_GS_BALL" in read("scripts/RocketWarehouse.asm")),
         "Ruby & Sapphire hand-in flags set": ("SetEvent EVENT_SEVII_GAVE_RUBY" in scr and
                                               "SetEvent EVENT_SEVII_GAVE_SAPPHIRE" in scr),
         "LINK_CABLE reward + bag-full branch": ("lb bc, LINK_CABLE, 1" in scr and
@@ -694,6 +703,135 @@ def check_mt_ember_ruby():
         "linked in ROM": "MtEmberInteriorT2" in sym and "_MtEmberInteriorFoundRubyText" in sym,
     }
     lines = [f"{k}: {'OK' if v else 'MISSING'}" for k, v in checks.items()]
+    return ("PASS" if all(checks.values()) else "FAIL", lines)
+
+
+@register("T24", ["067"], "Orange Crew Spaceworld portrait and overworld assignments")
+def check_orange_crew_visuals():
+    trainer_pics = read("data/trainers/pic_pointers_money.asm")
+    pic_sources = read("gfx/pics.asm")
+    pics_7 = pic_sources.split('SECTION "Pics 7"', 1)[-1].split('SECTION "Pics 8"', 1)[0]
+    sprite_sources = read("gfx/sprites.asm")
+    sprite_table = read("data/sprites/sprites.asm")
+    sprite_constants = read("constants/sprite_constants.asm")
+    sym = read("pokecolours.sym") if (ROOT / "pokecolours.sym").exists() else ""
+
+    pic_pointers = re.findall(r"^\s*pic_money\s+(\w+),", trainer_pics, re.M)
+    red_index = pic_pointers.index("RedPic") if "RedPic" in pic_pointers else -1
+    crew_pics = pic_pointers[red_index + 1:red_index + 6] if red_index >= 0 else []
+    expected_crew_pics = ["CissyPic", "DannyPic", "RudyPic", "LuanaPic", "DrakePic"]
+    expected_sprite_rows = [
+        "overworld_sprite RudySprite, 12",
+        "overworld_sprite DannySprite, 12",
+        "overworld_sprite DrakeSprite, 12",
+        "overworld_sprite LuanaSprite, 12",
+        "overworld_sprite SwimmerFSprite, 12",
+    ]
+    expected_map_sprites = {
+        "Cissy": ("data/maps/objects/OneIsland.asm", "SPRITE_SWIMMER_F"),
+        "Rudy": ("data/maps/objects/TwoIsland.asm", "SPRITE_ACE"),
+        "Danny": ("data/maps/objects/IcefallCave.asm", "SPRITE_EXPLORER"),
+        "Luana": ("data/maps/objects/FiveIsland.asm", "SPRITE_LADY"),
+        "Drake": ("data/maps/objects/TrainerTower.asm", "SPRITE_ARTIST"),
+    }
+    map_assignments = all(
+        any(sprite in line and f"OPP_{name.upper()}" in line
+            for line in read(path).splitlines())
+        for name, (path, sprite) in expected_map_sprites.items()
+    )
+    sprite_names = [
+        "SPRITE_SWIMMER_F", "SPRITE_ACE", "SPRITE_EXPLORER", "SPRITE_LADY", "SPRITE_ARTIST",
+    ]
+    picture_assets = ["cissy", "danny", "rudy", "luana", "drake"]
+    world_assets = ["rudy", "danny", "luana", "drake"]
+    checks = {
+        "battle portrait table assignments": crew_pics == expected_crew_pics,
+        "portrait data linked": all(
+            f'{label}Pic::' in pics_7 and f'"gfx/trainers/{asset}.pic"' in pics_7
+            for label, asset in zip(["Cissy", "Danny", "Rudy", "Luana", "Drake"], picture_assets)),
+        "Cissy portrait matches Swimmer F": (
+            (ROOT / "gfx/trainers/cissy.png").read_bytes() ==
+            (ROOT / "gfx/trainers/swimmer_f.png").read_bytes()),
+        "overworld sprite IDs and table rows": (
+            all(f"const {name}" in sprite_constants for name in sprite_names) and
+            all(row in sprite_table for row in expected_sprite_rows)),
+        "Spaceworld sprite data linked": all(
+            f'{label}Sprite::' in sprite_sources and f'"gfx/sprites/{asset}.2bpp"' in sprite_sources
+            for label, asset in zip(["Rudy", "Danny", "Luana", "Drake"], world_assets)),
+        "Crew map sprite assignments": map_assignments,
+        "compiled art symbols": all(
+            f"{name}Pic" in sym for name in ["Cissy", "Danny", "Rudy", "Luana", "Drake"]) and
+            all(f"{name}Sprite" in sym for name in ["Rudy", "Danny", "Luana", "Drake", "SwimmerF"]),
+    }
+    lines = [f"{k}: {'OK' if v else 'MISSING'}" for k, v in checks.items()]
+    return ("PASS" if all(checks.values()) else "FAIL", lines)
+
+
+@register("T25", ["099"], "Vermilion Soldier and Power Plant trainer wiring")
+def check_soldier_power_plant_trainers():
+    trainer_constants = read("constants/trainer_constants.asm")
+    pic_pointers = read("data/trainers/pic_pointers_money.asm")
+    parties = read("data/trainers/parties.asm")
+    sprite_sources = read("gfx/sprites.asm")
+    pic_sources = read("gfx/pics.asm")
+    vermilion = read("data/maps/objects/VermilionGym.asm")
+    vermilion_script = read("scripts/VermilionGym.asm")
+    cerulean_gym = read("data/maps/objects/CeruleanGym.asm")
+    power_plant = read("data/maps/objects/PowerPlant.asm")
+    power_plant_script = read("scripts/PowerPlant.asm")
+    power_plant_text = read("text/PowerPlant.asm")
+    event_constants = read("constants/event_constants.asm")
+    object_events = re.search(r"def_object_events(.*?)def_warps_to", power_plant, re.S)
+    event_count = len(re.findall(r"^\s*object_event\b", object_events.group(1), re.M)) if object_events else 0
+    max_events_match = re.search(r"DEF MAX_OBJECT_EVENTS EQU (\d+)", read("constants/map_data_constants.asm"))
+    max_events = int(max_events_match.group(1)) if max_events_match else 0
+    power_plant_trainers = {
+        "Rocker": ("OPP_ROCKER", "EVENT_BEAT_POWER_PLANT_ROCKER"),
+        "Officer": ("OPP_OFFICER", "EVENT_BEAT_POWER_PLANT_OFFICER"),
+        "Engineer": ("OPP_ENGINEER", "EVENT_BEAT_POWER_PLANT_ENGINEER"),
+    }
+    checks = {
+        "Soldier class and portrait data": (
+            "trainer_const SOLDIER" in trainer_constants and
+            "pic_money SoldierPic" in pic_pointers and
+            "dw SoldierData" in parties and "SoldierData:" in parties),
+        "Vermilion Gym Soldier encounter": (
+            "SPRITE_GUARD" in vermilion and "OPP_SOLDIER" in vermilion and
+            "OPP_SOLDIER, 1" in vermilion and "TEXT_VERMILIONGYM_SOLDIER" in vermilion and
+            "VermilionGymSoldierText" in vermilion_script),
+        "Power Plant trainer events": all(
+            any(f"TEXT_POWERPLANT_{name.upper()}" in line and opp in line
+                for line in power_plant.splitlines())
+            and event in event_constants
+            and f"PowerPlant{name}TrainerHeader" in power_plant_script
+            for name, (opp, event) in power_plant_trainers.items()),
+        "Power Plant party selections": all(
+            f"{opp}, {party}" in power_plant
+            for opp, party in [("OPP_ROCKER", 3), ("OPP_OFFICER", 2), ("OPP_ENGINEER", 1)]),
+        "Power Plant dialogue": all(
+            f"_PowerPlant{name}{ending}Text::" in power_plant_text
+            for name in ["Rocker", "Officer", "Engineer"]
+            for ending in ["Battle", "EndBattle", "AfterBattle"]),
+        "Engineer Gold/Johto connection": (
+            "GOLDENROD" in power_plant_text and "Magnet Train" in power_plant_text),
+        "Power Plant Officer uses Yellow Officer sprite": (
+            any("SPRITE_OFFICER_JENNY" in line and "TEXT_POWERPLANT_OFFICER" in line and
+                "OPP_OFFICER" in line for line in power_plant.splitlines()) and
+            any("SPRITE_OFFICER_JENNY" in line and "OPP_OFFICER" in line
+                for line in cerulean_gym.splitlines())),
+        "Yellow Officer portrait and global sprite retained": (
+            "pic_money OfficerPic" in pic_pointers and
+            re.search(r'OfficerPic::\s+INCBIN "gfx/trainers/officer_jenny.pic"', pic_sources) and
+            'OfficerJennySprite::     INCBIN "gfx/sprites/officer_jenny.2bpp"' in sprite_sources),
+        "Other Power Plant sprites remain Yellow": (
+            any("SPRITE_ROCKER" in line and "TEXT_POWERPLANT_ROCKER" in line
+                for line in power_plant.splitlines()) and
+            any("SPRITE_SUPER_NERD" in line and "TEXT_POWERPLANT_ENGINEER" in line
+                for line in power_plant.splitlines())),
+        "Power Plant object-event capacity": 0 < event_count <= max_events,
+    }
+    lines = [f"{k}: {'OK' if v else 'MISSING'}" for k, v in checks.items()]
+    lines.append(f"Power Plant object events: {event_count}/{max_events}")
     return ("PASS" if all(checks.values()) else "FAIL", lines)
 
 

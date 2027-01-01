@@ -92,9 +92,20 @@ _TwoIslandRudyLostelleText::
 _TwoIslandRudyTrialText::
 	text "RUDY: First clear"
 	line "my JOYFUL GAME"
-	cont "CORNER target"
+	cont "CORNER card"
 	cont "trial on TWO"
 	cont "ISLAND!"
+	done
+
+_TwoIslandJoyfulIntroText::
+	text "HOST: Welcome to"
+	line "TWO ISLAND's"
+	cont "JOYFUL GAME"
+	cont "CORNER!"
+	para "Try RUDY's"
+	line "SPACEWORLD card"
+	cont "trial! Match all"
+	cont "four pairs!"
 	done
 
 _TwoIslandRudyBattleText::

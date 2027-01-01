@@ -4,12 +4,15 @@ def_warp_events
 	warp_event 13, 13, SEVII_POKECENTER, 1
 	def_object_events
 	object_event 11, 32, SPRITE_GIRL, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_1 ; Maria (using Girl sprite)
-	object_event 17, 13, SPRITE_GIRL, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_2 ; Abigail (using Girl sprite)
-	object_event  7, 39, SPRITE_FISHER, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_3 ; Finn (fisher)
-	object_event 19, 105, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_4 ; Sharon (cool trainer)
-	object_event 18, 64, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_5 ; Tanya (cool trainer)
-	object_event 16, 64, SPRITE_YOUNGSTER, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_6 ; Shea (youngster)
-	object_event 11, 64, SPRITE_YOUNGSTER, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_7 ; Hugh (youngster)
-	object_event 11, 89, SPRITE_YOUNGSTER, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_8 ; Bryce (youngster)
-	object_event  9, 108, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_9 ; Claire (cool trainer)
-	object_event  8, 68, SPRITE_GIRL, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_10 ; Kia (using Girl sprite)
+	object_event 17, 13, SPRITE_SWIMMER_F, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_2, OPP_SWIMMER_F, 1 ; Abigail (using Girl sprite)
+	object_event 7, 39, SPRITE_SWIMMER, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_3, OPP_SWIMMER, 16 ; Finn (fisher)
+	object_event 19, 105, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_4, OPP_COOLTRAINER_F, 9 ; Sharon (cool trainer)
+	object_event 18, 64, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_5, OPP_COOLTRAINER_F, 9 ; Tanya (cool trainer)
+	object_event 16, 64, SPRITE_HIKER, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_6, OPP_BLACKBELT, 11 ; Shea (youngster)
+	object_event 11, 64, SPRITE_HIKER, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_7, OPP_BLACKBELT, 11 ; Hugh (youngster)
+	object_event 11, 89, SPRITE_YOUNGSTER, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_8, OPP_YOUNGSTER, 15 ; Bryce (youngster)
+	object_event 9, 108, SPRITE_GIRL, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_9, OPP_JR_TRAINER_F, 26 ; Claire (cool trainer)
+	object_event 8, 68, SPRITE_COOLTRAINER_F, STAY, DOWN, TEXT_KINDLE_ROAD_OBJ_10, OPP_COOLTRAINER_F, 9 ; Kia (using Girl sprite)
+	object_event 5, 50, SPRITE_SWIMMER_F, STAY, DOWN, TEXT_KINDLE_ROAD_SEVII_TRAINER_1, OPP_SWIMMER_F, 1
+	object_event 13, 50, SPRITE_SWIMMER, STAY, DOWN, TEXT_KINDLE_ROAD_SEVII_TRAINER_2, OPP_SWIMMER, 16
+	object_event 5, 92, SPRITE_FISHER, STAY, DOWN, TEXT_KINDLE_ROAD_SEVII_TRAINER_3, OPP_FISHER, 12

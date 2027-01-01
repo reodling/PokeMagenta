@@ -3,8 +3,120 @@ PatternBush_Script:
 PatternBush_TextPointers:
 	def_text_pointers
 	dw_const PatternBushT1, TEXT_PATTERN_BUSH_OBJ_1
+	dw_const SeviiPatternBushTrainer1Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_1
+	dw_const SeviiPatternBushTrainer2Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_2
+	dw_const SeviiPatternBushTrainer3Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_3
+	dw_const SeviiPatternBushTrainer4Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_4
+	dw_const SeviiPatternBushTrainer5Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_5
+	dw_const SeviiPatternBushTrainer6Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_6
+	dw_const SeviiPatternBushTrainer7Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_7
+	dw_const SeviiPatternBushTrainer8Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_8
+	dw_const SeviiPatternBushTrainer9Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_9
+	dw_const SeviiPatternBushTrainer10Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_10
+	dw_const SeviiPatternBushTrainer11Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_11
+	dw_const SeviiPatternBushTrainer12Text, TEXT_PATTERN_BUSH_SEVII_TRAINER_12
 PatternBushT1:
 	text_asm
 	ld hl, _PatternBushText1
 	call PrintText
+	jp TextScriptEnd
+
+PatternBushSeviiTrainerHeaders:
+	def_trainers 3
+SeviiPatternBushTrainer1Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_0, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer2Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_1, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer3Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_2, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer4Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_3, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer5Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_4, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer6Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_5, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer7Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_6, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer8Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_7, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer9Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_8, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer10Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_9, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer11Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_10, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+SeviiPatternBushTrainer12Header:
+	trainer EVENT_BEAT_SEVII_PATTERN_BUSH_11, 0, SeviiGenericTrainerBattleText, SeviiGenericTrainerEndText, SeviiGenericTrainerAfterText
+	db -1 ; end
+
+SeviiPatternBushTrainer1Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer1Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer2Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer2Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer3Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer3Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer4Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer4Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer5Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer5Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer6Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer6Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer7Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer7Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer8Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer8Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer9Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer9Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer10Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer10Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer11Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer11Header
+	call TalkToTrainer
+	jp TextScriptEnd
+
+SeviiPatternBushTrainer12Text:
+	text_asm
+	ld hl, SeviiPatternBushTrainer12Header
+	call TalkToTrainer
 	jp TextScriptEnd
