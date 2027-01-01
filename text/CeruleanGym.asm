@@ -26,6 +26,19 @@ _CeruleanGymLoreleiTM11ExplanationText::
 	line "icy #MON!"
 	done
 
+_CeruleanGymLoreleiRematchPreBattleText::
+	text "LORELEI: A"
+	line "rematch, CHAMP?"
+	done
+
+_CeruleanGymLoreleiRematchAcceptedText::
+	text "Feel the ice!"
+	done
+
+_CeruleanGymLoreleiRematchDefeatedText::
+	text "Brilliant!"
+	prompt
+
 _CeruleanGymLoreleiICEFALLBADGEInfoText::
 	text "The ICEFALLBADGE"
 	line "makes all #MON"

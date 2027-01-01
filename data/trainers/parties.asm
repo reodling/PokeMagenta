@@ -753,7 +753,10 @@ Rival3Data:
 	db $FF, 61, SANDSLASH, 59, GENGAR, 61, MAGNETON, 61, FEAROW, 63, NINETALES, 65, BLASTOISE, 0
 
 LoreleiData:
+; team 1
 	db $FF, 18, SEEL, 21, LAPRAS, 0
+; rematch (post-champion)
+	db $FF, 61, DEWGONG, 62, CLOYSTER, 63, SLOWBRO, 64, JYNX, 65, LAPRAS, 0
 
 ChannelerData:
 ; Unused

@@ -40,6 +40,9 @@ CeruleanGymLoreleiPostBattleScript:
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, CeruleanGymResetScripts
+	; if this was a post-game rematch, skip TM/badge flow
+	CheckEvent EVENT_GOT_TM11
+	jp nz, CeruleanGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
 
@@ -97,11 +100,41 @@ CeruleanGymLoreleiText:
 	jr nz, .afterBeat
 	call z, CeruleanGymReceiveTM11
 	call DisableWaitingAfterTextDisplay
-	jr .done
+	jp .done
 .afterBeat
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .postBattleAdvice
+	ld hl, .RematchPreBattleText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .postBattleAdvice
+	ld hl, .RematchAcceptedText
+	call PrintText
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, CeruleanGymLoreleiRematchDefeatedText
+	ld de, CeruleanGymLoreleiRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	ld a, 2
+	ld [wTrainerNo], a
+	call InitBattleEnemyParameters
+	ld a, $2
+	ld [wGymLeaderNo], a
+	xor a
+	ldh [hJoyHeld], a
+	ld a, SCRIPT_CERULEANGym_Lorelei_POST_BATTLE
+	ld [wCeruleanGymCurScript], a
+	jp .done
+.postBattleAdvice
 	ld hl, .TM11ExplanationText
 	call PrintText
-	jr .done
+	jp .done
 .beforeBeat
 	ld hl, .PreBattleText
 	call PrintText
@@ -130,6 +163,18 @@ CeruleanGymLoreleiText:
 
 .TM11ExplanationText:
 	text_far _CeruleanGymLoreleiTM11ExplanationText
+	text_end
+
+.RematchPreBattleText:
+	text_far _CeruleanGymLoreleiRematchPreBattleText
+	text_end
+
+.RematchAcceptedText:
+	text_far _CeruleanGymLoreleiRematchAcceptedText
+	text_end
+
+CeruleanGymLoreleiRematchDefeatedText:
+	text_far _CeruleanGymLoreleiRematchDefeatedText
 	text_end
 
 CeruleanGymLoreleiICEFALLBADGEInfoText:
