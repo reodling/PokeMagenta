@@ -217,10 +217,10 @@ VermilionCitySailor1Text:
 	and a
 	jr nz, .two_island
 	ld a, ONE_ISLAND
-	jr .set_destination
+	jp .set_destination
 .two_island
 	CheckEvent EVENT_SEVII_MET_CELIO
-	jr z, .four_island
+	jp z, .four_island
 	ld hl, .TwoIslandPromptText
 	call PrintText
 	call YesNoChoice
@@ -228,7 +228,7 @@ VermilionCitySailor1Text:
 	and a
 	jr nz, .three_island
 	ld a, TWO_ISLAND
-	jr .set_destination
+	jp .set_destination
 .three_island
 	ld hl, .ThreeIslandPromptText
 	call PrintText
@@ -237,10 +237,10 @@ VermilionCitySailor1Text:
 	and a
 	jr nz, .four_island
 	ld a, THREE_ISLAND
-	jr .set_destination
+	jp .set_destination
 .four_island
 	CheckEvent EVENT_SEVII_GAVE_RUBY
-	jr z, .seven_island
+	jp z, .seven_island
 	ld hl, .FourIslandPromptText
 	call PrintText
 	call YesNoChoice
@@ -248,7 +248,7 @@ VermilionCitySailor1Text:
 	and a
 	jr nz, .five_island
 	ld a, FOUR_ISLAND
-	jr .set_destination
+	jp .set_destination
 .five_island
 	ld hl, .FiveIslandPromptText
 	call PrintText
@@ -257,7 +257,7 @@ VermilionCitySailor1Text:
 	and a
 	jr nz, .six_island
 	ld a, FIVE_ISLAND
-	jr .set_destination
+	jp .set_destination
 .six_island
 	ld hl, .SixIslandPromptText
 	call PrintText
@@ -266,7 +266,7 @@ VermilionCitySailor1Text:
 	and a
 	jr nz, .seven_island
 	ld a, SIX_ISLAND
-	jr .set_destination
+	jp .set_destination
 .seven_island
 	CheckEvent EVENT_SEVII_GAVE_SAPPHIRE
 	jr z, .faraway_island
