@@ -7,20 +7,20 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 70
-PENDING: 27
+PASS: 71
+PENDING: 26
 OPEN: 8
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x4cd8(calc 0x4cd8) | sha1=a8889bb88e70a561b91663628618c88f43f00495
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xb150(calc 0xb150) | sha1=bbfdcc91245f2ebde5fe0cbb2956aef7090bd097
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x8519(calc 0x8519) | sha1=032971e50513eeec6ffdfa0541a2504b3cc6fdcd
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x6191(calc 0x6191) | sha1=de9c0e2df6b270336fec272b1929d29409ae2f15
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1262263 used / 376137 free (100 banks)
+  ROMX: 1262400 used / 376000 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -82,7 +82,7 @@ OPEN: 8
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> a8889bb88e70a561b91663628618c88f43f00495  pokecolours.gbc; bbfdcc91245f2ebde5fe0cbb2956aef7090bd097  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> 032971e50513eeec6ffdfa0541a2504b3cc6fdcd  pokecolours.gbc; de9c0e2df6b270336fec272b1929d29409ae2f15  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
@@ -92,7 +92,7 @@ OPEN: 8
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 70, 'PENDING': 27, 'OPEN': 8} | categories: 10
+  statuses: {'PASS': 71, 'PENDING': 26, 'OPEN': 8} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -142,13 +142,13 @@ Progress by category (105 goals):
   Characters & UI        total= 11 PASS= 9 PENDING= 2 OPEN= 0 FAIL= 0
   Digital League         total=  4 PASS= 4 PENDING= 0 OPEN= 0 FAIL= 0
   Hardware & Engine      total=  3 PASS= 3 PENDING= 0 OPEN= 0 FAIL= 0
-  Kanto & Cameos         total=  6 PASS= 5 PENDING= 1 OPEN= 0 FAIL= 0
+  Kanto & Cameos         total=  6 PASS= 6 PENDING= 0 OPEN= 0 FAIL= 0
   Minigames              total=  8 PASS= 3 PENDING= 0 OPEN= 5 FAIL= 0
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
   Sevii Islands          total= 25 PASS=10 PENDING=14 OPEN= 1 FAIL= 0
-  TOTAL                  total=105 PASS=70 PENDING=27 OPEN= 8 FAIL= 0
+  TOTAL                  total=105 PASS=71 PENDING=26 OPEN= 8 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -249,7 +249,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 087,Lorelei Relocation to Cerulean Gym,Kanto & Cameos,PASS,LoreleisRoom removed,Verify CeruleanGym.asm loads Lorelei leader script and Ice-type team
 088,Silver (Young Giovanni) Cameo Event,Kanto & Cameos,PASS,"Silver (Young Giovanni) cameo implemented inside RocketWarehouse (Five Island), tied to EVENT_SEVII_BEAT_ROCKET_WAREHOUSE: SPRITE_COOLTRAINER_M object, 5 state-dependent dialogue strings, EVENT_SEVII_MET_SILVER flag, NUGGET reward, bag-full branch. Verified by audit.py T21.","Implement Silver/Young Giovanni event script, trainer party, and overworld sprite"
 089,Giovanni Viridian Gym & Silph Co Dialogue,Kanto & Cameos,PASS,"ViridianGym.asm (EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI, TM27) and SilphCo11F.asm (EVENT_BEAT_SILPH_CO_GIOVANNI) intact; new EVENT_SEVII_MET_SILVER does not collide (540+1 flags, 0 duplicates). Silver dialogue references GIOVANNI consistently.",Check ViridianGym.asm and SilphCo11F.asm scripts for flag compatibility
-090,Upgraded Kanto Gym Leader Rematches,Kanto & Cameos,PENDING,"Partial: post-champion rematch branches added for 7/8 gyms (Brock/Pewter, Lorelei/Cerulean, Lt.Surge/Vermilion, Erika/Celadon, Koga/Fuchsia, Sabrina/Saffron, Blaine/Cinnabar) with team 2 post-champion rosters and EVENT_BEAT_CHAMPION_RIVAL+Yes/No gate; rematches skip TM/badge reward flow. Remaining 1 gym: Viridian/Giovanni. Build/sha1/audit/boot verified.",Inspect scripts/*Gym.asm rematch branches and data/trainers/parties.asm team 2 entries for 8 Kanto gyms.
+090,Upgraded Kanto Gym Leader Rematches,Kanto & Cameos,PASS,"Post-champion rematch branches added for all 8 Kanto gyms (Brock/Pewter, Lorelei/Cerulean, Lt.Surge/Vermilion, Erika/Celadon, Koga/Fuchsia, Sabrina/Saffron, Blaine/Cinnabar, Giovanni/Viridian): EVENT_BEAT_CHAMPION_RIVAL gate + Yes/No prompt + trainer team 2 (Giovanni team 4) + skip TM/badge reward flow on rematch. Team 2 rosters added in data/trainers/parties.asm (type-consistent). Build/sha1/audit/boot verified.",Inspect scripts/*Gym.asm for EVENT_BEAT_CHAMPION_RIVAL rematch branches and data/trainers/parties.asm team 2/4 entries; clean build+audit+boot pass.
 091,Cerulean Cave Mewtwo Post-Game Trigger,Kanto & Cameos,PASS,CeruleanCaveB1F Mewtwo encounter gated by EVENT_BEAT_CHAMPION_RIVAL (post-champion) in scripts/CeruleanCaveB1F.asm with new _MewtwoTooStrongText; CeruleanCity cave-guard gate not changed. Build/sha1/audit/boot verified.,Check CeruleanCaveB1F.asm for EVENT_BEAT_CHAMPION_RIVAL gate and CeruleanCity.asm post-Champion flags as applicable.
 092,Unified audit.py CLI Execution,QA & Build,PASS,"Unified audit.py CLI implemented (--all, --check, --category, --list, --csv, --goals, --json, --out, --clean-build). python3 audit.py --all ran 20 checks with 0 unhandled exceptions.",Run python3 audit.py --all and verify zero unhandled exceptions
 093,Recursive Goal Validator v4,QA & Build,PASS,"validate_goals_v4.py present; validates CSV schema/statuses and exits 0 (105 rows, 0 dupes, 0 invalid statuses).",Run python3 validate_goals_v4.py and confirm JSON state updates cleanly

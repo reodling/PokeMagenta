@@ -570,6 +570,8 @@ GiovanniData:
 	db $FF, 37, NIDORINO, 35, PERSIAN, 37, RHYHORN, 41, NIDOQUEEN, 0
 ; Viridian Gym
 	db $FF, 50, DUGTRIO, 53, PERSIAN, 53, NIDOQUEEN, 55, NIDOKING, 55, RHYDON, 0
+; Viridian Gym rematch (post-champion)
+	db $FF, 63, DUGTRIO, 64, NIDOQUEEN, 64, NIDOKING, 65, RHYDON, 66, MAROWAK, 67, PERSIAN, 0
 
 RocketData:
 ; Mt. Moon B2F

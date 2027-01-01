@@ -132,6 +132,8 @@ ViridianGymGiovanniPostBattle:
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, ViridianGymResetScripts
+	CheckEvent EVENT_GOT_TM27
+	jp nz, ViridianGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
 ; fallthrough
@@ -212,8 +214,37 @@ ViridianGymGiovanniText:
 	jr nz, .afterBeat
 	call z, ViridianGymReceiveTM27
 	call DisableWaitingAfterTextDisplay
-	jr .text_script_end
+	jp .text_script_end
 .afterBeat
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .hideGiovanni
+	ld hl, .RematchPreBattleText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .rematchRefused
+	ld hl, .RematchAcceptedText
+	call PrintText
+	ld hl, .RematchDefeatedText
+	ld de, .RematchDefeatedText
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	ld a, 4
+	ld [wTrainerNo], a
+	call InitBattleEnemyParameters
+	ld a, $8
+	ld [wGymLeaderNo], a
+	ld a, SCRIPT_VIRIDIANGYM_GIOVANNI_POST_BATTLE
+	ld [wViridianGymCurScript], a
+	jp .text_script_end
+.rematchRefused
+	ld hl, .PostBattleAdviceText
+	call PrintText
+	jp .text_script_end
+.hideGiovanni
 	ld a, $1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	ld hl, .PostBattleAdviceText
@@ -225,7 +256,7 @@ ViridianGymGiovanniText:
 	call UpdateSprites
 	call Delay3
 	call GBFadeInFromBlack
-	jr .text_script_end
+	jp .text_script_end
 .beforeBeat
 	ld hl, .PreBattleText
 	call PrintText
@@ -258,6 +289,18 @@ ViridianGymGiovanniText:
 .PostBattleAdviceText:
 	text_far _ViridianGymGiovanniPostBattleAdviceText
 	text_waitbutton
+	text_end
+
+.RematchPreBattleText:
+	text_far _ViridianGymGiovanniRematchPreBattleText
+	text_end
+
+.RematchAcceptedText:
+	text_far _ViridianGymGiovanniRematchAcceptedText
+	text_end
+
+.RematchDefeatedText:
+	text_far _ViridianGymGiovanniRematchDefeatedText
 	text_end
 
 ViridianGymGiovanniEarthBadgeInfoText:

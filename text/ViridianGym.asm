@@ -238,3 +238,15 @@ _ViridianGymGuidePostBattleText::
 	line "GIOVANNI was the"
 	cont "GYM LEADER here?"
 	done
+
+_ViridianGymGiovanniRematchPreBattleText::
+	text "Rematch?"
+	done
+
+_ViridianGymGiovanniRematchAcceptedText::
+	text "Grr!"
+	done
+
+_ViridianGymGiovanniRematchDefeatedText::
+	text "Hmph!"
+	prompt
