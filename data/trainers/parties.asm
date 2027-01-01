@@ -693,7 +693,10 @@ MistyData:
 
 
 LtSurgeData:
+; team 1
 	db $FF, 21, VOLTORB, 22, ELECTABUZZ, 24, RAICHU, 0
+; rematch (post-champion)
+	db $FF, 61, ELECTRODE, 62, ELECTABUZZ, 63, JOLTEON, 65, RAICHU, 0
 
 ErikaData:
 	db $FF, 30, TANGELA, 32, WEEPINBELL, 32, GLOOM, 0

@@ -59,6 +59,8 @@ VermilionGymLTSurgeAfterBattleScript:
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, VermilionGymResetScripts
+	CheckEvent EVENT_GOT_TM24
+	jp nz, VermilionGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
 
@@ -119,11 +121,42 @@ VermilionGymLTSurgeText:
 	jr nz, .got_tm24_already
 	call z, VermilionGymLTSurgeReceiveTM24Script
 	call DisableWaitingAfterTextDisplay
-	jr .text_script_end
+	jp .text_script_end
 .got_tm24_already
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .postBattleAdvice
+	ld hl, .RematchPreBattleText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .postBattleAdvice
+	ld hl, .RematchAcceptedText
+	call PrintText
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, VermilionGymLTSurgeRematchDefeatedText
+	ld de, VermilionGymLTSurgeRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	ld a, 2
+	ld [wTrainerNo], a
+	call InitBattleEnemyParameters
+	ld a, $3
+	ld [wGymLeaderNo], a
+	xor a
+	ldh [hJoyHeld], a
+	ld a, SCRIPT_VERMILIONGYM_LT_SURGE_AFTER_BATTLE
+	ld [wVermilionGymCurScript], a
+	ld [wCurMapScript], a
+	jp .text_script_end
+.postBattleAdvice
 	ld hl, .PostBattleAdviceText
 	call PrintText
-	jr .text_script_end
+	jp .text_script_end
 .before_beat
 	ld hl, .PreBattleText
 	call PrintText
@@ -153,6 +186,18 @@ VermilionGymLTSurgeText:
 
 .PostBattleAdviceText:
 	text_far _VermilionGymLTSurgePostBattleAdviceText
+	text_end
+
+.RematchPreBattleText:
+	text_far _VermilionGymLTSurgeRematchPreBattleText
+	text_end
+
+.RematchAcceptedText:
+	text_far _VermilionGymLTSurgeRematchAcceptedText
+	text_end
+
+VermilionGymLTSurgeRematchDefeatedText:
+	text_far _VermilionGymLTSurgeRematchDefeatedText
 	text_end
 
 VermilionGymLTSurgeThunderBadgeInfoText:

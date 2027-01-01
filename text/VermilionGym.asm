@@ -165,3 +165,17 @@ _VermilionGymGymGuideBeatLTSurgeText::
 	text "Whew! That match"
 	line "was electric!"
 	done
+
+_VermilionGymLTSurgeRematchPreBattleText::
+	text "LT.SURGE: Champ!"
+	line "Want a rematch?"
+	done
+
+_VermilionGymLTSurgeRematchAcceptedText::
+	text "Ten-hut! Battle!"
+	done
+
+_VermilionGymLTSurgeRematchDefeatedText::
+	text "Totally"
+	line "electric!"
+	prompt
