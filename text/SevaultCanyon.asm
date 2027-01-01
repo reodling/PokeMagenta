@@ -13,8 +13,8 @@ _TanobyRuinsText1::
 	line "these ruins..."
 	done
 _TanobyRuinsText2::
-	text "A heavy stone switch"
-	line "sits in the dust."
+	text "A heavy boulder"
+	line "blocks the way."
 	done
 _TanobyRuinsSignText::
 	text "TANOBY RUINS"

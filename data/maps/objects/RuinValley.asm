@@ -9,6 +9,7 @@ const_export RUIN_VALLEY_OBJ_6
 RuinValley_Object:
 	db $0 ; border block
 	def_warp_events
+	warp_event 4, 4, WATER_LABYRINTH, 2
 	def_bg_events
 	bg_event 20, 20, TEXT_RUIN_VALLEY_SHRINE
 	def_object_events

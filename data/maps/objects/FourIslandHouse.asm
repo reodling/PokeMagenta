@@ -6,8 +6,8 @@ FourIslandHouse_Object:
 	db $0a ; border block
 
 	def_warp_events
-	warp_event  2,  7, FOUR_ISLAND, 1
-	warp_event  3,  7, FOUR_ISLAND, 1
+	warp_event  2,  7, FOUR_ISLAND, 2
+	warp_event  3,  7, FOUR_ISLAND, 3
 
 	def_bg_events
 

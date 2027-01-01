@@ -75,6 +75,14 @@ FlyWarpDataPtr:
 	fly_warp_spec SAFFRON_CITY,    .SaffronCity
 	fly_warp_spec ROUTE_4,         .Route4
 	fly_warp_spec ROUTE_10,        .Route10
+	fly_warp_spec ONE_ISLAND,      .OneIsland
+	fly_warp_spec TWO_ISLAND,      .TwoIsland
+	fly_warp_spec THREE_ISLAND,    .ThreeIsland
+	fly_warp_spec FOUR_ISLAND,     .FourIsland
+	fly_warp_spec FIVE_ISLAND,     .FiveIsland
+	fly_warp_spec SIX_ISLAND,      .SixIsland
+	fly_warp_spec SEVEN_ISLAND,    .SevenIsland
+	fly_warp_spec FARAWAY_ISLAND,  .FarawayIsland
 
 .PalletTown:     fly_warp PALLET_TOWN,      5,  6
 .ViridianCity:   fly_warp VIRIDIAN_CITY,   23, 26
@@ -89,3 +97,11 @@ FlyWarpDataPtr:
 .SaffronCity:    fly_warp SAFFRON_CITY,     9, 30
 .Route4:         fly_warp ROUTE_4,         11,  6
 .Route10:        fly_warp ROUTE_10,        11, 20
+.OneIsland:      fly_warp ONE_ISLAND,       8, 10
+.TwoIsland:      fly_warp TWO_ISLAND,      27,  9
+.ThreeIsland:    fly_warp THREE_ISLAND,    11,  9
+.FourIsland:     fly_warp FOUR_ISLAND,      7, 14
+.FiveIsland:     fly_warp FIVE_ISLAND,     10, 10
+.SixIsland:      fly_warp SIX_ISLAND,       7,  3
+.SevenIsland:    fly_warp SEVEN_ISLAND,     7,  5
+.FarawayIsland:  fly_warp FARAWAY_ISLAND,   6,  8

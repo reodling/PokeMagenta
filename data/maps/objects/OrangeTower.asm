@@ -7,8 +7,8 @@
 OrangeTower_Object:
 	db $a
 	def_warp_events
-	warp_event 2,7,LAST_MAP,1
-	warp_event 3,7,LAST_MAP,1
+	warp_event 2, 7, SEVEN_ISLAND, 3
+	warp_event 3, 7, SEVEN_ISLAND, 4
 	def_bg_events
 	bg_event 3, 0, TEXT_ORANGE_TOWER_SIGN
 	def_object_events

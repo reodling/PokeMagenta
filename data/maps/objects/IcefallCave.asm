@@ -7,7 +7,7 @@ IcefallCave_Object:
 	db $03 ; border block
 
 	def_warp_events
-	warp_event 11, 23, FOUR_ISLAND, 1
+	warp_event 11, 23, FOUR_ISLAND, 4
 
 	def_bg_events
 

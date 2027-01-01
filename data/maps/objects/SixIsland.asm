@@ -8,6 +8,8 @@ SixIsland_Object:
 db $0f ; border block
 def_warp_events
 	warp_event  5,  5, SEVII_POKECENTER, 1
+	warp_event  4,  8, WATER_LABYRINTH, 1
+	warp_event 20, 26, PATTERN_BUSH, 1
 
 def_bg_events
 	bg_event  5,  7, TEXT_SIX_ISLAND_SIGN

@@ -182,6 +182,36 @@ _VermilionCitySeagallopPromptText::
 	line "MIKAN ISLAND?"
 	done
 
+_VermilionCitySeagallopTwoIslandPromptText::
+	text "Set sail for"
+	line "TWO ISLAND?"
+	done
+
+_VermilionCitySeagallopThreeIslandPromptText::
+	text "Set sail for"
+	line "THREE ISLAND?"
+	done
+
+_VermilionCitySeagallopFourIslandPromptText::
+	text "Set sail for"
+	line "FOUR ISLAND?"
+	done
+
+_VermilionCitySeagallopFiveIslandPromptText::
+	text "Set sail for"
+	line "FIVE ISLAND?"
+	done
+
+_VermilionCitySeagallopSixIslandPromptText::
+	text "Set sail for"
+	line "SIX ISLAND?"
+	done
+
+_VermilionCitySeagallopSevenIslandPromptText::
+	text "Set sail for"
+	line "SEVEN ISLAND?"
+	done
+
 _VermilionCitySeagallopSetSailText::
 	text "Aye, aye! All"
 	line "aboard the"

@@ -28,9 +28,19 @@ SeviiMtEmberExteriorTrainer5Header:
 
 MtEmberExteriorMoltresText:
 	text_asm
+	CheckEvent EVENT_BEAT_BLAINE
+	jr nz, .available
+	ld hl, .BlaineBlockedText
+	call PrintText
+	jp TextScriptEnd
+.available
 	ld hl, MoltresTrainerHeader
 	call TalkToTrainer
 	jp TextScriptEnd
+
+.BlaineBlockedText:
+	text_far _MtEmberExteriorMoltresBlockedText
+	text_end
 
 MtEmberExteriorMoltresBattleText:
 	text_far _MtEmberExteriorMoltresBattleText

@@ -9,6 +9,7 @@ const_export OUTCAST_ISLAND_OBJ_6
 OutcastIsland_Object:
 	db $0 ; border block
 	def_warp_events
+	warp_event 5, 5, WATER_LABYRINTH, 3
 	def_bg_events
 	def_object_events
 	object_event 12, 15, SPRITE_FISHER, STAY, DOWN, TEXT_OUTCAST_ISLAND_OBJ_1, OPP_FISHER, 13

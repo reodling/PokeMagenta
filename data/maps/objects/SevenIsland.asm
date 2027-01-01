@@ -8,6 +8,9 @@ SevenIsland_Object:
 db $0f ; border block
 def_warp_events
 	warp_event  5,  5, SEVII_POKECENTER, 1
+	warp_event 15, 20, SEVAULT_CANYON, 1
+	warp_event 18,  5, ORANGE_TOWER, 1
+	warp_event 19,  5, ORANGE_TOWER, 2
 
 	def_bg_events
 	bg_event 13,  7, TEXT_SEVEN_ISLAND_SIGN

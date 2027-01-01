@@ -10,6 +10,8 @@ FiveIsland_Object:
 db $0f ; border block
 def_warp_events
 	warp_event  5,  5, SEVII_POKECENTER, 1
+	warp_event  8, 11, ROCKET_WAREHOUSE, 1
+	warp_event 16,  8, LOST_CAVE, 1
 
 def_bg_events
 	bg_event  2,  6, TEXT_FIVE_ISLAND_SIGN

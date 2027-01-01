@@ -41,8 +41,11 @@ VermilionCityLeftSSAnneCallbackScript:
 	CheckEventReuseHL EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
 	SetEventReuseHL EVENT_WALKED_PAST_GUARD_AFTER_SS_ANNE_LEFT
 	ret nz
-	ld a, SCRIPT_VERMILIONCITY_PLAYER_EXIT_SHIP
-	ld [wVermilionCityCurScript], a
+	ld a, ONE_ISLAND
+	ld [wDestinationMap], a
+	ld hl, wStatusFlags6
+	set BIT_FLY_OR_DUNGEON_WARP, [hl]
+	set BIT_NO_MENU_BUTTON_SOUND, [hl]
 	ret
 
 VermilionCity_ScriptPointers:
@@ -54,6 +57,8 @@ VermilionCity_ScriptPointers:
 	dw_const VermilionCityPlayerAllowedToPassScript, SCRIPT_VERMILIONCITY_PLAYER_ALLOWED_TO_PASS
 
 VermilionCityDefaultScript:
+	CheckEvent EVENT_SS_ANNE_LEFT
+	ret nz
 	ld a, [wSpritePlayerStateData1FacingDirection]
 	and a ; cp SPRITE_FACING_DOWN
 	jr nz, .return
@@ -66,14 +71,11 @@ VermilionCityDefaultScript:
 	ld a, TEXT_VERMILIONCITY_SAILOR1
 	ldh [hTextID], a
 	call DisplayTextID
-	CheckEvent EVENT_SS_ANNE_LEFT
-	jr nz, .ship_departed
 	ld b, S_S_TICKET
 	predef GetQuantityOfItemInBag
 	ld a, b
 	and a
 	ret nz
-.ship_departed
 	ld a, PAD_UP
 	ld [wSimulatedJoypadStatesEnd], a
 	ld a, $1
@@ -176,36 +178,124 @@ VermilionCityGambler1Text:
 
 VermilionCitySailor1Text:
 	text_asm
-	ld a, [wNumHoFTeams]
-	and a
+	CheckEvent EVENT_SS_ANNE_LEFT
 	jr nz, .seagallop_ferry
-.seagallop_ferry
-	CheckEvent EVENT_GOT_OLD_SEA_MAP
-	jr nz, .old_sea_map
-	jr .seagallop_prompt
-.old_sea_map
-	ld hl, .FarawayPromptText
+	ld a, [wSpritePlayerStateData1FacingDirection]
+	cp SPRITE_FACING_RIGHT
+	jr z, .welcome_player
+	ld hl, .inFrontOfOrBehindGuardCoords
+	call ArePlayerCoordsInArray
+	jr nc, .ticket_prompt
+.welcome_player
+	ld hl, .WelcomeToSSAnneText
 	call PrintText
-	call YesNoChoice
-	ld a, [wCurrentMenuItem]
+	jr .done
+.ticket_prompt
+	ld hl, .DoYouHaveATicketText
+	call PrintText
+	ld b, S_S_TICKET
+	predef GetQuantityOfItemInBag
+	ld a, b
 	and a
-	jr nz, .seagallop_prompt
-	ld hl, .FarawaySetSailText
+	jr nz, .has_ticket
+	ld hl, .YouNeedATicketText
 	call PrintText
-	ld a, FARAWAY_ISLAND
-	ld [wDestinationMap], a
-	jr .set_sail
-.seagallop_prompt
+	jr .done
+.has_ticket
+	ld hl, .FlashedTicketText
+	call PrintText
+	ld a, SCRIPT_VERMILIONCITY_PLAYER_ALLOWED_TO_PASS
+	ld [wVermilionCityCurScript], a
+.done
+	jp TextScriptEnd
+
+.seagallop_ferry
 	ld hl, .SeagallopPromptText
 	call PrintText
 	call YesNoChoice
 	ld a, [wCurrentMenuItem]
 	and a
+	jr nz, .two_island
+	ld a, ONE_ISLAND
+	jr .set_destination
+.two_island
+	CheckEvent EVENT_SEVII_MET_CELIO
+	jr z, .four_island
+	ld hl, .TwoIslandPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .three_island
+	ld a, TWO_ISLAND
+	jr .set_destination
+.three_island
+	ld hl, .ThreeIslandPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .four_island
+	ld a, THREE_ISLAND
+	jr .set_destination
+.four_island
+	CheckEvent EVENT_SEVII_GAVE_RUBY
+	jr z, .seven_island
+	ld hl, .FourIslandPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .five_island
+	ld a, FOUR_ISLAND
+	jr .set_destination
+.five_island
+	ld hl, .FiveIslandPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .six_island
+	ld a, FIVE_ISLAND
+	jr .set_destination
+.six_island
+	ld hl, .SixIslandPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .seven_island
+	ld a, SIX_ISLAND
+	jr .set_destination
+.seven_island
+	CheckEvent EVENT_SEVII_GAVE_SAPPHIRE
+	jr z, .faraway_island
+	ld hl, .SevenIslandPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .faraway_island
+	ld a, SEVEN_ISLAND
+	jr .set_destination
+.faraway_island
+	CheckEvent EVENT_GOT_OLD_SEA_MAP
+	jr z, .seagallop_decline
+	ld hl, .FarawayPromptText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
 	jr nz, .seagallop_decline
+	ld a, FARAWAY_ISLAND
+	ld [wDestinationMap], a
+	ld hl, .FarawaySetSailText
+	call PrintText
+	jr .set_sail
+.set_destination
+	ld [wDestinationMap], a
 	ld hl, .SeagallopSetSailText
 	call PrintText
-	ld a, ONE_ISLAND
-	ld [wDestinationMap], a
 .set_sail
 	ld hl, wStatusFlags6
 	set BIT_FLY_OR_DUNGEON_WARP, [hl]
@@ -222,6 +312,24 @@ VermilionCitySailor1Text:
 .SeagallopPromptText:
 	text_far _VermilionCitySeagallopPromptText
 	text_end
+.TwoIslandPromptText:
+	text_far _VermilionCitySeagallopTwoIslandPromptText
+	text_end
+.ThreeIslandPromptText:
+	text_far _VermilionCitySeagallopThreeIslandPromptText
+	text_end
+.FourIslandPromptText:
+	text_far _VermilionCitySeagallopFourIslandPromptText
+	text_end
+.FiveIslandPromptText:
+	text_far _VermilionCitySeagallopFiveIslandPromptText
+	text_end
+.SixIslandPromptText:
+	text_far _VermilionCitySeagallopSixIslandPromptText
+	text_end
+.SevenIslandPromptText:
+	text_far _VermilionCitySeagallopSevenIslandPromptText
+	text_end
 .SeagallopSetSailText:
 	text_far _VermilionCitySeagallopSetSailText
 	text_end
@@ -234,40 +342,6 @@ VermilionCitySailor1Text:
 .FarawaySetSailText:
 	text_far _VermilionCityFarawaySetSailText
 	text_end
-	CheckEvent EVENT_SS_ANNE_LEFT
-	jr nz, .ship_departed
-	ld a, [wSpritePlayerStateData1FacingDirection]
-	cp SPRITE_FACING_RIGHT
-	jr z, .greet_player
-	ld hl, .inFrontOfOrBehindGuardCoords
-	call ArePlayerCoordsInArray
-	jr nc, .greet_player_and_check_ticket
-.greet_player
-	ld hl, .WelcomeToSSAnneText
-	call PrintText
-	jr .end
-.greet_player_and_check_ticket
-	ld hl, .DoYouHaveATicketText
-	call PrintText
-	ld b, S_S_TICKET
-	predef GetQuantityOfItemInBag
-	ld a, b
-	and a
-	jr nz, .player_has_ticket
-	ld hl, .YouNeedATicketText
-	call PrintText
-	jr .end
-.player_has_ticket
-	ld hl, .FlashedTicketText
-	call PrintText
-	ld a, SCRIPT_VERMILIONCITY_PLAYER_ALLOWED_TO_PASS
-	ld [wVermilionCityCurScript], a
-	jr .end
-.ship_departed
-	ld hl, .ShipSetSailText
-	call PrintText
-.end
-	jp TextScriptEnd
 
 .inFrontOfOrBehindGuardCoords
 	dbmapcoord 19, 29 ; in front of guard
@@ -288,10 +362,6 @@ VermilionCitySailor1Text:
 
 .YouNeedATicketText:
 	text_far _VermilionCitySailor1YouNeedATicketText
-	text_end
-
-.ShipSetSailText:
-	text_far _VermilionCitySailor1ShipSetSailText
 	text_end
 
 VermilionCityGambler2Text:
