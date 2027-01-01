@@ -236,3 +236,18 @@ _SaffronGymYoungster4AfterBattleText::
 	line "used telepathy to"
 	cont "read your mind!"
 	done
+
+_SaffronGymSabrinaRematchPreBattleText::
+	text "SABRINA: I knew"
+	line "you would come."
+	cont "Rematch?"
+	done
+
+_SaffronGymSabrinaRematchAcceptedText::
+	text "Psychic power!"
+	done
+
+_SaffronGymSabrinaRematchDefeatedText::
+	text "My"
+	line "mind!"
+	prompt

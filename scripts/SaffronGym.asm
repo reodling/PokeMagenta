@@ -40,6 +40,8 @@ SaffronGymSabrinaPostBattle:
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, SaffronGymResetScripts
+	CheckEvent EVENT_GOT_TM46
+	jp nz, SaffronGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
 
@@ -112,11 +114,39 @@ SaffronGymSabrinaText:
 	jr nz, .afterBeat
 	call z, SaffronGymSabrinaReceiveTM46Script
 	call DisableWaitingAfterTextDisplay
-	jr .done
+	jp .done
 .afterBeat
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .postBattleAdvice
+	ld hl, .RematchPreBattleText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .postBattleAdvice
+	ld hl, .RematchAcceptedText
+	call PrintText
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, SaffronGymSabrinaRematchDefeatedText
+	ld de, SaffronGymSabrinaRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	ld a, 2
+	ld [wTrainerNo], a
+	call InitBattleEnemyParameters
+	ld a, $6
+	ld [wGymLeaderNo], a
+	ld a, SCRIPT_SAFFRONGYM_SABRINA_POST_BATTLE
+	ld [wSaffronGymCurScript], a
+	jp .done
+.postBattleAdvice
 	ld hl, .PostBattleAdviceText
 	call PrintText
-	jr .done
+	jp .done
 .beforeBeat
 	ld hl, .Text
 	call PrintText
@@ -149,6 +179,18 @@ SaffronGymSabrinaText:
 
 .PostBattleAdviceText:
 	text_far _SaffronGymSabrinaPostBattleAdviceText
+	text_end
+
+.RematchPreBattleText:
+	text_far _SaffronGymSabrinaRematchPreBattleText
+	text_end
+
+.RematchAcceptedText:
+	text_far _SaffronGymSabrinaRematchAcceptedText
+	text_end
+
+SaffronGymSabrinaRematchDefeatedText:
+	text_far _SaffronGymSabrinaRematchDefeatedText
 	text_end
 
 SaffronGymSabrinaMYSTICBADGEInfoText:

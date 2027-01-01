@@ -714,7 +714,10 @@ BlaineData:
 	db $FF, 46, ELECTRODE, 48, NINETALES, 50, RAPIDASH, 54, ARCANINE, 0
 
 SabrinaData:
+; team 1
 	db $FF, 48, MR_MIME, 50, BUTTERFREE, 50, HYPNO, 50, ALAKAZAM, 0
+; rematch (post-champion)
+	db $FF, 62, MR_MIME, 63, HYPNO, 64, EXEGGUTOR, 65, SLOWBRO, 66, ALAKAZAM, 0
 
 GentlemanData:
 ; SS Anne 1F Rooms
@@ -765,7 +768,7 @@ LoreleiData:
 ; team 1
 	db $FF, 18, SEEL, 21, LAPRAS, 0
 ; rematch (post-champion)
-	db $FF, 61, DEWGONG, 62, CLOYSTER, 63, SLOWBRO, 64, JYNX, 65, LAPRAS, 0
+	db $FF, 61, DEWGONG, 62, CLOYSTER, 63, VAPOREON, 64, JYNX, 65, LAPRAS, 0
 
 ChannelerData:
 ; Unused
