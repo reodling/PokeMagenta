@@ -289,6 +289,7 @@ INCLUDE "text/DottedHole.asm"
 INCLUDE "text/SevenIsland.asm"
 INCLUDE "text/SevaultCanyon.asm"
 INCLUDE "text/FarawayIsland.asm"
+INCLUDE "text/TrainerTower.asm"
 
 _FlambearDexEntry::
 	text "Its fiery tail burns"

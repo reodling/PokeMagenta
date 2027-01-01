@@ -1,31 +1,45 @@
-; Trainer Tower text
+; Drake's Gym (formerly Trainer Tower placeholder)
 _TrainerTowerSignText::
-	text "TRAINER TOWER"
-	cont "Test your skill on"
-	cont "five floors of"
-	cont "battles!"
+	text "DRAKE'S GYM"
+	line "The ORANGE CREW"
+	cont "leader awaits!"
 	done
 
+_TrainerTowerDrakeText::
+	text "DRAKE: So you've"
+	line "made it here."
 
+	para "I'm the ORANGE"
+	line "CREW leader."
 
+	para "Beat every other"
+	line "challenge, then"
+	cont "return to face me!"
+	done
 
+_TrainerTowerDrakeAfterText::
+	text "DRAKE: Your bond"
+	line "with #MON is"
+	cont "impressive!"
+	done
 
 _TrainerTowerNpc1Text::
-	text "RECEPTIONIST:"
-	cont "Welcome to TRAINER"
-	cont "TOWER! Choose a"
-	cont "floor and battle!"
+	text "This tower is"
+	line "DRAKE's GYM now."
+
+	para "Only the best"
+	line "challengers may"
+	cont "face him."
 	done
 
 _TrainerTowerNpc2Text::
-	text "ACE: I climbed all"
-	cont "five floors. The"
-	cont "trainers here are"
-	cont "no joke!"
+	text "DRAKE uses"
+	line "dragon power and"
+	cont "a balanced team!"
 	done
 
 _TrainerTowerNpc3Text::
-	text "GUARD: The tower"
-	cont "closes at sunset."
-	cont "Come back ready!"
+	text "The rules are"
+	line "simple: win with"
+	cont "skill and heart."
 	done
