@@ -32,3 +32,14 @@ _RuinValleyText6::
 	cont "land around these"
 	cont "parts."
 	done
+
+_RuinValleyShrineText::
+	text "An old shrine..."
+	line "Faded etchings"
+	cont "show a small"
+	cont "forest guardian"
+	cont "and a golden orb."
+
+	para "The offering spot"
+	line "is empty now."
+	done

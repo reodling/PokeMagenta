@@ -10,6 +10,7 @@ RuinValley_Object:
 	db $0 ; border block
 	def_warp_events
 	def_bg_events
+	bg_event 20, 20, TEXT_RUIN_VALLEY_SHRINE
 	def_object_events
 	object_event 24, 25, SPRITE_SCIENTIST, STAY, DOWN, TEXT_RUIN_VALLEY_OBJ_1
 	object_event 32, 11, SPRITE_HIKER, STAY, DOWN, TEXT_RUIN_VALLEY_OBJ_2

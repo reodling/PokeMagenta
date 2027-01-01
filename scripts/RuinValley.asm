@@ -9,6 +9,7 @@ RuinValley_TextPointers:
 	dw_const RuinValleyT4, TEXT_RUIN_VALLEY_OBJ_4
 	dw_const RuinValleyT5, TEXT_RUIN_VALLEY_OBJ_5
 	dw_const RuinValleyT6, TEXT_RUIN_VALLEY_OBJ_6
+	dw_const RuinValleyShrineText, TEXT_RUIN_VALLEY_SHRINE
 RuinValleyT1:
 	text_far _RuinValleyText1
 	text_end
@@ -26,4 +27,8 @@ RuinValleyT5:
 	text_end
 RuinValleyT6:
 	text_far _RuinValleyText6
+	text_end
+
+RuinValleyShrineText:
+	text_far _RuinValleyShrineText
 	text_end
