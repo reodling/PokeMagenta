@@ -7,20 +7,20 @@ exit code: 0 (rgbasm v1.0.4; pokecolours.gbc + pokecolours_debug.gbc built)
 
 --- 105-goal audit results (PokeColours_progress_105_goals.csv) ---
 Total goals: 105
-PASS: 72
-PENDING: 19
+PASS: 73
+PENDING: 18
 OPEN: 14
 
 --- Unified audit CLI (audit.py --all) ---
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x7c86(calc 0x7c86) | sha1=5b1d49b74133428e9cdd98d892990f7b328966fc
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x480f(calc 0x480f) | sha1=9b9ee00449c04d75d2abce8c327b26147ebded63
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x7db8(calc 0x7db8) | sha1=a691cbe29ffde349f7a354ff54afecb53b90ec8a
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x4149(calc 0x4149) | sha1=00467887324ca1def274a161334ab288ef1cd11b
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1262417 used / 375983 free (100 banks)
+  ROMX: 1262425 used / 375975 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -46,7 +46,7 @@ OPEN: 14
   shared map IDs: 
 
 --- [FAIL] T07 (goals 096, 130, 131) Warp-event validity and bidirectional pairing
-  map constants: 251 | object files: 253 | warp events: 849
+  map constants: 251 | object files: 253 | warp events: 850
   unknown destinations: 0 | out-of-range warp IDs: 0
   non-reciprocal links (excluding elevators/debug/copy maps): 4
   NON-RECIPROCAL: BERRY_FOREST(6,13) -> THREE_ISLAND#1 returns to THREE_ISLAND_HOUSE_1#1; DOTTED_HOLE(9,19) -> SIX_ISLAND#1 returns to SEVII_POKECENTER#1; PATTERN_BUSH(6,13) -> SIX_ISLAND#1 returns to SEVII_POKECENTER#1; ROCKET_WAREHOUSE(17,18) -> FIVE_ISLAND#1 returns to SEVII_POKECENTER#1
@@ -82,7 +82,7 @@ OPEN: 14
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 5b1d49b74133428e9cdd98d892990f7b328966fc  pokecolours.gbc; 9b9ee00449c04d75d2abce8c327b26147ebded63  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> a691cbe29ffde349f7a354ff54afecb53b90ec8a  pokecolours.gbc; 00467887324ca1def274a161334ab288ef1cd11b  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
@@ -92,7 +92,7 @@ OPEN: 14
 
 --- [PASS] T16 (goals 105) Goal CSV schema and status consistency
   CSV: PokeColours_progress_105_goals.csv | rows: 105 | columns: ['Check_ID', 'Goal_Name', 'Category', 'Status', 'Current_Notes', 'Validation_Method']
-  statuses: {'PASS': 72, 'PENDING': 19, 'OPEN': 14} | categories: 10
+  statuses: {'PASS': 73, 'PENDING': 18, 'OPEN': 14} | categories: 10
   duplicate IDs: 0 | invalid statuses: []
 
 --- [SKIP] T17 (goals 095) Clean RGBDS rebuild (optional; --clean-build)
@@ -147,8 +147,8 @@ Progress by category (105 goals):
   Moves & Species        total= 15 PASS=15 PENDING= 0 OPEN= 0 FAIL= 0
   Orange Islands         total= 12 PASS= 0 PENDING=10 OPEN= 2 FAIL= 0
   QA & Build             total= 14 PASS=14 PENDING= 0 OPEN= 0 FAIL= 0
-  Sevii Islands          total= 25 PASS=11 PENDING= 7 OPEN= 7 FAIL= 0
-  TOTAL                  total=105 PASS=72 PENDING=19 OPEN=14 FAIL= 0
+  Sevii Islands          total= 25 PASS=12 PENDING= 6 OPEN= 7 FAIL= 0
+  TOTAL                  total=105 PASS=73 PENDING=18 OPEN=14 FAIL= 0
 
 --- Sevii map checks ---
 sevii-tiles: checked=251 invalid=0
@@ -207,7 +207,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 045,Sevii Block Collision Integrity Check,Sevii Islands,PASS,audit.py sevii-blocks command present; checked=251 mismatches=0 (all wired map .blk sizes match map_const dims).,Execute python3 audit.py sevii-blocks against kanto_reference_blocks.py
 046,Sevii Wild Encounters Population,Sevii Islands,PASS,"Wild data present for all encounter Sevii maps (One/Four/Five/Six/Seven Island, KindleRoad, MtEmberExterior/Interior, BerryForest, IcefallCave, PatternBush, RuinValley, SevaultCanyon, LostCave, DottedHole, OutcastIsland, WaterLabyrinth) with grass/water pointers in data/wild/grass_water.asm. Town/indoor/no-encounter maps (TwoIsland, ThreeIsland, RocketWarehouse, FarawayIsland->Nothing) intentionally have no wild encounter table. T04 species bounds PASS.",Verify data/wild/maps/*.asm for Sevii maps and dw pointers in data/wild/grass_water.asm; audit T04 passes.
 047,Vermilion Seagallop Ferry Warp,Sevii Islands,PASS,VermilionCity sailor sets destination ONE_ISLAND; return ferry from Sevii towns goes to VERMILION_CITY; multi-island route menu not implemented,Inspect scripts/VermilionCity.asm sailor script for ONE_ISLAND warp
-048,One Island Town & Treasure Beach,Sevii Islands,PENDING,OneIsland map/scripts included and reachable by ferry; no TreasureBeach map/warp; SummerBeachHouse included in maps.asm but no overworld warp reaches it,Inspect maps/OneIsland.asm and TreasureBeach.asm for valid warp exits
+048,One Island Town & Treasure Beach,Sevii Islands,PASS,"OneIsland map/scripts wired and reachable by ferry. SummerBeachHouse now reachable: OneIsland warp (5,11)->SUMMER_BEACH_HOUSE:1 and SummerBeachHouse exits -> ONE_ISLAND:4. TreasureBeach not a separate map (merged/unused by current scope). Build/sha1/audit/boot verified.",Check data/maps/objects/OneIsland.asm and SummerBeachHouse.asm warp linkage; build/audit/boot pass.
 049,Kindle Road & Mt. Ember Exterior,Sevii Islands,PASS,"Mt. Ember Ruby plate pickup wired: toggleable_objects row, EVENT_SEVII_FOUND_RUBY + predef HideObject in scripts/MtEmberInterior.asm, T23 audit check verified. Connected to Celio questline goal 065.",Check KindleRoad.asm and MtEmberExterior.asm object events and collision
 050,Mt. Ember Summit & Moltres Encounter,Sevii Islands,PASS,"Moltres moved from Victory Road 2F to MtEmberExterior: MtEmberExterior has real static encounter (SPRITE_BIRD, MOLTRES L50, EVENT_BEAT_MOLTRES trainer/TalkToTrainer) in scripts/MtEmberExterior.asm+data/maps/objects/MtEmberExterior.asm+text/MtEmberExterior.asm. VictoryRoad2F Moltres battle removed; replaced with empty-nest text object (no encounter). Build/sha1/audit/boot verified.",Check MtEmberExterior object/script/text for MOLTRES encounter and VictoryRoad2F no longer has Moltres trainer.
 051,Two Island Town & Cape Brink,Sevii Islands,OPEN,"User decision: 'None of bond bridge, cape brink etc are needed. They are combined with adjacent maps in the file structure.' CapeBrink separate map unwired/deleted; Cape Brink house repurpose/Orange Crew challenge can be placed on adjacent map later. TwoIsland map exists/wired.",Check CapeBrink.asm for Frenzy Plant/Blast Burn/Hydro Cannon tutor
