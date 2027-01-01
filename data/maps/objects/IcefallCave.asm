@@ -1,6 +1,7 @@
 	object_const_def
-	const_export ICEFALL_CAVE_OBJ_1
+	const_export ICEFALL_CAVE_DANNY
 	const_export ICEFALL_CAVE_OBJ_2
+	const_export ICEFALL_CAVE_SNOWBOARD
 
 IcefallCave_Object:
 	db $03 ; border block
@@ -11,7 +12,8 @@ IcefallCave_Object:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  5, SPRITE_LORELEI, STAY, DOWN, TEXT_ICEFALL_CAVE_OBJ_1
+	object_event  4,  5, SPRITE_COOLTRAINER_M, STAY, DOWN, TEXT_ICEFALL_CAVE_DANNY, OPP_DANNY, 1
 	object_event  5,  5, SPRITE_ROCKET, STAY, DOWN, TEXT_ICEFALL_CAVE_OBJ_2
+	object_event  8, 10, SPRITE_GYM_GUIDE, STAY, DOWN, TEXT_ICEFALL_CAVE_SNOWBOARD
 
 	def_warps_to ICEFALL_CAVE

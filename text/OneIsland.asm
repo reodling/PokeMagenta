@@ -32,6 +32,17 @@ OneIslandNetCenterSignText::
 	line "POKéMON NET CENTER"
 	done
 
+_OneIslandCissySurfFirstText::
+	text "CISSY: Welcome to"
+	line "TREASURE BEACH!"
+	para "Surf with PIKACHU"
+	line "at the beach house"
+	cont "and score 40 PTS!"
+	para "Then I'll battle"
+	line "you, LEVIATHORN"
+	cont "at the lead!"
+	done
+
 _OneIslandCissyBattleText::
 	text "CISSY: I'm CISSY"
 	line "of the ORANGE"

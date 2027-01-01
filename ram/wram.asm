@@ -245,7 +245,16 @@ wSurfingMinigameJumpArcFraction:: db
 wSurfingMinigameBGMapReadBuffer:: ds 1 tiles
 wMinigameScore::     dw ; generic minigame score (little-endian BCD)
 wMinigameHighScore:: dw ; generic minigame high score (little-endian BCD)
-	ds 20
+; Orange Crew minigame scratch vars (inside existing padding)
+wOrangeCrewMinigamePos::   db
+wOrangeCrewMinigameCoord:: db
+wOrangeCrewMinigameDir::   db
+wOrangeCrewMinigameTimer:: db
+wOrangeCrewMinigameHits::  db
+wOrangeCrewMinigameShots:: db
+wOrangeCrewMinigameFrame:: db
+wOrangeCrewMinigameGrid:: ds 5 ; 5x5 Picross state (bit n = column n)
+	ds 8
 wSurfingMinigameSCX:: db
 wSurfingMinigameSCX2:: db
 wSurfingMinigameSCXHi:: db

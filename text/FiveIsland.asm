@@ -29,6 +29,24 @@ _FiveIsleMeadowSignText::
 	cont "Rocket Warehouse"
 	done
 
+_FiveIslandLuanaPicrossFirstText::
+	text "LUANA: Welcome to"
+	line "RESORT GORGEOUS!"
+	para "Solve the parlour"
+	line "PICROSS puzzle"
+	cont "first, then I'll"
+	cont "battle you!"
+	done
+
+_FiveIslandPicrossIntroText::
+	text "PARLOUR HOST: Fill"
+	line "the 5x5 grid to"
+	cont "reveal the ORANGE"
+	cont "CIRCLE! Use the"
+	cont "clues, ARROWS to"
+	cont "move, A to mark!"
+	done
+
 _FiveIslandLuanaBattleText::
 	text "LUANA: Welcome to"
 	line "RESORT GORGEOUS!"

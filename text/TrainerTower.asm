@@ -1,6 +1,6 @@
-; Drake's Gym (formerly Trainer Tower placeholder)
+; Orange Tower (formerly Trainer Tower / Drake's Gym)
 _TrainerTowerSignText::
-	text "DRAKE'S GYM"
+	text "ORANGE TOWER"
 	line "The ORANGE CREW"
 	cont "leader awaits!"
 	done
@@ -12,15 +12,34 @@ _TrainerTowerDrakeText::
 	para "I'm the ORANGE"
 	line "CREW leader."
 
-	para "Beat every other"
-	line "challenge, then"
-	cont "return to face me!"
+	para "Beat CISSY, RUDY,"
+	line "DANNY and LUANA"
+	cont "before my trial!"
+	done
+
+_TrainerTowerDrakeGauntletFirstText::
+	text "DRAKE: All four"
+	line "CREW members fell"
+	cont "to you!"
+	para "Clear my gauntlet"
+	line "machine, then we"
+	cont "battle!"
+	done
+
+_TrainerTowerGauntletIntroText::
+	text "ORANGE TOWER"
+	line "GAUNTLET: Four"
+	cont "escalating rounds!"
+	para "Hit the ORANGE"
+	line "CIRCLE with A!"
+	cont "Score 40 PTS!"
 	done
 
 _TrainerTowerDrakeBattleText::
-	text "DRAKE: All eight"
-	line "BADGES! Then show"
-	cont "me your strength!"
+	text "DRAKE: You passed"
+	line "the gauntlet! Now"
+	cont "show me your"
+	cont "strength!"
 	done
 
 _TrainerTowerDrakeEndBattleText::
@@ -36,7 +55,8 @@ _TrainerTowerDrakeAfterBattleText::
 
 _TrainerTowerNpc1Text::
 	text "This tower is"
-	line "DRAKE's GYM now."
+	line "ORANGE TOWER,"
+	cont "DRAKE's hall."
 
 	para "Only the best"
 	line "challengers may"

@@ -814,6 +814,13 @@ DEF INDIGO_PLATEAU_EVENTS_END EQU const_value - 1
 	const EVENT_BEAT_ORANGE_DANNY
 	const EVENT_BEAT_ORANGE_RUDY
 
+; Orange Crew minigame clear flags (one per Crewmember)
+	const EVENT_ORANGE_MINIGAME_CISSY
+	const EVENT_ORANGE_MINIGAME_DANNY
+	const EVENT_ORANGE_MINIGAME_RUDY
+	const EVENT_ORANGE_MINIGAME_LUANA
+	const EVENT_ORANGE_MINIGAME_DRAKE
+
 ; End of events
 	const_next $A00
 DEF NUM_EVENTS EQU const_value

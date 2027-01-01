@@ -570,6 +570,9 @@ SECTION "Spaceworld Data", ROMX
 INCLUDE "gfx/trade.asm"
 INCLUDE "engine/minigames/sevii_prize_exchange.asm"
 
+SECTION "Orange Crew Minigames", ROMX
+INCLUDE "engine/minigames/orange_crew_minigames.asm"
+
 SECTION "Partner Helpers", ROMX
 
 INCLUDE "engine/battle/draw_hud_pokeball_gfx.asm"

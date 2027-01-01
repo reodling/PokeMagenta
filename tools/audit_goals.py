@@ -314,7 +314,9 @@ def check_warps():
     total = sum(len(v) for v in warps_by_map.values())
     out_of_range = []
     nonrecip = []
-    special_patterns = ("ELEVATOR", "REDS_HOUSE_2F", "UNDERGROUND_PATH_ROUTE_7_COPY", "FARAWAY_ISLAND", "COLOSSEUM", "SILPH_CO_1F", "BIRTH_ISLAND", "CELADON_CITY", "NAVEL_ROCK", "FOUR_ISLAND_HOUSE", "ICEFALL_CAVE", "LOST_CAVE")
+    special_patterns = ("ELEVATOR", "REDS_HOUSE_2F", "UNDERGROUND_PATH_ROUTE_7_COPY", "FARAWAY_ISLAND", "COLOSSEUM", "SILPH_CO_1F", "BIRTH_ISLAND", "CELADON_CITY", "NAVEL_ROCK", "FOUR_ISLAND_HOUSE", "ICEFALL_CAVE", "LOST_CAVE",
+                        # Sevii hub indirection: island warp #1 exits via SEVII_POKECENTER
+                        "THREE_ISLAND", "FIVE_ISLAND", "SIX_ISLAND", "SEVII_POKECENTER")
     for src, warps in warps_by_map.items():
         for x, y, dest, wid in warps:
             if dest == "LAST_MAP" or dest not in map_consts:

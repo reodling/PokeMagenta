@@ -49,9 +49,19 @@ CissyTrainerHeader:
 
 OneIslandCissyText:
 	text_asm
+	CheckEvent EVENT_ORANGE_MINIGAME_CISSY
+	jr nz, .ready
+	ld hl, .SurfFirstText
+	call PrintText
+	jp TextScriptEnd
+.ready
 	ld hl, CissyTrainerHeader
 	call TalkToTrainer
 	jp TextScriptEnd
+
+.SurfFirstText:
+	text_far _OneIslandCissySurfFirstText
+	text_end
 
 OneIslandCissyBattleText:
 	text_far _OneIslandCissyBattleText

@@ -11,7 +11,6 @@ ThreeIsland_TextPointers:
 	dw_const ThreeIslandT7, TEXT_THREE_ISLAND_OBJ_7
 	dw_const ThreeIslandT8, TEXT_THREE_ISLAND_OBJ_8
 	dw_const ThreeIslandT9, TEXT_THREE_ISLAND_OBJ_9
-	dw_const ThreeIslandRudyText, TEXT_THREE_ISLAND_RUDY
 	dw_const ThreeIslandSignText, TEXT_THREE_ISLAND_SIGN
 ThreeIslandT1:
 	text_asm
@@ -62,26 +61,4 @@ ThreeIslandSignText:
 	text_far _BondBridgeSignText
 	text_end
 
-ThreeIslandTrainerHeaders:
-	def_trainers 0
-RudyTrainerHeader:
-	trainer EVENT_BEAT_ORANGE_RUDY, 0, ThreeIslandRudyBattleText, ThreeIslandRudyEndBattleText, ThreeIslandRudyAfterBattleText
-	db -1 ; end
 
-ThreeIslandRudyText:
-	text_asm
-	ld hl, RudyTrainerHeader
-	call TalkToTrainer
-	jp TextScriptEnd
-
-ThreeIslandRudyBattleText:
-	text_far _ThreeIslandRudyBattleText
-	text_end
-
-ThreeIslandRudyEndBattleText:
-	text_far _ThreeIslandRudyEndBattleText
-	text_end
-
-ThreeIslandRudyAfterBattleText:
-	text_far _ThreeIslandRudyAfterBattleText
-	text_end

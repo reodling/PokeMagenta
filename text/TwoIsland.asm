@@ -82,20 +82,34 @@ _CapeBrinkSignText::
 	cont "hidden power!"
 	done
 
-_TwoIslandDannyBattleText::
-	text "DANNY: I'm DANNY"
-	line "of the ORANGE"
-	cont "CREW! Test your"
-	cont "skill against me!"
+_TwoIslandRudyLostelleText::
+	text "RUDY: I only duel"
+	line "trainers who have"
+	cont "rescued LOSTELLE"
+	cont "in BERRY FOREST!"
 	done
 
-_TwoIslandDannyEndBattleText::
+_TwoIslandRudyTrialText::
+	text "RUDY: First clear"
+	line "my JOYFUL GAME"
+	cont "CORNER target"
+	cont "trial on TWO"
+	cont "ISLAND!"
+	done
+
+_TwoIslandRudyBattleText::
+	text "RUDY: I'm RUDY of"
+	line "the ORANGE CREW!"
+	cont "Show me your"
+	cont "battle spirit!"
+	done
+
+_TwoIslandRudyEndBattleText::
 	text "Whoa!"
-	line "Great battle!"
+	line "That was solid!"
 	prompt
 
-_TwoIslandDannyAfterBattleText::
-	text "DANNY: Train on,"
-	line "and challenge the"
-	cont "CREW leader!"
+_TwoIslandRudyAfterBattleText::
+	text "RUDY: Keep that"
+	line "spirit burning!"
 	done

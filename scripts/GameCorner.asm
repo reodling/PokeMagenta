@@ -134,8 +134,27 @@ GameCorner_TextPointers:
 	dw_const GameCornerMiddleAgedMan2Text,    TEXT_GAMECORNER_MIDDLE_AGED_MAN2
 	dw_const GameCornerFishingGuru2Text,      TEXT_GAMECORNER_FISHING_GURU2
 	dw_const GameCornerRocketText,            TEXT_GAMECORNER_ROCKET
+	dw_const GameCornerJoyfulHostText,        TEXT_GAMECORNER_JOYFUL_HOST
 	dw_const GameCornerPosterText,            TEXT_GAMECORNER_POSTER
 	dw_const GameCornerRocketAfterBattleText, TEXT_GAMECORNER_ROCKET_AFTER_BATTLE
+
+GameCornerJoyfulHostText:
+	text_asm
+	ld hl, GameCornerJoyfulIntroText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .done
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	farcall OrangeCrewMinigame_Rudy
+.done
+	jp TextScriptEnd
+
+GameCornerJoyfulIntroText:
+	text_far _GameCornerJoyfulIntroText
+	text_end
 
 GameCornerBeauty1Text:
 	text_far _GameCornerBeauty1Text

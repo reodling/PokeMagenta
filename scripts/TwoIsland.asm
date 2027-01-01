@@ -15,7 +15,7 @@ TwoIsland_TextPointers:
 	dw_const TwoIslandSignText, TEXT_TWO_ISLAND_SIGN
 	dw_const TwoIslandJoyfulSignText, TEXT_TWO_ISLAND_JOYFUL_SIGN
 	dw_const TwoIslandFastCurrentSignText, TEXT_TWO_ISLAND_FAST_CURRENT_SIGN
-	dw_const TwoIslandDannyText, TEXT_TWO_ISLAND_DANNY
+	dw_const TwoIslandRudyText, TEXT_TWO_ISLAND_RUDY
 	dw_const TwoIslandCapeBrinkSignText, TEXT_TWO_ISLAND_CAPE_BRINK_SIGN
 TwoIslandT1:
 	text_asm
@@ -69,25 +69,45 @@ TwoIslandCapeBrinkSignText:
 	text_end
 
 TwoIslandTrainerHeaders:
-	def_trainers 7
-DannyTrainerHeader:
-	trainer EVENT_BEAT_ORANGE_DANNY, 0, TwoIslandDannyBattleText, TwoIslandDannyEndBattleText, TwoIslandDannyAfterBattleText
+	def_trainers 0
+RudyTrainerHeader:
+	trainer EVENT_BEAT_ORANGE_RUDY, 0, TwoIslandRudyBattleText, TwoIslandRudyEndBattleText, TwoIslandRudyAfterBattleText
 	db -1 ; end
 
-TwoIslandDannyText:
+TwoIslandRudyText:
 	text_asm
-	ld hl, DannyTrainerHeader
+	CheckEvent EVENT_SEVII_RESCUED_LOSTELLE
+	jr z, .lostelle
+	CheckEvent EVENT_ORANGE_MINIGAME_RUDY
+	jr z, .trial
+	ld hl, RudyTrainerHeader
 	call TalkToTrainer
 	jp TextScriptEnd
+.lostelle
+	ld hl, .RudyLostelleText
+	call PrintText
+	jp TextScriptEnd
+.trial
+	ld hl, .RudyTrialText
+	call PrintText
+	jp TextScriptEnd
 
-TwoIslandDannyBattleText:
-	text_far _TwoIslandDannyBattleText
+.RudyLostelleText:
+	text_far _TwoIslandRudyLostelleText
 	text_end
 
-TwoIslandDannyEndBattleText:
-	text_far _TwoIslandDannyEndBattleText
+.RudyTrialText:
+	text_far _TwoIslandRudyTrialText
 	text_end
 
-TwoIslandDannyAfterBattleText:
-	text_far _TwoIslandDannyAfterBattleText
+TwoIslandRudyBattleText:
+	text_far _TwoIslandRudyBattleText
+	text_end
+
+TwoIslandRudyEndBattleText:
+	text_far _TwoIslandRudyEndBattleText
+	text_end
+
+TwoIslandRudyAfterBattleText:
+	text_far _TwoIslandRudyAfterBattleText
 	text_end

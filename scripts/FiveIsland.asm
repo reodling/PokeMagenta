@@ -6,8 +6,9 @@ FiveIsland_TextPointers:
 	dw_const FiveIslandT2, TEXT_FIVE_ISLAND_OBJ_2
 	dw_const FiveIslandT3, TEXT_FIVE_ISLAND_OBJ_3
 	dw_const FiveIslandT4, TEXT_FIVE_ISLAND_OBJ_4
-	dw_const FiveIslandSignText, TEXT_FIVE_ISLAND_SIGN
 	dw_const FiveIslandLuanaText, TEXT_FIVE_ISLAND_LUANA
+	dw_const FiveIslandPicrossHostText, TEXT_FIVE_ISLAND_PICROSS_HOST
+	dw_const FiveIslandSignText, TEXT_FIVE_ISLAND_SIGN
 FiveIslandT1:
 	text_asm
 	ld hl, _FiveIslandText1
@@ -47,9 +48,37 @@ LuanaTrainerHeader:
 
 FiveIslandLuanaText:
 	text_asm
+	CheckEvent EVENT_ORANGE_MINIGAME_LUANA
+	jr z, .picrossFirst
 	ld hl, LuanaTrainerHeader
 	call TalkToTrainer
 	jp TextScriptEnd
+.picrossFirst
+	ld hl, .LuanaPicrossFirstText
+	call PrintText
+	jp TextScriptEnd
+
+.LuanaPicrossFirstText:
+	text_far _FiveIslandLuanaPicrossFirstText
+	text_end
+
+FiveIslandPicrossHostText:
+	text_asm
+	ld hl, .PicrossIntroText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .done
+	ld a, 1
+	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
+	farcall OrangeCrewMinigame_Luana
+.done
+	jp TextScriptEnd
+
+.PicrossIntroText:
+	text_far _FiveIslandPicrossIntroText
+	text_end
 
 FiveIslandLuanaBattleText:
 	text_far _FiveIslandLuanaBattleText

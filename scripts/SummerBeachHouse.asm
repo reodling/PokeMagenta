@@ -44,6 +44,7 @@ ENDC
 	ld a, 1
 	ld [wDoNotWaitForButtonPressAfterDisplayingText], a
 	farcall SurfingClefairyMinigame
+	farcall OrangeCrewMinigame_Cissy
 	ld hl, wCLEFAIRYMAPScriptFlags
 	set BIT_CLEFAIRY_MAP_SURF_SELECT, [hl]
 	jr .done

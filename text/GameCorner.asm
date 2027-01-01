@@ -183,3 +183,12 @@ _GameCornerPosterSwitchBehindPosterText::
 	line "the poster!?"
 	cont "Let's push it!@"
 	text_end
+
+_GameCornerJoyfulIntroText::
+	text "HOST: Welcome to"
+	line "the JOYFUL GAME"
+	cont "CORNER!"
+	para "Try RUDY's target"
+	line "trial! Score 60"
+	cont "PTS to pass!"
+	done
