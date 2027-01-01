@@ -711,7 +711,10 @@ KogaData:
 	db $FF, 61, GOLBAT, 62, WEEZING, 63, MUK, 64, ARBOK, 65, VENOMOTH, 0
 
 BlaineData:
+; team 1
 	db $FF, 46, ELECTRODE, 48, NINETALES, 50, RAPIDASH, 54, ARCANINE, 0
+; rematch (post-champion)
+	db $FF, 62, NINETALES, 63, RAPIDASH, 64, MAGMAR, 65, FLAREON, 66, ARCANINE, 0
 
 SabrinaData:
 ; team 1

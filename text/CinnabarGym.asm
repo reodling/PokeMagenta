@@ -253,3 +253,18 @@ _CinnabarGymText_7::
 	text "Come on, answer"
 	line "the question!"
 	done
+
+_CinnabarGymBlaineRematchPreBattleText::
+	text "BLAINE: Hah!"
+	line "CHAMPION! Again?"
+	done
+
+_CinnabarGymBlaineRematchAcceptedText::
+	text "My fire burns"
+	line "hotter!"
+	done
+
+_CinnabarGymBlaineRematchDefeatedText::
+	text "Burned"
+	line "out!"
+	prompt
