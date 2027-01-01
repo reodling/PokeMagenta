@@ -699,7 +699,10 @@ LtSurgeData:
 	db $FF, 61, ELECTRODE, 62, ELECTABUZZ, 63, JOLTEON, 65, RAICHU, 0
 
 ErikaData:
+; team 1
 	db $FF, 30, TANGELA, 32, WEEPINBELL, 32, GLOOM, 0
+; rematch (post-champion)
+	db $FF, 61, VICTREEBEL, 62, VILEPLUME, 63, TANGELA, 65, EXEGGUTOR, 0
 
 KogaData:
 	db $FF, 44, GOLBAT, 46, LICKITUNG, 48, MAGMAR, 50, VENOMOTH, 0

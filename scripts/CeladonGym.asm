@@ -40,6 +40,8 @@ CeladonGymErikaPostBattleScript:
 	ld a, [wIsInBattle]
 	cp LOST_BATTLE
 	jp z, CeladonGymResetScripts
+	CheckEvent EVENT_GOT_TM21
+	jp nz, CeladonGymResetScripts
 	ld a, PAD_CTRL_PAD
 	ld [wJoyIgnore], a
 
@@ -111,11 +113,40 @@ CeladonGymErikaText:
 	jr nz, .afterBeat
 	call z, CeladonGymReceiveTM21
 	call DisableWaitingAfterTextDisplay
-	jr .done
+	jp .done
 .afterBeat
+	CheckEvent EVENT_BEAT_CHAMPION_RIVAL
+	jr z, .postBattleAdvice
+	ld hl, .RematchPreBattleText
+	call PrintText
+	call YesNoChoice
+	ld a, [wCurrentMenuItem]
+	and a
+	jr nz, .postBattleAdvice
+	ld hl, .RematchAcceptedText
+	call PrintText
+	ld hl, wStatusFlags3
+	set BIT_TALKED_TO_TRAINER, [hl]
+	set BIT_PRINT_END_BATTLE_TEXT, [hl]
+	ld hl, CeladonGymErikaRematchDefeatedText
+	ld de, CeladonGymErikaRematchDefeatedText
+	call SaveEndBattleTextPointers
+	ldh a, [hSpriteIndex]
+	ld [wSpriteIndex], a
+	call EngageMapTrainer
+	ld a, 2
+	ld [wTrainerNo], a
+	call InitBattleEnemyParameters
+	ld a, $4
+	ld [wGymLeaderNo], a
+	ld a, SCRIPT_CELADONGYM_ERIKA_POST_BATTLE
+	ld [wCeladonGymCurScript], a
+	ld [wCurMapScript], a
+	jp .done
+.postBattleAdvice
 	ld hl, .PostBattleAdviceText
 	call PrintText
-	jr .done
+	jp .done
 .beforeBeat
 	ld hl, .PreBattleText
 	call PrintText
@@ -147,6 +178,18 @@ CeladonGymErikaText:
 
 .PostBattleAdviceText:
 	text_far _CeladonGymErikaPostBattleAdviceText
+	text_end
+
+.RematchPreBattleText:
+	text_far _CeladonGymErikaRematchPreBattleText
+	text_end
+
+.RematchAcceptedText:
+	text_far _CeladonGymErikaRematchAcceptedText
+	text_end
+
+CeladonGymErikaRematchDefeatedText:
+	text_far _CeladonGymErikaRematchDefeatedText
 	text_end
 
 CeladonGymRainbowBadgeInfoText:

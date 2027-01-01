@@ -15,12 +15,12 @@ OPEN: 8
 === PokeColours Unified Audit ===
 
 --- [PASS] T01 (goals 001, 002) ROM identity, header and global checksum
-  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xeefe(calc 0xeefe) | sha1=27f1d30cb9fd4580a1ac0a6bd92af2aa42c2370c
-  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0xf539(calc 0xf539) | sha1=ebce4dd3e177dc0d6a6a7b3edf119ea90dfd82af
+  pokecolours.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x48a0(calc 0x48a0) | sha1=aa0aeb5ec51bb24904a457381289126609116ff8
+  pokecolours_debug.gbc: 2097152 B | title=b'POKEMON COLOURS' | CGB=0x80 | cart=0x1b | RAM=0x03 | SGB=0x03 | header=0x4b(calc 0x4b) | global=0x93fb(calc 0x93fb) | sha1=6ad8b6bd51f3c7739cc9795e8d6a3ca890387570
 
 --- [PASS] T02 (goals 003) Bank usage and free-space audit (pokecolours.map)
   ROM0: 16335 used / 49 free (1 bank)
-  ROMX: 1261549 used / 376851 free (100 banks)
+  ROMX: 1261737 used / 376663 free (100 banks)
   SRAM: 25128 used / 7640 free (4 banks)
   WRAM0: 8186 used / 6 free (1 bank)
   HRAM: 127 used / 0 free (1 bank)
@@ -82,7 +82,7 @@ OPEN: 8
   goal 109 Options menu joypad init: engine/menus/options.asm symbol JoypadLowSensitivity present
 
 --- [PASS] T14 (goals 128, 129) ROM checksum manifest and CI workflow
-  roms.sha1 entries: 2 -> 27f1d30cb9fd4580a1ac0a6bd92af2aa42c2370c  pokecolours.gbc; ebce4dd3e177dc0d6a6a7b3edf119ea90dfd82af  pokecolours_debug.gbc
+  roms.sha1 entries: 2 -> aa0aeb5ec51bb24904a457381289126609116ff8  pokecolours.gbc; 6ad8b6bd51f3c7739cc9795e8d6a3ca890387570  pokecolours_debug.gbc
   CI build workflow present: True
   sha1sum -c roms.sha1: OK
 
@@ -249,7 +249,7 @@ Check_ID,Goal_Name,Category,Status,Current_Notes,Validation_Method
 087,Lorelei Relocation to Cerulean Gym,Kanto & Cameos,PASS,LoreleisRoom removed,Verify CeruleanGym.asm loads Lorelei leader script and Ice-type team
 088,Silver (Young Giovanni) Cameo Event,Kanto & Cameos,PASS,"Silver (Young Giovanni) cameo implemented inside RocketWarehouse (Five Island), tied to EVENT_SEVII_BEAT_ROCKET_WAREHOUSE: SPRITE_COOLTRAINER_M object, 5 state-dependent dialogue strings, EVENT_SEVII_MET_SILVER flag, NUGGET reward, bag-full branch. Verified by audit.py T21.","Implement Silver/Young Giovanni event script, trainer party, and overworld sprite"
 089,Giovanni Viridian Gym & Silph Co Dialogue,Kanto & Cameos,PASS,"ViridianGym.asm (EVENT_BEAT_VIRIDIAN_GYM_GIOVANNI, TM27) and SilphCo11F.asm (EVENT_BEAT_SILPH_CO_GIOVANNI) intact; new EVENT_SEVII_MET_SILVER does not collide (540+1 flags, 0 duplicates). Silver dialogue references GIOVANNI consistently.",Check ViridianGym.asm and SilphCo11F.asm scripts for flag compatibility
-090,Upgraded Kanto Gym Leader Rematches,Kanto & Cameos,PENDING,"Partial: post-champion rematch branches added for PewterGym Brock (team2 Golem/Rhydon/Onix L61-65), CeruleanGym Lorelei (team2 Dewgong/Cloyster/Slowbro/Jynx/Lapras L61-65), VermilionGym Lt.Surge (team2 Electrode/Electabuzz/Jolteon/Raichu L61-65), gated by EVENT_BEAT_CHAMPION_RIVAL with Yes/No prompt; rematches skip TM/badge reward flow. Other 5 Kanto gyms still pending. Build/sha1/audit/boot verified.","Inspect scripts/PewterGym.asm, scripts/CeruleanGym.asm, scripts/VermilionGym.asm for EVENT_BEAT_CHAMPION_RIVAL rematch branches and data/trainers/parties.asm team 2 entries; extend to other gyms."
+090,Upgraded Kanto Gym Leader Rematches,Kanto & Cameos,PENDING,"Partial: post-champion rematch branches added for Pewter/Brock (Golem/Rhydon/Onix L61-65), Cerulean/Lorelei (Dewgong/Cloyster/Slowbro/Jynx/Lapras L61-65), Vermilion/Lt.Surge (Electrode/Electabuzz/Jolteon/Raichu L61-65), Celadon/Erika (Victreebel/Vileplume/Tangela/Exeggutor L61-65) - gated by EVENT_BEAT_CHAMPION_RIVAL, Yes/No prompt, skip TM/badge reward on rematch. Remaining 4 gyms (Fuchsia/Saffron/Cinnabar/Viridian) pending. Build/sha1/audit/boot verified.","Inspect scripts/PewterGym.asm,CeruleanGym.asm,VermilionGym.asm,CeladonGym.asm for EVENT_BEAT_CHAMPION_RIVAL rematch branches and data/trainers/parties.asm team 2 entries; extend to other gyms."
 091,Cerulean Cave Mewtwo Post-Game Trigger,Kanto & Cameos,PASS,CeruleanCaveB1F Mewtwo encounter gated by EVENT_BEAT_CHAMPION_RIVAL (post-champion) in scripts/CeruleanCaveB1F.asm with new _MewtwoTooStrongText; CeruleanCity cave-guard gate not changed. Build/sha1/audit/boot verified.,Check CeruleanCaveB1F.asm for EVENT_BEAT_CHAMPION_RIVAL gate and CeruleanCity.asm post-Champion flags as applicable.
 092,Unified audit.py CLI Execution,QA & Build,PASS,"Unified audit.py CLI implemented (--all, --check, --category, --list, --csv, --goals, --json, --out, --clean-build). python3 audit.py --all ran 20 checks with 0 unhandled exceptions.",Run python3 audit.py --all and verify zero unhandled exceptions
 093,Recursive Goal Validator v4,QA & Build,PASS,"validate_goals_v4.py present; validates CSV schema/statuses and exits 0 (105 rows, 0 dupes, 0 invalid statuses).",Run python3 validate_goals_v4.py and confirm JSON state updates cleanly

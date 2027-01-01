@@ -221,3 +221,19 @@ _CeladonGymAfterBattleText8::
 	para "Wait 'til next"
 	line "time!"
 	done
+
+_CeladonGymErikaRematchPreBattleText::
+	text "ERIKA: Oh, the"
+	line "CHAMPION..."
+	cont "Rematch?"
+	done
+
+_CeladonGymErikaRematchAcceptedText::
+	text "My grass #MON"
+	line "are ready!"
+	done
+
+_CeladonGymErikaRematchDefeatedText::
+	text "You"
+	line "bloomed!"
+	prompt
