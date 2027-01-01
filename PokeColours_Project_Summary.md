@@ -4,6 +4,10 @@ This document provides the comprehensive project findings, test results across t
 
 **Design rule:** The Orange Islands are not a separate region or map set. All Orange Islands locations, gyms, minigames, characters, and events are being added to the existing Sevii Islands maps, scripts, and events.
 
+## Sevii Islands Design Goals
+
+This rom adds a demake version of the sevii islands from firered, almost exclusively using vanilla gen i mechanics. to tie into the anime additions made to kanto in yellow, the sevii islands also have prof ivy and the orange crew. celio is ivy's assistant. they want to find the gs ball and send it to 'a colleague in Johto' which is why the network quests are narratively important. rather than later gen mons, spaceworld beta mons are included. orange crew challenges are essentially a side feature unlocked as the sevii story progresses, each also requiring doing well enough in a minigame to challenge. due to constants limitations, many sevii maps have been merged into bigger single maps. anything that exclusively relates to later gen mons has been cut (so no navel rock or egg daycare). finishing network quest and orange crew allows travel to Faraway Island to catch mew. all mutually exclusive, version exclusive and permanently missible mons from Kanto are in suitable sevii routes.
+
 ---
 
 ## 1. Executive Summary & Verification Audit
